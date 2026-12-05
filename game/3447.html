@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#57b4f9" />
+    <script>
+      // Apply the saved palette before the app and stylesheet paint.
+      try { document.documentElement.dataset.theme = localStorage.getItem('gamehubstar-theme') === 'dark' ? 'dark' : 'light'; }
+      catch { document.documentElement.dataset.theme = 'light'; }
+      document.documentElement.style.colorScheme = document.documentElement.dataset.theme;
+      // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
+    </script>
+    <meta name="description" content="Trivia Quiz is a category-wheel quiz from Jul Games, opening on a dark title screen with a rainbow wheel, a big question-mark bubble and a green Play now b" />
+    <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
+    <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
+    <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
+    <link rel="preconnect" href="https://api.gamehubstar.com" crossorigin />
+    <link rel="dns-prefetch" href="https://api.gamehubstar.com" />
+    <link rel="dns-prefetch" href="https://html5.gamemonetize.co" />
+    <script>
+      // Fire the homepage data request before the JS bundle even downloads, so the
+      // API round trip overlaps bundle download+parse. gameData.js picks up
+      // window.__bootstrapPromise instead of firing its own request.
+      // Skipped on deep-linked game pages (they don't need homepage data).
+      try {
+        if (!/^\/game\//.test(location.pathname) && !new URLSearchParams(location.search).get('game')) {
+          window.__bootstrapPromise = fetch('https://api.gamehubstar.com/api/bootstrap').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+        }
+      } catch (e) { window.__bootstrapPromise = null; }
+    </script>
+    <script>
+      // Prioritize the initial homepage illustration, without delaying deep-linked games.
+      if (location.pathname === '/' && !location.search) {
+        for (const href of ['/home-cat-character.webp', '/home-star-character.webp', matchMedia('(max-width:720px)').matches ? '/home-mobile-tall-sky.webp' : '/home-interactive-landscape.webp']) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = href; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <script>
+      // Start only the current banner character before React renders the page.
+      {
+        const query = new URLSearchParams(location.search);
+        const collections = {"recent":"/collection-recent-koala.webp","favorites":"/mascots/mascot-01.webp","action":"/mascots/mascot-02.webp","adventure":"/mascots/mascot-03.webp","arcade":"/mascots/mascot-04.webp","board":"/mascots/mascot-05.webp","card":"/mascots/mascot-06.webp","clicker":"/mascots/mascot-07.webp","driving":"/mascots/mascot-08.webp","io":"/mascots/mascot-09.webp","puzzle":"/mascots/mascot-10.webp","shooting":"/mascots/mascot-11.webp","simulation":"/mascots/mascot-12.webp","sports":"/mascots/mascot-13.webp","strategy":"/mascots/mascot-14.webp","trivia":"/mascots/mascot-15.webp","word":"/mascots/mascot-16.webp","multiplayer":"/mascots/mascot-17.webp","new":"/mascots/mascot-18.webp","hot":"/mascots/mascot-19.webp","updated":"/mascots/mascot-20.webp","originals":"/mascots/mascot-21.webp","leaderboard":"/mascots/mascot-22.webp","all":"/mascots/mascot-23.webp"};
+        const information = {"about":"/mascots/mascot-23.webp","privacy":"/mascots/mascot-14.webp","terms":"/mascots/mascot-10.webp","copyright":"/mascots/mascot-21.webp","contact":"/mascots/mascot-17.webp"};
+        const src = information[query.get('page')] || (query.get('collection') ? collections[query.get('value') || query.get('collection')] : null);
+        if (src) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = src; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <title>Trivia Quiz Online - Play Free category quiz Game | GameHubStar</title>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PD7HJKNP7P"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PD7HJKNP7P');
+</script>
+  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
+  <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
+<link rel="canonical" href="https://gamehubstar.com/game/3447" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Trivia Quiz", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/3447", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Trivia Quiz is a category-wheel quiz from Jul Games, opening on a dark title screen with a rainbow wheel, a big question-mark bubble and a green Play now b"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Trivia Quiz?", "acceptedAnswer": {"@type": "Answer", "text": "With a mouse, press Play now and use the mouse to pick answers, as the instructions say to use the mouse to play. On a phone, tap Play now and tap your answers with a finger. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Trivia Quiz free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Trivia Quiz is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Trivia Quiz on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Trivia Quiz works on phones and tablets as well as on desktop. Use the touch controls on your phone or tablet to play."}}]}</script>
+</head>
+  <body>
+    <div id="root"><h1>Trivia Quiz Online</h1><p>Trivia Quiz keeps its promise on the title screen. A dark background carries the Jul Games name at the top, a rainbow wheel in six colored slices, a white speech bubble with a bold question mark, and the words Trivia Quiz above a wide green Play now button. A round avatar portrait sits in one corner and a gear icon in the other. The developer describes six categories, a score system and good graphics, and the wheel makes the category idea visible before a single question appears: each slice looks like a subject waiting to be spun or chosen. On a phone the whole title fills the portrait screen cleanly, while on a computer it sits in a smaller landscape frame in the middle of the page.</p><p>The controls are plain mouse and tap. The instructions say to use the mouse to play, and clicking through the opening screens on a computer reached the Play now title, while tapping on a phone reached the same title after skipping the opening ad. That ad is part of the experience here: a blurred game behind a skip countdown appears before the title, and pressing Play now on a computer raised another ad overlay. The SKIP button worked in testing, but patience is required before the first question.</p><p>That ad load is the main weakness, along with how little else I could verify. I never saw an actual question, the category names, or the score system in motion, so those details rest on the developer description and the six-slice wheel rather than my own answers. The small computer frame also wastes most of a large monitor.</p><p>This suits quiz players who like category variety in short sessions. The title is clear, the wheel promises subject changes instead of one long test, and the phone layout is the stronger way to play it. Anyone who hates pre-game ads should know they are part of the deal here.</p><h2>How to Play</h2><p>With a mouse, press Play now and use the mouse to pick answers, as the instructions say to use the mouse to play. On a phone, tap Play now and tap your answers with a finger. The title adapts to both screens, filling a portrait phone display and sitting in a smaller frame on a computer window, so either grip works.</p><h2>Tips</h2><ul><li>Expect six categories from the wheel&#x27;s six colored slices, and use early questions to learn the scoring pace</li><li>Give the opening ad a moment and use its SKIP button, because the title screen sits behind it</li><li>On a computer, enlarge the window or zoom if the game frame looks small in the middle of the page</li><li>Check the gear icon on the title screen before starting if you want sound or settings changed first</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Trivia Quiz?</h3><p>With a mouse, press Play now and use the mouse to pick answers, as the instructions say to use the mouse to play. On a phone, tap Play now and tap your answers with a finger. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Trivia Quiz free?</h3><p>Yes. Trivia Quiz is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Trivia Quiz on mobile?</h3><p>Yes. Trivia Quiz works on phones and tablets as well as on desktop. Use the touch controls on your phone or tablet to play.</p></div></section><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/?collection=category&amp;value=trivia">More Trivia games</a><a href="/?collection=special&amp;value=new">New Games</a><a href="/?collection=special&amp;value=hot">Trending Games</a><a href="/?collection=special&amp;value=updated">Recently Updated</a><a href="/?collection=special&amp;value=originals">Editor Picks</a><a href="/?collection=special&amp;value=leaderboard">Top Rated</a></nav></div>
+    <footer>
+      <nav aria-label="Browse games">
+        <a href="/games.html">All Games</a>
+        <a href="/?collection=category&amp;value=action">Action</a>
+        <a href="/?collection=category&amp;value=adventure">Adventure</a>
+        <a href="/?collection=category&amp;value=arcade">Arcade</a>
+        <a href="/?collection=category&amp;value=board">Board</a>
+        <a href="/?collection=category&amp;value=card">Card</a>
+        <a href="/?collection=category&amp;value=clicker">Clicker</a>
+        <a href="/?collection=category&amp;value=driving">Driving</a>
+        <a href="/?collection=category&amp;value=io">IO</a>
+        <a href="/?collection=category&amp;value=multiplayer">Multiplayer</a>
+        <a href="/?collection=category&amp;value=puzzle">Puzzle</a>
+        <a href="/?collection=category&amp;value=shooting">Shooting</a>
+        <a href="/?collection=category&amp;value=simulation">Simulation</a>
+        <a href="/?collection=category&amp;value=sports">Sports</a>
+        <a href="/?collection=category&amp;value=strategy">Strategy</a>
+        <a href="/?collection=category&amp;value=trivia">Trivia</a>
+        <a href="/?collection=category&amp;value=word">Word</a>
+        <a href="/?collection=special&amp;value=new">New</a>
+        <a href="/?collection=special&amp;value=hot">Hot</a>
+        <a href="/?collection=special&amp;value=updated">Updated</a>
+        <a href="/?collection=special&amp;value=originals">Originals</a>
+        <a href="/?collection=special&amp;value=leaderboard">Leaderboard</a>
+      </nav>
+      <nav aria-label="Site information">
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+      </nav>
+    </footer>
+  </body>
+</html>

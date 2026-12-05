@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#57b4f9" />
+    <script>
+      // Apply the saved palette before the app and stylesheet paint.
+      try { document.documentElement.dataset.theme = localStorage.getItem('gamehubstar-theme') === 'dark' ? 'dark' : 'light'; }
+      catch { document.documentElement.dataset.theme = 'light'; }
+      document.documentElement.style.colorScheme = document.documentElement.dataset.theme;
+      // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
+    </script>
+    <meta name="description" content="Trivia.io 2 turns a quiz into a footrace on a tiled platform, opening on a pink-and-blue title screen with a blue Play button. Each question offers four co" />
+    <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
+    <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
+    <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
+    <link rel="preconnect" href="https://api.gamehubstar.com" crossorigin />
+    <link rel="dns-prefetch" href="https://api.gamehubstar.com" />
+    <link rel="dns-prefetch" href="https://html5.gamemonetize.co" />
+    <script>
+      // Fire the homepage data request before the JS bundle even downloads, so the
+      // API round trip overlaps bundle download+parse. gameData.js picks up
+      // window.__bootstrapPromise instead of firing its own request.
+      // Skipped on deep-linked game pages (they don't need homepage data).
+      try {
+        if (!/^\/game\//.test(location.pathname) && !new URLSearchParams(location.search).get('game')) {
+          window.__bootstrapPromise = fetch('https://api.gamehubstar.com/api/bootstrap').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+        }
+      } catch (e) { window.__bootstrapPromise = null; }
+    </script>
+    <script>
+      // Prioritize the initial homepage illustration, without delaying deep-linked games.
+      if (location.pathname === '/' && !location.search) {
+        for (const href of ['/home-cat-character.webp', '/home-star-character.webp', matchMedia('(max-width:720px)').matches ? '/home-mobile-tall-sky.webp' : '/home-interactive-landscape.webp']) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = href; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <script>
+      // Start only the current banner character before React renders the page.
+      {
+        const query = new URLSearchParams(location.search);
+        const collections = {"recent":"/collection-recent-koala.webp","favorites":"/mascots/mascot-01.webp","action":"/mascots/mascot-02.webp","adventure":"/mascots/mascot-03.webp","arcade":"/mascots/mascot-04.webp","board":"/mascots/mascot-05.webp","card":"/mascots/mascot-06.webp","clicker":"/mascots/mascot-07.webp","driving":"/mascots/mascot-08.webp","io":"/mascots/mascot-09.webp","puzzle":"/mascots/mascot-10.webp","shooting":"/mascots/mascot-11.webp","simulation":"/mascots/mascot-12.webp","sports":"/mascots/mascot-13.webp","strategy":"/mascots/mascot-14.webp","trivia":"/mascots/mascot-15.webp","word":"/mascots/mascot-16.webp","multiplayer":"/mascots/mascot-17.webp","new":"/mascots/mascot-18.webp","hot":"/mascots/mascot-19.webp","updated":"/mascots/mascot-20.webp","originals":"/mascots/mascot-21.webp","leaderboard":"/mascots/mascot-22.webp","all":"/mascots/mascot-23.webp"};
+        const information = {"about":"/mascots/mascot-23.webp","privacy":"/mascots/mascot-14.webp","terms":"/mascots/mascot-10.webp","copyright":"/mascots/mascot-21.webp","contact":"/mascots/mascot-17.webp"};
+        const src = information[query.get('page')] || (query.get('collection') ? collections[query.get('value') || query.get('collection')] : null);
+        if (src) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = src; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <title>Trivia.io 2 Online - Play Free quiz race Game | GameHubStar</title>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PD7HJKNP7P"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PD7HJKNP7P');
+</script>
+  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
+  <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
+<link rel="canonical" href="https://gamehubstar.com/game/9706" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Trivia.io 2", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/9706", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Trivia.io 2 turns a quiz into a footrace on a tiled platform, opening on a pink-and-blue title screen with a blue Play button. Each question offers four co"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Trivia.io 2?", "acceptedAnswer": {"@type": "Answer", "text": "With a mouse, click Play, read the question at the top, then click the answer zone you believe in and your runner moves there. On a phone the same tap works with a finger, and the platform fills a portrait screen, so hold the phone upright. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Trivia.io 2 free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Trivia.io 2 is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Trivia.io 2 on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Trivia.io 2 works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
+</head>
+  <body>
+    <div id="root"><h1>Trivia.io 2 Online</h1><p>Trivia.io 2 makes answering questions physical. The title screen is a pink-to-blue gradient with the game name in dark blue, two blank white boxes and a glossy blue Play button. Press it and Level 1 starts on a black tiled platform floating over blue water. A question banner asks which Williams sister has won more Grand Slam titles, and four colored strips carry the answers: Luis in purple, Serena in yellow, Pharel in brown and Lucy in white. Later questions asked for the first iPhone release year, with 2007, 2015, 2010 and 2000 as zones, and which company Bill Gates founded, with Amazon, Apple, Microsoft and Ebay. The developer warns that a wrong answer drops you toward the pool and that the clock matters, and the shrinking yellow timer bar under each question backs that up.</p><p>The controls are a single tap. The instructions say tap to play, and in testing a mouse click on an answer zone sent the blue ringed runner there on a computer, while taps on a phone ran the same Level 1 platform in portrait. Rival runners with small flags, including Swiss, British, Hungarian and Italian colors on the Bill Gates question, shuffle around the zones while you decide. Restart and home buttons frame the Level 1 header, so a bad round is easy to abandon.</p><p>The weak spots are presentation quirks. The two blank white boxes on the title screen never explained themselves, the bestgames.com name and a More Games button sit at the bottom of every round, and the answer zones sometimes include names that are not serious options, which lowers the quiz difficulty. I also never saw a runner actually fall, so the pool penalty stays a developer claim rather than something I watched happen.</p><p>This suits trivia fans who like their questions fast and a little chaotic. It fits a phone held in one hand, rounds are short, and the mix of sport, tech and company questions keeps a single level from feeling like one subject test.</p><h2>How to Play</h2><p>With a mouse, click Play, read the question at the top, then click the answer zone you believe in and your runner moves there. On a phone the same tap works with a finger, and the platform fills a portrait screen, so hold the phone upright. The instructions simply say tap to play, and the restart and home buttons sit in the top corners.</p><h2>Tips</h2><ul><li>Read all four zones before moving: the Williams sisters question hides Serena among Luis, Pharel and Lucy</li><li>Watch the yellow timer bar under the question, because standing still is as risky as picking wrong</li><li>Use the rival runners as a hint but not as proof, since they scatter across zones on the Bill Gates question</li><li>Hold the phone upright from the title screen onward; the platform is built for portrait play</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Trivia.io 2?</h3><p>With a mouse, click Play, read the question at the top, then click the answer zone you believe in and your runner moves there. On a phone the same tap works with a finger, and the platform fills a portrait screen, so hold the phone upright. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Trivia.io 2 free?</h3><p>Yes. Trivia.io 2 is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Trivia.io 2 on mobile?</h3><p>Yes. Trivia.io 2 works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/?collection=category&amp;value=trivia">More Trivia games</a><a href="/?collection=special&amp;value=new">New Games</a><a href="/?collection=special&amp;value=hot">Trending Games</a><a href="/?collection=special&amp;value=updated">Recently Updated</a><a href="/?collection=special&amp;value=originals">Editor Picks</a><a href="/?collection=special&amp;value=leaderboard">Top Rated</a></nav></div>
+    <footer>
+      <nav aria-label="Browse games">
+        <a href="/games.html">All Games</a>
+        <a href="/?collection=category&amp;value=action">Action</a>
+        <a href="/?collection=category&amp;value=adventure">Adventure</a>
+        <a href="/?collection=category&amp;value=arcade">Arcade</a>
+        <a href="/?collection=category&amp;value=board">Board</a>
+        <a href="/?collection=category&amp;value=card">Card</a>
+        <a href="/?collection=category&amp;value=clicker">Clicker</a>
+        <a href="/?collection=category&amp;value=driving">Driving</a>
+        <a href="/?collection=category&amp;value=io">IO</a>
+        <a href="/?collection=category&amp;value=multiplayer">Multiplayer</a>
+        <a href="/?collection=category&amp;value=puzzle">Puzzle</a>
+        <a href="/?collection=category&amp;value=shooting">Shooting</a>
+        <a href="/?collection=category&amp;value=simulation">Simulation</a>
+        <a href="/?collection=category&amp;value=sports">Sports</a>
+        <a href="/?collection=category&amp;value=strategy">Strategy</a>
+        <a href="/?collection=category&amp;value=trivia">Trivia</a>
+        <a href="/?collection=category&amp;value=word">Word</a>
+        <a href="/?collection=special&amp;value=new">New</a>
+        <a href="/?collection=special&amp;value=hot">Hot</a>
+        <a href="/?collection=special&amp;value=updated">Updated</a>
+        <a href="/?collection=special&amp;value=originals">Originals</a>
+        <a href="/?collection=special&amp;value=leaderboard">Leaderboard</a>
+      </nav>
+      <nav aria-label="Site information">
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+      </nav>
+    </footer>
+  </body>
+</html>

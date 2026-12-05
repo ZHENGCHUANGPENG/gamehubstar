@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#57b4f9" />
+    <script>
+      // Apply the saved palette before the app and stylesheet paint.
+      try { document.documentElement.dataset.theme = localStorage.getItem('gamehubstar-theme') === 'dark' ? 'dark' : 'light'; }
+      catch { document.documentElement.dataset.theme = 'light'; }
+      document.documentElement.style.colorScheme = document.documentElement.dataset.theme;
+      // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
+    </script>
+    <meta name="description" content="Wolfoo Word Wonders is a gentle letter-wheel crossword for younger players, opening on a Select Level panel with 30 numbered squares from Easy to Expert. L" />
+    <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
+    <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
+    <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
+    <link rel="preconnect" href="https://api.gamehubstar.com" crossorigin />
+    <link rel="dns-prefetch" href="https://api.gamehubstar.com" />
+    <link rel="dns-prefetch" href="https://html5.gamemonetize.co" />
+    <script>
+      // Fire the homepage data request before the JS bundle even downloads, so the
+      // API round trip overlaps bundle download+parse. gameData.js picks up
+      // window.__bootstrapPromise instead of firing its own request.
+      // Skipped on deep-linked game pages (they don't need homepage data).
+      try {
+        if (!/^\/game\//.test(location.pathname) && !new URLSearchParams(location.search).get('game')) {
+          window.__bootstrapPromise = fetch('https://api.gamehubstar.com/api/bootstrap').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+        }
+      } catch (e) { window.__bootstrapPromise = null; }
+    </script>
+    <script>
+      // Prioritize the initial homepage illustration, without delaying deep-linked games.
+      if (location.pathname === '/' && !location.search) {
+        for (const href of ['/home-cat-character.webp', '/home-star-character.webp', matchMedia('(max-width:720px)').matches ? '/home-mobile-tall-sky.webp' : '/home-interactive-landscape.webp']) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = href; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <script>
+      // Start only the current banner character before React renders the page.
+      {
+        const query = new URLSearchParams(location.search);
+        const collections = {"recent":"/collection-recent-koala.webp","favorites":"/mascots/mascot-01.webp","action":"/mascots/mascot-02.webp","adventure":"/mascots/mascot-03.webp","arcade":"/mascots/mascot-04.webp","board":"/mascots/mascot-05.webp","card":"/mascots/mascot-06.webp","clicker":"/mascots/mascot-07.webp","driving":"/mascots/mascot-08.webp","io":"/mascots/mascot-09.webp","puzzle":"/mascots/mascot-10.webp","shooting":"/mascots/mascot-11.webp","simulation":"/mascots/mascot-12.webp","sports":"/mascots/mascot-13.webp","strategy":"/mascots/mascot-14.webp","trivia":"/mascots/mascot-15.webp","word":"/mascots/mascot-16.webp","multiplayer":"/mascots/mascot-17.webp","new":"/mascots/mascot-18.webp","hot":"/mascots/mascot-19.webp","updated":"/mascots/mascot-20.webp","originals":"/mascots/mascot-21.webp","leaderboard":"/mascots/mascot-22.webp","all":"/mascots/mascot-23.webp"};
+        const information = {"about":"/mascots/mascot-23.webp","privacy":"/mascots/mascot-14.webp","terms":"/mascots/mascot-10.webp","copyright":"/mascots/mascot-21.webp","contact":"/mascots/mascot-17.webp"};
+        const src = information[query.get('page')] || (query.get('collection') ? collections[query.get('value') || query.get('collection')] : null);
+        if (src) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = src; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <title>Wolfoo Word Wonders Online - Play Free kids crossword Game | GameHubStar</title>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PD7HJKNP7P"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PD7HJKNP7P');
+</script>
+  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
+  <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
+<link rel="canonical" href="https://gamehubstar.com/game/37398" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Wolfoo Word Wonders", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/37398", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Wolfoo Word Wonders is a gentle letter-wheel crossword for younger players, opening on a Select Level panel with 30 numbered squares from Easy to Expert. L"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Wolfoo Word Wonders?", "acceptedAnswer": {"@type": "Answer", "text": "With a mouse, open level 1, press Let's play, then drag the mouse across the letters in the wheel to spell a word and release to submit it. On a phone, tap the level square and swipe a finger across the same wheel. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Wolfoo Word Wonders free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Wolfoo Word Wonders is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Wolfoo Word Wonders on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Wolfoo Word Wonders works on phones and tablets as well as on desktop. Use the touch controls on your phone or tablet to play."}}]}</script>
+</head>
+  <body>
+    <div id="root"><h1>Wolfoo Word Wonders Online</h1><p>Wolfoo Word Wonders is built like a classroom poster. The Select Level panel lists 30 squares in neat rows: levels 1 to 8 marked Easy, 9 to 15 Medium, 16 to 22 Hard and 23 to 30 Expert, every square after the first padlocked, with a note that progress is saved on this device. The Wolfoo Game logo sits in the corner and a purple gear waits at the top. Opening level 1 brings a How to play card over a snowy scene with a small dog in a graduation cap: swipe across the letters in the wheel to spell an English word, correct words drop into the crossword, valid words outside the grid become bonus, and icons let you hear a word or take a hint. Behind the card, the wheel already shows E, A and T with a shuffle button in the middle.</p><p>The controls are the friendliest kind of drag. The instructions say to swipe or drag across the wheel letters and release to submit, and clicking level 1 on a computer opened the tutorial card without fuss. On a phone the same Select Level panel filled the portrait screen, though tapping level 1 there raised a black ad screen before any board appeared. A book counter, a hint bulb with a small badge, a coin counter at zero and a pause button frame the level, so help is always one tap away.</p><p>That phone ad is the main blemish, and the difficulty labels promise more than I verified, since only the first level and its tutorial were reached. The locked grid also means a new player sees mostly padlocks, which is honest progression but not the warmest welcome. Still, the tutorial card explains every rule in three lines, which many word games never bother to do.</p><p>This suits kids and casual word players who want spelling practice without a timer. Parents will like the read-aloud speaker, beginners get a clear Easy ramp, and bonus words reward experimenting with letter orders instead of punishing wrong guesses.</p><h2>How to Play</h2><p>With a mouse, open level 1, press Let&#x27;s play, then drag the mouse across the letters in the wheel to spell a word and release to submit it. On a phone, tap the level square and swipe a finger across the same wheel. The panel adapts to both screens, and the instructions add tapping the speaker to hear a word and the light-bulb for a hint.</p><h2>Tips</h2><ul><li>Begin at level 1, the only unlocked Easy square, and read the How to play card before swiping</li><li>Try every letter order on small wheels: E, A and T can make more than one valid word</li><li>Keep swiping after the crossword fills, because valid words outside the grid become bonus words</li><li>Use the speaker icon to hear a word read aloud, which helps younger players connect spelling and sound</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Wolfoo Word Wonders?</h3><p>With a mouse, open level 1, press Let&#x27;s play, then drag the mouse across the letters in the wheel to spell a word and release to submit it. On a phone, tap the level square and swipe a finger across the same wheel. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Wolfoo Word Wonders free?</h3><p>Yes. Wolfoo Word Wonders is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Wolfoo Word Wonders on mobile?</h3><p>Yes. Wolfoo Word Wonders works on phones and tablets as well as on desktop. Use the touch controls on your phone or tablet to play.</p></div></section><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/?collection=category&amp;value=word">More Word games</a><a href="/?collection=special&amp;value=new">New Games</a><a href="/?collection=special&amp;value=hot">Trending Games</a><a href="/?collection=special&amp;value=updated">Recently Updated</a><a href="/?collection=special&amp;value=originals">Editor Picks</a><a href="/?collection=special&amp;value=leaderboard">Top Rated</a></nav></div>
+    <footer>
+      <nav aria-label="Browse games">
+        <a href="/games.html">All Games</a>
+        <a href="/?collection=category&amp;value=action">Action</a>
+        <a href="/?collection=category&amp;value=adventure">Adventure</a>
+        <a href="/?collection=category&amp;value=arcade">Arcade</a>
+        <a href="/?collection=category&amp;value=board">Board</a>
+        <a href="/?collection=category&amp;value=card">Card</a>
+        <a href="/?collection=category&amp;value=clicker">Clicker</a>
+        <a href="/?collection=category&amp;value=driving">Driving</a>
+        <a href="/?collection=category&amp;value=io">IO</a>
+        <a href="/?collection=category&amp;value=multiplayer">Multiplayer</a>
+        <a href="/?collection=category&amp;value=puzzle">Puzzle</a>
+        <a href="/?collection=category&amp;value=shooting">Shooting</a>
+        <a href="/?collection=category&amp;value=simulation">Simulation</a>
+        <a href="/?collection=category&amp;value=sports">Sports</a>
+        <a href="/?collection=category&amp;value=strategy">Strategy</a>
+        <a href="/?collection=category&amp;value=trivia">Trivia</a>
+        <a href="/?collection=category&amp;value=word">Word</a>
+        <a href="/?collection=special&amp;value=new">New</a>
+        <a href="/?collection=special&amp;value=hot">Hot</a>
+        <a href="/?collection=special&amp;value=updated">Updated</a>
+        <a href="/?collection=special&amp;value=originals">Originals</a>
+        <a href="/?collection=special&amp;value=leaderboard">Leaderboard</a>
+      </nav>
+      <nav aria-label="Site information">
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+      </nav>
+    </footer>
+  </body>
+</html>
