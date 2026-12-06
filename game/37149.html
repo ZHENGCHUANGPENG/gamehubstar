@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#57b4f9" />
+    <script>
+      // Apply the saved palette before the app and stylesheet paint.
+      try { document.documentElement.dataset.theme = localStorage.getItem('gamehubstar-theme') === 'dark' ? 'dark' : 'light'; }
+      catch { document.documentElement.dataset.theme = 'light'; }
+      document.documentElement.style.colorScheme = document.documentElement.dataset.theme;
+      // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
+    </script>
+    <meta name="description" content="Sudoku Master opens on a pastel grid backdrop with a pencil-and-scroll logo and three mode buttons: Timed Mode, Challenge and Match. Challenge leads to boa" />
+    <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
+    <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
+    <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
+    <link rel="preconnect" href="https://api.gamehubstar.com" crossorigin />
+    <link rel="dns-prefetch" href="https://api.gamehubstar.com" />
+    <link rel="dns-prefetch" href="https://html5.gamemonetize.co" />
+    <script>
+      // Fire the homepage data request before the JS bundle even downloads, so the
+      // API round trip overlaps bundle download+parse. gameData.js picks up
+      // window.__bootstrapPromise instead of firing its own request.
+      // Skipped on deep-linked game pages (they don't need homepage data).
+      try {
+        if (!/^\/game\//.test(location.pathname) && !new URLSearchParams(location.search).get('game')) {
+          window.__bootstrapPromise = fetch('https://api.gamehubstar.com/api/bootstrap').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+        }
+      } catch (e) { window.__bootstrapPromise = null; }
+    </script>
+    <script>
+      // Prioritize the initial homepage illustration, without delaying deep-linked games.
+      if (location.pathname === '/' && !location.search) {
+        for (const href of ['/home-cat-character.webp', '/home-star-character.webp', matchMedia('(max-width:720px)').matches ? '/home-mobile-tall-sky.webp' : '/home-interactive-landscape.webp']) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = href; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <script>
+      // Start only the current banner character before React renders the page.
+      {
+        const query = new URLSearchParams(location.search);
+        const collections = {"recent":"/collection-recent-koala.webp","favorites":"/mascots/mascot-01.webp","action":"/mascots/mascot-02.webp","adventure":"/mascots/mascot-03.webp","arcade":"/mascots/mascot-04.webp","board":"/mascots/mascot-05.webp","card":"/mascots/mascot-06.webp","clicker":"/mascots/mascot-07.webp","driving":"/mascots/mascot-08.webp","io":"/mascots/mascot-09.webp","puzzle":"/mascots/mascot-10.webp","shooting":"/mascots/mascot-11.webp","simulation":"/mascots/mascot-12.webp","sports":"/mascots/mascot-13.webp","strategy":"/mascots/mascot-14.webp","trivia":"/mascots/mascot-15.webp","word":"/mascots/mascot-16.webp","multiplayer":"/mascots/mascot-17.webp","new":"/mascots/mascot-18.webp","hot":"/mascots/mascot-19.webp","updated":"/mascots/mascot-20.webp","originals":"/mascots/mascot-21.webp","leaderboard":"/mascots/mascot-22.webp","all":"/mascots/mascot-23.webp"};
+        const information = {"about":"/mascots/mascot-23.webp","privacy":"/mascots/mascot-14.webp","terms":"/mascots/mascot-10.webp","copyright":"/mascots/mascot-21.webp","contact":"/mascots/mascot-17.webp"};
+        const src = information[query.get('page')] || (query.get('collection') ? collections[query.get('value') || query.get('collection')] : null);
+        if (src) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = src; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <title>Sudoku Master Online - Play Free number logic Game | GameHubStar</title>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PD7HJKNP7P"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PD7HJKNP7P');
+</script>
+  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
+  <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
+<link rel="canonical" href="https://gamehubstar.com/game/37149" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Sudoku Master", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/37149", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Sudoku Master opens on a pastel grid backdrop with a pencil-and-scroll logo and three mode buttons: Timed Mode, Challenge and Match. Challenge leads to boa"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Sudoku Master?", "acceptedAnswer": {"@type": "Answer", "text": "Computer players click Challenge, pick a board size such as 5x5, then click a numbered level tile. Portrait phone users tap the same buttons with a finger; the menu and level page fill the tall screen. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Sudoku Master free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Sudoku Master is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Sudoku Master on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Sudoku Master works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
+</head>
+  <body>
+    <div id="root"><h1>Sudoku Master Online</h1><p>Sudoku Master wraps number logic in bright mobile packaging. The menu floats a blue-and-orange logo, complete with pencil and scroll, over a pale grid of faint digits. Three chunky buttons offer Timed Mode with an alarm clock, Challenge with a fountain pen and Match with a trophy, while a Sign calendar, a settings gear and an energy counter showing 5 frame the screen. Tapping Challenge opens a level page with board-size tabs for 5x5, 7x7 and 9x9, twenty-five numbered tiles with the first highlighted yellow, Page 1 of 24 beneath, and orange arrows for paging.</p><p>The developer pitches classic Sudoku as a brain workout for a relaxing break or a serious logic challenge, and the size tabs support that range: small 5x5 boards for quick sessions, full 9x9 for traditionalists. Mouse clicks reached the menu and level page on a computer, and taps did the same on a portrait phone. Honestly, the grid itself stayed behind a skippable ad when a level tile was opened in testing, so number entry is not something I watched; the modes, sizes and level structure are what the screenshots prove.</p><p>The drawbacks are the ad break before play and the energy counter, which hints at session limits. Timed Mode and Match also remain menu promises rather than modes I entered. Still, the structure is clear and the smaller board sizes lower the barrier for new players.</p><p>This suits Sudoku fans who want short boards alongside the classic size. It fits one-handed portrait play, the level pages give a sense of progression, and Challenge mode keeps the focus on logic rather than speed.</p><h2>How to Play</h2><p>Computer players click Challenge, pick a board size such as 5x5, then click a numbered level tile. Portrait phone users tap the same buttons with a finger; the menu and level page fill the tall screen. The instructions simply say click to play, and arrow buttons page through the level list.</p><h2>Tips</h2><ul><li>Start on the 5x5 tab if classic 9x9 grids feel heavy; 7x7 sits between the two</li><li>Challenge shows Page 1 of 24 with tiles 1 to 25, so early levels are easy to revisit</li><li>Watch the energy counter at the top, which showed 5 on the menu</li><li>Expect a skippable ad when opening a level and use the SKIP control</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Sudoku Master?</h3><p>Computer players click Challenge, pick a board size such as 5x5, then click a numbered level tile. Portrait phone users tap the same buttons with a finger; the menu and level page fill the tall screen. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Sudoku Master free?</h3><p>Yes. Sudoku Master is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Sudoku Master on mobile?</h3><p>Yes. Sudoku Master works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/?collection=category&amp;value=puzzle">More Puzzle games</a><a href="/?collection=special&amp;value=new">New Games</a><a href="/?collection=special&amp;value=hot">Trending Games</a><a href="/?collection=special&amp;value=updated">Recently Updated</a><a href="/?collection=special&amp;value=originals">Editor Picks</a><a href="/?collection=special&amp;value=leaderboard">Top Rated</a></nav></div>
+    <footer>
+      <nav aria-label="Browse games">
+        <a href="/games.html">All Games</a>
+        <a href="/?collection=category&amp;value=action">Action</a>
+        <a href="/?collection=category&amp;value=adventure">Adventure</a>
+        <a href="/?collection=category&amp;value=arcade">Arcade</a>
+        <a href="/?collection=category&amp;value=board">Board</a>
+        <a href="/?collection=category&amp;value=card">Card</a>
+        <a href="/?collection=category&amp;value=clicker">Clicker</a>
+        <a href="/?collection=category&amp;value=driving">Driving</a>
+        <a href="/?collection=category&amp;value=io">IO</a>
+        <a href="/?collection=category&amp;value=multiplayer">Multiplayer</a>
+        <a href="/?collection=category&amp;value=puzzle">Puzzle</a>
+        <a href="/?collection=category&amp;value=shooting">Shooting</a>
+        <a href="/?collection=category&amp;value=simulation">Simulation</a>
+        <a href="/?collection=category&amp;value=sports">Sports</a>
+        <a href="/?collection=category&amp;value=strategy">Strategy</a>
+        <a href="/?collection=category&amp;value=trivia">Trivia</a>
+        <a href="/?collection=category&amp;value=word">Word</a>
+        <a href="/?collection=special&amp;value=new">New</a>
+        <a href="/?collection=special&amp;value=hot">Hot</a>
+        <a href="/?collection=special&amp;value=updated">Updated</a>
+        <a href="/?collection=special&amp;value=originals">Originals</a>
+        <a href="/?collection=special&amp;value=leaderboard">Leaderboard</a>
+      </nav>
+      <nav aria-label="Site information">
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+      </nav>
+    </footer>
+  </body>
+</html>
