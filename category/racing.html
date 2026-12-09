@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#57b4f9" />
+    <script>
+      // Apply the saved palette before the app and stylesheet paint.
+      try { document.documentElement.dataset.theme = localStorage.getItem('gamehubstar-theme') === 'dark' ? 'dark' : 'light'; }
+      catch { document.documentElement.dataset.theme = 'light'; }
+      document.documentElement.style.colorScheme = document.documentElement.dataset.theme;
+      // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
+    </script>
+    <meta name="description" content="Play free racing games online - drift, stunt and track racing in your browser, no download needed." />
+    <link rel="canonical" href="https://gamehubstar.com/category/racing.html" />
+    <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
+    <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
+    <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
+    <link rel="preconnect" href="https://api.gamehubstar.com" crossorigin />
+    <link rel="dns-prefetch" href="https://api.gamehubstar.com" />
+    <link rel="dns-prefetch" href="https://html5.gamemonetize.co" />
+    <script>
+      // Fire the homepage data request before the JS bundle even downloads, so the
+      // API round trip overlaps bundle download+parse. gameData.js picks up
+      // window.__bootstrapPromise instead of firing its own request.
+      // Skipped on deep-linked game pages (they don't need homepage data).
+      try {
+        if (!/^\/game\//.test(location.pathname) && !new URLSearchParams(location.search).get('game')) {
+          window.__bootstrapPromise = fetch('https://api.gamehubstar.com/api/bootstrap').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+        }
+      } catch (e) { window.__bootstrapPromise = null; }
+    </script>
+    <script>
+      // Prioritize the initial homepage illustration, without delaying deep-linked games.
+      if (location.pathname === '/' && !location.search) {
+        for (const href of ['/home-cat-character.webp', '/home-star-character.webp', matchMedia('(max-width:720px)').matches ? '/home-mobile-tall-sky.webp' : '/home-interactive-landscape.webp']) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = href; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <script>
+      // Start only the current banner character before React renders the page.
+      {
+        const query = new URLSearchParams(location.search);
+        const collections = {"recent":"/collection-recent-koala.webp","favorites":"/mascots/mascot-01.webp","action":"/mascots/mascot-02.webp","adventure":"/mascots/mascot-03.webp","arcade":"/mascots/mascot-04.webp","board":"/mascots/mascot-05.webp","card":"/mascots/mascot-06.webp","clicker":"/mascots/mascot-07.webp","driving":"/mascots/mascot-08.webp","io":"/mascots/mascot-09.webp","puzzle":"/mascots/mascot-10.webp","shooting":"/mascots/mascot-11.webp","simulation":"/mascots/mascot-12.webp","sports":"/mascots/mascot-13.webp","strategy":"/mascots/mascot-14.webp","trivia":"/mascots/mascot-15.webp","word":"/mascots/mascot-16.webp","multiplayer":"/mascots/mascot-17.webp","new":"/mascots/mascot-18.webp","hot":"/mascots/mascot-19.webp","updated":"/mascots/mascot-20.webp","originals":"/mascots/mascot-21.webp","leaderboard":"/mascots/mascot-22.webp","all":"/mascots/mascot-23.webp"};
+        const information = {"about":"/mascots/mascot-23.webp","privacy":"/mascots/mascot-14.webp","terms":"/mascots/mascot-10.webp","copyright":"/mascots/mascot-21.webp","contact":"/mascots/mascot-17.webp"};
+        const src = information[query.get('page')] || (query.get('collection') ? collections[query.get('value') || query.get('collection')] : null);
+        if (src) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = src; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <title>Racing Games - Play Free Online | GameHubStar</title>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PD7HJKNP7P"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PD7HJKNP7P');
+</script>
+  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
+  <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
+</head>
+  <body>
+    <style>.collection-static{max-width:960px;margin:0 auto;padding:24px 16px;font-family:Nunito,system-ui,sans-serif;color:#3a2a1a;background:#FFF8F0}.collection-static h1{font-family:"Baloo 2",Nunito,sans-serif;color:#e07b00}.collection-game-list{columns:2;list-style:none;padding:0}.collection-game-list li{margin:6px 0;break-inside:avoid}.collection-game-list a{color:#b25e00;text-decoration:none}.collection-static nav a{margin-right:12px;color:#b25e00}</style><div id="root"><main class="collection-static"><h1>Racing Games</h1><p>Racing games are about the line through the corner: brake late, drift wide, and beat the clock or the car beside you. This collection gathers 59 free racing games, from drift and stunt tracks to kart-style and hill-climb racers. A keyboard gives the best control on most titles, while some support touch steering on phones — each game page states the device support we verified in play-testing, along with the controls and handling tips. Races are short and restarts are instant, so one more attempt is always tempting. Everything runs in the browser with no download and no sign-up. Pick a car and hit the track.</p><h2>Play racing games free online</h2><ul class="collection-game-list"><li><a href="/game/26225">Play Pocket Drift online</a></li><li><a href="/game/18101">Play Shortcut Race 3D! online</a></li><li><a href="/game/35699">Play Monsters&#x27; Wheels Special online</a></li><li><a href="/game/5405">Play Cyber City Driver online</a></li><li><a href="/game/35989">Play Car Eats Car: Sea Adventure online</a></li><li><a href="/game/11505">Play Crazy Buggy Demolition Derby online</a></li><li><a href="/game/3918">Play City Car Stunt 3 online</a></li><li><a href="/game/6571">Play Sky City Riders online</a></li><li><a href="/game/6424">Play City Car Stunt 4 online</a></li><li><a href="/game/3330">Play Real City Driving 2 online</a></li><li><a href="/game/35698">Play Mad Day 2 Special online</a></li><li><a href="/game/5189">Play Port Bike Stunt online</a></li><li><a href="/game/35621">Play Mad Day Special online</a></li><li><a href="/game/13448">Play Subway Surfers In Berlin online</a></li><li><a href="/game/6576">Play Drifty Master online</a></li><li><a href="/game/10038">Play Meya City Stunt online</a></li><li><a href="/game/16713">Play Drift City Racing 3D online</a></li><li><a href="/game/14257">Play Rally Point 3 online</a></li><li><a href="/game/7925">Play Sonic Motorcycle Adventure online</a></li><li><a href="/game/19222">Play Moto Bike Extra online</a></li><li><a href="/game/7396">Play Monster Truck Extreme Racing online</a></li><li><a href="/game/18516">Play Formula 1 Driver online</a></li><li><a href="/game/35697">Play Mad Truck Challenge Special online</a></li><li><a href="/game/19036">Play Motorcycle Stunts Drive online</a></li><li><a href="/game/5223">Play Police Stunt Cars online</a></li><li><a href="/game/16972">Play Motocross 22 online</a></li><li><a href="/game/6550">Play Fall Race: Season 2 online</a></li><li><a href="/game/11165">Play Car Stunt Race Trial online</a></li><li><a href="/game/31422">Play Taxi Driver Las Vegas online</a></li><li><a href="/game/4484">Play City Bike Stunt online</a></li><li><a href="/game/26870">Play Egg Hill Climb online</a></li><li><a href="/game/2174">Play Sportbike Drive online</a></li><li><a href="/game/2127">Play Car Chase online</a></li><li><a href="/game/7167">Play Ramp Car Stunts Impossible online</a></li><li><a href="/game/19446">Play Highway Racers online</a></li><li><a href="/game/19816">Play Car Driving Simulator 3d online</a></li><li><a href="/game/34915">Play Super Zombie Driving online</a></li><li><a href="/game/26302">Play Darkside Stunt Car Driving 3D online</a></li><li><a href="/game/2128">Play Slope Racing online</a></li><li><a href="/game/15851">Play Drift City online</a></li><li><a href="/game/5602">Play Grand Prix Hero online</a></li><li><a href="/game/4819">Play Stock Car Hero online</a></li><li><a href="/game/10725">Play Advance Car Parking Driver Simulator online</a></li><li><a href="/game/5184">Play Two Bike Stunts online</a></li><li><a href="/game/22126">Play Night City Racing online</a></li><li><a href="/game/15648">Play Supercars Drift Racing Cars online</a></li><li><a href="/game/23256">Play NoobCraft online</a></li><li><a href="/game/7112">Play City Bike Stunt 2 online</a></li><li><a href="/game/24098">Play Asphalt Legend online</a></li><li><a href="/game/18817">Play Spidey and his Amazing Friends: Swing Into Action! online</a></li><li><a href="/game/4511">Play Fly Car Stunt 5 online</a></li><li><a href="/game/635">Play Urban Derby Stunt And Drift online</a></li><li><a href="/game/17218">Play Gangster Vegas driving simulator online online</a></li><li><a href="/game/18013">Play Real Truck Fire Drive Sim online</a></li><li><a href="/game/5169">Play Supercars Zombie Driving online</a></li><li><a href="/game/2135">Play Tractor Trial online</a></li><li><a href="/game/15219">Play Super Drive online</a></li><li><a href="/game/9311">Play Crazy GTA Mercenary Driver online</a></li><li><a href="/game/5795">Play Russian Taz Driving 2 online</a></li></ul><nav aria-label="Browse games"><a href="/">Home</a><a href="/games.html">All Games</a><a href="/category/action.html">Action</a><a href="/category/adventure.html">Adventure</a><a href="/category/arcade.html">Arcade</a><a href="/category/board.html">Board</a><a href="/category/card.html">Card</a><a href="/category/clicker.html">Clicker</a><a href="/category/driving.html">Driving</a><a href="/category/io.html">.io</a><a href="/category/multiplayer.html">Multiplayer</a><a href="/category/puzzle.html">Puzzle</a><a href="/category/racing.html">Racing</a><a href="/category/shooting.html">Shooting</a><a href="/category/simulation.html">Simulation</a><a href="/category/sports.html">Sports</a><a href="/category/strategy.html">Strategy</a><a href="/category/trivia.html">Trivia</a><a href="/category/word.html">Word</a><a href="/special/new.html">New</a><a href="/special/hot.html">Hot</a><a href="/special/leaderboard.html">Top Rated</a></nav></main></div>
+    <footer>
+      <nav aria-label="Browse games">
+        <a href="/games.html">All Games</a>
+        <a href="/category/action.html">Action</a>
+        <a href="/category/adventure.html">Adventure</a>
+        <a href="/category/arcade.html">Arcade</a>
+        <a href="/category/board.html">Board</a>
+        <a href="/category/card.html">Card</a>
+        <a href="/category/clicker.html">Clicker</a>
+        <a href="/category/driving.html">Driving</a>
+        <a href="/category/io.html">IO</a>
+        <a href="/category/multiplayer.html">Multiplayer</a>
+        <a href="/category/puzzle.html">Puzzle</a>
+        <a href="/category/shooting.html">Shooting</a>
+        <a href="/category/simulation.html">Simulation</a>
+        <a href="/category/sports.html">Sports</a>
+        <a href="/category/strategy.html">Strategy</a>
+        <a href="/category/trivia.html">Trivia</a>
+        <a href="/category/word.html">Word</a>
+        <a href="/special/new.html">New</a>
+        <a href="/special/hot.html">Hot</a>
+        <a href="/special/updated.html">Updated</a>
+        <a href="/special/originals.html">Originals</a>
+        <a href="/special/leaderboard.html">Leaderboard</a>
+      </nav>
+      <nav aria-label="Site information">
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+      </nav>
+    </footer>
+  </body>
+</html>

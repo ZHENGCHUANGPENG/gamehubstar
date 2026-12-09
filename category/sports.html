@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#57b4f9" />
+    <script>
+      // Apply the saved palette before the app and stylesheet paint.
+      try { document.documentElement.dataset.theme = localStorage.getItem('gamehubstar-theme') === 'dark' ? 'dark' : 'light'; }
+      catch { document.documentElement.dataset.theme = 'light'; }
+      document.documentElement.style.colorScheme = document.documentElement.dataset.theme;
+      // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
+    </script>
+    <meta name="description" content="Play free sports games online - soccer, basketball, 8 ball pool and more." />
+    <link rel="canonical" href="https://gamehubstar.com/category/sports.html" />
+    <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
+    <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
+    <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
+    <link rel="preconnect" href="https://api.gamehubstar.com" crossorigin />
+    <link rel="dns-prefetch" href="https://api.gamehubstar.com" />
+    <link rel="dns-prefetch" href="https://html5.gamemonetize.co" />
+    <script>
+      // Fire the homepage data request before the JS bundle even downloads, so the
+      // API round trip overlaps bundle download+parse. gameData.js picks up
+      // window.__bootstrapPromise instead of firing its own request.
+      // Skipped on deep-linked game pages (they don't need homepage data).
+      try {
+        if (!/^\/game\//.test(location.pathname) && !new URLSearchParams(location.search).get('game')) {
+          window.__bootstrapPromise = fetch('https://api.gamehubstar.com/api/bootstrap').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+        }
+      } catch (e) { window.__bootstrapPromise = null; }
+    </script>
+    <script>
+      // Prioritize the initial homepage illustration, without delaying deep-linked games.
+      if (location.pathname === '/' && !location.search) {
+        for (const href of ['/home-cat-character.webp', '/home-star-character.webp', matchMedia('(max-width:720px)').matches ? '/home-mobile-tall-sky.webp' : '/home-interactive-landscape.webp']) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = href; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <script>
+      // Start only the current banner character before React renders the page.
+      {
+        const query = new URLSearchParams(location.search);
+        const collections = {"recent":"/collection-recent-koala.webp","favorites":"/mascots/mascot-01.webp","action":"/mascots/mascot-02.webp","adventure":"/mascots/mascot-03.webp","arcade":"/mascots/mascot-04.webp","board":"/mascots/mascot-05.webp","card":"/mascots/mascot-06.webp","clicker":"/mascots/mascot-07.webp","driving":"/mascots/mascot-08.webp","io":"/mascots/mascot-09.webp","puzzle":"/mascots/mascot-10.webp","shooting":"/mascots/mascot-11.webp","simulation":"/mascots/mascot-12.webp","sports":"/mascots/mascot-13.webp","strategy":"/mascots/mascot-14.webp","trivia":"/mascots/mascot-15.webp","word":"/mascots/mascot-16.webp","multiplayer":"/mascots/mascot-17.webp","new":"/mascots/mascot-18.webp","hot":"/mascots/mascot-19.webp","updated":"/mascots/mascot-20.webp","originals":"/mascots/mascot-21.webp","leaderboard":"/mascots/mascot-22.webp","all":"/mascots/mascot-23.webp"};
+        const information = {"about":"/mascots/mascot-23.webp","privacy":"/mascots/mascot-14.webp","terms":"/mascots/mascot-10.webp","copyright":"/mascots/mascot-21.webp","contact":"/mascots/mascot-17.webp"};
+        const src = information[query.get('page')] || (query.get('collection') ? collections[query.get('value') || query.get('collection')] : null);
+        if (src) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = src; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <title>Sports Games - Play Free Online | GameHubStar</title>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PD7HJKNP7P"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PD7HJKNP7P');
+</script>
+  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
+  <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
+</head>
+  <body>
+    <style>.collection-static{max-width:960px;margin:0 auto;padding:24px 16px;font-family:Nunito,system-ui,sans-serif;color:#3a2a1a;background:#FFF8F0}.collection-static h1{font-family:"Baloo 2",Nunito,sans-serif;color:#e07b00}.collection-game-list{columns:2;list-style:none;padding:0}.collection-game-list li{margin:6px 0;break-inside:avoid}.collection-game-list a{color:#b25e00;text-decoration:none}.collection-static nav a{margin-right:12px;color:#b25e00}</style><div id="root"><main class="collection-static"><h1>Sports Games</h1><p>Sports games distil the stadium into a browser tab: take the penalty, sink the eight ball, or dribble past the defence. This collection gathers 66 free sports games covering soccer, basketball, pool, golf, tennis and more. Most focus on one satisfying skill — aiming a shot, timing a swing — so a round fits into a couple of minutes and the controls stay simple on keyboard, mouse or touch. Soccer titles are the most popular here, and each game page explains the controls and what we found in play-testing, including which devices it really works on. Nothing to install and no account needed; pick your sport and play.</p><h2>Play sports games free online</h2><ul class="collection-game-list"><li><a href="/game/basket-champ">Play Basket Champ online</a></li><li><a href="/game/24887">Play Moto X3M Halloween online</a></li><li><a href="/game/17705">Play Moto X3M Original online</a></li><li><a href="/game/27730">Play El Clasico online</a></li><li><a href="/game/18284">Play Moto X3M Winter online</a></li><li><a href="/game/15891">Play Basket Random online</a></li><li><a href="/game/28418">Play Endless Car Football Game online</a></li><li><a href="/game/20003">Play Mini Football online</a></li><li><a href="/game/28609">Play Legendary Soccer online</a></li><li><a href="/game/21375">Play Cristiano Ronaldo Kick N Run online</a></li><li><a href="/game/18669">Play Skateboard Lighter online</a></li><li><a href="/game/33450">Play Flip Master online</a></li><li><a href="/game/7911">Play Ben 10 Soccer Penalties online</a></li><li><a href="/game/16052">Play Moto Maniac 3 online</a></li><li><a href="/game/8786">Play Football Heads online</a></li><li><a href="/game/20023">Play Penalty Kick Target online</a></li><li><a href="/game/4424">Play Sports MiniBattles online</a></li><li><a href="/game/4527">Play Epic Basketball online</a></li><li><a href="/game/957">Play Archery Training online</a></li><li><a href="/game/3636">Play Ronaldo Kick Run online</a></li><li><a href="/game/5912">Play Archery World Tour online</a></li><li><a href="/game/15843">Play Soccer Random online</a></li><li><a href="/game/4406">Play Bloody Archers online</a></li><li><a href="/game/1245">Play Basketball Master online</a></li><li><a href="/game/2039">Play Head Sports Basketball online</a></li><li><a href="/game/17805">Play Basketball AllStars online</a></li><li><a href="/game/27245">Play Tap Goal online</a></li><li><a href="/game/16425">Play Home Run Master online</a></li><li><a href="/game/10516">Play 2 Player Among Soccer online</a></li><li><a href="/game/1741">Play Basketball Strike online</a></li><li><a href="/game/12827">Play Euro 2020 ( 2021 ) online</a></li><li><a href="/game/13128">Play Penalty EURO 2021 online</a></li><li><a href="/game/29656">Play Soccer Hero online</a></li><li><a href="/game/24937">Play Board Soccer online</a></li><li><a href="/game/21710">Play Nations League Soccer online</a></li><li><a href="/game/28674">Play Messi vs Ronaldo KTT online</a></li><li><a href="/game/22828">Play Ultimate Boxing - The Boxing King online</a></li><li><a href="/game/19343">Play Run Of Life 3D Game online</a></li><li><a href="/game/15841">Play Cycle Extreme online</a></li><li><a href="/game/16985">Play Darts 501 and more online</a></li><li><a href="/game/19272">Play PanCake Running Game online</a></li><li><a href="/game/6858">Play Cool Run 3D online</a></li><li><a href="/game/12915">Play FOOTBALL LEGENDS 2021 online</a></li><li><a href="/game/17755">Play Soccer Masters online</a></li><li><a href="/game/1386">Play Basketball Run Shots online</a></li><li><a href="/game/16424">Play Skateboard city online</a></li><li><a href="/game/5561">Play European Cup Champion online</a></li><li><a href="/game/2465">Play Stickman Race 3D online</a></li><li><a href="/game/stickman-race-3d">Play Stickman Race 3D online</a></li><li><a href="/game/home-run-master">Play Home Run Master online</a></li><li><a href="/game/891">Play Backflip Parkour online</a></li><li><a href="/game/17623">Play Battle Soccer Arena online</a></li><li><a href="/game/24665">Play Kick Off online</a></li><li><a href="/game/17156">Play Golden Boot 2022 online</a></li><li><a href="/game/2115">Play Football.io online</a></li><li><a href="/game/15030">Play Hoop Stars online</a></li><li><a href="/game/5991">Play Tiny Archer online</a></li><li><a href="/game/21431">Play Liverpool vs Real 2022 online</a></li><li><a href="/game/18590">Play Squid Soccer Game online</a></li><li><a href="/game/20339">Play Soccer Rush online</a></li><li><a href="/game/1042">Play Soccer Physics Online online</a></li><li><a href="/game/3634">Play REAL FOOTBALL CHAMPIONS LEAGUE Football Strike online</a></li><li><a href="/game/2960">Play Cube Shіft online</a></li><li><a href="/game/16205">Play Slap champ online</a></li><li><a href="/game/2013">Play ARCHERY online</a></li><li><a href="/game/squid-game-3d-online">Play Squid Game 3D Online online</a></li></ul><nav aria-label="Browse games"><a href="/">Home</a><a href="/games.html">All Games</a><a href="/category/action.html">Action</a><a href="/category/adventure.html">Adventure</a><a href="/category/arcade.html">Arcade</a><a href="/category/board.html">Board</a><a href="/category/card.html">Card</a><a href="/category/clicker.html">Clicker</a><a href="/category/driving.html">Driving</a><a href="/category/io.html">.io</a><a href="/category/multiplayer.html">Multiplayer</a><a href="/category/puzzle.html">Puzzle</a><a href="/category/racing.html">Racing</a><a href="/category/shooting.html">Shooting</a><a href="/category/simulation.html">Simulation</a><a href="/category/sports.html">Sports</a><a href="/category/strategy.html">Strategy</a><a href="/category/trivia.html">Trivia</a><a href="/category/word.html">Word</a><a href="/special/new.html">New</a><a href="/special/hot.html">Hot</a><a href="/special/leaderboard.html">Top Rated</a></nav></main></div>
+    <footer>
+      <nav aria-label="Browse games">
+        <a href="/games.html">All Games</a>
+        <a href="/category/action.html">Action</a>
+        <a href="/category/adventure.html">Adventure</a>
+        <a href="/category/arcade.html">Arcade</a>
+        <a href="/category/board.html">Board</a>
+        <a href="/category/card.html">Card</a>
+        <a href="/category/clicker.html">Clicker</a>
+        <a href="/category/driving.html">Driving</a>
+        <a href="/category/io.html">IO</a>
+        <a href="/category/multiplayer.html">Multiplayer</a>
+        <a href="/category/puzzle.html">Puzzle</a>
+        <a href="/category/shooting.html">Shooting</a>
+        <a href="/category/simulation.html">Simulation</a>
+        <a href="/category/sports.html">Sports</a>
+        <a href="/category/strategy.html">Strategy</a>
+        <a href="/category/trivia.html">Trivia</a>
+        <a href="/category/word.html">Word</a>
+        <a href="/special/new.html">New</a>
+        <a href="/special/hot.html">Hot</a>
+        <a href="/special/updated.html">Updated</a>
+        <a href="/special/originals.html">Originals</a>
+        <a href="/special/leaderboard.html">Leaderboard</a>
+      </nav>
+      <nav aria-label="Site information">
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+      </nav>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#57b4f9" />
+    <script>
+      // Apply the saved palette before the app and stylesheet paint.
+      try { document.documentElement.dataset.theme = localStorage.getItem('gamehubstar-theme') === 'dark' ? 'dark' : 'light'; }
+      catch { document.documentElement.dataset.theme = 'light'; }
+      document.documentElement.style.colorScheme = document.documentElement.dataset.theme;
+      // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
+    </script>
+    <meta name="description" content="Play free shooting games online - sniper, zombie shooters and gun games in your browser." />
+    <link rel="canonical" href="https://gamehubstar.com/category/shooting.html" />
+    <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
+    <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
+    <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
+    <link rel="preconnect" href="https://api.gamehubstar.com" crossorigin />
+    <link rel="dns-prefetch" href="https://api.gamehubstar.com" />
+    <link rel="dns-prefetch" href="https://html5.gamemonetize.co" />
+    <script>
+      // Fire the homepage data request before the JS bundle even downloads, so the
+      // API round trip overlaps bundle download+parse. gameData.js picks up
+      // window.__bootstrapPromise instead of firing its own request.
+      // Skipped on deep-linked game pages (they don't need homepage data).
+      try {
+        if (!/^\/game\//.test(location.pathname) && !new URLSearchParams(location.search).get('game')) {
+          window.__bootstrapPromise = fetch('https://api.gamehubstar.com/api/bootstrap').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+        }
+      } catch (e) { window.__bootstrapPromise = null; }
+    </script>
+    <script>
+      // Prioritize the initial homepage illustration, without delaying deep-linked games.
+      if (location.pathname === '/' && !location.search) {
+        for (const href of ['/home-cat-character.webp', '/home-star-character.webp', matchMedia('(max-width:720px)').matches ? '/home-mobile-tall-sky.webp' : '/home-interactive-landscape.webp']) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = href; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <script>
+      // Start only the current banner character before React renders the page.
+      {
+        const query = new URLSearchParams(location.search);
+        const collections = {"recent":"/collection-recent-koala.webp","favorites":"/mascots/mascot-01.webp","action":"/mascots/mascot-02.webp","adventure":"/mascots/mascot-03.webp","arcade":"/mascots/mascot-04.webp","board":"/mascots/mascot-05.webp","card":"/mascots/mascot-06.webp","clicker":"/mascots/mascot-07.webp","driving":"/mascots/mascot-08.webp","io":"/mascots/mascot-09.webp","puzzle":"/mascots/mascot-10.webp","shooting":"/mascots/mascot-11.webp","simulation":"/mascots/mascot-12.webp","sports":"/mascots/mascot-13.webp","strategy":"/mascots/mascot-14.webp","trivia":"/mascots/mascot-15.webp","word":"/mascots/mascot-16.webp","multiplayer":"/mascots/mascot-17.webp","new":"/mascots/mascot-18.webp","hot":"/mascots/mascot-19.webp","updated":"/mascots/mascot-20.webp","originals":"/mascots/mascot-21.webp","leaderboard":"/mascots/mascot-22.webp","all":"/mascots/mascot-23.webp"};
+        const information = {"about":"/mascots/mascot-23.webp","privacy":"/mascots/mascot-14.webp","terms":"/mascots/mascot-10.webp","copyright":"/mascots/mascot-21.webp","contact":"/mascots/mascot-17.webp"};
+        const src = information[query.get('page')] || (query.get('collection') ? collections[query.get('value') || query.get('collection')] : null);
+        if (src) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = src; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <title>Shooting Games - Play Free Online | GameHubStar</title>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PD7HJKNP7P"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PD7HJKNP7P');
+</script>
+  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
+  <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
+</head>
+  <body>
+    <style>.collection-static{max-width:960px;margin:0 auto;padding:24px 16px;font-family:Nunito,system-ui,sans-serif;color:#3a2a1a;background:#FFF8F0}.collection-static h1{font-family:"Baloo 2",Nunito,sans-serif;color:#e07b00}.collection-game-list{columns:2;list-style:none;padding:0}.collection-game-list li{margin:6px 0;break-inside:avoid}.collection-game-list a{color:#b25e00;text-decoration:none}.collection-static nav a{margin-right:12px;color:#b25e00}</style><div id="root"><main class="collection-static"><h1>Shooting Games</h1><p>Shooting games cover everything from careful sniper shots to frantic zombie defence. This collection lists 76 free shooting games that run in the browser: target ranges, wave shooters, stickman gunfights and first-person style arenas. A mouse gives the best aim, and the game pages state plainly which titles also work with touch, because we play-test every game before it is listed. Rounds are usually short with instant restarts, and difficulty ramps up as your accuracy improves. There is nothing to download and no account to make — choose a game, check the controls on its page, and start shooting.</p><h2>Play shooting games free online</h2><ul class="collection-game-list"><li><a href="/game/15558">Play Noob vs Pro - Boss Levels online</a></li><li><a href="/game/19787">Play Shooting Blocky Combat Swat GunGame Survival online</a></li><li><a href="/game/23039">Play Shot Factor online</a></li><li><a href="/game/1214">Play Stickman Gun Shooter 3D online</a></li><li><a href="/game/2870">Play Stickman Zombie 3D online</a></li><li><a href="/game/20426">Play Impostor Rush Rocket Launcher online</a></li><li><a href="/game/5924">Play Ninja Clash Heroes online</a></li><li><a href="/game/11166">Play FNF FPS online</a></li><li><a href="/game/26405">Play Rainbow Friends Survival online</a></li><li><a href="/game/16450">Play Squid Game 3D Online online</a></li><li><a href="/game/16199">Play Squid Game Sniper online</a></li><li><a href="/game/31049">Play Roblox World Shooter online</a></li><li><a href="/game/22136">Play Counter Craft 2 Zombies online</a></li><li><a href="/game/20264">Play Urban Sniper Multiplayer 2 online</a></li><li><a href="/game/17152">Play Ultimate Strike online</a></li><li><a href="/game/15437">Play Super Mario Mission Impossible online</a></li><li><a href="/game/10819">Play Zombie Incursion World online</a></li><li><a href="/game/12124">Play Grand Zombie Swarm online</a></li><li><a href="/game/9705">Play Zombie Parade Defense 3 online</a></li><li><a href="/game/2575">Play Combat Zombie Warfare online</a></li><li><a href="/game/noob-vs-pro-armageddon">Play Noob vs Pro - Armageddon online</a></li><li><a href="/game/5311">Play Brutal Battle Royale online</a></li><li><a href="/game/5360">Play Drunken Duel online</a></li><li><a href="/game/22685">Play Evil Granny: City Terror online</a></li><li><a href="/game/18821">Play Zombie Reform online</a></li><li><a href="/game/15280">Play Noob vs Pro - Armageddon online</a></li><li><a href="/game/1986">Play Slendrina Must Die: The Asylum online</a></li><li><a href="/game/13215">Play Minecraft Archer online</a></li><li><a href="/game/6426">Play Among Us Crazy Gunner online</a></li><li><a href="/game/100">Play Rocket Clash 3D online</a></li><li><a href="/game/20191">Play Monsters Attack Impostor Squad online</a></li><li><a href="/game/19346">Play MineWar Soldiers vs Zombies online</a></li><li><a href="/game/23142">Play Evil Granny Must Die Ch1 online</a></li><li><a href="/game/17220">Play Squid Game Sniper Shooter online</a></li><li><a href="/game/20803">Play Poppy Strike online</a></li><li><a href="/game/14190">Play Mr Stickman online</a></li><li><a href="/game/9436">Play Free Fire 2 online</a></li><li><a href="/game/10056">Play Among Shooter Online online</a></li><li><a href="/game/18388">Play Deep Space Horror: Outpost online</a></li><li><a href="/game/20387">Play KillMaster Secret Agent online</a></li><li><a href="/game/16457">Play Mini Shooters online</a></li><li><a href="/game/14960">Play Call of Ops 3 online</a></li><li><a href="/game/1265">Play Winter Clash 3D online</a></li><li><a href="/game/16049">Play Squid Game: Shooting Survival online</a></li><li><a href="/game/23034">Play Lets Kill Evil Nun online</a></li><li><a href="/game/20192">Play MineWarFire Land Defense online</a></li><li><a href="/game/4876">Play Zombie Parade Defense online</a></li><li><a href="/game/17377">Play Zombie Hell Shooter online</a></li><li><a href="/game/22427">Play Squid Game Swarm online</a></li><li><a href="/game/15257">Play Biozombie Outbreak online</a></li><li><a href="/game/24624">Play Bubble Shooter Pet Match 3 online</a></li><li><a href="/game/13597">Play Blocky Siege online</a></li><li><a href="/game/20918">Play Brutal Battle Royale 2 online</a></li><li><a href="/game/24357">Play Slap The Rat online</a></li><li><a href="/game/16471">Play Zombie Shooter 3D online</a></li><li><a href="/game/5548">Play Brutal Zombies online</a></li><li><a href="/game/20726">Play Mad City Matrix online</a></li><li><a href="/game/16987">Play Fort Craft online</a></li><li><a href="/game/7490">Play Scary Granny online</a></li><li><a href="/game/killmaster-secret-agent">Play KillMaster Secret Agent online</a></li><li><a href="/game/12635">Play Among Us Shooter - Kill All Traitors online</a></li><li><a href="/game/16477">Play Fort Clash Survival online</a></li><li><a href="/game/7290">Play Zombie Bears Night Shooting online</a></li><li><a href="/game/15688">Play Pixel Zombie Survival online</a></li><li><a href="/game/11908">Play Stickman Counter Terror Shooter online</a></li><li><a href="/game/21592">Play Poopy Shooting Survival online</a></li><li><a href="/game/2588">Play PGA3 Survival online</a></li><li><a href="/game/15794">Play Super Sergeant 2 online</a></li><li><a href="/game/17219">Play Squid Game Gun Fest online</a></li><li><a href="/game/18522">Play Squid Gun Fest online</a></li><li><a href="/game/23033">Play Truck-Cross-Country-Game online</a></li><li><a href="/game/16327">Play Universal Multiplayer Shooter online</a></li><li><a href="/game/noob-vs-pro-boss-levels">Play Noob vs Pro - Boss Levels online</a></li><li><a href="/game/17368">Play Squid Sniper Game online</a></li><li><a href="/game/squid-game-sniper">Play Squid Game Sniper online</a></li><li><a href="/game/among-us-crazy-gunner">Play Among Us Crazy Gunner online</a></li></ul><nav aria-label="Browse games"><a href="/">Home</a><a href="/games.html">All Games</a><a href="/category/action.html">Action</a><a href="/category/adventure.html">Adventure</a><a href="/category/arcade.html">Arcade</a><a href="/category/board.html">Board</a><a href="/category/card.html">Card</a><a href="/category/clicker.html">Clicker</a><a href="/category/driving.html">Driving</a><a href="/category/io.html">.io</a><a href="/category/multiplayer.html">Multiplayer</a><a href="/category/puzzle.html">Puzzle</a><a href="/category/racing.html">Racing</a><a href="/category/shooting.html">Shooting</a><a href="/category/simulation.html">Simulation</a><a href="/category/sports.html">Sports</a><a href="/category/strategy.html">Strategy</a><a href="/category/trivia.html">Trivia</a><a href="/category/word.html">Word</a><a href="/special/new.html">New</a><a href="/special/hot.html">Hot</a><a href="/special/leaderboard.html">Top Rated</a></nav></main></div>
+    <footer>
+      <nav aria-label="Browse games">
+        <a href="/games.html">All Games</a>
+        <a href="/category/action.html">Action</a>
+        <a href="/category/adventure.html">Adventure</a>
+        <a href="/category/arcade.html">Arcade</a>
+        <a href="/category/board.html">Board</a>
+        <a href="/category/card.html">Card</a>
+        <a href="/category/clicker.html">Clicker</a>
+        <a href="/category/driving.html">Driving</a>
+        <a href="/category/io.html">IO</a>
+        <a href="/category/multiplayer.html">Multiplayer</a>
+        <a href="/category/puzzle.html">Puzzle</a>
+        <a href="/category/shooting.html">Shooting</a>
+        <a href="/category/simulation.html">Simulation</a>
+        <a href="/category/sports.html">Sports</a>
+        <a href="/category/strategy.html">Strategy</a>
+        <a href="/category/trivia.html">Trivia</a>
+        <a href="/category/word.html">Word</a>
+        <a href="/special/new.html">New</a>
+        <a href="/special/hot.html">Hot</a>
+        <a href="/special/updated.html">Updated</a>
+        <a href="/special/originals.html">Originals</a>
+        <a href="/special/leaderboard.html">Leaderboard</a>
+      </nav>
+      <nav aria-label="Site information">
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+      </nav>
+    </footer>
+  </body>
+</html>

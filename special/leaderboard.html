@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#57b4f9" />
+    <script>
+      // Apply the saved palette before the app and stylesheet paint.
+      try { document.documentElement.dataset.theme = localStorage.getItem('gamehubstar-theme') === 'dark' ? 'dark' : 'light'; }
+      catch { document.documentElement.dataset.theme = 'light'; }
+      document.documentElement.style.colorScheme = document.documentElement.dataset.theme;
+      // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
+    </script>
+    <meta name="description" content="Play top rated free browser games - highest rated titles by our players." />
+    <link rel="canonical" href="https://gamehubstar.com/special/leaderboard.html" />
+    <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
+    <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
+    <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
+    <link rel="preconnect" href="https://api.gamehubstar.com" crossorigin />
+    <link rel="dns-prefetch" href="https://api.gamehubstar.com" />
+    <link rel="dns-prefetch" href="https://html5.gamemonetize.co" />
+    <script>
+      // Fire the homepage data request before the JS bundle even downloads, so the
+      // API round trip overlaps bundle download+parse. gameData.js picks up
+      // window.__bootstrapPromise instead of firing its own request.
+      // Skipped on deep-linked game pages (they don't need homepage data).
+      try {
+        if (!/^\/game\//.test(location.pathname) && !new URLSearchParams(location.search).get('game')) {
+          window.__bootstrapPromise = fetch('https://api.gamehubstar.com/api/bootstrap').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+        }
+      } catch (e) { window.__bootstrapPromise = null; }
+    </script>
+    <script>
+      // Prioritize the initial homepage illustration, without delaying deep-linked games.
+      if (location.pathname === '/' && !location.search) {
+        for (const href of ['/home-cat-character.webp', '/home-star-character.webp', matchMedia('(max-width:720px)').matches ? '/home-mobile-tall-sky.webp' : '/home-interactive-landscape.webp']) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = href; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <script>
+      // Start only the current banner character before React renders the page.
+      {
+        const query = new URLSearchParams(location.search);
+        const collections = {"recent":"/collection-recent-koala.webp","favorites":"/mascots/mascot-01.webp","action":"/mascots/mascot-02.webp","adventure":"/mascots/mascot-03.webp","arcade":"/mascots/mascot-04.webp","board":"/mascots/mascot-05.webp","card":"/mascots/mascot-06.webp","clicker":"/mascots/mascot-07.webp","driving":"/mascots/mascot-08.webp","io":"/mascots/mascot-09.webp","puzzle":"/mascots/mascot-10.webp","shooting":"/mascots/mascot-11.webp","simulation":"/mascots/mascot-12.webp","sports":"/mascots/mascot-13.webp","strategy":"/mascots/mascot-14.webp","trivia":"/mascots/mascot-15.webp","word":"/mascots/mascot-16.webp","multiplayer":"/mascots/mascot-17.webp","new":"/mascots/mascot-18.webp","hot":"/mascots/mascot-19.webp","updated":"/mascots/mascot-20.webp","originals":"/mascots/mascot-21.webp","leaderboard":"/mascots/mascot-22.webp","all":"/mascots/mascot-23.webp"};
+        const information = {"about":"/mascots/mascot-23.webp","privacy":"/mascots/mascot-14.webp","terms":"/mascots/mascot-10.webp","copyright":"/mascots/mascot-21.webp","contact":"/mascots/mascot-17.webp"};
+        const src = information[query.get('page')] || (query.get('collection') ? collections[query.get('value') || query.get('collection')] : null);
+        if (src) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = src; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <title>Top Rated Games - Play Free Online | GameHubStar</title>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PD7HJKNP7P"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PD7HJKNP7P');
+</script>
+  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
+  <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
+</head>
+  <body>
+    <style>.collection-static{max-width:960px;margin:0 auto;padding:24px 16px;font-family:Nunito,system-ui,sans-serif;color:#3a2a1a;background:#FFF8F0}.collection-static h1{font-family:"Baloo 2",Nunito,sans-serif;color:#e07b00}.collection-game-list{columns:2;list-style:none;padding:0}.collection-game-list li{margin:6px 0;break-inside:avoid}.collection-game-list a{color:#b25e00;text-decoration:none}.collection-static nav a{margin-right:12px;color:#b25e00}</style><div id="root"><main class="collection-static"><h1>Top Rated Games</h1><p>This leaderboard ranks GameHubStar games by their player ratings, highest first, so the best-regarded titles are always one click away. Ratings come from real play, and the top of the list mixes puzzle, arcade, sports and .io games that consistently deliver a good round. It is a reliable shortcut when you want quality without browsing hundreds of titles: start at the top, or scan for a category you like. Every game page includes controls, strategy tips and the device support we verified in testing. All games are free in the browser with no download and no sign-up.</p><h2>Play top rated games free online</h2><ul class="collection-game-list"><li><a href="/game/archer-ro">Play Archer.ro online</a></li><li><a href="/game/basket-champ">Play Basket Champ online</a></li><li><a href="/game/skyblock-3d">Play Skyblock 3D online</a></li><li><a href="/game/bubble-shooter-pet-match-3">Play Bubble Shooter Pet Match 3 online</a></li><li><a href="/game/airport-manager-flight-attendant-simulator">Play Airport Manager: Flight Attendant Simulator online</a></li><li><a href="/game/among-us-online-edition">Play Among Us Online Edition online</a></li><li><a href="/game/moto-bike-extra">Play Moto Bike Extra online</a></li><li><a href="/game/barbee-fashion">Play Barbee Fashion Influencer online</a></li><li><a href="/game/grand-city-missions">Play Grand City Missions online</a></li><li><a href="/game/32687">Play Cookie Clicker online</a></li><li><a href="/game/24887">Play Moto X3M Halloween online</a></li><li><a href="/game/18198">Play Squid Game Assassin online</a></li><li><a href="/game/17705">Play Moto X3M Original online</a></li><li><a href="/game/super-ball-blast">Play Super Ball Blast online</a></li><li><a href="/game/save-the-kitten">Play Save the Kitten online</a></li><li><a href="/game/knock-balls">Play Knock Balls online</a></li><li><a href="/game/formula-rush-online">Play Formula Rush Online online</a></li><li><a href="/game/dogod-io">Play Dogod.io online</a></li><li><a href="/game/bubble-rush">Play Bubble Rush online</a></li><li><a href="/game/12-minibattles">Play 12 MiniBattles online</a></li><li><a href="/game/halloween-dentist">Play Halloween Dentist For Kids 2 online</a></li><li><a href="/game/screw-nuts-snap">Play Screw Nuts Snap Puzzle online</a></li><li><a href="/game/ragdoll-survivor">Play Ragdoll Survivor online</a></li><li><a href="/game/noob-vs-zombies-forest-biome">Play Noob vs Zombies - Forest biome online</a></li><li><a href="/game/25201">Play Temple Run 2: Jungle Fall online</a></li><li><a href="/game/5620">Play Two Punk Racing 2 online</a></li><li><a href="/game/bug-crunch">Play Bug Crunch online</a></li><li><a href="/game/7298">Play Fruit Bubble Shooters online</a></li><li><a href="/game/6295">Play Grand City Stunts online</a></li><li><a href="/game/27730">Play El Clasico online</a></li><li><a href="/game/15558">Play Noob vs Pro - Boss Levels online</a></li><li><a href="/game/15922">Play Stickman Ghost Online online</a></li><li><a href="/game/18284">Play Moto X3M Winter online</a></li><li><a href="/game/2902">Play Hunter Assassin online</a></li><li><a href="/game/stickman-bow-clash">Play Stickman Bow Clash online</a></li><li><a href="/game/ashen-watch">Play Ashen Watch online</a></li><li><a href="/game/cannon-shooter">Play Cannon Shooter Game online</a></li><li><a href="/game/37746">Play Stickman Archery Ragdoll online</a></li><li><a href="/game/1047">Play Super Onion Boy online</a></li><li><a href="/game/16518">Play Halloween is Coming Episode 10 online</a></li><li><a href="/game/26225">Play Pocket Drift online</a></li><li><a href="/game/16971">Play Nitro Rally online</a></li><li><a href="/game/15891">Play Basket Random online</a></li><li><a href="/game/5619">Play Pop-Pop Jingle online</a></li><li><a href="/game/19787">Play Shooting Blocky Combat Swat GunGame Survival online</a></li><li><a href="/game/9478">Play Red Impostor vs. Crew online</a></li><li><a href="/game/18101">Play Shortcut Race 3D! online</a></li><li><a href="/game/28418">Play Endless Car Football Game online</a></li><li><a href="/game/20003">Play Mini Football online</a></li><li><a href="/game/19306">Play Chef Righty Mix online</a></li><li><a href="/game/38385">Play Kick the Zombie: Ragdoll Sandbox online</a></li><li><a href="/game/23039">Play Shot Factor online</a></li><li><a href="/game/7929">Play Slither Dragon.io online</a></li><li><a href="/game/1214">Play Stickman Gun Shooter 3D online</a></li><li><a href="/game/28609">Play Legendary Soccer online</a></li><li><a href="/game/6277">Play Rubber Basement online</a></li><li><a href="/game/2870">Play Stickman Zombie 3D online</a></li><li><a href="/game/21375">Play Cristiano Ronaldo Kick N Run online</a></li><li><a href="/game/18592">Play Fruits Pop online</a></li><li><a href="/game/1427">Play Super Stickman Hook online</a></li></ul><nav aria-label="Browse games"><a href="/">Home</a><a href="/games.html">All Games</a><a href="/category/action.html">Action</a><a href="/category/adventure.html">Adventure</a><a href="/category/arcade.html">Arcade</a><a href="/category/board.html">Board</a><a href="/category/card.html">Card</a><a href="/category/clicker.html">Clicker</a><a href="/category/driving.html">Driving</a><a href="/category/io.html">.io</a><a href="/category/multiplayer.html">Multiplayer</a><a href="/category/puzzle.html">Puzzle</a><a href="/category/racing.html">Racing</a><a href="/category/shooting.html">Shooting</a><a href="/category/simulation.html">Simulation</a><a href="/category/sports.html">Sports</a><a href="/category/strategy.html">Strategy</a><a href="/category/trivia.html">Trivia</a><a href="/category/word.html">Word</a><a href="/special/new.html">New</a><a href="/special/hot.html">Hot</a><a href="/special/leaderboard.html">Top Rated</a></nav></main></div>
+    <footer>
+      <nav aria-label="Browse games">
+        <a href="/games.html">All Games</a>
+        <a href="/category/action.html">Action</a>
+        <a href="/category/adventure.html">Adventure</a>
+        <a href="/category/arcade.html">Arcade</a>
+        <a href="/category/board.html">Board</a>
+        <a href="/category/card.html">Card</a>
+        <a href="/category/clicker.html">Clicker</a>
+        <a href="/category/driving.html">Driving</a>
+        <a href="/category/io.html">IO</a>
+        <a href="/category/multiplayer.html">Multiplayer</a>
+        <a href="/category/puzzle.html">Puzzle</a>
+        <a href="/category/shooting.html">Shooting</a>
+        <a href="/category/simulation.html">Simulation</a>
+        <a href="/category/sports.html">Sports</a>
+        <a href="/category/strategy.html">Strategy</a>
+        <a href="/category/trivia.html">Trivia</a>
+        <a href="/category/word.html">Word</a>
+        <a href="/special/new.html">New</a>
+        <a href="/special/hot.html">Hot</a>
+        <a href="/special/updated.html">Updated</a>
+        <a href="/special/originals.html">Originals</a>
+        <a href="/special/leaderboard.html">Leaderboard</a>
+      </nav>
+      <nav aria-label="Site information">
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+      </nav>
+    </footer>
+  </body>
+</html>

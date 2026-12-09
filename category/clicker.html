@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#57b4f9" />
+    <script>
+      // Apply the saved palette before the app and stylesheet paint.
+      try { document.documentElement.dataset.theme = localStorage.getItem('gamehubstar-theme') === 'dark' ? 'dark' : 'light'; }
+      catch { document.documentElement.dataset.theme = 'light'; }
+      document.documentElement.style.colorScheme = document.documentElement.dataset.theme;
+      // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
+    </script>
+    <meta name="description" content="Play free clicker and idle games online - tap, upgrade and watch the numbers grow." />
+    <link rel="canonical" href="https://gamehubstar.com/category/clicker.html" />
+    <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
+    <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
+    <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
+    <link rel="preconnect" href="https://api.gamehubstar.com" crossorigin />
+    <link rel="dns-prefetch" href="https://api.gamehubstar.com" />
+    <link rel="dns-prefetch" href="https://html5.gamemonetize.co" />
+    <script>
+      // Fire the homepage data request before the JS bundle even downloads, so the
+      // API round trip overlaps bundle download+parse. gameData.js picks up
+      // window.__bootstrapPromise instead of firing its own request.
+      // Skipped on deep-linked game pages (they don't need homepage data).
+      try {
+        if (!/^\/game\//.test(location.pathname) && !new URLSearchParams(location.search).get('game')) {
+          window.__bootstrapPromise = fetch('https://api.gamehubstar.com/api/bootstrap').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+        }
+      } catch (e) { window.__bootstrapPromise = null; }
+    </script>
+    <script>
+      // Prioritize the initial homepage illustration, without delaying deep-linked games.
+      if (location.pathname === '/' && !location.search) {
+        for (const href of ['/home-cat-character.webp', '/home-star-character.webp', matchMedia('(max-width:720px)').matches ? '/home-mobile-tall-sky.webp' : '/home-interactive-landscape.webp']) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = href; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <script>
+      // Start only the current banner character before React renders the page.
+      {
+        const query = new URLSearchParams(location.search);
+        const collections = {"recent":"/collection-recent-koala.webp","favorites":"/mascots/mascot-01.webp","action":"/mascots/mascot-02.webp","adventure":"/mascots/mascot-03.webp","arcade":"/mascots/mascot-04.webp","board":"/mascots/mascot-05.webp","card":"/mascots/mascot-06.webp","clicker":"/mascots/mascot-07.webp","driving":"/mascots/mascot-08.webp","io":"/mascots/mascot-09.webp","puzzle":"/mascots/mascot-10.webp","shooting":"/mascots/mascot-11.webp","simulation":"/mascots/mascot-12.webp","sports":"/mascots/mascot-13.webp","strategy":"/mascots/mascot-14.webp","trivia":"/mascots/mascot-15.webp","word":"/mascots/mascot-16.webp","multiplayer":"/mascots/mascot-17.webp","new":"/mascots/mascot-18.webp","hot":"/mascots/mascot-19.webp","updated":"/mascots/mascot-20.webp","originals":"/mascots/mascot-21.webp","leaderboard":"/mascots/mascot-22.webp","all":"/mascots/mascot-23.webp"};
+        const information = {"about":"/mascots/mascot-23.webp","privacy":"/mascots/mascot-14.webp","terms":"/mascots/mascot-10.webp","copyright":"/mascots/mascot-21.webp","contact":"/mascots/mascot-17.webp"};
+        const src = information[query.get('page')] || (query.get('collection') ? collections[query.get('value') || query.get('collection')] : null);
+        if (src) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = src; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <title>Clicker Games - Play Free Online | GameHubStar</title>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PD7HJKNP7P"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PD7HJKNP7P');
+</script>
+  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
+  <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
+</head>
+  <body>
+    <style>.collection-static{max-width:960px;margin:0 auto;padding:24px 16px;font-family:Nunito,system-ui,sans-serif;color:#3a2a1a;background:#FFF8F0}.collection-static h1{font-family:"Baloo 2",Nunito,sans-serif;color:#e07b00}.collection-game-list{columns:2;list-style:none;padding:0}.collection-game-list li{margin:6px 0;break-inside:avoid}.collection-game-list a{color:#b25e00;text-decoration:none}.collection-static nav a{margin-right:12px;color:#b25e00}</style><div id="root"><main class="collection-static"><h1>Clicker Games</h1><p>Clicker and idle games turn one repeated tap into an empire: click to earn, spend on upgrades, automate the earning, then watch the numbers climb on their own. This collection gathers 58 free clicker games, from cookie-style baking and mining to tycoon and evolution themes. They ask almost nothing of your device, run happily in a background tab, and save progress in the browser, so a game you start today is still growing tomorrow. A mouse works, a touchscreen works even better. Each game page explains the upgrade loop and what the early game feels like, based on real play-testing. No download, no sign-up — just start clicking.</p><h2>Play clicker games free online</h2><ul class="collection-game-list"><li><a href="/game/32687">Play Cookie Clicker online</a></li><li><a href="/game/28108">Play Spiderman Hook Rescue online</a></li><li><a href="/game/20992">Play Jump Impostor Hurry Up online</a></li><li><a href="/game/33244">Play Super Mario Clicker online</a></li><li><a href="/game/2361">Play Crush the Zombies online</a></li><li><a href="/game/3213">Play Bubble Shooter Fruits Wheel online</a></li><li><a href="/game/15635">Play Merge Plane online</a></li><li><a href="/game/24223">Play Fish &amp; trip online</a></li><li><a href="/game/32705">Play Sprunki Clicker Game online</a></li><li><a href="/game/28525">Play Thief Puzzle Online online</a></li><li><a href="/game/11852">Play Kick The Pirate online</a></li><li><a href="/game/26553">Play FireLine: Merge Defense online</a></li><li><a href="/game/3931">Play Bubble Shooter Candies online</a></li><li><a href="/game/19345">Play Impostor Warline 456 Survival online</a></li><li><a href="/game/8512">Play Smash the Ant online</a></li><li><a href="/game/6384">Play Tiny Cars online</a></li><li><a href="/game/4187">Play Knock Balls online</a></li><li><a href="/game/19831">Play Sugar Cookie Battle online</a></li><li><a href="/game/18426">Play PixelArt online</a></li><li><a href="/game/5877">Play Pumpkin Monster online</a></li><li><a href="/game/32865">Play Sprunki baby PHASE 3 online</a></li><li><a href="/game/22036">Play Crush These Ants online</a></li><li><a href="/game/28724">Play Rescue from Rainbow Monster Online online</a></li><li><a href="/game/22111">Play Rocky Rampage Online online</a></li><li><a href="/game/5081">Play Kick The Teddy Bear online</a></li><li><a href="/game/17544">Play Fieldrunners TD online</a></li><li><a href="/game/4047">Play Bunny Punch online</a></li><li><a href="/game/20388">Play Noob Ninja Guardian online</a></li><li><a href="/game/34484">Play Flap Hero online</a></li><li><a href="/game/26323">Play Melon Playground online</a></li><li><a href="/game/2427">Play Bubble Shooter Infinite online</a></li><li><a href="/game/18627">Play Pop it Superstars online</a></li><li><a href="/game/7492">Play Kick The General online</a></li><li><a href="/game/23980">Play Mr Noobs vs Stickman online</a></li><li><a href="/game/2164">Play Kick The Buddy online</a></li><li><a href="/game/1544">Play Gold Miner Jack 2 online</a></li><li><a href="/game/18251">Play Hit Masters Rush online</a></li><li><a href="/game/2969">Play Blacksmith Clicker online</a></li><li><a href="/game/803">Play Zip Me Up Halloween online</a></li><li><a href="/game/31155">Play Prison Escape Online online</a></li><li><a href="/game/6422">Play Idle Lumberjack 3D online</a></li><li><a href="/game/22938">Play Food Gang Run online</a></li><li><a href="/game/23153">Play Kill The King online</a></li><li><a href="/game/14224">Play Pop Us 3D! online</a></li><li><a href="/game/super-mario-clicker">Play Super Mario Clicker online</a></li><li><a href="/game/23405">Play Plant Extract online</a></li><li><a href="/game/6911">Play Merge Car Idle Tycoon online</a></li><li><a href="/game/12921">Play Aqua Pop Up online</a></li><li><a href="/game/18016">Play Kids Games Collection online</a></li><li><a href="/game/15209">Play DungeonCraft online</a></li><li><a href="/game/13565">Play Pop it Fidget Toy online</a></li><li><a href="/game/3310">Play Candy Sweet online</a></li><li><a href="/game/1706">Play 5 Fruit online</a></li><li><a href="/game/4186">Play Monster Clicker online</a></li><li><a href="/game/magic-farm-clicker">Play Magic Farm Clicker online</a></li><li><a href="/game/14544">Play Puppet Master online</a></li><li><a href="/game/chicken-egg-challenge">Play Chicken Egg Challenge online</a></li><li><a href="/game/merge-plane">Play Merge Plane online</a></li></ul><nav aria-label="Browse games"><a href="/">Home</a><a href="/games.html">All Games</a><a href="/category/action.html">Action</a><a href="/category/adventure.html">Adventure</a><a href="/category/arcade.html">Arcade</a><a href="/category/board.html">Board</a><a href="/category/card.html">Card</a><a href="/category/clicker.html">Clicker</a><a href="/category/driving.html">Driving</a><a href="/category/io.html">.io</a><a href="/category/multiplayer.html">Multiplayer</a><a href="/category/puzzle.html">Puzzle</a><a href="/category/racing.html">Racing</a><a href="/category/shooting.html">Shooting</a><a href="/category/simulation.html">Simulation</a><a href="/category/sports.html">Sports</a><a href="/category/strategy.html">Strategy</a><a href="/category/trivia.html">Trivia</a><a href="/category/word.html">Word</a><a href="/special/new.html">New</a><a href="/special/hot.html">Hot</a><a href="/special/leaderboard.html">Top Rated</a></nav></main></div>
+    <footer>
+      <nav aria-label="Browse games">
+        <a href="/games.html">All Games</a>
+        <a href="/category/action.html">Action</a>
+        <a href="/category/adventure.html">Adventure</a>
+        <a href="/category/arcade.html">Arcade</a>
+        <a href="/category/board.html">Board</a>
+        <a href="/category/card.html">Card</a>
+        <a href="/category/clicker.html">Clicker</a>
+        <a href="/category/driving.html">Driving</a>
+        <a href="/category/io.html">IO</a>
+        <a href="/category/multiplayer.html">Multiplayer</a>
+        <a href="/category/puzzle.html">Puzzle</a>
+        <a href="/category/shooting.html">Shooting</a>
+        <a href="/category/simulation.html">Simulation</a>
+        <a href="/category/sports.html">Sports</a>
+        <a href="/category/strategy.html">Strategy</a>
+        <a href="/category/trivia.html">Trivia</a>
+        <a href="/category/word.html">Word</a>
+        <a href="/special/new.html">New</a>
+        <a href="/special/hot.html">Hot</a>
+        <a href="/special/updated.html">Updated</a>
+        <a href="/special/originals.html">Originals</a>
+        <a href="/special/leaderboard.html">Leaderboard</a>
+      </nav>
+      <nav aria-label="Site information">
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+      </nav>
+    </footer>
+  </body>
+</html>
