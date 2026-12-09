@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#57b4f9" />
+    <script>
+      // Apply the saved palette before the app and stylesheet paint.
+      try { document.documentElement.dataset.theme = localStorage.getItem('gamehubstar-theme') === 'dark' ? 'dark' : 'light'; }
+      catch { document.documentElement.dataset.theme = 'light'; }
+      document.documentElement.style.colorScheme = document.documentElement.dataset.theme;
+      // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
+    </script>
+    <meta name="description" content="Castle Island Clicker Game turns dice rolls into an island-building race." />
+    <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
+    <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
+    <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
+    <link rel="preconnect" href="https://api.gamehubstar.com" crossorigin />
+    <link rel="dns-prefetch" href="https://api.gamehubstar.com" />
+    <link rel="dns-prefetch" href="https://html5.gamemonetize.co" />
+    <script>
+      // Fire the homepage data request before the JS bundle even downloads, so the
+      // API round trip overlaps bundle download+parse. gameData.js picks up
+      // window.__bootstrapPromise instead of firing its own request.
+      // Skipped on deep-linked game pages (they don't need homepage data).
+      try {
+        if (!/^\/game\//.test(location.pathname) && !new URLSearchParams(location.search).get('game')) {
+          window.__bootstrapPromise = fetch('https://api.gamehubstar.com/api/bootstrap').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+        }
+      } catch (e) { window.__bootstrapPromise = null; }
+    </script>
+    <script>
+      // Prioritize the initial homepage illustration, without delaying deep-linked games.
+      if (location.pathname === '/' && !location.search) {
+        for (const href of ['/home-cat-character.webp', '/home-star-character.webp', matchMedia('(max-width:720px)').matches ? '/home-mobile-tall-sky.webp' : '/home-interactive-landscape.webp']) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = href; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <script>
+      // Start only the current banner character before React renders the page.
+      {
+        const query = new URLSearchParams(location.search);
+        const collections = {"recent":"/collection-recent-koala.webp","favorites":"/mascots/mascot-01.webp","action":"/mascots/mascot-02.webp","adventure":"/mascots/mascot-03.webp","arcade":"/mascots/mascot-04.webp","board":"/mascots/mascot-05.webp","card":"/mascots/mascot-06.webp","clicker":"/mascots/mascot-07.webp","driving":"/mascots/mascot-08.webp","io":"/mascots/mascot-09.webp","puzzle":"/mascots/mascot-10.webp","shooting":"/mascots/mascot-11.webp","simulation":"/mascots/mascot-12.webp","sports":"/mascots/mascot-13.webp","strategy":"/mascots/mascot-14.webp","trivia":"/mascots/mascot-15.webp","word":"/mascots/mascot-16.webp","multiplayer":"/mascots/mascot-17.webp","new":"/mascots/mascot-18.webp","hot":"/mascots/mascot-19.webp","updated":"/mascots/mascot-20.webp","originals":"/mascots/mascot-21.webp","leaderboard":"/mascots/mascot-22.webp","all":"/mascots/mascot-23.webp"};
+        const information = {"about":"/mascots/mascot-23.webp","privacy":"/mascots/mascot-14.webp","terms":"/mascots/mascot-10.webp","copyright":"/mascots/mascot-21.webp","contact":"/mascots/mascot-17.webp"};
+        const src = information[query.get('page')] || (query.get('collection') ? collections[query.get('value') || query.get('collection')] : null);
+        if (src) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = src; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <title>Castle Island Clicker Game Online - Play Free Dice Clicker Game | GameHubStar</title>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PD7HJKNP7P"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PD7HJKNP7P');
+</script>
+  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
+  <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
+<link rel="canonical" href="https://gamehubstar.com/game/35422" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Castle Island Clicker Game", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/35422", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Castle Island Clicker Game turns dice rolls into an island-building race."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Castle Island Clicker Game?", "acceptedAnswer": {"@type": "Answer", "text": "On desktop, click TAP TO PLAY, then hold the mouse button and drag upward to toss the die from the cannon, as the on-screen prompt instructs. On a phone, tap to start and swipe up with your finger to fling the die. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Castle Island Clicker Game free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Castle Island Clicker Game is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Castle Island Clicker Game on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Castle Island Clicker Game works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
+</head>
+  <body>
+    <div id="root"><h1>Castle Island Clicker Game Online</h1><p>Castle Island Clicker Game is a cheerful oddity: part dice game, part idle clicker, part tiny island diorama. The scene is a rectangular green island floating in bright blue water, its far half dense with pine trees and its near half open grass, with a striped tower at each end. A big TAP TO PLAY prompt starts Level 1, a gem counter sits at zero in the corner, and the start screen advertises a Dice Load Speed upgrade. The developer explains the loop in one breath: fling dice, generate woodcutters based on the results, chop wood, complete your cannon before the enemy, then shoot their tower to win.</p><p>Playing it is pleasingly physical. The prompt on the grass reads HOLD AND DRAG TO TOSS A DICE, and dragging upward from the cannon at the bottom of the screen launches a giant die onto the island. In testing, one toss settled showing 6 and 4, another landed as a 2, and brown stumps began appearing in the grass where trees had been — visible proof that the woodcutters your rolls generate are getting to work. The same hold-and-drag works with a finger swipe on a phone, where the island fills the portrait screen and the cannon sits within easy thumb reach.</p><p>The presentation is bright and toy-like, with soft shadows and chunky trees that make the island feel like a model on a table. The downside is clarity: the game never spells out on screen how a particular roll converts into woodcutters or cannon progress, so early play is mostly tossing and watching. As a clicker it also asks for patience, since progress comes from repeated rolls rather than clever decisions.</p><p>This suits casual clicker fans who like watching a little world change as they play, and anyone who enjoys dice as a mechanic. If tossing giant dice at a pine island sounds like a good break, Castle Island delivers it with charm.</p><h2>How to Play</h2><p>On desktop, click TAP TO PLAY, then hold the mouse button and drag upward to toss the die from the cannon, as the on-screen prompt instructs. On a phone, tap to start and swipe up with your finger to fling the die. The pause button sits at the side, and a Dice Load Speed upgrade is offered on the start screen.</p><h2>Tips</h2><ul><li>[&#x27;Drag further before releasing to toss the die harder, and watch where it lands on the island.&#x27;, &#x27;Stumps appearing among the trees show your woodcutters are working — keep tossing to keep them coming.&#x27;, &#x27;The Dice Load Speed upgrade on the start screen is worth checking if waiting between tosses feels slow.&#x27;, &#x27;Level 1 is a race to finish your cannon first, so steady tosses beat occasional perfect ones.&#x27;]</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Castle Island Clicker Game?</h3><p>On desktop, click TAP TO PLAY, then hold the mouse button and drag upward to toss the die from the cannon, as the on-screen prompt instructs. On a phone, tap to start and swipe up with your finger to fling the die. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Castle Island Clicker Game free?</h3><p>Yes. Castle Island Clicker Game is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Castle Island Clicker Game on mobile?</h3><p>Yes. Castle Island Clicker Game works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/merge-plane">Play Merge Plane online</a><a href="/game/magic-farm-clicker">Play Magic Farm Clicker online</a><a href="/game/super-mario-clicker">Play Super Mario Clicker online</a><a href="/game/chicken-egg-challenge">Play Chicken Egg Challenge online</a><a href="/game/803">Play Zip Me Up Halloween online</a><a href="/game/1544">Play Gold Miner Jack 2 online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <footer>
+      <nav aria-label="Browse games">
+        <a href="/games.html">All Games</a>
+        <a href="/category/action.html">Action</a>
+        <a href="/category/adventure.html">Adventure</a>
+        <a href="/category/arcade.html">Arcade</a>
+        <a href="/category/board.html">Board</a>
+        <a href="/category/card.html">Card</a>
+        <a href="/category/clicker.html">Clicker</a>
+        <a href="/category/driving.html">Driving</a>
+        <a href="/category/io.html">IO</a>
+        <a href="/category/multiplayer.html">Multiplayer</a>
+        <a href="/category/puzzle.html">Puzzle</a>
+        <a href="/category/shooting.html">Shooting</a>
+        <a href="/category/simulation.html">Simulation</a>
+        <a href="/category/sports.html">Sports</a>
+        <a href="/category/strategy.html">Strategy</a>
+        <a href="/category/trivia.html">Trivia</a>
+        <a href="/category/word.html">Word</a>
+        <a href="/special/new.html">New</a>
+        <a href="/special/hot.html">Hot</a>
+        <a href="/special/updated.html">Updated</a>
+        <a href="/special/originals.html">Originals</a>
+        <a href="/special/leaderboard.html">Leaderboard</a>
+      </nav>
+      <nav aria-label="Site information">
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+      </nav>
+    </footer>
+  </body>
+</html>
