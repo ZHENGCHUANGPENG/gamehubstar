@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#57b4f9" />
+    <script>
+      // Apply the saved palette before the app and stylesheet paint.
+      try { document.documentElement.dataset.theme = localStorage.getItem('gamehubstar-theme') === 'dark' ? 'dark' : 'light'; }
+      catch { document.documentElement.dataset.theme = 'light'; }
+      document.documentElement.style.colorScheme = document.documentElement.dataset.theme;
+      // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
+    </script>
+    <meta name="description" content="Head Ball Soccer is a top-down one-on-one pitch where two round-headed players face off across a striped green field." />
+    <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
+    <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
+    <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
+    <link rel="preconnect" href="https://api.gamehubstar.com" crossorigin />
+    <link rel="dns-prefetch" href="https://api.gamehubstar.com" />
+    <link rel="dns-prefetch" href="https://html5.gamemonetize.co" />
+    <script>
+      // Fire the homepage data request before the JS bundle even downloads, so the
+      // API round trip overlaps bundle download+parse. gameData.js picks up
+      // window.__bootstrapPromise instead of firing its own request.
+      // Skipped on deep-linked game pages (they don't need homepage data).
+      try {
+        if (!/^\/game\//.test(location.pathname) && !new URLSearchParams(location.search).get('game')) {
+          window.__bootstrapPromise = fetch('https://api.gamehubstar.com/api/bootstrap').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+        }
+      } catch (e) { window.__bootstrapPromise = null; }
+    </script>
+    <script>
+      // Prioritize the initial homepage illustration, without delaying deep-linked games.
+      if (location.pathname === '/' && !location.search) {
+        for (const href of ['/home-cat-character.webp', '/home-star-character.webp', matchMedia('(max-width:720px)').matches ? '/home-mobile-tall-sky.webp' : '/home-interactive-landscape.webp']) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = href; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <script>
+      // Start only the current banner character before React renders the page.
+      {
+        const query = new URLSearchParams(location.search);
+        const collections = {"recent":"/collection-recent-koala.webp","favorites":"/mascots/mascot-01.webp","action":"/mascots/mascot-02.webp","adventure":"/mascots/mascot-03.webp","arcade":"/mascots/mascot-04.webp","board":"/mascots/mascot-05.webp","card":"/mascots/mascot-06.webp","clicker":"/mascots/mascot-07.webp","driving":"/mascots/mascot-08.webp","io":"/mascots/mascot-09.webp","puzzle":"/mascots/mascot-10.webp","shooting":"/mascots/mascot-11.webp","simulation":"/mascots/mascot-12.webp","sports":"/mascots/mascot-13.webp","strategy":"/mascots/mascot-14.webp","trivia":"/mascots/mascot-15.webp","word":"/mascots/mascot-16.webp","multiplayer":"/mascots/mascot-17.webp","new":"/mascots/mascot-18.webp","hot":"/mascots/mascot-19.webp","updated":"/mascots/mascot-20.webp","originals":"/mascots/mascot-21.webp","leaderboard":"/mascots/mascot-22.webp","all":"/mascots/mascot-23.webp"};
+        const information = {"about":"/mascots/mascot-23.webp","privacy":"/mascots/mascot-14.webp","terms":"/mascots/mascot-10.webp","copyright":"/mascots/mascot-21.webp","contact":"/mascots/mascot-17.webp"};
+        const src = information[query.get('page')] || (query.get('collection') ? collections[query.get('value') || query.get('collection')] : null);
+        if (src) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = src; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <title>Head Ball Soccer Online - Play Free Head Soccer Game | GameHubStar</title>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PD7HJKNP7P"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PD7HJKNP7P');
+</script>
+  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
+  <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
+<link rel="canonical" href="https://gamehubstar.com/game/12301" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Head Ball Soccer", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/12301", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Head Ball Soccer is a top-down one-on-one pitch where two round-headed players face off across a striped green field."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Head Ball Soccer?", "acceptedAnswer": {"@type": "Answer", "text": "On desktop, click START, then hold and drag the blue Touch circle in the bottom right to move the blue player around the pitch; the grey circle on the left belongs to the second player. Turning a phone sideways, tap START and drag the Touch circles with your thumbs, which suits the two-player same-screen layout the pitch is built around. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Head Ball Soccer free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Head Ball Soccer is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Head Ball Soccer on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Head Ball Soccer works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
+</head>
+  <body>
+    <div id="root"><h1>Head Ball Soccer Online</h1><p>There is no menu to speak of in Head Ball Soccer. The title is scrawled across the pitch itself as 2 Foot with a ball graphic, two brown-headed players wait near the right penalty box, and a white START button sits under the centre circle. Pressing it resets both players to their halves, puts the ball on the centre spot, and reveals the whole control scheme: a grey Touch circle in the bottom left corner, a blue Touch circle in the bottom right, and two score boxes reading 0-0 beneath the pitch. The field is striped green with white markings, proper penalty boxes and netted goals poking in from both sides. Movement is drag-based. Holding and dragging the blue Touch circle pulled the blue player from his half up toward the centre and across the pitch in testing, while the grey player stayed put, confirming the circles are twin joysticks for two players sharing one screen. That makes the game a same-device duel rather than the online matches the developer description claims; nothing on screen showed matchmaking, team selection or a timer. On a phone held sideways the same START button, pitch and Touch circles loaded and responded to taps and drags, and the layout honestly fits two thumbs better than one mouse. As a two-player toy it is immediately understandable, and the top-down view keeps the ball, both heads and both goals in sight at all times. As a soccer game it is bare. Players are floating heads with coloured shadows, there is no kick button, sprint or tackling shown, the title graphic looks unfinished, and a solo player has no visible opponent behaviour to play against, since the other head simply waits for a second pair of hands. Scoring, fouls and match length are nowhere explained on screen. Two friends sharing a phone or tablet who want a thirty-second head-to-head kickabout will get exactly that. Solo players looking for online matches, teams or real soccer rules should choose a fuller football game, because this pitch only comes alive with a second player.</p><h2>How to Play</h2><p>On desktop, click START, then hold and drag the blue Touch circle in the bottom right to move the blue player around the pitch; the grey circle on the left belongs to the second player. Turning a phone sideways, tap START and drag the Touch circles with your thumbs, which suits the two-player same-screen layout the pitch is built around.</p><h2>Tips</h2><ul><li>[&#x27;Drag the Touch circle rather than tapping it; short drags in testing moved the blue player across the centre of the pitch.&#x27;, &#x27;The ball starts on the centre spot and neither player begins near it, so the first move is a straight race to halfway.&#x27;, &#x27;Goals sit outside the pitch lines on both sides, so aim beyond the goal area rather than at the edge of the field.&#x27;]</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Head Ball Soccer?</h3><p>On desktop, click START, then hold and drag the blue Touch circle in the bottom right to move the blue player around the pitch; the grey circle on the left belongs to the second player. Turning a phone sideways, tap START and drag the Touch circles with your thumbs, which suits the two-player same-screen layout the pitch is built around. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Head Ball Soccer free?</h3><p>Yes. Head Ball Soccer is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Head Ball Soccer on mobile?</h3><p>Yes. Head Ball Soccer works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Sports games"><span>More Sports games:</span><a href="/game/12827">Play Euro 2020 ( 2021 ) online</a><a href="/game/12915">Play FOOTBALL LEGENDS 2021 online</a><a href="/game/13128">Play Penalty EURO 2021 online</a><a href="/game/15030">Play Hoop Stars online</a><a href="/game/15841">Play Cycle Extreme online</a><a href="/game/15843">Play Soccer Random online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/sports.html">More Sports games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <footer>
+      <nav aria-label="Browse games">
+        <a href="/games.html">All Games</a>
+        <a href="/category/action.html">Action</a>
+        <a href="/category/adventure.html">Adventure</a>
+        <a href="/category/arcade.html">Arcade</a>
+        <a href="/category/board.html">Board</a>
+        <a href="/category/card.html">Card</a>
+        <a href="/category/clicker.html">Clicker</a>
+        <a href="/category/driving.html">Driving</a>
+        <a href="/category/io.html">IO</a>
+        <a href="/category/multiplayer.html">Multiplayer</a>
+        <a href="/category/puzzle.html">Puzzle</a>
+        <a href="/category/shooting.html">Shooting</a>
+        <a href="/category/simulation.html">Simulation</a>
+        <a href="/category/sports.html">Sports</a>
+        <a href="/category/strategy.html">Strategy</a>
+        <a href="/category/trivia.html">Trivia</a>
+        <a href="/category/word.html">Word</a>
+        <a href="/special/new.html">New</a>
+        <a href="/special/hot.html">Hot</a>
+        <a href="/special/updated.html">Updated</a>
+        <a href="/special/originals.html">Originals</a>
+        <a href="/special/leaderboard.html">Leaderboard</a>
+      </nav>
+      <nav aria-label="Site information">
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+      </nav>
+    </footer>
+  </body>
+</html>

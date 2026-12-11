@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#57b4f9" />
+    <script>
+      // Apply the saved palette before the app and stylesheet paint.
+      try { document.documentElement.dataset.theme = localStorage.getItem('gamehubstar-theme') === 'dark' ? 'dark' : 'light'; }
+      catch { document.documentElement.dataset.theme = 'light'; }
+      document.documentElement.style.colorScheme = document.documentElement.dataset.theme;
+      // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
+    </script>
+    <meta name="description" content="Quiz Runner.io turns a quiz into a footrace: pick your country flag, press Play, and your runner charges down a coloured track where each question is a..." />
+    <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
+    <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
+    <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
+    <link rel="preconnect" href="https://api.gamehubstar.com" crossorigin />
+    <link rel="dns-prefetch" href="https://api.gamehubstar.com" />
+    <link rel="dns-prefetch" href="https://html5.gamemonetize.co" />
+    <script>
+      // Fire the homepage data request before the JS bundle even downloads, so the
+      // API round trip overlaps bundle download+parse. gameData.js picks up
+      // window.__bootstrapPromise instead of firing its own request.
+      // Skipped on deep-linked game pages (they don't need homepage data).
+      try {
+        if (!/^\/game\//.test(location.pathname) && !new URLSearchParams(location.search).get('game')) {
+          window.__bootstrapPromise = fetch('https://api.gamehubstar.com/api/bootstrap').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+        }
+      } catch (e) { window.__bootstrapPromise = null; }
+    </script>
+    <script>
+      // Prioritize the initial homepage illustration, without delaying deep-linked games.
+      if (location.pathname === '/' && !location.search) {
+        for (const href of ['/home-cat-character.webp', '/home-star-character.webp', matchMedia('(max-width:720px)').matches ? '/home-mobile-tall-sky.webp' : '/home-interactive-landscape.webp']) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = href; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <script>
+      // Start only the current banner character before React renders the page.
+      {
+        const query = new URLSearchParams(location.search);
+        const collections = {"recent":"/collection-recent-koala.webp","favorites":"/mascots/mascot-01.webp","action":"/mascots/mascot-02.webp","adventure":"/mascots/mascot-03.webp","arcade":"/mascots/mascot-04.webp","board":"/mascots/mascot-05.webp","card":"/mascots/mascot-06.webp","clicker":"/mascots/mascot-07.webp","driving":"/mascots/mascot-08.webp","io":"/mascots/mascot-09.webp","puzzle":"/mascots/mascot-10.webp","shooting":"/mascots/mascot-11.webp","simulation":"/mascots/mascot-12.webp","sports":"/mascots/mascot-13.webp","strategy":"/mascots/mascot-14.webp","trivia":"/mascots/mascot-15.webp","word":"/mascots/mascot-16.webp","multiplayer":"/mascots/mascot-17.webp","new":"/mascots/mascot-18.webp","hot":"/mascots/mascot-19.webp","updated":"/mascots/mascot-20.webp","originals":"/mascots/mascot-21.webp","leaderboard":"/mascots/mascot-22.webp","all":"/mascots/mascot-23.webp"};
+        const information = {"about":"/mascots/mascot-23.webp","privacy":"/mascots/mascot-14.webp","terms":"/mascots/mascot-10.webp","copyright":"/mascots/mascot-21.webp","contact":"/mascots/mascot-17.webp"};
+        const src = information[query.get('page')] || (query.get('collection') ? collections[query.get('value') || query.get('collection')] : null);
+        if (src) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = src; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <title>Quiz Runner.io Online - Play Free Quiz Runner Game | GameHubStar</title>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PD7HJKNP7P"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PD7HJKNP7P');
+</script>
+  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
+  <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
+<link rel="canonical" href="https://gamehubstar.com/game/35960" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Quiz Runner.io", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/35960", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Quiz Runner.io turns a quiz into a footrace: pick your country flag, press Play, and your runner charges down a coloured track where each question is a..."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Quiz Runner.io?", "acceptedAnswer": {"@type": "Answer", "text": "On desktop, click a flag on the welcome screen, click the blue Play button, then steer between answer lanes as the runner moves on its own; the developer lists W to move forward, A and D to move left and right, and double left-click to shift lanes. Turning a phone sideways, tap a flag and tap Play the same way, and tap toward the lane you want as each question wall approaches. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Quiz Runner.io free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Quiz Runner.io is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Quiz Runner.io on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Quiz Runner.io works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
+</head>
+  <body>
+    <div id="root"><h1>Quiz Runner.io Online</h1><p>Quiz Runner.io starts with a small ceremony: a welcome screen asking you to set your country, ten pixel flags from Britain and France to Greece and Turkey, and a leaderboard down the left side with scores from 3000 down to 1754. Choosing France put that flag over the Play button and above your blue runner in the race. Level 1 is a bright track of blue, green, yellow and orange lanes running toward a mountain backdrop, broken by checkered lines and question walls. The first banner asked for the first letter in the alphabet over lanes marked Z, A and C, the next asked who is a Disney character with Madonna, Snow White, Rihanna and Trump as the options, and a third asked which is a sport, offering Rugby, Math and Dudley among its lanes. Your runner moves forward automatically, so the only decision is which lane to be in when you reach each wall. The developer describes W, A and D movement plus double-clicking to shift left or right on desktop, and tapping works with a sideways phone, where the same flag screen, Play button and race all loaded in testing. Correct lanes flash a big green Good message, a progress bar fills at the top, and the position readout improved from 6th to 5th during the opening questions, which gives every answer a visible reward beyond being right. The format is lively and the questions are deliberately easy at first, which suits a race where reading time is short. The weaknesses are polish and depth. Some answer text is small or partly hidden behind rival runners and flags, the leaderboard repeats first place with two different scores, and the developer promises multiplayer battles, custom quizzes and achievements that the opening screens never show. Country choice also seems cosmetic, since the flag mainly rides above your runner. Quiz fans who find multiple-choice cards too static will enjoy answering at running speed against flag-carrying rivals. Players wanting hard questions or a calm pace should choose a traditional trivia game instead, because here the clock is the track itself.</p><h2>How to Play</h2><p>On desktop, click a flag on the welcome screen, click the blue Play button, then steer between answer lanes as the runner moves on its own; the developer lists W to move forward, A and D to move left and right, and double left-click to shift lanes. Turning a phone sideways, tap a flag and tap Play the same way, and tap toward the lane you want as each question wall approaches.</p><h2>Tips</h2><ul><li>[&#x27;Read the next question banner early; it is visible beyond the current answer wall, so you can plan your lane before you arrive.&#x27;, &#x27;Watch the position readout at the top, which moved from 6th to 5th in testing, to judge whether rivals are gaining on you.&#x27;, &#x27;The leaderboard on the title screen tops out at 3000 points, a useful target for how far a good run needs to go.&#x27;]</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Quiz Runner.io?</h3><p>On desktop, click a flag on the welcome screen, click the blue Play button, then steer between answer lanes as the runner moves on its own; the developer lists W to move forward, A and D to move left and right, and double left-click to shift lanes. Turning a phone sideways, tap a flag and tap Play the same way, and tap toward the lane you want as each question wall approaches. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Quiz Runner.io free?</h3><p>Yes. Quiz Runner.io is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Quiz Runner.io on mobile?</h3><p>Yes. Quiz Runner.io works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Trivia games"><span>More Trivia games:</span><a href="/game/36857">Play Stickman Trivia Fall IO online</a><a href="/game/37708">Play Guess Which Game online</a><a href="/game/3447">Play Trivia Quiz online</a><a href="/game/9706">Play Trivia.io 2 online</a><a href="/game/30223">Play Would you Rather? online</a><a href="/game/31530">Play Ultimate Trivia Quiz online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/trivia.html">More Trivia games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <footer>
+      <nav aria-label="Browse games">
+        <a href="/games.html">All Games</a>
+        <a href="/category/action.html">Action</a>
+        <a href="/category/adventure.html">Adventure</a>
+        <a href="/category/arcade.html">Arcade</a>
+        <a href="/category/board.html">Board</a>
+        <a href="/category/card.html">Card</a>
+        <a href="/category/clicker.html">Clicker</a>
+        <a href="/category/driving.html">Driving</a>
+        <a href="/category/io.html">IO</a>
+        <a href="/category/multiplayer.html">Multiplayer</a>
+        <a href="/category/puzzle.html">Puzzle</a>
+        <a href="/category/shooting.html">Shooting</a>
+        <a href="/category/simulation.html">Simulation</a>
+        <a href="/category/sports.html">Sports</a>
+        <a href="/category/strategy.html">Strategy</a>
+        <a href="/category/trivia.html">Trivia</a>
+        <a href="/category/word.html">Word</a>
+        <a href="/special/new.html">New</a>
+        <a href="/special/hot.html">Hot</a>
+        <a href="/special/updated.html">Updated</a>
+        <a href="/special/originals.html">Originals</a>
+        <a href="/special/leaderboard.html">Leaderboard</a>
+      </nav>
+      <nav aria-label="Site information">
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+      </nav>
+    </footer>
+  </body>
+</html>
