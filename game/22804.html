@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#57b4f9" />
+    <script>
+      // Apply the saved palette before the app and stylesheet paint.
+      try { document.documentElement.dataset.theme = localStorage.getItem('gamehubstar-theme') === 'dark' ? 'dark' : 'light'; }
+      catch { document.documentElement.dataset.theme = 'light'; }
+      document.documentElement.style.colorScheme = document.documentElement.dataset.theme;
+      // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
+    </script>
+    <meta name="description" content="Merge Rush 2048 turns the number-merging idea into a runner: two yellow figures push matching cubes down a white track, starting with 2s." />
+    <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
+    <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
+    <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
+    <link rel="preconnect" href="https://api.gamehubstar.com" crossorigin />
+    <link rel="dns-prefetch" href="https://api.gamehubstar.com" />
+    <link rel="dns-prefetch" href="https://html5.gamemonetize.co" />
+    <script>
+      // Fire the homepage data request before the JS bundle even downloads, so the
+      // API round trip overlaps bundle download+parse. gameData.js picks up
+      // window.__bootstrapPromise instead of firing its own request.
+      // Skipped on deep-linked game pages (they don't need homepage data).
+      try {
+        if (!/^\/game\//.test(location.pathname) && !new URLSearchParams(location.search).get('game')) {
+          window.__bootstrapPromise = fetch('https://api.gamehubstar.com/api/bootstrap').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+        }
+      } catch (e) { window.__bootstrapPromise = null; }
+    </script>
+    <script>
+      // Prioritize the initial homepage illustration, without delaying deep-linked games.
+      if (location.pathname === '/' && !location.search) {
+        for (const href of ['/home-cat-character.webp', '/home-star-character.webp', matchMedia('(max-width:720px)').matches ? '/home-mobile-tall-sky.webp' : '/home-interactive-landscape.webp']) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = href; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <script>
+      // Start only the current banner character before React renders the page.
+      {
+        const query = new URLSearchParams(location.search);
+        const collections = {"recent":"/collection-recent-koala.webp","favorites":"/mascots/mascot-01.webp","action":"/mascots/mascot-02.webp","adventure":"/mascots/mascot-03.webp","arcade":"/mascots/mascot-04.webp","board":"/mascots/mascot-05.webp","card":"/mascots/mascot-06.webp","clicker":"/mascots/mascot-07.webp","driving":"/mascots/mascot-08.webp","io":"/mascots/mascot-09.webp","puzzle":"/mascots/mascot-10.webp","shooting":"/mascots/mascot-11.webp","simulation":"/mascots/mascot-12.webp","sports":"/mascots/mascot-13.webp","strategy":"/mascots/mascot-14.webp","trivia":"/mascots/mascot-15.webp","word":"/mascots/mascot-16.webp","multiplayer":"/mascots/mascot-17.webp","new":"/mascots/mascot-18.webp","hot":"/mascots/mascot-19.webp","updated":"/mascots/mascot-20.webp","originals":"/mascots/mascot-21.webp","leaderboard":"/mascots/mascot-22.webp","all":"/mascots/mascot-23.webp"};
+        const information = {"about":"/mascots/mascot-23.webp","privacy":"/mascots/mascot-14.webp","terms":"/mascots/mascot-10.webp","copyright":"/mascots/mascot-21.webp","contact":"/mascots/mascot-17.webp"};
+        const src = information[query.get('page')] || (query.get('collection') ? collections[query.get('value') || query.get('collection')] : null);
+        if (src) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = src; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <title>Merge Rush 2048 Online - Play Free Merge Runner Game | GameHubStar</title>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PD7HJKNP7P"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PD7HJKNP7P');
+</script>
+  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
+  <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
+<link rel="canonical" href="https://gamehubstar.com/game/22804" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Merge Rush 2048", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/22804", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Merge Rush 2048 turns the number-merging idea into a runner: two yellow figures push matching cubes down a white track, starting with 2s."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Merge Rush 2048?", "acceptedAnswer": {"@type": "Answer", "text": "On desktop, click Start, choose Give up on the Trial skin offer if you do not want the advert, then drag left or right with the mouse to steer the pair of runners into matching cubes and away from red X blocks. On a phone held upright, tap Start and drag a finger sideways to steer; the track, Shop and Magic buttons and gem counter all fit the upright screen. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Merge Rush 2048 free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Merge Rush 2048 is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Merge Rush 2048 on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Merge Rush 2048 works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
+</head>
+  <body>
+    <div id="root"><h1>Merge Rush 2048 Online</h1><p>Merge Rush 2048 is a runner with a clear twist. Level 1 opens on a white track under a blue sky, a gem counter at zero, Shop and Magic buttons at the sides, and two yellow figures each pushing a blue 2 cube, with a red X block ahead and 4 and 8 cubes further up the road. Pressing Start first produced a Trial skin offer, a glowing figure over an advert button with Give up written underneath, which is an annoying toll before the first run. Choosing Give up started the action properly. The runners collected their way from 2s into 4s, a sideways drag brought the pair together around a purple 16, and soon both figures were pushing 16 cubes with 32s and a round gate visible ahead, the gem counter still at zero. That doubling chain is the satisfaction of the game: every matching cube makes the next target obvious, and the red X blocks force small steering decisions between merges. Controls are a simple drag on desktop and the same sideways drag on an upright phone, where the whole track fits naturally. The presentation is clean and readable, with big numbers and colour changes as cubes grow. The weaknesses are the advert offer before running, the unexplained Shop and Magic buttons, and a gem counter that never moved during the opening run, which makes early rewards feel distant. For players who like hyper-casual runners and the small pleasure of watching numbers double, this is an easy recommendation. Anyone irritated by advert offers before gameplay should know one is waiting behind the Start button.</p><h2>How to Play</h2><p>On desktop, click Start, choose Give up on the Trial skin offer if you do not want the advert, then drag left or right with the mouse to steer the pair of runners into matching cubes and away from red X blocks. On a phone held upright, tap Start and drag a finger sideways to steer; the track, Shop and Magic buttons and gem counter all fit the upright screen.</p><h2>Tips</h2><ul><li>[&#x27;Steer toward cubes that match the number your runners are already pushing, because equal cubes are what merge into the next value.&#x27;, &#x27;Treat every red X block as a wall to route around early, not something to squeeze past at the last moment.&#x27;, &#x27;The two runners move together, so a drag that lines one up can push the other into trouble; check both lanes before moving.&#x27;, &#x27;Use Give up on the Trial skin screen to skip the advert offer and get to the track.&#x27;]</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Merge Rush 2048?</h3><p>On desktop, click Start, choose Give up on the Trial skin offer if you do not want the advert, then drag left or right with the mouse to steer the pair of runners into matching cubes and away from red X blocks. On a phone held upright, tap Start and drag a finger sideways to steer; the track, Shop and Magic buttons and gem counter all fit the upright screen. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Merge Rush 2048 free?</h3><p>Yes. Merge Rush 2048 is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Merge Rush 2048 on mobile?</h3><p>Yes. Merge Rush 2048 works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Arcade games"><span>More Arcade games:</span><a href="/game/24510">Play Steve and Alex Dragon Egg online</a><a href="/game/25097">Play Noob Steve Nether online</a><a href="/game/25757">Play Santa City Run online</a><a href="/game/25951">Play Super Mario Bros Movie online</a><a href="/game/27111">Play Aquapark Shark online</a><a href="/game/27403">Play Jirai Aesthetics online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/arcade.html">More Arcade games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <footer>
+      <nav aria-label="Browse games">
+        <a href="/games.html">All Games</a>
+        <a href="/category/action.html">Action</a>
+        <a href="/category/adventure.html">Adventure</a>
+        <a href="/category/arcade.html">Arcade</a>
+        <a href="/category/board.html">Board</a>
+        <a href="/category/card.html">Card</a>
+        <a href="/category/clicker.html">Clicker</a>
+        <a href="/category/driving.html">Driving</a>
+        <a href="/category/io.html">IO</a>
+        <a href="/category/multiplayer.html">Multiplayer</a>
+        <a href="/category/puzzle.html">Puzzle</a>
+        <a href="/category/shooting.html">Shooting</a>
+        <a href="/category/simulation.html">Simulation</a>
+        <a href="/category/sports.html">Sports</a>
+        <a href="/category/strategy.html">Strategy</a>
+        <a href="/category/trivia.html">Trivia</a>
+        <a href="/category/word.html">Word</a>
+        <a href="/special/new.html">New</a>
+        <a href="/special/hot.html">Hot</a>
+        <a href="/special/updated.html">Updated</a>
+        <a href="/special/originals.html">Originals</a>
+        <a href="/special/leaderboard.html">Leaderboard</a>
+      </nav>
+      <nav aria-label="Site information">
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+      </nav>
+    </footer>
+  </body>
+</html>
