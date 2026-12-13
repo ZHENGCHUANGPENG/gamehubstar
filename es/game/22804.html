@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Merge Rush 2048</title>
+<meta name="description" content="Empuja cubos, fusiona números iguales y esquiva las X rojas en este runner 2048. Juega gratis sin descargar, en móvil u ordenador." />
+<link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
+<link rel="canonical" href="https://gamehubstar.com/es/game/22804" />
+<link rel="alternate" hreflang="en" href="https://gamehubstar.com/game/22804" />
+<link rel="alternate" hreflang="es" href="https://gamehubstar.com/es/game/22804" />
+<link rel="alternate" hreflang="x-default" href="https://gamehubstar.com/game/22804" />
+<meta property="og:title" content="Merge Rush 2048" />
+<meta property="og:description" content="Empuja cubos, fusiona números iguales y esquiva las X rojas en este runner 2048. Juega gratis sin descargar, en móvil u ordenador." />
+<meta property="og:image" content="https://img.gamemonetize.com/fo3sq9ajol3lbr0777yhcodnh8jz2qva/512x384.jpg" />
+<meta property="og:locale" content="es_ES" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PD7HJKNP7P"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PD7HJKNP7P');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Merge Rush 2048", "applicationCategory": "Game", "operatingSystem": "All", "inLanguage": "es", "url": "https://gamehubstar.com/es/game/22804", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Empuja cubos, fusiona números iguales y esquiva las X rojas en este runner 2048. Juega gratis sin descargar, en móvil u ordenador."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "es", "mainEntity": [{"@type": "Question", "name": "¿Cómo se juega a Merge Rush 2048?", "acceptedAnswer": {"@type": "Answer", "text": "Arrastra a izquierda o derecha para guiar a los dos corredores hacia cubos con su mismo número y fusionarlos en valores mayores, esquivando los bloques rojos con X."}}, {"@type": "Question", "name": "¿Merge Rush 2048 es gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, se juega gratis en el navegador y sin descargar; al pulsar Start puede salir una oferta de anuncio que se descarta con Give up."}}, {"@type": "Question", "name": "¿Puedo jugar a Merge Rush 2048 en el móvil?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, en vertical la pista encaja de forma natural y basta arrastrar el dedo de lado para dirigir a la pareja de corredores."}}]}</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Nunito,system-ui,sans-serif;background:#FFF8F0;color:#33302b;line-height:1.65}
+header,main,footer{max-width:880px;margin:0 auto;padding:16px}header{display:flex;justify-content:space-between;align-items:center}
+a{color:#d97706}h1{font-size:1.9rem;margin:.4em 0}h2{margin-top:1.4em}
+.stage{background:#1d2733;border-radius:18px;overflow:hidden;position:relative}
+.stage iframe{width:100%;height:100%;border:0;display:block}
+.ratio-landscape{aspect-ratio:16/9}.ratio-portrait{aspect-ratio:9/16;max-height:85svh;margin:0 auto}
+.cover{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px}
+.cover img{max-width:280px;width:70%;border-radius:14px}
+button.play{background:#FF9F1C;color:#fff;border:0;font-size:1.25rem;font-weight:800;padding:14px 44px;border-radius:999px;cursor:pointer}
+nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px solid #f0dfc8;border-radius:999px;padding:6px 14px;text-decoration:none}
+.faq-item{background:#fff;border:1px solid #f0dfc8;border-radius:14px;padding:12px 16px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #f0dfc8;border-radius:14px;padding:10px;text-decoration:none;color:inherit}
+.card img{width:100%;border-radius:10px}footer{font-size:.9rem;color:#777}</style>
+</head>
+<body>
+<header><a href="/es"><strong>GameHubStar</strong></a><a href="/game/22804" hreflang="en">English</a></header>
+<main>
+<h1>Merge Rush 2048: jugar gratis online</h1>
+<p>La idea de fusionar números convertida en runner: en Merge Rush 2048 dos figuras amarillas empujan cubos iguales por una pista blanca, empezando con doses, fusionándolos en cuatros y llegando a dieciséis en nuestras pruebas, con bloques rojos con una X en el camino. Tras pulsar Start aparece una oferta de anuncio de aspecto de prueba, con una opción Give up debajo.</p>
+<div class="stage ratio-portrait" id="stage">
+  <div class="cover" id="cover">
+    <img src="https://img.gamemonetize.com/fo3sq9ajol3lbr0777yhcodnh8jz2qva/512x384.jpg" alt="Merge Rush 2048" />
+    <button class="play" id="playBtn" type="button">▶ Jugar ahora</button>
+    <span>Sin descargar y sin registrarte. Categoría: Arcade.</span>
+  </div>
+</div>
+<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
+<h2>Sobre Merge Rush 2048</h2>
+<p>Un runner con un giro claro: así es Merge Rush 2048. El Nivel 1 abre en una pista blanca bajo un cielo azul, con el contador de gemas a cero, botones Shop y Magic a los lados y dos figuras amarillas empujando cada una un cubo azul con un 2, un bloque rojo con X delante y cubos de 4 y 8 más arriba en el camino. Pulsar Start produjo primero una oferta de aspecto de prueba, una figura brillante sobre un botón de anuncio con Give up escrito debajo: un peaje molesto antes de la primera carrera.</p>
+<p>Al elegir Give up empezó la acción de verdad. Los corredores fueron recogiendo y pasando de doses a cuatros, un arrastre lateral juntó a la pareja alrededor de un 16 morado y pronto ambas figuras empujaban cubos de 16, con doses de 32 y una puerta redonda visibles delante y el contador de gemas aún a cero. Esa cadena de duplicaciones es la satisfacción del juego: cada cubo igual hace evidente el siguiente objetivo, y los bloques rojos con X obligan a tomar pequeñas decisiones de dirección entre fusión y fusión.</p>
+<p>Los controles son un simple arrastre en el ordenador y el mismo arrastre lateral en el móvil en vertical, donde toda la pista encaja de forma natural. La presentación es limpia y legible, con números grandes y cambios de color a medida que los cubos crecen. Los puntos débiles son la oferta de anuncio antes de correr, los botones Shop y Magic sin explicación y un contador de gemas que no se movió en la carrera inicial, lo que hace que las primeras recompensas se sientan lejanas.</p>
+<p>Para quien disfrute los runners hipercasuales y el pequeño placer de ver duplicarse los números, es una recomendación fácil. Quien se irrite con ofertas de anuncios antes de jugar debe saber que hay una esperando tras el botón Start.</p>
+<h2>Controles</h2>
+<p>En el ordenador, haz clic en Start, elige Give up en la oferta de aspecto de prueba si no quieres el anuncio y arrastra a izquierda o derecha con el ratón para guiar a la pareja de corredores hacia cubos iguales y lejos de los bloques rojos con X. Con el móvil en vertical, toca Start y arrastra el dedo de lado para dirigirlos; la pista, los botones Shop y Magic y el contador de gemas caben en la pantalla vertical.</p>
+<h2>Consejos para jugar mejor</h2>
+<ul>
+<li>Dirígete a cubos que coincidan con el número que tus corredores ya empujan, porque los cubos iguales son los que se fusionan en el siguiente valor.</li>
+<li>Trata cada bloque rojo con X como una pared que rodear con tiempo, no como algo que esquivar en el último momento.</li>
+<li>Los dos corredores se mueven juntos, así que un arrastre que alinea a uno puede meter al otro en problemas: revisa ambos carriles antes de moverte.</li>
+<li>Usa Give up en la pantalla del aspecto de prueba para saltarte la oferta de anuncio y llegar a la pista.</li>
+</ul>
+<section aria-label="Preguntas frecuentes">
+<h2>Preguntas frecuentes</h2>
+<div class="faq-item"><h3>¿Cómo se juega a Merge Rush 2048?</h3><p>Arrastra a izquierda o derecha para guiar a los dos corredores hacia cubos con su mismo número y fusionarlos en valores mayores, esquivando los bloques rojos con X.</p></div>
+<div class="faq-item"><h3>¿Merge Rush 2048 es gratis?</h3><p>Sí, se juega gratis en el navegador y sin descargar; al pulsar Start puede salir una oferta de anuncio que se descarta con Give up.</p></div>
+<div class="faq-item"><h3>¿Puedo jugar a Merge Rush 2048 en el móvil?</h3><p>Sí, en vertical la pista encaja de forma natural y basta arrastrar el dedo de lado para dirigir a la pareja de corredores.</p></div>
+</section>
+<nav class="rel" aria-label="Más juegos en español"><h2>Más juegos gratis en español</h2><a href="/es/game/13251">Jugar a Fat 2 Fit Online gratis</a><a href="/es/game/17030">Jugar a Stickman Parkours gratis</a><a href="/es/game/17376">Jugar a Tomb Of The Dash Game gratis</a><a href="/es/game/19040">Jugar a Circle Run 3D gratis</a><a href="/es/game/22019">Jugar a Piano Master gratis</a><a href="/es/game/18592">Jugar a Fruits Pop gratis</a></nav>
+</main>
+<footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
+<script>
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+btn.addEventListener('click',function(){
+  var f=document.createElement('iframe');
+  f.src="https://html5.gamemonetize.co/fo3sq9ajol3lbr0777yhcodnh8jz2qva/";
+  f.title="Merge Rush 2048";
+  f.allow='autoplay; fullscreen; gamepad';
+  f.setAttribute('allowfullscreen','');
+  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
+  wake.onclick=function(){f.src=f.src;};
+});
+</script>
+</body>
+</html>

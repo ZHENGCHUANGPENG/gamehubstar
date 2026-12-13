@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Solitaire 2048</title>
+<meta name="description" content="Cartas con números, cuatro huecos y fusiones que duplican: así es Solitaire 2048. Juega gratis en el navegador, sin instalar nada." />
+<link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
+<link rel="canonical" href="https://gamehubstar.com/es/game/26819" />
+<link rel="alternate" hreflang="en" href="https://gamehubstar.com/game/26819" />
+<link rel="alternate" hreflang="es" href="https://gamehubstar.com/es/game/26819" />
+<link rel="alternate" hreflang="x-default" href="https://gamehubstar.com/game/26819" />
+<meta property="og:title" content="Solitaire 2048" />
+<meta property="og:description" content="Cartas con números, cuatro huecos y fusiones que duplican: así es Solitaire 2048. Juega gratis en el navegador, sin instalar nada." />
+<meta property="og:image" content="https://img.gamemonetize.com/9keexmu33kt0g09nk32aeox4a3b4tuzs/512x384.jpg" />
+<meta property="og:locale" content="es_ES" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PD7HJKNP7P"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PD7HJKNP7P');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Solitaire 2048", "applicationCategory": "Game", "operatingSystem": "All", "inLanguage": "es", "url": "https://gamehubstar.com/es/game/26819", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Cartas con números, cuatro huecos y fusiones que duplican: así es Solitaire 2048. Juega gratis en el navegador, sin instalar nada."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "es", "mainEntity": [{"@type": "Question", "name": "¿Cómo se juega a Solitaire 2048?", "acceptedAnswer": {"@type": "Answer", "text": "Arrastra la carta del mazo a uno de los cuatro huecos y junta cartas con el mismo número para fusionarlas y duplicar su valor; la caja DISCARD sirve para descartar lo que no encaje."}}, {"@type": "Question", "name": "¿Solitaire 2048 es gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, es gratis en el navegador y no hay que instalar nada; al entrar puede aparecer un anuncio que se puede saltar."}}, {"@type": "Question", "name": "¿Puedo jugar a Solitaire 2048 en el móvil?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, en vertical las cartas grandes se arrastran con el dedo sin problema, igual que con el ratón en el ordenador."}}]}</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Nunito,system-ui,sans-serif;background:#FFF8F0;color:#33302b;line-height:1.65}
+header,main,footer{max-width:880px;margin:0 auto;padding:16px}header{display:flex;justify-content:space-between;align-items:center}
+a{color:#d97706}h1{font-size:1.9rem;margin:.4em 0}h2{margin-top:1.4em}
+.stage{background:#1d2733;border-radius:18px;overflow:hidden;position:relative}
+.stage iframe{width:100%;height:100%;border:0;display:block}
+.ratio-landscape{aspect-ratio:16/9}.ratio-portrait{aspect-ratio:9/16;max-height:85svh;margin:0 auto}
+.cover{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px}
+.cover img{max-width:280px;width:70%;border-radius:14px}
+button.play{background:#FF9F1C;color:#fff;border:0;font-size:1.25rem;font-weight:800;padding:14px 44px;border-radius:999px;cursor:pointer}
+nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px solid #f0dfc8;border-radius:999px;padding:6px 14px;text-decoration:none}
+.faq-item{background:#fff;border:1px solid #f0dfc8;border-radius:14px;padding:12px 16px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #f0dfc8;border-radius:14px;padding:10px;text-decoration:none;color:inherit}
+.card img{width:100%;border-radius:10px}footer{font-size:.9rem;color:#777}</style>
+</head>
+<body>
+<header><a href="/es"><strong>GameHubStar</strong></a><a href="/game/26819" hreflang="en">English</a></header>
+<main>
+<h1>Solitaire 2048: jugar gratis online</h1>
+<p>Cartas con números que salen de una en una bajo cuatro huecos vacíos: Solitaire 2048 lo explica todo en su tutorial, arrastra y suelta la carta con el mismo número para fusionarla y duplicarla. En nuestras pruebas colocamos un 16 rosa y un 2 en los huecos superiores en el ordenador y cuatros naranjas en el móvil, con una caja DISCARD junto al mazo y la puntuación aún a cero.</p>
+<div class="stage ratio-portrait" id="stage">
+  <div class="cover" id="cover">
+    <img src="https://img.gamemonetize.com/9keexmu33kt0g09nk32aeox4a3b4tuzs/512x384.jpg" alt="Solitaire 2048" />
+    <button class="play" id="playBtn" type="button">▶ Jugar ahora</button>
+    <span>Sin descargar y sin registrarte. Categoría: Cartas.</span>
+  </div>
+</div>
+<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
+<h2>Sobre Solitaire 2048</h2>
+<p>Honesto con su única idea: así se presenta Solitaire 2048. Tras saltar un anuncio, una tarjeta de tutorial naranja muestra dos cartas rojas con un 8 y te dice que arrastres y sueltes la carta con el mismo número para fusionarla y duplicarla —escribiendo double como Dobule—, con un botón SKIP y tres puntos de progreso debajo. El tablero en sí es austero: un trofeo y una puntuación a cero, una barra de nivel del 1 al 2, cuatro huecos grises vacíos arriba, un mazo abajo con la siguiente carta asomando tras la superior y una caja DISCARD a la derecha.</p>
+<p>En el ordenador colocamos un 16 rosa en el primer hueco y un 2 en el segundo, revelando un 8 tras un 4 en el mazo. En el móvil en vertical, el mismo arrastre puso cartas naranjas con un 4 en los dos primeros huecos. Nada en los controles se resistió, y las cartas grandes se leen y se mueven con facilidad. El atractivo está en planificar con calma qué hueco merece cada número, porque solo cuatro huecos separan el orden de un tablero lleno de extraños.</p>
+<p>Los puntos débiles son la presentación y la respuesta del juego. El tablero blanco es en su mayor parte espacio vacío, el banner de PuzzleGame.com se sienta sobre la barra de nivel, la errata del tutorial no inspira confianza y colocar cartas dejó la puntuación a cero, así que el progreso inicial se siente sin recompensa hasta que empiezan las fusiones. El desarrollador dice que llegar a 2048 da un bonus de puntos, pero es un camino largo desde una carta con un 2.</p>
+<p>Para jugadores pacientes de puzles que disfruten ordenar números en sesiones cortas, encaja con calma. Quien busque palos de solitario, reyes y reinas debe saber que esto es un juego de fusión de números con aspecto de cartas.</p>
+<h2>Controles</h2>
+<p>En el ordenador, salta el anuncio, pulsa SKIP en el tutorial naranja si ya lo entiendes y arrastra con el ratón la carta superior del mazo inferior hasta uno de los cuatro huecos. Con el móvil en vertical, toca SKIP en el tutorial y arrastra la carta del mazo hacia arriba con el dedo hasta un hueco; en nuestras pruebas respondieron bien tanto el toque del tutorial como los arrastres de cartas.</p>
+<h2>Consejos para jugar mejor</h2>
+<ul>
+<li>Mantén los números iguales en huecos vecinos cuando puedas, para que una fusión no exija arrastrar por todo el tablero.</li>
+<li>Fíjate en la carta que asoma tras la superior del mazo: en nuestras pruebas se veían valores como un 8 tras un 16 y un 4 tras un 8 antes de repartirse.</li>
+<li>Colocar cartas sin pareja no movió la puntuación de cero en nuestras pruebas, así que el valor viene de las fusiones, no de llenar huecos.</li>
+<li>Recuerda que la caja DISCARD junto al mazo existe antes de enterrar un hueco con una carta que no coincide con nada.</li>
+</ul>
+<section aria-label="Preguntas frecuentes">
+<h2>Preguntas frecuentes</h2>
+<div class="faq-item"><h3>¿Cómo se juega a Solitaire 2048?</h3><p>Arrastra la carta del mazo a uno de los cuatro huecos y junta cartas con el mismo número para fusionarlas y duplicar su valor; la caja DISCARD sirve para descartar lo que no encaje.</p></div>
+<div class="faq-item"><h3>¿Solitaire 2048 es gratis?</h3><p>Sí, es gratis en el navegador y no hay que instalar nada; al entrar puede aparecer un anuncio que se puede saltar.</p></div>
+<div class="faq-item"><h3>¿Puedo jugar a Solitaire 2048 en el móvil?</h3><p>Sí, en vertical las cartas grandes se arrastran con el dedo sin problema, igual que con el ratón en el ordenador.</p></div>
+</section>
+<nav class="rel" aria-label="Más juegos en español"><h2>Más juegos gratis en español</h2><a href="/es/game/1042">Jugar a Soccer Physics Online gratis</a><a href="/es/game/13251">Jugar a Fat 2 Fit Online gratis</a><a href="/es/game/17030">Jugar a Stickman Parkours gratis</a><a href="/es/game/17376">Jugar a Tomb Of The Dash Game gratis</a><a href="/es/game/19040">Jugar a Circle Run 3D gratis</a><a href="/es/game/20339">Jugar a Soccer Rush gratis</a></nav>
+</main>
+<footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
+<script>
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+btn.addEventListener('click',function(){
+  var f=document.createElement('iframe');
+  f.src="https://html5.gamemonetize.co/9keexmu33kt0g09nk32aeox4a3b4tuzs/";
+  f.title="Solitaire 2048";
+  f.allow='autoplay; fullscreen; gamepad';
+  f.setAttribute('allowfullscreen','');
+  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
+  wake.onclick=function(){f.src=f.src;};
+});
+</script>
+</body>
+</html>

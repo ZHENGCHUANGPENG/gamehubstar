@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Quiz Runner.io</title>
+<meta name="description" content="Corre y responde en Quiz Runner.io: elige tu bandera, cambia de carril y acierta cada pregunta para adelantar a tus rivales." />
+<link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
+<link rel="canonical" href="https://gamehubstar.com/es/game/35960" />
+<link rel="alternate" hreflang="en" href="https://gamehubstar.com/game/35960" />
+<link rel="alternate" hreflang="es" href="https://gamehubstar.com/es/game/35960" />
+<link rel="alternate" hreflang="x-default" href="https://gamehubstar.com/game/35960" />
+<meta property="og:title" content="Quiz Runner.io" />
+<meta property="og:description" content="Corre y responde en Quiz Runner.io: elige tu bandera, cambia de carril y acierta cada pregunta para adelantar a tus rivales." />
+<meta property="og:image" content="https://img.gamemonetize.com/o265mdiouhnx82t87q3p0t5jgspwsdoy/512x384.jpg" />
+<meta property="og:locale" content="es_ES" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PD7HJKNP7P"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PD7HJKNP7P');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Quiz Runner.io", "applicationCategory": "Game", "operatingSystem": "All", "inLanguage": "es", "url": "https://gamehubstar.com/es/game/35960", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Corre y responde en Quiz Runner.io: elige tu bandera, cambia de carril y acierta cada pregunta para adelantar a tus rivales."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "es", "mainEntity": [{"@type": "Question", "name": "¿Cómo se juega a Quiz Runner.io?", "acceptedAnswer": {"@type": "Answer", "text": "Elige tu bandera, pulsa Play y cambia de carril para pasar por la respuesta correcta de cada muro de preguntas mientras tu corredor avanza solo."}}, {"@type": "Question", "name": "¿Quiz Runner.io es gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, es gratis y funciona en el navegador, sin descargar nada."}}, {"@type": "Question", "name": "¿Puedo jugar a Quiz Runner.io en el móvil?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, con el móvil en horizontal: tocas la bandera, pulsas Play y tocas hacia el carril que quieras en cada pregunta."}}]}</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Nunito,system-ui,sans-serif;background:#FFF8F0;color:#33302b;line-height:1.65}
+header,main,footer{max-width:880px;margin:0 auto;padding:16px}header{display:flex;justify-content:space-between;align-items:center}
+a{color:#d97706}h1{font-size:1.9rem;margin:.4em 0}h2{margin-top:1.4em}
+.stage{background:#1d2733;border-radius:18px;overflow:hidden;position:relative}
+.stage iframe{width:100%;height:100%;border:0;display:block}
+.ratio-landscape{aspect-ratio:16/9}.ratio-portrait{aspect-ratio:9/16;max-height:85svh;margin:0 auto}
+.cover{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px}
+.cover img{max-width:280px;width:70%;border-radius:14px}
+button.play{background:#FF9F1C;color:#fff;border:0;font-size:1.25rem;font-weight:800;padding:14px 44px;border-radius:999px;cursor:pointer}
+nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px solid #f0dfc8;border-radius:999px;padding:6px 14px;text-decoration:none}
+.faq-item{background:#fff;border:1px solid #f0dfc8;border-radius:14px;padding:12px 16px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #f0dfc8;border-radius:14px;padding:10px;text-decoration:none;color:inherit}
+.card img{width:100%;border-radius:10px}footer{font-size:.9rem;color:#777}</style>
+</head>
+<body>
+<header><a href="/es"><strong>GameHubStar</strong></a><a href="/game/35960" hreflang="en">English</a></header>
+<main>
+<h1>Quiz Runner.io: jugar gratis online</h1>
+<p>Quiz Runner.io convierte un concurso de preguntas en una carrera a pie: elige la bandera de tu país, pulsa Play y tu corredor sale disparado por una pista de colores donde cada pregunta es un muro de carriles de respuesta. El nivel 1 pregunta por la primera letra del alfabeto y luego por un personaje de Disney, mientras tu posición pasa del sexto al quinto puesto.</p>
+<div class="stage ratio-landscape" id="stage">
+  <div class="cover" id="cover">
+    <img src="https://img.gamemonetize.com/o265mdiouhnx82t87q3p0t5jgspwsdoy/512x384.jpg" alt="Quiz Runner.io" />
+    <button class="play" id="playBtn" type="button">▶ Jugar ahora</button>
+    <span>Sin descargar y sin registrarte. Categoría: Trivia.</span>
+  </div>
+</div>
+<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
+<h2>Sobre Quiz Runner.io</h2>
+<p>Quiz Runner.io empieza con una pequeña ceremonia: una pantalla de bienvenida que te pide fijar tu país, diez banderas pixeladas, de Reino Unido y Francia a Grecia y Turquía, y una clasificación a la izquierda con puntuaciones de 3000 a 1754. Al elegir Francia, esa bandera quedó sobre el botón Play y sobre tu corredor azul en la carrera. El nivel 1 es una pista luminosa de carriles azules, verdes, amarillos y naranjas que corre hacia un fondo de montañas, interrumpida por líneas de cuadros y muros de preguntas.</p>
+<p>El primer cartel preguntaba por la primera letra del alfabeto sobre carriles marcados Z, A y C; el siguiente, quién es un personaje de Disney, con Madonna, Blancanieves, Rihanna y Trump como opciones; y un tercero, qué es un deporte, ofreciendo Rugby, Matemáticas y Dudley entre sus carriles. Tu corredor avanza automáticamente, así que la única decisión es en qué carril estar al llegar a cada muro. El desarrollador describe movimiento con W, A y D, además de doble clic para cambiar a izquierda o derecha en el ordenador, y tocar la pantalla funciona con el móvil en horizontal, donde en la prueba cargaron la misma pantalla de banderas, el botón Play y la carrera.</p>
+<p>Los carriles correctos hacen aparecer un gran mensaje verde de Good, una barra de progreso se llena en la parte superior y el indicador de posición mejoró del sexto al quinto puesto durante las preguntas iniciales, lo que da a cada respuesta una recompensa visible más allá de acertar. El formato es animado y las preguntas son deliberadamente fáciles al principio, lo que encaja con una carrera en la que el tiempo de lectura es corto.</p>
+<p>Los puntos débiles son el acabado y la profundidad. Parte del texto de las respuestas es pequeño o queda medio oculto tras los corredores rivales y las banderas, la clasificación repite el primer puesto con dos puntuaciones distintas y el desarrollador promete batallas multijugador, concursos personalizados y logros que las pantallas iniciales nunca muestran. La elección de país también parece cosmética, ya que la bandera se limita a ir sobre tu corredor. A quien le gusten los concursos y encuentre demasiado estáticas las tarjetas de opción múltiple le encantará responder a velocidad de carrera contra rivales que llevan banderas. Quien quiera preguntas difíciles o un ritmo tranquilo debería elegir un juego de trivia tradicional, porque aquí el reloj es la propia pista.</p>
+<h2>Controles</h2>
+<p>En el ordenador, haz clic en una bandera en la pantalla de bienvenida, pulsa el botón azul Play y luego muévete entre los carriles de respuesta mientras el corredor avanza solo; el desarrollador indica W para avanzar, A y D para ir a izquierda y derecha, y doble clic izquierdo para cambiar de carril. Con el móvil en horizontal, toca una bandera y Play igual, y toca hacia el carril que quieras cuando se acerque cada muro de preguntas.</p>
+<h2>Consejos para jugar mejor</h2>
+<ul>
+<li>Lee pronto el cartel de la siguiente pregunta: se ve más allá del muro de respuestas actual, así que puedes planear tu carril antes de llegar.</li>
+<li>Vigila el indicador de posición de arriba, que en la prueba pasó del sexto al quinto puesto, para juzgar si los rivales te están ganando terreno.</li>
+<li>La clasificación de la pantalla de título llega hasta los 3000 puntos, una buena referencia de hasta dónde tiene que llegar una buena carrera.</li>
+</ul>
+<section aria-label="Preguntas frecuentes">
+<h2>Preguntas frecuentes</h2>
+<div class="faq-item"><h3>¿Cómo se juega a Quiz Runner.io?</h3><p>Elige tu bandera, pulsa Play y cambia de carril para pasar por la respuesta correcta de cada muro de preguntas mientras tu corredor avanza solo.</p></div>
+<div class="faq-item"><h3>¿Quiz Runner.io es gratis?</h3><p>Sí, es gratis y funciona en el navegador, sin descargar nada.</p></div>
+<div class="faq-item"><h3>¿Puedo jugar a Quiz Runner.io en el móvil?</h3><p>Sí, con el móvil en horizontal: tocas la bandera, pulsas Play y tocas hacia el carril que quieras en cada pregunta.</p></div>
+</section>
+<nav class="rel" aria-label="Más juegos en español"><h2>Más juegos gratis en español</h2><a href="/es/game/33507">Jugar a Hoop Master Basketball Trivia Challenge gratis</a><a href="/es/game/36857">Jugar a Stickman Trivia Fall IO gratis</a><a href="/es/game/1042">Jugar a Soccer Physics Online gratis</a><a href="/es/game/13251">Jugar a Fat 2 Fit Online gratis</a><a href="/es/game/17030">Jugar a Stickman Parkours gratis</a><a href="/es/game/17376">Jugar a Tomb Of The Dash Game gratis</a></nav>
+</main>
+<footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
+<script>
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+btn.addEventListener('click',function(){
+  var f=document.createElement('iframe');
+  f.src="https://html5.gamemonetize.co/o265mdiouhnx82t87q3p0t5jgspwsdoy/";
+  f.title="Quiz Runner.io";
+  f.allow='autoplay; fullscreen; gamepad';
+  f.setAttribute('allowfullscreen','');
+  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
+  wake.onclick=function(){f.src=f.src;};
+});
+</script>
+</body>
+</html>
