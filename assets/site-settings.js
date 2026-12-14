@@ -1,21 +1,34 @@
 /* GameHubStar site settings: gear button + panel (language / theme / links).
-   Shared by homepage SPA shell and every static page. UI is identical in
-   every language; only the panel labels change.
-   Adding a language later = add one row to LANGUAGES below (+ ship its
-   pages and register game ids in that row's gameIds set). */
+   Shared by homepage SPA shell and every static page.
+
+   Language switching is IN-PLACE: picking a language keeps the exact same
+   page, layout and category UI — only UI text changes (dictionary +
+   DOM text-node replacement + MutationObserver for SPA-rendered content).
+   The choice is saved in localStorage (gamehubstar-lang) and restored on
+   refresh. Game names and article body text are never translated (exact
+   whole-string matches against the UI dictionary only).
+   Exception: on a game page, switching to a language that has a real
+   translated page for that game navigates to it (/game/{id} <->
+   /es/game/{id}); without one it stays and translates the UI shell.
+   The /es.html landing page still exists for SEO but the switcher no
+   longer sends anyone there.
+
+   Adding a language later = one row in LANGUAGES + one STR entry + one
+   I18N dictionary below. No other code changes. */
 (function () {
   'use strict';
   if (window.__ghsSettings) return; window.__ghsSettings = true;
 
   /* ---- Language config (extend here) ---- */
   var LANGUAGES = [
-    { code: 'en', label: 'English', prefix: '', home: '/' },
-    { code: 'es', label: 'Español', prefix: '/es', home: '/es.html',
+    { code: 'en', label: 'English', prefix: '' },
+    { code: 'es', label: 'Español', prefix: '/es',
       /* Game ids that have a Spanish page. Synced from
          gamehubstar-d1/es_pages.json by generate_es_pages.py. */
       gameIds: ["1042","13251","17030","17376","19040","20339","22019","26323","6646","7295","12915","14610","16985","18592","26104","35960","36265","3918","5081","8665","12301","22804","26819","29193","29837","33507","33537","34564","36857","37588","17449","24330","32949","35223","37312"] }
   ];
 
+  /* Settings-panel labels per language. */
   var STR = {
     en: { settings: 'Settings', language: 'Language', appearance: 'Appearance',
           light: 'Light', dark: 'Dark', links: 'More', account: 'Account',
@@ -29,27 +42,344 @@
           contact: 'Contacto', privacy: 'Privacidad', terms: 'Términos' }
   };
 
-  var path = location.pathname.replace(/\.html$/, '');
-  function currentLang() {
+  /* ---- UI translation dictionaries (extend here) ----
+     Keys are exact English UI strings as rendered on the site (nav,
+     categories, section titles, buttons, footer, placeholders).
+     Game titles / body copy are intentionally absent. */
+  var I18N = {
+    es: {
+      /* nav / sidebar / drawer */
+      'Home': 'Inicio',
+      'Recently Played': 'Jugados recientemente',
+      'Favorites': 'Favoritos',
+      'New Games': 'Juegos nuevos',
+      'Trending': 'Tendencias',
+      'Recently Updated': 'Actualizados recientemente',
+      'Editor Picks': 'Selección del editor',
+      "Editor's Picks": 'Selección del editor',
+      'Top Rated': 'Mejor valorados',
+      'Collections': 'Colecciones',
+      'Special Collections': 'Colecciones especiales',
+      'All Games': 'Todos los juegos',
+      'New': 'Nuevos',
+      'Hot': 'Populares',
+      'Updated': 'Actualizados',
+      'Originals': 'Originales',
+      'Leaderboard': 'Clasificación',
+      'My Games': 'Mis juegos',
+      'Sign in': 'Iniciar sesión',
+      'Sign in / Register': 'Iniciar sesión / Registrarse',
+      /* categories */
+      'Action': 'Acción',
+      'Adventure': 'Aventura',
+      'Board': 'Mesa',
+      'Card': 'Cartas',
+      'Driving': 'Conducción',
+      'Multiplayer': 'Multijugador',
+      'Puzzle': 'Rompecabezas',
+      'Shooting': 'Disparos',
+      'Simulation': 'Simulación',
+      'Sports': 'Deportes',
+      'Strategy': 'Estrategia',
+      'Word': 'Palabras',
+      'Racing': 'Carreras',
+      'Action Games': 'Juegos de acción',
+      'Adventure Games': 'Juegos de aventura',
+      'Arcade Games': 'Juegos arcade',
+      'Board Games': 'Juegos de mesa',
+      'Card Games': 'Juegos de cartas',
+      'Clicker Games': 'Juegos clicker',
+      'Driving Games': 'Juegos de conducción',
+      '.io Games': 'Juegos .io',
+      'IO Games': 'Juegos IO',
+      'Multiplayer Games': 'Juegos multijugador',
+      'Puzzle Games': 'Juegos de rompecabezas',
+      'Shooting Games': 'Juegos de disparos',
+      'Simulation Games': 'Juegos de simulación',
+      'Sports Games': 'Juegos de deportes',
+      'Strategy Games': 'Juegos de estrategia',
+      'Trivia Games': 'Juegos de trivia',
+      'Word Games': 'Juegos de palabras',
+      'Racing Games': 'Juegos de carreras',
+      /* homepage sections */
+      'Trending Now': 'Tendencias ahora',
+      'Trending Games': 'Juegos en tendencia',
+      'Fresh Finds': 'Novedades',
+      'Popular': 'Populares',
+      'Popular Games': 'Juegos populares',
+      'Hot Games': 'Juegos populares',
+      'Free Games': 'Juegos gratis',
+      'View all': 'Ver todo',
+      'View All': 'Ver todo',
+      'See All': 'Ver todo',
+      'See all': 'Ver todo',
+      'Load More': 'Cargar más',
+      'Load more': 'Cargar más',
+      'Show More': 'Mostrar más',
+      'Show more': 'Mostrar más',
+      'Loading games…': 'Cargando juegos…',
+      'Loading games...': 'Cargando juegos...',
+      'Loading…': 'Cargando…',
+      'Your next adventure starts here.': 'Tu próxima aventura empieza aquí.',
+      'Games you play will appear here.': 'Los juegos que juegues aparecerán aquí.',
+      'Hi!': '¡Hola!',
+      'Meow!': '¡Miau!',
+      /* search */
+      'Search games and categories': 'Busca juegos y categorías',
+      'Search games': 'Buscar juegos',
+      'Search': 'Buscar',
+      'Open search': 'Abrir búsqueda',
+      'Close search': 'Cerrar búsqueda',
+      'Toggle navigation': 'Alternar navegación',
+      'Game categories': 'Categorías de juegos',
+      'Categories': 'Categorías',
+      'Browse games': 'Explorar juegos',
+      'Site information': 'Información del sitio',
+      'Sign in or register': 'Iniciar sesión o registrarse',
+      'Switch to night mode': 'Cambiar a modo nocturno',
+      'Switch to day mode': 'Cambiar a modo diurno',
+      'Open My Games': 'Abrir Mis juegos',
+      'No games found': 'No se encontraron juegos',
+      'Results': 'Resultados',
+      /* game page shell */
+      'Play': 'Jugar',
+      'Play Now': 'Jugar ahora',
+      'Play Next': 'Siguiente juego',
+      'Best played sideways.': 'Se juega mejor en horizontal.',
+      'Tap if stuck': 'Toca si se atasca',
+      'How to Play': 'Cómo jugar',
+      'How to play': 'Cómo jugar',
+      'Tips': 'Consejos',
+      'Strategy tips': 'Consejos de estrategia',
+      'Our review': 'Nuestra reseña',
+      'Game highlights': 'Lo destacado del juego',
+      'Frequently Asked Questions': 'Preguntas frecuentes',
+      'Explore more:': 'Explora más:',
+      'Fullscreen': 'Pantalla completa',
+      'Exit Fullscreen': 'Salir de pantalla completa',
+      'Rotate your device': 'Gira tu dispositivo',
+      'Share': 'Compartir',
+      /* collection / listing pages */
+      'DISCOVER SOMETHING NEW': 'DESCUBRE ALGO NUEVO',
+      'games': 'juegos',
+      'About this collection': 'Acerca de esta colección',
+      'Learn the basics quickly, chase a better score, and enjoy one more round.':
+        'Aprende lo básico rápido, busca una mejor puntuación y disfruta una partida más.',
+      'All Games on GameHubStar': 'Todos los juegos en GameHubStar',
+      'Back to homepage': 'Volver a la página principal',
+      'Sitemap': 'Mapa del sitio',
+      'Browse the collection →': 'Explorar la colección →',
+      'Games for School Chromebook': 'Juegos para Chromebook escolar',
+      'Games to Play on Your Commute': 'Juegos para tu trayecto',
+      'No WiFi Games': 'Juegos sin WiFi',
+      'Games for Slow Internet': 'Juegos para internet lento',
+      'Quick Games Under 5 Minutes': 'Juegos rápidos de menos de 5 minutos',
+      /* footer */
+      'A little play, every day.': 'Un poco de juego, cada día.',
+      'About': 'Nosotros',
+      'Privacy': 'Privacidad',
+      'Terms': 'Términos',
+      'Copyright': 'Derechos de autor',
+      'Contact': 'Contacto',
+      'FAQ': 'Preguntas frecuentes',
+      'Privacy Policy': 'Política de privacidad',
+      'Terms of Service': 'Términos de servicio',
+      'Games delivered through GameMonetize': 'Juegos proporcionados por GameMonetize',
+      'Games could not be loaded. Please try again.': 'No se pudieron cargar los juegos. Inténtalo de nuevo.',
+      'Try again': 'Intentar de nuevo',
+      'No games here yet': 'Aún no hay juegos aquí',
+      'Favorites, recently played games, and liked games will appear here.':
+        'Aquí aparecerán tus favoritos, juegos recientes y juegos que te gusten.',
+      /* collection intro lines (exact strings from the bundle) */
+      'Pick up where you left off with games saved in this browser’s play history.':
+        'Sigue donde lo dejaste con los juegos guardados en el historial de este navegador.',
+      'Keep your favorite games together and come back whenever you feel like playing.':
+        'Guarda tus juegos favoritos juntos y vuelve cuando quieras jugar.',
+      'Jump, dodge, and react quickly in games built around movement and fast decisions.':
+        'Salta, esquiva y reacciona rápido en juegos de movimiento y decisiones veloces.',
+      'Explore new places, overcome obstacles, and discover what lies around the next corner.':
+        'Explora lugares nuevos, supera obstáculos y descubre qué hay tras la próxima esquina.',
+      'Take turns, plan your moves, and enjoy board-style challenges at your own pace.':
+        'Juega por turnos, planifica tus movimientos y disfruta retos de mesa a tu ritmo.',
+      'Match, sort, and plan your next hand in card games with different rules and challenges.':
+        'Combina, ordena y planifica tu próxima mano en juegos de cartas con reglas variadas.',
+      'Tap or click to make progress, collect rewards, and build momentum through upgrades.':
+        'Toca o haz clic para avanzar, recoger recompensas y mejorar sin parar.',
+      'Get behind the wheel for races, tricky parking, stunt courses, and open-road adventures.':
+        'Ponte al volante para carreras, aparcamientos difíciles, acrobacias y aventuras en carretera.',
+      'Discover arena-style games with simple controls, quick rounds, and room to grow.':
+        'Descubre juegos de arena con controles simples, partidas rápidas y espacio para crecer.',
+      'Spot patterns, connect clues, and think through clever challenges one move at a time.':
+        'Detecta patrones, conecta pistas y resuelve retos ingeniosos movimiento a movimiento.',
+      'Practice your aim, find a good position, and react to targets in shooting challenges.':
+        'Practica tu puntería, busca una buena posición y reacciona ante los objetivos.',
+      'Try a new role, build something, or manage everyday tasks in playful virtual worlds.':
+        'Prueba un rol nuevo, construye algo o gestiona tareas diarias en mundos virtuales.',
+      'Time your moves, practice your technique, and compete in sporting and stunt challenges.':
+        'Calcula tus movimientos, practica tu técnica y compite en retos deportivos y acrobáticos.',
+      'Plan ahead, manage your resources, and choose the right move for the situation.':
+        'Planifica con antelación, gestiona tus recursos y elige el movimiento correcto.',
+      'Put your knowledge to the test with questions, guessing games, and curious facts.':
+        'Pon a prueba tus conocimientos con preguntas, adivinanzas y datos curiosos.',
+      'Find hidden words, rearrange letters, and give your vocabulary a playful workout.':
+        'Encuentra palabras ocultas, reordena letras y ejercita tu vocabulario jugando.',
+      'Discover games for shared play, from local two-player challenges to online competition.':
+        'Descubre juegos para compartir, desde retos locales para dos hasta competencia en línea.',
+      'Find a fresh game to try, explore a different style, and discover your next favorite.':
+        'Encuentra un juego nuevo, explora otro estilo y descubre tu próximo favorito.',
+      'Jump into a lively mix of quick challenges, playful adventures, and score-chasing fun.':
+        'Sumérgete en una mezcla animada de retos rápidos, aventuras y caza de puntuaciones.',
+      'Revisit a familiar game or find something different in this rotating selection.':
+        'Vuelve a un juego conocido o encuentra algo distinto en esta selección rotativa.',
+      'Browse GameHubStar’s picks for memorable ideas, enjoyable challenges, and playful surprises.':
+        'Explora la selección de GameHubStar: ideas memorables, retos divertidos y sorpresas.',
+      'Explore games ordered by GameHubStar’s editorial scores and find a challenge that suits you.':
+        'Explora juegos ordenados por la puntuación editorial de GameHubStar y encuentra tu reto.',
+      'Free browser games that run great on a school Chromebook — keyboard and mouse ready, no downloads, no sign-up.':
+        'Juegos gratuitos de navegador que van genial en un Chromebook escolar: teclado y ratón, sin descargas ni registro.',
+      'Quick, one-thumb browser games for the bus, train or subway — short rounds, easy to pause, no download, no sign-up.':
+        'Juegos rápidos de navegador con un dedo para el autobús, tren o metro: partidas cortas, fáciles de pausar, sin descargas ni registro.',
+      'Free browser games that keep playing when the WiFi drops — single-player, light, and made for one thumb. No download, no sign-up.':
+        'Juegos gratuitos que siguen funcionando si se cae el WiFi: para un jugador, ligeros y con un dedo. Sin descargas ni registro.',
+      'Free browser games for slow internet — light, single-player puzzles, cards and clickers that load fast and never punish lag. No download, no sign-up.':
+        'Juegos gratuitos para internet lento: rompecabezas, cartas y clickers ligeros que cargan rápido. Sin descargas ni registro.',
+      'Quick browser games you can finish in under 5 minutes — short rounds, one-tap controls, instant restarts. No download, no sign-up.':
+        'Juegos rápidos que puedes terminar en menos de 5 minutos: partidas cortas y reinicio instantáneo. Sin descargas ni registro.',
+      'Explore the whole collection, from thoughtful puzzles to fast-paced action and racing.':
+        'Explora toda la colección, desde rompecabezas tranquilos hasta acción y carreras veloces.',
+      'Browse games matching your search, or try a different title, category, or keyword.':
+        'Explora los juegos que coinciden con tu búsqueda o prueba otro título, categoría o palabra clave.',
+      /* account / misc buttons */
+      'Email': 'Correo electrónico',
+      'Password': 'Contraseña',
+      'Username': 'Nombre de usuario',
+      'Create account': 'Crear cuenta',
+      'Forgot password?': '¿Olvidaste tu contraseña?',
+      'Log in': 'Iniciar sesión',
+      'Register': 'Registrarse',
+      'Welcome back': 'Bienvenido de nuevo',
+      'Continue': 'Continuar',
+      'Cancel': 'Cancelar',
+      'Close': 'Cerrar',
+      'Back': 'Atrás',
+      'Next': 'Siguiente',
+      'Previous': 'Anterior',
+      'Save': 'Guardar',
+      'Delete': 'Eliminar',
+      'Profile': 'Perfil',
+      'Logout': 'Cerrar sesión',
+      'Sign out': 'Cerrar sesión',
+      'Level': 'Nivel',
+      'Score': 'Puntuación'
+    }
+  };
+  /* "Play {category} games free online" headings on collection pages. */
+  (function () {
+    var cats = { action: 'acción', adventure: 'aventura', arcade: 'arcade',
+      board: 'mesa', card: 'cartas', clicker: 'clicker', driving: 'conducción',
+      multiplayer: 'multijugador', puzzle: 'rompecabezas', shooting: 'disparos',
+      simulation: 'simulación', sports: 'deportes', strategy: 'estrategia',
+      trivia: 'trivia', word: 'palabras', racing: 'carreras' };
+    Object.keys(cats).forEach(function (c) {
+      I18N.es['Play ' + c + ' games free online'] =
+        'Juega gratis a juegos de ' + cats[c] + ' en línea';
+    });
+  })();
+
+  /* ---- language state ---- */
+  function langByCode(code) {
+    for (var i = 0; i < LANGUAGES.length; i++)
+      if (LANGUAGES[i].code === code) return LANGUAGES[i];
+    return null;
+  }
+  function pageLang() {
+    var p = location.pathname.replace(/\.html$/, '');
     for (var i = 0; i < LANGUAGES.length; i++) {
-      var p = LANGUAGES[i].prefix;
-      if (p && (path === p || path.indexOf(p + '/') === 0)) return LANGUAGES[i];
+      var pre = LANGUAGES[i].prefix;
+      if (pre && (p === pre || p.indexOf(pre + '/') === 0)) return LANGUAGES[i];
     }
     return LANGUAGES[0];
   }
-  var cur = currentLang();
-  var t = STR[cur.code] || STR.en;
+  var pref = null;
+  try { pref = localStorage.getItem('gamehubstar-lang'); } catch (e) {}
+  var effCode = (pref && langByCode(pref)) ? pref : pageLang().code;
 
-  /* Target URL for switching to lang L from the current page. */
-  function switchUrl(L) {
-    var m = path.match(/^(?:\/[a-z]{2})?\/game\/([^/]+)$/);
-    if (m) {
-      var id = m[1];
-      if (!L.prefix) return '/game/' + id;
-      if (L.gameIds && L.gameIds.indexOf(id) !== -1) return L.prefix + '/game/' + id;
-      return L.home; /* no translated page yet -> language landing, never 404 */
+  /* ---- in-place translation engine ---- */
+  var origText = new WeakMap();   /* text node -> original English */
+  var origAttr = new WeakMap();   /* element -> {attr: original} */
+  var touchedNodes = [], touchedEls = [];
+  var observer = null, applyQueued = false;
+
+  function dict() { return I18N[effCode] || null; }
+
+  function skipped(node) {
+    var el = node.parentElement;
+    return !el || el.closest('script,style,noscript,textarea,code,pre,' +
+      '[contenteditable],.ghs-panel,.ghs-gear,[data-no-i18n]');
+  }
+  function translateNode(node, d) {
+    var raw = node.nodeValue;
+    var core = raw.trim();
+    if (!core || core.length > 220) return;
+    var hit = d[core];
+    if (hit == null || hit === core) return;
+    if (!origText.has(node)) { origText.set(node, raw); touchedNodes.push(node); }
+    var lead = raw.slice(0, raw.indexOf(core));
+    var tail = raw.slice(raw.indexOf(core) + core.length);
+    node.nodeValue = lead + hit + tail;
+  }
+  var ATTRS = ['placeholder', 'title', 'aria-label'];
+  function translateAttrs(root, d) {
+    var els = root.querySelectorAll('[placeholder],[title],[aria-label]');
+    els.forEach(function (el) {
+      if (el.closest('.ghs-panel,.ghs-gear')) return;
+      ATTRS.forEach(function (a) {
+        var v = el.getAttribute(a);
+        if (!v) return;
+        var hit = d[v.trim()];
+        if (hit == null || hit === v.trim()) return;
+        var rec = origAttr.get(el);
+        if (!rec) { rec = {}; origAttr.set(el, rec); touchedEls.push(el); }
+        if (!(a in rec)) rec[a] = v;
+        el.setAttribute(a, hit);
+      });
+    });
+  }
+  function applyI18n() {
+    var d = dict();
+    if (!d || !document.body) return;
+    if (observer) observer.disconnect();
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    var n;
+    while (n = walker.nextNode()) if (!skipped(n)) translateNode(n, d);
+    translateAttrs(document.body, d);
+    startObserver();
+  }
+  function restoreI18n() {
+    if (observer) observer.disconnect();
+    touchedNodes.forEach(function (node) {
+      if (origText.has(node)) node.nodeValue = origText.get(node);
+    });
+    touchedNodes = [];
+    touchedEls.forEach(function (el) {
+      var rec = origAttr.get(el);
+      if (rec) Object.keys(rec).forEach(function (a) { el.setAttribute(a, rec[a]); });
+    });
+    touchedEls = [];
+  }
+  function startObserver() {
+    if (!dict()) return;
+    if (!observer) {
+      observer = new MutationObserver(function () {
+        if (applyQueued) return;
+        applyQueued = true;
+        setTimeout(function () { applyQueued = false; applyI18n(); }, 60);
+      });
     }
-    return L.home;
+    /* Our own writes happen while disconnected (see applyI18n), so this
+       only fires for SPA re-renders / lazy-loaded content. */
+    observer.observe(document.body,
+      { childList: true, subtree: true, characterData: true });
   }
 
   var css = ''
@@ -112,28 +442,60 @@
     return e;
   }
 
-  function build() {
-    var style = el('style'); style.textContent = css; document.head.appendChild(style);
+  var gear, backdrop, panel;
 
-    var gear = el('button', 'ghs-gear',
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>');
-    gear.type = 'button';
+  function setOpen(open) {
+    panel.classList.toggle('open', open);
+    backdrop.classList.toggle('open', open);
+    gear.setAttribute('aria-expanded', String(open));
+    if (open) syncTheme();
+  }
+  function syncTheme() {
+    var dark = document.documentElement.dataset.theme === 'dark';
+    panel.querySelectorAll('[data-theme-set]').forEach(function (b) {
+      b.classList.toggle('on', (b.dataset.themeSet === 'dark') === dark);
+    });
+  }
+  function syncTriggerRows() {
+    panel.querySelectorAll('[data-trigger]').forEach(function (row) {
+      row.style.display = document.querySelector(row.dataset.trigger) ? '' : 'none';
+    });
+  }
+
+  /* Pick a language: save preference, then either navigate to the real
+     translated game page (only on game pages that have one) or translate
+     the current page in place. Never goes to a language landing page. */
+  function setLanguage(code) {
+    var L = langByCode(code);
+    if (!L) return;
+    try { localStorage.setItem('gamehubstar-lang', code); } catch (e) {}
+    var p = location.pathname.replace(/\.html$/, '');
+    var m = p.match(/^(?:\/[a-z]{2})?\/game\/([^/]+)$/);
+    if (m && pageLang().code !== code) {
+      var id = m[1];
+      if (!L.prefix) { location.href = '/game/' + id; return; }
+      if (L.gameIds && L.gameIds.indexOf(id) !== -1) {
+        location.href = L.prefix + '/game/' + id; return;
+      }
+      /* no translated page for this game: stay, translate UI shell */
+    }
+    effCode = code;
+    document.documentElement.lang = code;
+    renderPanel();
+    if (dict()) applyI18n(); else restoreI18n();
+  }
+
+  function renderPanel() {
+    var t = STR[effCode] || STR.en;
     gear.setAttribute('aria-label', t.settings);
-    gear.setAttribute('aria-haspopup', 'dialog');
-    gear.setAttribute('aria-expanded', 'false');
-
-    var backdrop = el('div', 'ghs-backdrop');
-    var panel = el('div', 'ghs-panel');
-    panel.setAttribute('role', 'dialog');
     panel.setAttribute('aria-label', t.settings);
-
     var html = '<h2>⚙ ' + t.settings + '</h2>'
       + '<h3>' + t.language + '</h3>';
     LANGUAGES.forEach(function (L) {
-      var isCur = L.code === cur.code;
-      html += '<a class="ghs-row' + (isCur ? ' current' : '') + '" href="' + switchUrl(L)
-        + '" hreflang="' + L.code + '" lang="' + L.code + '">🌐 ' + L.label
-        + (isCur ? '<span class="ghs-check">✓</span>' : '') + '</a>';
+      var isCur = L.code === effCode;
+      html += '<button type="button" class="ghs-row' + (isCur ? ' current' : '')
+        + '" data-lang="' + L.code + '" lang="' + L.code + '">🌐 ' + L.label
+        + (isCur ? '<span class="ghs-check">✓</span>' : '') + '</button>';
     });
     html += '<h3>' + t.appearance + '</h3>'
       + '<div class="ghs-seg" role="group" aria-label="' + t.appearance + '">'
@@ -152,12 +514,9 @@
       + '</div>';
     panel.innerHTML = html;
 
-    function syncTheme() {
-      var dark = document.documentElement.dataset.theme === 'dark';
-      panel.querySelectorAll('[data-theme-set]').forEach(function (b) {
-        b.classList.toggle('on', (b.dataset.themeSet === 'dark') === dark);
-      });
-    }
+    panel.querySelectorAll('[data-lang]').forEach(function (row) {
+      row.addEventListener('click', function () { setLanguage(row.dataset.lang); });
+    });
     panel.querySelectorAll('[data-theme-set]').forEach(function (b) {
       b.addEventListener('click', function () {
         var v = b.dataset.themeSet;
@@ -169,25 +528,6 @@
         syncTheme();
       });
     });
-    syncTheme();
-    /* Keep in sync if the bundle's own theme toggle is used. */
-    new MutationObserver(syncTheme).observe(document.documentElement,
-      { attributes: true, attributeFilter: ['data-theme'] });
-
-    function setOpen(open) {
-      panel.classList.toggle('open', open);
-      backdrop.classList.toggle('open', open);
-      gear.setAttribute('aria-expanded', String(open));
-      if (open) syncTheme();
-    }
-    gear.addEventListener('click', function () {
-      setOpen(!panel.classList.contains('open'));
-    });
-    backdrop.addEventListener('click', function () { setOpen(false); });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') setOpen(false);
-    });
-
     /* Panel entries trigger the hidden original top-bar buttons so the
        login / My Games flows stay exactly as the bundle built them. */
     panel.querySelectorAll('[data-trigger]').forEach(function (row) {
@@ -197,6 +537,40 @@
         if (target) setTimeout(function () { target.click(); }, 60);
       });
     });
+    syncTheme();
+    syncTriggerRows();
+  }
+
+  function build() {
+    var style = el('style'); style.textContent = css; document.head.appendChild(style);
+
+    gear = el('button', 'ghs-gear',
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>');
+    gear.type = 'button';
+    gear.setAttribute('aria-haspopup', 'dialog');
+    gear.setAttribute('aria-expanded', 'false');
+
+    backdrop = el('div', 'ghs-backdrop');
+    panel = el('div', 'ghs-panel');
+    panel.setAttribute('role', 'dialog');
+
+    gear.addEventListener('click', function () {
+      setOpen(!panel.classList.contains('open'));
+    });
+    backdrop.addEventListener('click', function () { setOpen(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setOpen(false);
+    });
+    /* Keep in sync if the bundle's own theme toggle is used. */
+    new MutationObserver(syncTheme).observe(document.documentElement,
+      { attributes: true, attributeFilter: ['data-theme'] });
+
+    document.body.appendChild(gear);
+    document.body.appendChild(backdrop);
+    document.body.appendChild(panel);
+    renderPanel();
+    document.documentElement.lang = effCode;
+
     /* Hide panel entries whose original button never appears on this page,
        and mark pages that have the mobile search button so the gear can
        sit beside it instead of overlapping. */
@@ -205,9 +579,7 @@
       if (document.querySelector('.mobile-search-trigger')) {
         document.body.classList.add('ghs-has-search');
       }
-      panel.querySelectorAll('[data-trigger]').forEach(function (row) {
-        row.style.display = document.querySelector(row.dataset.trigger) ? '' : 'none';
-      });
+      syncTriggerRows();
       if (++checks > 20) clearInterval(timer);
     }, 500);
     /* Keep the gear out of the way while a bundle modal/drawer is open. */
@@ -220,9 +592,9 @@
       gear.style.visibility = modalOpen ? 'hidden' : '';
     }, 400);
 
-    document.body.appendChild(gear);
-    document.body.appendChild(backdrop);
-    document.body.appendChild(panel);
+    /* Restore saved language: translate UI in place (SPA content that
+       renders later is caught by the MutationObserver). */
+    if (dict()) applyI18n();
   }
 
   if (document.body) build();
