@@ -18,11 +18,13 @@
 
   var STR = {
     en: { settings: 'Settings', language: 'Language', appearance: 'Appearance',
-          light: 'Light', dark: 'Dark', links: 'More',
+          light: 'Light', dark: 'Dark', links: 'More', account: 'Account',
+          signIn: 'Sign in / Register', myGames: 'My Games',
           allGames: 'All Games', about: 'About', faq: 'FAQ',
           contact: 'Contact', privacy: 'Privacy', terms: 'Terms' },
     es: { settings: 'Configuración', language: 'Idioma', appearance: 'Apariencia',
-          light: 'Claro', dark: 'Oscuro', links: 'Más',
+          light: 'Claro', dark: 'Oscuro', links: 'Más', account: 'Cuenta',
+          signIn: 'Iniciar sesión / Registrarse', myGames: 'Mis juegos',
           allGames: 'Todos los juegos', about: 'Nosotros', faq: 'Preguntas frecuentes',
           contact: 'Contacto', privacy: 'Privacidad', terms: 'Términos' }
   };
@@ -51,7 +53,11 @@
   }
 
   var css = ''
-    + '.ghs-gear{position:fixed;top:10px;right:10px;z-index:2147483000;width:46px;height:46px;'
+    /* Top bar stays clean: theme / account / My Games live in the settings
+       panel now; only search + gear remain visible. DOM is kept so the
+       panel can trigger the original buttons. */
+    + '.theme-toggle,.community-account-trigger,.my-games-button{display:none!important}'
+    + '.ghs-gear{position:fixed;top:16px;right:16px;z-index:999;width:44px;height:44px;'
     + 'border-radius:50%;border:2px solid #FF9F1C;background:#FFF8F0;color:#B25E00;cursor:pointer;'
     + 'display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.18);'
     + 'transition:transform .2s ease,background .2s ease;padding:0}'
@@ -59,10 +65,10 @@
     + '.ghs-gear:active{transform:scale(.94)}'
     + '.ghs-gear svg{width:24px;height:24px;fill:currentColor;pointer-events:none}'
     + 'html[data-theme="dark"] .ghs-gear{background:#232838;color:#FFB84D;border-color:#FF9F1C}'
-    + '.ghs-backdrop{position:fixed;inset:0;z-index:2147483001;background:rgba(30,20,10,.35);'
+    + '.ghs-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(30,20,10,.35);'
     + 'opacity:0;pointer-events:none;transition:opacity .2s ease}'
     + '.ghs-backdrop.open{opacity:1;pointer-events:auto}'
-    + '.ghs-panel{position:fixed;top:64px;right:10px;z-index:2147483002;width:min(320px,calc(100vw - 20px));'
+    + '.ghs-panel{position:fixed;top:64px;right:10px;z-index:1001;width:min(320px,calc(100vw - 20px));'
     + 'background:#FFF8F0;color:#2D2A26;border:2px solid #FFD9A8;border-radius:20px;'
     + 'box-shadow:0 16px 44px rgba(0,0,0,.25);padding:18px;font-family:Nunito,system-ui,sans-serif;'
     + 'opacity:0;transform:translateY(-10px) scale(.97);transform-origin:top right;pointer-events:none;'
@@ -94,6 +100,9 @@
     + 'html[data-theme="dark"] .ghs-links a{background:#2C3347}'
     + '.ghs-links a:hover{border-color:#FF9F1C}'
     + '.ghs-links a:active{transform:scale(.98)}'
+    + '@media (max-width:640px){body.ghs-has-search .ghs-gear{top:42px;right:52px;width:40px;height:40px}'
+    + 'body.ghs-has-search .ghs-gear svg{width:21px;height:21px}'
+    + 'body.ghs-has-search .ghs-panel{top:92px}}'
     + '@media (prefers-reduced-motion:reduce){.ghs-gear,.ghs-panel,.ghs-backdrop,.ghs-row{transition:none}}';
 
   function el(tag, cls, html) {
@@ -130,6 +139,9 @@
       + '<div class="ghs-seg" role="group" aria-label="' + t.appearance + '">'
       + '<button type="button" data-theme-set="light">☀ ' + t.light + '</button>'
       + '<button type="button" data-theme-set="dark">🌙 ' + t.dark + '</button></div>'
+      + '<h3>' + t.account + '</h3>'
+      + '<button type="button" class="ghs-row" data-trigger=".community-account-trigger">👤 ' + t.signIn + '</button>'
+      + '<button type="button" class="ghs-row" data-trigger=".my-games-button">🎮 ' + t.myGames + '</button>'
       + '<h3>' + t.links + '</h3><div class="ghs-links">'
       + '<a href="/games.html">' + t.allGames + '</a>'
       + '<a href="/faq.html">' + t.faq + '</a>'
@@ -175,6 +187,38 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') setOpen(false);
     });
+
+    /* Panel entries trigger the hidden original top-bar buttons so the
+       login / My Games flows stay exactly as the bundle built them. */
+    panel.querySelectorAll('[data-trigger]').forEach(function (row) {
+      row.addEventListener('click', function () {
+        var target = document.querySelector(row.dataset.trigger);
+        setOpen(false);
+        if (target) setTimeout(function () { target.click(); }, 60);
+      });
+    });
+    /* Hide panel entries whose original button never appears on this page,
+       and mark pages that have the mobile search button so the gear can
+       sit beside it instead of overlapping. */
+    var checks = 0;
+    var timer = setInterval(function () {
+      if (document.querySelector('.mobile-search-trigger')) {
+        document.body.classList.add('ghs-has-search');
+      }
+      panel.querySelectorAll('[data-trigger]').forEach(function (row) {
+        row.style.display = document.querySelector(row.dataset.trigger) ? '' : 'none';
+      });
+      if (++checks > 20) clearInterval(timer);
+    }, 500);
+    /* Keep the gear out of the way while a bundle modal/drawer is open. */
+    setInterval(function () {
+      var modalOpen = Array.prototype.some.call(
+        document.querySelectorAll('[role="dialog"],[class*="modal"],[class*="drawer"],[class*="overlay"]'),
+        function (e) {
+          return !e.classList.contains('ghs-panel') && e.checkVisibility();
+        });
+      gear.style.visibility = modalOpen ? 'hidden' : '';
+    }, 400);
 
     document.body.appendChild(gear);
     document.body.appendChild(backdrop);
