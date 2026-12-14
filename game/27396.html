@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#57b4f9" />
+    <script>
+      // Apply the saved palette before the app and stylesheet paint.
+      try { document.documentElement.dataset.theme = localStorage.getItem('gamehubstar-theme') === 'dark' ? 'dark' : 'light'; }
+      catch { document.documentElement.dataset.theme = 'light'; }
+      document.documentElement.style.colorScheme = document.documentElement.dataset.theme;
+      // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
+    </script>
+    <meta name="description" content="Merge Defense: Pixel Blocks is an isometric fort-defence game where numbered blocks are merged and placed on stone pads around a small castle yard." />
+    <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
+    <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
+    <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
+    <link rel="preconnect" href="https://api.gamehubstar.com" crossorigin />
+    <link rel="dns-prefetch" href="https://api.gamehubstar.com" />
+    <link rel="dns-prefetch" href="https://html5.gamemonetize.co" />
+    <script>
+      // Fire the homepage data request before the JS bundle even downloads, so the
+      // API round trip overlaps bundle download+parse. gameData.js picks up
+      // window.__bootstrapPromise instead of firing its own request.
+      // Skipped on deep-linked game pages (they don't need homepage data).
+      try {
+        if (!/^\/game\//.test(location.pathname) && !new URLSearchParams(location.search).get('game')) {
+          window.__bootstrapPromise = fetch('https://api.gamehubstar.com/api/bootstrap').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+        }
+      } catch (e) { window.__bootstrapPromise = null; }
+    </script>
+    <script>
+      // Prioritize the initial homepage illustration, without delaying deep-linked games.
+      if (location.pathname === '/' && !location.search) {
+        for (const href of ['/home-cat-character.webp', '/home-star-character.webp', matchMedia('(max-width:720px)').matches ? '/home-mobile-tall-sky.webp' : '/home-interactive-landscape.webp']) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = href; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <script>
+      // Start only the current banner character before React renders the page.
+      {
+        const query = new URLSearchParams(location.search);
+        const collections = {"recent":"/collection-recent-koala.webp","favorites":"/mascots/mascot-01.webp","action":"/mascots/mascot-02.webp","adventure":"/mascots/mascot-03.webp","arcade":"/mascots/mascot-04.webp","board":"/mascots/mascot-05.webp","card":"/mascots/mascot-06.webp","clicker":"/mascots/mascot-07.webp","driving":"/mascots/mascot-08.webp","io":"/mascots/mascot-09.webp","puzzle":"/mascots/mascot-10.webp","shooting":"/mascots/mascot-11.webp","simulation":"/mascots/mascot-12.webp","sports":"/mascots/mascot-13.webp","strategy":"/mascots/mascot-14.webp","trivia":"/mascots/mascot-15.webp","word":"/mascots/mascot-16.webp","multiplayer":"/mascots/mascot-17.webp","new":"/mascots/mascot-18.webp","hot":"/mascots/mascot-19.webp","updated":"/mascots/mascot-20.webp","originals":"/mascots/mascot-21.webp","leaderboard":"/mascots/mascot-22.webp","all":"/mascots/mascot-23.webp"};
+        const information = {"about":"/mascots/mascot-23.webp","privacy":"/mascots/mascot-14.webp","terms":"/mascots/mascot-10.webp","copyright":"/mascots/mascot-21.webp","contact":"/mascots/mascot-17.webp"};
+        const src = information[query.get('page')] || (query.get('collection') ? collections[query.get('value') || query.get('collection')] : null);
+        if (src) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = src; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <title>Merge Defense: Pixel Blocks Online - Play Free Merge Defense Game | GameHubStar</title>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PD7HJKNP7P"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PD7HJKNP7P');
+</script>
+  <script defer src="/assets/site-settings.js?v=20261214b"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
+  <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
+<link rel="canonical" href="https://gamehubstar.com/game/27396" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Merge Defense: Pixel Blocks", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/27396", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Merge Defense: Pixel Blocks is an isometric fort-defence game where numbered blocks are merged and placed on stone pads around a small castle yard."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Merge Defense: Pixel Blocks?", "acceptedAnswer": {"@type": "Answer", "text": "On desktop, click the orange 4 G button to buy a block, which drops it onto the yard and takes the purse from 20 G to 16 G, then click and drag blocks between the fort pads to merge matching numbers, following the developer instructions to use mouse or tap. On mobile in landscape, tap to buy and drag blocks by finger around the isometric yard. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Merge Defense: Pixel Blocks free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Merge Defense: Pixel Blocks is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Merge Defense: Pixel Blocks on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Merge Defense: Pixel Blocks works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
+<link rel="alternate" hreflang="en" href="https://gamehubstar.com/game/27396" />
+<link rel="alternate" hreflang="es" href="https://gamehubstar.com/es/game/27396" />
+<link rel="alternate" hreflang="x-default" href="https://gamehubstar.com/game/27396" />
+</head>
+  <body>
+    <div id="root"><h1>Merge Defense: Pixel Blocks Online</h1><p>Merge Defense: Pixel Blocks mixes number merging with a small isometric fort. The loading screen is honest about the wait, showing the title, a blocky cannon picture and a percentage that climbed from 75% to 98% during testing before the game appeared. The yard itself is a raised stone platform with rows of square pads, blocky trees in autumn and blue shades, a flag near the entrance and a green money stack by the gate. Across the top sit level buttons marked 1, 2 and 3, with the first highlighted. The bottom right shows a purse of 20 G and a large orange buy button costing 4 G, with an animated hand pointing at it so the first move is obvious. An Upgrade panel waits in the bottom left corner. The developer description explains the loop behind the scene: merge two blocks with the same number to evolve a bigger block, move blocks onto the fort grids, and let them attack the invaders, with bigger numbers hitting harder. The opening screen matches that setup, even though the first minutes are about buying and placing rather than fighting.</p><p>On desktop everything is mouse work: click the buy button and a block lands on the yard as the purse drops from 20 G to 16 G, then drag blocks between pads to merge them, which is what the developer instructions describe with mouse or tap. Landscape on a phone frames the whole yard plus both corner panels, with finger drags standing in for the mouse. The one control to avoid is the green plus button marked AD beside the purse, which is an advert shortcut rather than part of the game.</p><p>The isometric yard looks tidy and the first action is well signposted, which many merge games forget. The clear weakness is loading time: nearly a hundred seconds to reach the yard in testing is a real barrier, and the scene is quiet until blocks are bought and merged. Players who enjoy merge defence games will recognise the loop immediately; impatient players may never get past the loading bar.</p><p>This fits merge game fans who want a defence twist and a visible fort to build up, and strategy players who like short planning decisions. It is best approached with a little patience for the first load.</p><p class="lang-switch"><a href="/es/game/27396" hreflang="es">Español: jugar gratis online</a></p><h2>How to Play</h2><p>On desktop, click the orange 4 G button to buy a block, which drops it onto the yard and takes the purse from 20 G to 16 G, then click and drag blocks between the fort pads to merge matching numbers, following the developer instructions to use mouse or tap. On mobile in landscape, tap to buy and drag blocks by finger around the isometric yard.</p><h2>Tips</h2><ul><li>[&#x27;The hand pointer highlights the 4 G buy button first, so start there before exploring the Upgrade panel.&#x27;, &#x27;You begin with 20 G shown in the corner, which is enough for several opening blocks.&#x27;, &#x27;Merge two blocks with the same number to evolve a bigger one, as the developer description explains.&#x27;, &#x27;Loading is slow, with the bar reaching 98% only after a long wait, so give the game time before judging it broken.&#x27;]</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Merge Defense: Pixel Blocks?</h3><p>On desktop, click the orange 4 G button to buy a block, which drops it onto the yard and takes the purse from 20 G to 16 G, then click and drag blocks between the fort pads to merge matching numbers, following the developer instructions to use mouse or tap. On mobile in landscape, tap to buy and drag blocks by finger around the isometric yard. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Merge Defense: Pixel Blocks free?</h3><p>Yes. Merge Defense: Pixel Blocks is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Merge Defense: Pixel Blocks on mobile?</h3><p>Yes. Merge Defense: Pixel Blocks works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Strategy games"><span>More Strategy games:</span><a href="/game/29193">Play Idle Archer Tower Defense RPG online</a><a href="/game/36155">Play Zombies 4 Weapon Merge online</a><a href="/game/36265">Play Merge Tower Defense online</a><a href="/game/37481">Play Stickboy War online</a><a href="/game/imposter-clash">Play Imposter Clash online</a><a href="/game/plants-vs-zombies">Play Plants vs Zombies online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/strategy.html">More Strategy games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <footer>
+      <nav aria-label="Browse games">
+        <a href="/games.html">All Games</a>
+        <a href="/category/action.html">Action</a>
+        <a href="/category/adventure.html">Adventure</a>
+        <a href="/category/arcade.html">Arcade</a>
+        <a href="/category/board.html">Board</a>
+        <a href="/category/card.html">Card</a>
+        <a href="/category/clicker.html">Clicker</a>
+        <a href="/category/driving.html">Driving</a>
+        <a href="/category/io.html">IO</a>
+        <a href="/category/multiplayer.html">Multiplayer</a>
+        <a href="/category/puzzle.html">Puzzle</a>
+        <a href="/category/shooting.html">Shooting</a>
+        <a href="/category/simulation.html">Simulation</a>
+        <a href="/category/sports.html">Sports</a>
+        <a href="/category/strategy.html">Strategy</a>
+        <a href="/category/trivia.html">Trivia</a>
+        <a href="/category/word.html">Word</a>
+        <a href="/special/new.html">New</a>
+        <a href="/special/hot.html">Hot</a>
+        <a href="/special/updated.html">Updated</a>
+        <a href="/special/originals.html">Originals</a>
+        <a href="/special/leaderboard.html">Leaderboard</a>
+      </nav>
+      <nav aria-label="Site information">
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+      </nav>
+    </footer>
+  </body>
+</html>
