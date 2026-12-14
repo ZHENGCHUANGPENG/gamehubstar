@@ -387,7 +387,7 @@
        panel now; only search + gear remain visible. DOM is kept so the
        panel can trigger the original buttons. */
     + '.theme-toggle,.community-account-trigger,.my-games-button{display:none!important}'
-    + '.ghs-gear{position:fixed;top:16px;right:16px;z-index:999;width:44px;height:44px;'
+    + '.ghs-gear{position:fixed;top:16px;right:16px;z-index:9999;width:44px;height:44px;'
     + 'border-radius:50%;border:2px solid #FF9F1C;background:#FFF8F0;color:#B25E00;cursor:pointer;'
     + 'display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.18);'
     + 'transition:transform .2s ease,background .2s ease;padding:0}'
@@ -395,10 +395,10 @@
     + '.ghs-gear:active{transform:scale(.94)}'
     + '.ghs-gear svg{width:24px;height:24px;fill:currentColor;pointer-events:none}'
     + 'html[data-theme="dark"] .ghs-gear{background:#232838;color:#FFB84D;border-color:#FF9F1C}'
-    + '.ghs-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(30,20,10,.35);'
+    + '.ghs-backdrop{position:fixed;inset:0;z-index:10000;background:rgba(30,20,10,.35);'
     + 'opacity:0;pointer-events:none;transition:opacity .2s ease}'
     + '.ghs-backdrop.open{opacity:1;pointer-events:auto}'
-    + '.ghs-panel{position:fixed;top:64px;right:10px;z-index:1001;width:min(320px,calc(100vw - 20px));'
+    + '.ghs-panel{position:fixed;top:64px;right:10px;z-index:10001;width:min(320px,calc(100vw - 20px));'
     + 'background:#FFF8F0;color:#2D2A26;border:2px solid #FFD9A8;border-radius:20px;'
     + 'box-shadow:0 16px 44px rgba(0,0,0,.25);padding:18px;font-family:Nunito,system-ui,sans-serif;'
     + 'opacity:0;transform:translateY(-10px) scale(.97);transform-origin:top right;pointer-events:none;'
@@ -585,7 +585,7 @@
     /* Keep the gear out of the way while a bundle modal/drawer is open. */
     setInterval(function () {
       var modalOpen = Array.prototype.some.call(
-        document.querySelectorAll('[role="dialog"],[class*="modal"],[class*="drawer"],[class*="overlay"]'),
+        document.querySelectorAll('[aria-modal="true"],[class*="modal"]'),
         function (e) {
           return !e.classList.contains('ghs-panel') && e.checkVisibility();
         });
