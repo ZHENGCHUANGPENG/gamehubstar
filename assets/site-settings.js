@@ -32,12 +32,12 @@
   var STR = {
     en: { settings: 'Settings', language: 'Language', appearance: 'Appearance',
           light: 'Light', dark: 'Dark', links: 'More', account: 'Account',
-          signIn: 'Sign in / Register', myGames: 'My Games',
+          signIn: 'Sign in / Register', myGames: 'My Games', deviceFilter: 'Device filter',
           allGames: 'All Games', about: 'About', faq: 'FAQ',
           contact: 'Contact', privacy: 'Privacy', terms: 'Terms' },
     es: { settings: 'Configuración', language: 'Idioma', appearance: 'Apariencia',
           light: 'Claro', dark: 'Oscuro', links: 'Más', account: 'Cuenta',
-          signIn: 'Iniciar sesión / Registrarse', myGames: 'Mis juegos',
+          signIn: 'Iniciar sesión / Registrarse', myGames: 'Mis juegos', deviceFilter: 'Filtro de dispositivo',
           allGames: 'Todos los juegos', about: 'Nosotros', faq: 'Preguntas frecuentes',
           contact: 'Contacto', privacy: 'Privacidad', terms: 'Términos' }
   };
@@ -387,6 +387,10 @@
        panel now; only search + gear remain visible. DOM is kept so the
        panel can trigger the original buttons. */
     + '.theme-toggle,.community-account-trigger,.my-games-button{display:none!important}'
+    /* Device-filter (three-dot) trigger also lives in the panel now.
+       visibility (not display) keeps its popover sibling able to open
+       when the panel row clicks the hidden trigger. */
+    + '.device-filter-trigger{visibility:hidden!important;pointer-events:none!important}'
     + '.ghs-gear{position:fixed;top:16px;right:16px;z-index:9999;width:44px;height:44px;'
     + 'border-radius:50%;border:2px solid #FF9F1C;background:#FFF8F0;color:#B25E00;cursor:pointer;'
     + 'display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.18);'
@@ -509,6 +513,7 @@
       + '<h3>' + t.account + '</h3>'
       + '<button type="button" class="ghs-row" data-trigger=".community-account-trigger">👤 ' + t.signIn + '</button>'
       + '<button type="button" class="ghs-row" data-trigger=".my-games-button">🎮 ' + t.myGames + '</button>'
+      + '<button type="button" class="ghs-row" data-trigger=".device-filter-trigger">🎛 ' + t.deviceFilter + '</button>'
       + '<h3>' + t.links + '</h3><div class="ghs-links">'
       + '<a href="/games.html">' + t.allGames + '</a>'
       + '<a href="/faq.html">' + t.faq + '</a>'
@@ -596,7 +601,7 @@
         document.body.classList.add('ghs-has-search');
       }
       syncTriggerRows();
-      if (++checks > 20) clearInterval(timer);
+      if (++checks > 60) clearInterval(timer);
     }, 500);
     /* Keep the gear out of the way while a bundle modal/drawer is open. */
     setInterval(function () {
