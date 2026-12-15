@@ -489,14 +489,19 @@
     var t = STR[effCode] || STR.en;
     gear.setAttribute('aria-label', t.settings);
     panel.setAttribute('aria-label', t.settings);
+    var cur = langByCode(effCode) || LANGUAGES[0];
     var html = '<h2>⚙ ' + t.settings + '</h2>'
-      + '<h3>' + t.language + '</h3>';
+      + '<h3>' + t.language + '</h3>'
+      + '<button type="button" class="ghs-row" id="ghs-lang-toggle" aria-expanded="false" aria-haspopup="listbox">🌐 '
+      + cur.label + '<span class="ghs-check" id="ghs-lang-chevron">▾</span></button>'
+      + '<div id="ghs-lang-list" role="listbox" style="display:none;max-height:240px;overflow-y:auto;margin-top:6px">';
     LANGUAGES.forEach(function (L) {
       var isCur = L.code === effCode;
       html += '<button type="button" class="ghs-row' + (isCur ? ' current' : '')
-        + '" data-lang="' + L.code + '" lang="' + L.code + '">🌐 ' + L.label
+        + '" data-lang="' + L.code + '" lang="' + L.code + '" role="option" aria-selected="' + isCur + '">' + L.label
         + (isCur ? '<span class="ghs-check">✓</span>' : '') + '</button>';
     });
+    html += '</div>';
     html += '<h3>' + t.appearance + '</h3>'
       + '<div class="ghs-seg" role="group" aria-label="' + t.appearance + '">'
       + '<button type="button" data-theme-set="light">☀ ' + t.light + '</button>'
@@ -514,6 +519,17 @@
       + '</div>';
     panel.innerHTML = html;
 
+    var langToggle = panel.querySelector('#ghs-lang-toggle');
+    var langList = panel.querySelector('#ghs-lang-list');
+    if (langToggle && langList) {
+      langToggle.addEventListener('click', function () {
+        var open = langList.style.display !== 'none';
+        langList.style.display = open ? 'none' : 'block';
+        langToggle.setAttribute('aria-expanded', String(!open));
+        var chev = panel.querySelector('#ghs-lang-chevron');
+        if (chev) chev.textContent = open ? '▾' : '▴';
+      });
+    }
     panel.querySelectorAll('[data-lang]').forEach(function (row) {
       row.addEventListener('click', function () { setLanguage(row.dataset.lang); });
     });
