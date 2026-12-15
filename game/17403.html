@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#57b4f9" />
+    <script>
+      // Apply the saved palette before the app and stylesheet paint.
+      try { document.documentElement.dataset.theme = localStorage.getItem('gamehubstar-theme') === 'dark' ? 'dark' : 'light'; }
+      catch { document.documentElement.dataset.theme = 'light'; }
+      document.documentElement.style.colorScheme = document.documentElement.dataset.theme;
+      // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
+    </script>
+    <meta name="description" content="Subway Santa Runner Christmas is a portrait endless runner where Santa stands on snowy subway tracks between gift boxes and lit city buildings." />
+    <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
+    <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
+    <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
+    <link rel="preconnect" href="https://api.gamehubstar.com" crossorigin />
+    <link rel="dns-prefetch" href="https://api.gamehubstar.com" />
+    <link rel="dns-prefetch" href="https://html5.gamemonetize.co" />
+    <script>
+      // Fire the homepage data request before the JS bundle even downloads, so the
+      // API round trip overlaps bundle download+parse. gameData.js picks up
+      // window.__bootstrapPromise instead of firing its own request.
+      // Skipped on deep-linked game pages (they don't need homepage data).
+      try {
+        if (!/^\/game\//.test(location.pathname) && !new URLSearchParams(location.search).get('game')) {
+          window.__bootstrapPromise = fetch('https://api.gamehubstar.com/api/bootstrap').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+        }
+      } catch (e) { window.__bootstrapPromise = null; }
+    </script>
+    <script>
+      // Prioritize the initial homepage illustration, without delaying deep-linked games.
+      if (location.pathname === '/' && !location.search) {
+        for (const href of ['/home-cat-character.webp', '/home-star-character.webp', matchMedia('(max-width:720px)').matches ? '/home-mobile-tall-sky.webp' : '/home-interactive-landscape.webp']) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = href; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <script>
+      // Start only the current banner character before React renders the page.
+      {
+        const query = new URLSearchParams(location.search);
+        const collections = {"recent":"/collection-recent-koala.webp","favorites":"/mascots/mascot-01.webp","action":"/mascots/mascot-02.webp","adventure":"/mascots/mascot-03.webp","arcade":"/mascots/mascot-04.webp","board":"/mascots/mascot-05.webp","card":"/mascots/mascot-06.webp","clicker":"/mascots/mascot-07.webp","driving":"/mascots/mascot-08.webp","io":"/mascots/mascot-09.webp","puzzle":"/mascots/mascot-10.webp","shooting":"/mascots/mascot-11.webp","simulation":"/mascots/mascot-12.webp","sports":"/mascots/mascot-13.webp","strategy":"/mascots/mascot-14.webp","trivia":"/mascots/mascot-15.webp","word":"/mascots/mascot-16.webp","multiplayer":"/mascots/mascot-17.webp","new":"/mascots/mascot-18.webp","hot":"/mascots/mascot-19.webp","updated":"/mascots/mascot-20.webp","originals":"/mascots/mascot-21.webp","leaderboard":"/mascots/mascot-22.webp","all":"/mascots/mascot-23.webp"};
+        const information = {"about":"/mascots/mascot-23.webp","privacy":"/mascots/mascot-14.webp","terms":"/mascots/mascot-10.webp","copyright":"/mascots/mascot-21.webp","contact":"/mascots/mascot-17.webp"};
+        const src = information[query.get('page')] || (query.get('collection') ? collections[query.get('value') || query.get('collection')] : null);
+        if (src) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = src; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <title>Subway Santa Runner Christmas Online - Play Free Santa Runner Game | GameHubStar</title>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PD7HJKNP7P"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PD7HJKNP7P');
+</script>
+  <script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
+  <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
+<link rel="canonical" href="https://gamehubstar.com/game/17403" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Subway Santa Runner Christmas", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/17403", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Subway Santa Runner Christmas is a portrait endless runner where Santa stands on snowy subway tracks between gift boxes and lit city buildings."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Subway Santa Runner Christmas?", "acceptedAnswer": {"@type": "Answer", "text": "With a desktop mouse, click the red Play button with the mouse to reach the Character Select screen, where red arrow buttons flank Santa; the developer instructions say to use the mouse on PC. On mobile the game shows a Unity WebGL not supported on mobiles warning, so this is listed for desktop play despite the portrait layout. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Subway Santa Runner Christmas free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Subway Santa Runner Christmas is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Subway Santa Runner Christmas on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Subway Santa Runner Christmas needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="alternate" hreflang="en" href="https://gamehubstar.com/game/17403" />
+<link rel="alternate" hreflang="es" href="https://gamehubstar.com/es/game/17403" />
+<link rel="alternate" hreflang="x-default" href="https://gamehubstar.com/game/17403" />
+</head>
+  <body>
+    <div id="root"><h1>Subway Santa Runner Christmas Online</h1><p>Subway Santa Runner Christmas dresses the endless runner formula in full holiday costume. Santa stands in the middle of snow-dusted subway tracks, facing the camera, with wrapped gift boxes stacked along both platforms and warm-lit city buildings behind him. Snowflakes fall across the scene, a Score bar with a gold star sits in the top right, and the logo reads Santa Runner Xmas Subway Surf above his head. Below him are three options: a wide red Play button with holly on its corners, a round trophy button, and a blue More Apps button. Clicking Play in testing moved to a Character Select screen, where Santa turns slowly on the tracks between two pairs of red arrow buttons, small ones at his sides and large ones in the bottom corners. The developer description tells a story of a lightning-struck sleigh and scattered presents that Santa must recover.</p><p>On desktop everything is mouse driven, matching the developer instruction to use the mouse on PC: click Play, then use the arrow buttons on the character screen. The portrait layout is preserved with blurred side panels filling the wide screen. On mobile, however, the game stops at a Unity WebGL is not currently supported on mobiles warning, so despite looking like a phone game it is a desktop-only listing here. Loading also took a while, with a Goodgames Space progress bar appearing before the title screen.</p><p>The festive scene is genuinely charming, and the character select screen with its oversized arrows is easy to understand. The downsides are loading time, the mobile warning, and familiarity: anyone who has played a subway runner knows this track layout well. An interstitial advert also appeared after interacting with the character screen, interrupting the flow before a run began.</p><p>This suits desktop players who want a seasonal runner and do not mind a portrait window, especially around Christmas. Phone players should pick a runner that actually loads on mobile.</p><p class="lang-switch"><a href="/es/game/17403" hreflang="es">Español: jugar gratis online</a></p><h2>How to Play</h2><p>With a desktop mouse, click the red Play button with the mouse to reach the Character Select screen, where red arrow buttons flank Santa; the developer instructions say to use the mouse on PC. On mobile the game shows a Unity WebGL not supported on mobiles warning, so this is listed for desktop play despite the portrait layout.</p><h2>Tips</h2><ul><li>Click Play first and you land on Character Select, where the large red arrows at the bottom corners move between characters.</li><li>The Score bar with a star icon sits in the top right from the title screen onward, so you can see where your run total will live.</li><li>Gift boxes line both sides of the tracks on the title screen, a hint of what Santa is running past.</li><li>Ignore the More Apps button unless you want to leave the game, since it sits right beside the trophy icon.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Subway Santa Runner Christmas?</h3><p>With a desktop mouse, click the red Play button with the mouse to reach the Character Select screen, where red arrow buttons flank Santa; the developer instructions say to use the mouse on PC. On mobile the game shows a Unity WebGL not supported on mobiles warning, so this is listed for desktop play despite the portrait layout. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Subway Santa Runner Christmas free?</h3><p>Yes. Subway Santa Runner Christmas is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Subway Santa Runner Christmas on mobile?</h3><p>No. Subway Santa Runner Christmas needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Arcade games"><span>More Arcade games:</span><a href="/game/17449">Play StickMan Parkour 2 online</a><a href="/game/17461">Play Squid Games Red Light online</a><a href="/game/18194">Play Noob Huggy online</a><a href="/game/18288">Play ZigZag Snow Ski online</a><a href="/game/18592">Play Fruits Pop online</a><a href="/game/18674">Play Grand Theft Stunt online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/arcade.html">More Arcade games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <footer>
+      <nav aria-label="Browse games">
+        <a href="/games.html">All Games</a>
+        <a href="/category/action.html">Action</a>
+        <a href="/category/adventure.html">Adventure</a>
+        <a href="/category/arcade.html">Arcade</a>
+        <a href="/category/board.html">Board</a>
+        <a href="/category/card.html">Card</a>
+        <a href="/category/clicker.html">Clicker</a>
+        <a href="/category/driving.html">Driving</a>
+        <a href="/category/io.html">IO</a>
+        <a href="/category/multiplayer.html">Multiplayer</a>
+        <a href="/category/puzzle.html">Puzzle</a>
+        <a href="/category/shooting.html">Shooting</a>
+        <a href="/category/simulation.html">Simulation</a>
+        <a href="/category/sports.html">Sports</a>
+        <a href="/category/strategy.html">Strategy</a>
+        <a href="/category/trivia.html">Trivia</a>
+        <a href="/category/word.html">Word</a>
+        <a href="/special/new.html">New</a>
+        <a href="/special/hot.html">Hot</a>
+        <a href="/special/updated.html">Updated</a>
+        <a href="/special/originals.html">Originals</a>
+        <a href="/special/leaderboard.html">Leaderboard</a>
+      </nav>
+      <nav aria-label="Site information">
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+      </nav>
+    </footer>
+  </body>
+</html>
