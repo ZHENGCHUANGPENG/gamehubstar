@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#57b4f9" />
+    <script>
+      // Apply the saved palette before the app and stylesheet paint.
+      try { document.documentElement.dataset.theme = localStorage.getItem('gamehubstar-theme') === 'dark' ? 'dark' : 'light'; }
+      catch { document.documentElement.dataset.theme = 'light'; }
+      document.documentElement.style.colorScheme = document.documentElement.dataset.theme;
+      // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
+    </script>
+    <meta name="description" content="Soccer Kick Ball, titled Super Footpool on its title screen, mixes football with pool." />
+    <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
+    <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
+    <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
+    <link rel="preconnect" href="https://api.gamehubstar.com" crossorigin />
+    <link rel="dns-prefetch" href="https://api.gamehubstar.com" />
+    <link rel="dns-prefetch" href="https://html5.gamemonetize.co" />
+    <script>
+      // Fire the homepage data request before the JS bundle even downloads, so the
+      // API round trip overlaps bundle download+parse. gameData.js picks up
+      // window.__bootstrapPromise instead of firing its own request.
+      // Skipped on deep-linked game pages (they don't need homepage data).
+      try {
+        if (!/^\/game\//.test(location.pathname) && !new URLSearchParams(location.search).get('game')) {
+          window.__bootstrapPromise = fetch('https://api.gamehubstar.com/api/bootstrap').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+        }
+      } catch (e) { window.__bootstrapPromise = null; }
+    </script>
+    <script>
+      // Prioritize the initial homepage illustration, without delaying deep-linked games.
+      if (location.pathname === '/' && !location.search) {
+        for (const href of ['/home-cat-character.webp', '/home-star-character.webp', matchMedia('(max-width:720px)').matches ? '/home-mobile-tall-sky.webp' : '/home-interactive-landscape.webp']) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = href; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <script>
+      // Start only the current banner character before React renders the page.
+      {
+        const query = new URLSearchParams(location.search);
+        const collections = {"recent":"/collection-recent-koala.webp","favorites":"/mascots/mascot-01.webp","action":"/mascots/mascot-02.webp","adventure":"/mascots/mascot-03.webp","arcade":"/mascots/mascot-04.webp","board":"/mascots/mascot-05.webp","card":"/mascots/mascot-06.webp","clicker":"/mascots/mascot-07.webp","driving":"/mascots/mascot-08.webp","io":"/mascots/mascot-09.webp","puzzle":"/mascots/mascot-10.webp","shooting":"/mascots/mascot-11.webp","simulation":"/mascots/mascot-12.webp","sports":"/mascots/mascot-13.webp","strategy":"/mascots/mascot-14.webp","trivia":"/mascots/mascot-15.webp","word":"/mascots/mascot-16.webp","multiplayer":"/mascots/mascot-17.webp","new":"/mascots/mascot-18.webp","hot":"/mascots/mascot-19.webp","updated":"/mascots/mascot-20.webp","originals":"/mascots/mascot-21.webp","leaderboard":"/mascots/mascot-22.webp","all":"/mascots/mascot-23.webp"};
+        const information = {"about":"/mascots/mascot-23.webp","privacy":"/mascots/mascot-14.webp","terms":"/mascots/mascot-10.webp","copyright":"/mascots/mascot-21.webp","contact":"/mascots/mascot-17.webp"};
+        const src = information[query.get('page')] || (query.get('collection') ? collections[query.get('value') || query.get('collection')] : null);
+        if (src) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = src; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <title>Soccer Kick Ball Online - Play Free Footpool Game | GameHubStar</title>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PD7HJKNP7P"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PD7HJKNP7P');
+</script>
+  <script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
+  <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
+<link rel="canonical" href="https://gamehubstar.com/game/12075" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Soccer Kick Ball", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/12075", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Soccer Kick Ball, titled Super Footpool on its title screen, mixes football with pool."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Soccer Kick Ball?", "acceptedAnswer": {"@type": "Answer", "text": "On desktop, click the orange play button to open the bracket, then click the play button again to start the match at 0:0. On mobile, rotate to landscape and tap the same play buttons, which registered in testing and opened the bracket. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Soccer Kick Ball free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Soccer Kick Ball is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Soccer Kick Ball on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Soccer Kick Ball works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
+<link rel="alternate" hreflang="en" href="https://gamehubstar.com/game/12075" />
+<link rel="alternate" hreflang="es" href="https://gamehubstar.com/es/game/12075" />
+<link rel="alternate" hreflang="x-default" href="https://gamehubstar.com/game/12075" />
+</head>
+  <body>
+    <div id="root"><h1>Soccer Kick Ball Online</h1><p>Super Footpool, listed here as Soccer Kick Ball, is football played like a game of pool. The title screen is a bright green pitch inside white stone walls, with wooden goals at each end, a speaker button in the top right and a big orange play button in the bottom right. Clicking play opens a tournament bracket: eight crests across the top, including Belgium, the Netherlands with KNVB lettering, Italia, England, Portugal, Germany and Spain, with empty black boxes below and a golden trophy in the centre. Clicking play again starts the match at 0:0, with a football on the centre spot, three discs printed with many small flags on the left and three Belgium discs on the right. The developer description calls it a pinball-style soccer game where you use the striker to get the ball into the goal, which fits the disc layout.</p><p>Everything is mouse or tap driven in the menus. On desktop both play buttons responded cleanly, first to the bracket and then to the match. On a phone in landscape, tapping play opened the same bracket full-screen, and the second tap brought up an interstitial advert before the match could continue. The developer instructions mention mouse or keyboard for play, so a desktop gives you both options, while mobile relies on taps.</p><p>The bracket gives a simple flick game a tournament frame, and the pitch is clean and easy to read. The downsides are naming and interruptions. The listing title does not match Super Footpool on screen, the empty bracket boxes look unfinished, and adverts appear between the bracket and the match. The scoreboard also sits half cut off at the top of the match screen.</p><p>This suits football fans who enjoy pool-style flicking, national team brackets and short matches. Anyone expecting a normal penalty kick game, or realistic soccer controls, should look elsewhere; the appeal is the disc-and-ball angle play.</p><p class="lang-switch"><a href="/es/game/12075" hreflang="es">Español: jugar gratis online</a></p><h2>How to Play</h2><p>On desktop, click the orange play button to open the bracket, then click the play button again to start the match at 0:0. On mobile, rotate to landscape and tap the same play buttons, which registered in testing and opened the bracket. The developer instructions say mouse or keyboard, and the match layout is built around striking the discs toward the ball.</p><h2>Tips</h2><ul><li>[&#x27;Expect two play buttons: the first opens the eight-crest bracket, and the second, in the bottom right, starts the match.&#x27;, &#x27;Look at the crests before playing, because Belgium, the Netherlands, Italy, England, Portugal, Germany and Spain all appear in the bracket.&#x27;, &#x27;In the match, your discs sit on the left of the centre ball and the Belgium discs on the right, so plan angles across the halfway line.&#x27;, &#x27;Let the interstitial advert finish after starting a match instead of tapping through it.&#x27;]</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Soccer Kick Ball?</h3><p>On desktop, click the orange play button to open the bracket, then click the play button again to start the match at 0:0. On mobile, rotate to landscape and tap the same play buttons, which registered in testing and opened the bracket. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Soccer Kick Ball free?</h3><p>Yes. Soccer Kick Ball is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Soccer Kick Ball on mobile?</h3><p>Yes. Soccer Kick Ball works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Sports games"><span>More Sports games:</span><a href="/game/12301">Play Head Ball Soccer online</a><a href="/game/12625">Play Merge Puppet Soccer: Headball Star Soccer online</a><a href="/game/12827">Play Euro 2020 ( 2021 ) online</a><a href="/game/12915">Play FOOTBALL LEGENDS 2021 online</a><a href="/game/13128">Play Penalty EURO 2021 online</a><a href="/game/15030">Play Hoop Stars online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/sports.html">More Sports games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <footer>
+      <nav aria-label="Browse games">
+        <a href="/games.html">All Games</a>
+        <a href="/category/action.html">Action</a>
+        <a href="/category/adventure.html">Adventure</a>
+        <a href="/category/arcade.html">Arcade</a>
+        <a href="/category/board.html">Board</a>
+        <a href="/category/card.html">Card</a>
+        <a href="/category/clicker.html">Clicker</a>
+        <a href="/category/driving.html">Driving</a>
+        <a href="/category/io.html">IO</a>
+        <a href="/category/multiplayer.html">Multiplayer</a>
+        <a href="/category/puzzle.html">Puzzle</a>
+        <a href="/category/shooting.html">Shooting</a>
+        <a href="/category/simulation.html">Simulation</a>
+        <a href="/category/sports.html">Sports</a>
+        <a href="/category/strategy.html">Strategy</a>
+        <a href="/category/trivia.html">Trivia</a>
+        <a href="/category/word.html">Word</a>
+        <a href="/special/new.html">New</a>
+        <a href="/special/hot.html">Hot</a>
+        <a href="/special/updated.html">Updated</a>
+        <a href="/special/originals.html">Originals</a>
+        <a href="/special/leaderboard.html">Leaderboard</a>
+      </nav>
+      <nav aria-label="Site information">
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+      </nav>
+    </footer>
+  </body>
+</html>

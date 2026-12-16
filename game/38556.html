@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#57b4f9" />
+    <script>
+      // Apply the saved palette before the app and stylesheet paint.
+      try { document.documentElement.dataset.theme = localStorage.getItem('gamehubstar-theme') === 'dark' ? 'dark' : 'light'; }
+      catch { document.documentElement.dataset.theme = 'light'; }
+      document.documentElement.style.colorScheme = document.documentElement.dataset.theme;
+      // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
+    </script>
+    <meta name="description" content="Santa Magic Sort is a 3D Christmas water sort puzzle set in a snowy fenced yard, where a tiny Santa carries coloured bottles between glass vessels." />
+    <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
+    <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
+    <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
+    <link rel="preconnect" href="https://api.gamehubstar.com" crossorigin />
+    <link rel="dns-prefetch" href="https://api.gamehubstar.com" />
+    <link rel="dns-prefetch" href="https://html5.gamemonetize.co" />
+    <script>
+      // Fire the homepage data request before the JS bundle even downloads, so the
+      // API round trip overlaps bundle download+parse. gameData.js picks up
+      // window.__bootstrapPromise instead of firing its own request.
+      // Skipped on deep-linked game pages (they don't need homepage data).
+      try {
+        if (!/^\/game\//.test(location.pathname) && !new URLSearchParams(location.search).get('game')) {
+          window.__bootstrapPromise = fetch('https://api.gamehubstar.com/api/bootstrap').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+        }
+      } catch (e) { window.__bootstrapPromise = null; }
+    </script>
+    <script>
+      // Prioritize the initial homepage illustration, without delaying deep-linked games.
+      if (location.pathname === '/' && !location.search) {
+        for (const href of ['/home-cat-character.webp', '/home-star-character.webp', matchMedia('(max-width:720px)').matches ? '/home-mobile-tall-sky.webp' : '/home-interactive-landscape.webp']) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = href; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <script>
+      // Start only the current banner character before React renders the page.
+      {
+        const query = new URLSearchParams(location.search);
+        const collections = {"recent":"/collection-recent-koala.webp","favorites":"/mascots/mascot-01.webp","action":"/mascots/mascot-02.webp","adventure":"/mascots/mascot-03.webp","arcade":"/mascots/mascot-04.webp","board":"/mascots/mascot-05.webp","card":"/mascots/mascot-06.webp","clicker":"/mascots/mascot-07.webp","driving":"/mascots/mascot-08.webp","io":"/mascots/mascot-09.webp","puzzle":"/mascots/mascot-10.webp","shooting":"/mascots/mascot-11.webp","simulation":"/mascots/mascot-12.webp","sports":"/mascots/mascot-13.webp","strategy":"/mascots/mascot-14.webp","trivia":"/mascots/mascot-15.webp","word":"/mascots/mascot-16.webp","multiplayer":"/mascots/mascot-17.webp","new":"/mascots/mascot-18.webp","hot":"/mascots/mascot-19.webp","updated":"/mascots/mascot-20.webp","originals":"/mascots/mascot-21.webp","leaderboard":"/mascots/mascot-22.webp","all":"/mascots/mascot-23.webp"};
+        const information = {"about":"/mascots/mascot-23.webp","privacy":"/mascots/mascot-14.webp","terms":"/mascots/mascot-10.webp","copyright":"/mascots/mascot-21.webp","contact":"/mascots/mascot-17.webp"};
+        const src = information[query.get('page')] || (query.get('collection') ? collections[query.get('value') || query.get('collection')] : null);
+        if (src) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = src; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <title>Santa Magic Sort Online - Play Free Water Sort Game | GameHubStar</title>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PD7HJKNP7P"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PD7HJKNP7P');
+</script>
+  <script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
+  <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
+<link rel="canonical" href="https://gamehubstar.com/game/38556" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Santa Magic Sort", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/38556", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Santa Magic Sort is a 3D Christmas water sort puzzle set in a snowy fenced yard, where a tiny Santa carries coloured bottles between glass vessels."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Santa Magic Sort?", "acceptedAnswer": {"@type": "Answer", "text": "On desktop, click Play, then click the bottle the red hand points to; the prompt then tells you to tap the big glass in the centre to pour. On mobile, rotate to landscape and tap the same Play button and bottles, which responded in testing and sent Santa walking with the bottle in his hands. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Santa Magic Sort free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Santa Magic Sort is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Santa Magic Sort on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Santa Magic Sort works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
+<link rel="alternate" hreflang="en" href="https://gamehubstar.com/game/38556" />
+<link rel="alternate" hreflang="es" href="https://gamehubstar.com/es/game/38556" />
+<link rel="alternate" hreflang="x-default" href="https://gamehubstar.com/game/38556" />
+</head>
+  <body>
+    <div id="root"><h1>Santa Magic Sort Online</h1><p>Santa Magic Sort turns the familiar water sort puzzle into a little 3D Christmas yard. The title screen shows Santa holding a glowing red tree-shaped glass beside a snow-covered cottage, with wooden Play, Challenges, Glass Gallery and Shop buttons in the middle and five language flags underneath. Pressing Play drops you into Level 1 of 30: a fenced dirt yard on green grass, sheep standing around the edges, reindeer with tiny Santas outside the fence, and coloured bottles standing around a big glass centrepiece. A counter under the level banner read 0 / 4 doses, and a prompt at the bottom said to tap the bottle the red hand points to. The developer description frames the goal as sorting colourful liquids into festive vessels and filling the centrepiece with a single colour, which matches the yard layout.</p><p>Controls are simple clicks or taps. On desktop you click Play and then the highlighted bottle, although one click beside the bottle did not register, so aim for the bottle itself. With a phone turned sideways the same taps worked better: tapping the bottle sent the tiny Santa walking across the yard carrying it, and the prompt changed to tell you to tap the big glass to pour. That walking step makes each move feel deliberate rather than instant. Undo, Restart and Hint stay along the bottom, with Menu and Sound in the top corners.</p><p>The presentation is warm and readable, and the doses counter gives the sorting a clear target. The weaknesses are pace and clutter. Santa has to walk to each bottle, so quick sorters may find moves slow, and the title screen is busy, with a MORE GAMES tab down the right edge and a Reset progress button under the flags. An interstitial advert can also appear between menu steps.</p><p>This suits water sort fans who want a seasonal version, Christmas puzzle players, and anyone who prefers gentle sorting over timers. Players who want instant pours and a plain bottle rack should pick a classic sort game instead.</p><p class="lang-switch"><a href="/es/game/38556" hreflang="es">Español: jugar gratis online</a></p><h2>How to Play</h2><p>On desktop, click Play, then click the bottle the red hand points to; the prompt then tells you to tap the big glass in the centre to pour. On mobile, rotate to landscape and tap the same Play button and bottles, which responded in testing and sent Santa walking with the bottle in his hands. Undo, Restart and Hint buttons sit along the bottom, and Menu and Sound are in the top corners.</p><h2>Tips</h2><ul><li>[&#x27;Follow the red hand and the prompt line at the bottom during the first level, because they show the exact bottle and glass to tap.&#x27;, &#x27;Watch the doses counter under Level 1 / 30, which read 0 / 4 doses at the start of the first yard.&#x27;, &#x27;Use Undo or Restart at the bottom instead of pouring at random, and save Hint for when the colours stop making sense.&#x27;, &#x27;Check the Challenges and Glass Gallery buttons on the title screen before starting, since the menu advertises 30 challenges.&#x27;]</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Santa Magic Sort?</h3><p>On desktop, click Play, then click the bottle the red hand points to; the prompt then tells you to tap the big glass in the centre to pour. On mobile, rotate to landscape and tap the same Play button and bottles, which responded in testing and sent Santa walking with the bottle in his hands. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Santa Magic Sort free?</h3><p>Yes. Santa Magic Sort is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Santa Magic Sort on mobile?</h3><p>Yes. Santa Magic Sort works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/38648">Play Mahjong Tasty Pairs online</a><a href="/game/38721">Play NumMerge 2048 Puzzle online</a><a href="/game/bubble-rush">Play Bubble Rush online</a><a href="/game/cannon-shooter">Play Cannon Shooter Game online</a><a href="/game/save-the-kitten">Play Save the Kitten online</a><a href="/game/screw-nuts-snap">Play Screw Nuts Snap Puzzle online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <footer>
+      <nav aria-label="Browse games">
+        <a href="/games.html">All Games</a>
+        <a href="/category/action.html">Action</a>
+        <a href="/category/adventure.html">Adventure</a>
+        <a href="/category/arcade.html">Arcade</a>
+        <a href="/category/board.html">Board</a>
+        <a href="/category/card.html">Card</a>
+        <a href="/category/clicker.html">Clicker</a>
+        <a href="/category/driving.html">Driving</a>
+        <a href="/category/io.html">IO</a>
+        <a href="/category/multiplayer.html">Multiplayer</a>
+        <a href="/category/puzzle.html">Puzzle</a>
+        <a href="/category/shooting.html">Shooting</a>
+        <a href="/category/simulation.html">Simulation</a>
+        <a href="/category/sports.html">Sports</a>
+        <a href="/category/strategy.html">Strategy</a>
+        <a href="/category/trivia.html">Trivia</a>
+        <a href="/category/word.html">Word</a>
+        <a href="/special/new.html">New</a>
+        <a href="/special/hot.html">Hot</a>
+        <a href="/special/updated.html">Updated</a>
+        <a href="/special/originals.html">Originals</a>
+        <a href="/special/leaderboard.html">Leaderboard</a>
+      </nav>
+      <nav aria-label="Site information">
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+      </nav>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#57b4f9" />
+    <script>
+      // Apply the saved palette before the app and stylesheet paint.
+      try { document.documentElement.dataset.theme = localStorage.getItem('gamehubstar-theme') === 'dark' ? 'dark' : 'light'; }
+      catch { document.documentElement.dataset.theme = 'light'; }
+      document.documentElement.style.colorScheme = document.documentElement.dataset.theme;
+      // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
+    </script>
+    <meta name="description" content="Crazy Goal : Soccer Stickman does not match its listing name in play: after the advert, it shows an American football field with NAME YOUR TEAM." />
+    <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
+    <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
+    <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
+    <link rel="preconnect" href="https://api.gamehubstar.com" crossorigin />
+    <link rel="dns-prefetch" href="https://api.gamehubstar.com" />
+    <link rel="dns-prefetch" href="https://html5.gamemonetize.co" />
+    <script>
+      // Fire the homepage data request before the JS bundle even downloads, so the
+      // API round trip overlaps bundle download+parse. gameData.js picks up
+      // window.__bootstrapPromise instead of firing its own request.
+      // Skipped on deep-linked game pages (they don't need homepage data).
+      try {
+        if (!/^\/game\//.test(location.pathname) && !new URLSearchParams(location.search).get('game')) {
+          window.__bootstrapPromise = fetch('https://api.gamehubstar.com/api/bootstrap').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+        }
+      } catch (e) { window.__bootstrapPromise = null; }
+    </script>
+    <script>
+      // Prioritize the initial homepage illustration, without delaying deep-linked games.
+      if (location.pathname === '/' && !location.search) {
+        for (const href of ['/home-cat-character.webp', '/home-star-character.webp', matchMedia('(max-width:720px)').matches ? '/home-mobile-tall-sky.webp' : '/home-interactive-landscape.webp']) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = href; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <script>
+      // Start only the current banner character before React renders the page.
+      {
+        const query = new URLSearchParams(location.search);
+        const collections = {"recent":"/collection-recent-koala.webp","favorites":"/mascots/mascot-01.webp","action":"/mascots/mascot-02.webp","adventure":"/mascots/mascot-03.webp","arcade":"/mascots/mascot-04.webp","board":"/mascots/mascot-05.webp","card":"/mascots/mascot-06.webp","clicker":"/mascots/mascot-07.webp","driving":"/mascots/mascot-08.webp","io":"/mascots/mascot-09.webp","puzzle":"/mascots/mascot-10.webp","shooting":"/mascots/mascot-11.webp","simulation":"/mascots/mascot-12.webp","sports":"/mascots/mascot-13.webp","strategy":"/mascots/mascot-14.webp","trivia":"/mascots/mascot-15.webp","word":"/mascots/mascot-16.webp","multiplayer":"/mascots/mascot-17.webp","new":"/mascots/mascot-18.webp","hot":"/mascots/mascot-19.webp","updated":"/mascots/mascot-20.webp","originals":"/mascots/mascot-21.webp","leaderboard":"/mascots/mascot-22.webp","all":"/mascots/mascot-23.webp"};
+        const information = {"about":"/mascots/mascot-23.webp","privacy":"/mascots/mascot-14.webp","terms":"/mascots/mascot-10.webp","copyright":"/mascots/mascot-21.webp","contact":"/mascots/mascot-17.webp"};
+        const src = information[query.get('page')] || (query.get('collection') ? collections[query.get('value') || query.get('collection')] : null);
+        if (src) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = src; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <title>Crazy Goal : Soccer Stickman Online - Play Free Draw Route Game | GameHubStar</title>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PD7HJKNP7P"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PD7HJKNP7P');
+</script>
+  <script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
+  <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
+<link rel="canonical" href="https://gamehubstar.com/game/23739" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Crazy Goal : Soccer Stickman", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/23739", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Crazy Goal : Soccer Stickman does not match its listing name in play: after the advert, it shows an American football field with NAME YOUR TEAM."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Crazy Goal : Soccer Stickman?", "acceptedAnswer": {"@type": "Answer", "text": "On desktop, click the SKIP button in the bottom right to clear the advert, then drag with the mouse to draw the running route, matching the developer instruction to draw a line. On mobile the advert covered the screen and skipping it left a white screen in repeated testing, so this is listed for desktop play only. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Crazy Goal : Soccer Stickman free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Crazy Goal : Soccer Stickman is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Crazy Goal : Soccer Stickman on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Crazy Goal : Soccer Stickman needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="alternate" hreflang="en" href="https://gamehubstar.com/game/23739" />
+<link rel="alternate" hreflang="es" href="https://gamehubstar.com/es/game/23739" />
+<link rel="alternate" hreflang="x-default" href="https://gamehubstar.com/game/23739" />
+</head>
+  <body>
+    <div id="root"><h1>Crazy Goal : Soccer Stickman Online</h1><p>Crazy Goal : Soccer Stickman is a listing title that the game itself does not live up to. The opening screen is a blurred portrait pitch behind an advert with a SKIP button in the bottom right. Clearing it reveals not soccer and not a stickman, but an American football field seen from behind: rows of players in black and red kits, small stands with spectators along both sides, a gear icon in the top left and a 250$ balance in the top right. In the middle, NAME YOUR TEAM sits above a My Team text box, with TAP TO PLAY written across the bottom of the field. Starting Level 1 puts MY TEAM on the left scoreboard and WARHAWKS on the right, both at 0, with a progress bar across the top and a dotted route line running up the field toward the defence. The developer description promises drawing a line to kick the ball, and the dotted route is the part of that promise the screenshots support.</p><p>On desktop the flow works with a mouse: click SKIP, then drag to draw the route your player runs. The player moved up the field along the dotted line in testing, past the first defenders. On mobile the experience broke down: the advert filled the portrait screen, and tapping SKIP left a white screen on repeated attempts, so there is no reliable phone version to recommend.</p><p>The field is bright and the route-drawing idea is easy to grasp, but the mismatched title is a real problem, and the opening advert blur hides the game until you skip it. Players arriving for stickman soccer will feel misled, even if the running game underneath is playable.</p><p>This suits desktop players who enjoy drawing routes through a defence and do not mind the American football setting. Anyone wanting actual soccer, a stickman, or phone play should choose a different game.</p><p class="lang-switch"><a href="/es/game/23739" hreflang="es">Español: jugar gratis online</a></p><h2>How to Play</h2><p>On desktop, click the SKIP button in the bottom right to clear the advert, then drag with the mouse to draw the running route, matching the developer instruction to draw a line. On mobile the advert covered the screen and skipping it left a white screen in repeated testing, so this is listed for desktop play only.</p><h2>Tips</h2><ul><li>[&#x27;Use the SKIP button in the bottom right corner to clear the opening advert before doing anything else.&#x27;, &#x27;Name your team in the My Team box under NAME YOUR TEAM if you want the scoreboard to show your own name.&#x27;, &#x27;Draw the route with a mouse drag, because the dotted line on the field shows the path your player follows.&#x27;, &#x27;Check the top corners during Level 1, where MY TEAM and WARHAWKS scores sit at 0-0 with three dots under each.&#x27;]</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Crazy Goal : Soccer Stickman?</h3><p>On desktop, click the SKIP button in the bottom right to clear the advert, then drag with the mouse to draw the running route, matching the developer instruction to draw a line. On mobile the advert covered the screen and skipping it left a white screen in repeated testing, so this is listed for desktop play only. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Crazy Goal : Soccer Stickman free?</h3><p>Yes. Crazy Goal : Soccer Stickman is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Crazy Goal : Soccer Stickman on mobile?</h3><p>No. Crazy Goal : Soccer Stickman needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Sports games"><span>More Sports games:</span><a href="/game/24665">Play Kick Off online</a><a href="/game/24887">Play Moto X3M Halloween online</a><a href="/game/24937">Play Board Soccer online</a><a href="/game/25751">Play Stickman Soccer online</a><a href="/game/27245">Play Tap Goal online</a><a href="/game/27730">Play El Clasico online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/sports.html">More Sports games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <footer>
+      <nav aria-label="Browse games">
+        <a href="/games.html">All Games</a>
+        <a href="/category/action.html">Action</a>
+        <a href="/category/adventure.html">Adventure</a>
+        <a href="/category/arcade.html">Arcade</a>
+        <a href="/category/board.html">Board</a>
+        <a href="/category/card.html">Card</a>
+        <a href="/category/clicker.html">Clicker</a>
+        <a href="/category/driving.html">Driving</a>
+        <a href="/category/io.html">IO</a>
+        <a href="/category/multiplayer.html">Multiplayer</a>
+        <a href="/category/puzzle.html">Puzzle</a>
+        <a href="/category/shooting.html">Shooting</a>
+        <a href="/category/simulation.html">Simulation</a>
+        <a href="/category/sports.html">Sports</a>
+        <a href="/category/strategy.html">Strategy</a>
+        <a href="/category/trivia.html">Trivia</a>
+        <a href="/category/word.html">Word</a>
+        <a href="/special/new.html">New</a>
+        <a href="/special/hot.html">Hot</a>
+        <a href="/special/updated.html">Updated</a>
+        <a href="/special/originals.html">Originals</a>
+        <a href="/special/leaderboard.html">Leaderboard</a>
+      </nav>
+      <nav aria-label="Site information">
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+      </nav>
+    </footer>
+  </body>
+</html>
