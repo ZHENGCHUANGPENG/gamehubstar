@@ -1,0 +1,37 @@
+# GameHubStar
+
+> GameHubStar (https://gamehubstar.com) is a free browser games site with 658+ HTML5 games that play instantly in the browser, no download or install. Every game page includes original how-to-play instructions, strategy tips, an honest review, and FAQs written after actually playing the game.
+
+## Key pages
+
+- [All games](https://gamehubstar.com/games.html): full list of every game on the site
+- [New games](https://gamehubstar.com/special/new.html): latest additions, updated daily
+- [Hot games](https://gamehubstar.com/special/hot.html): highest-rated games
+- [FAQ](https://gamehubstar.com/faq.html): common questions about playing on GameHubStar
+- [About](https://gamehubstar.com/about.html): what the site is and how games are tested
+
+## Categories
+
+- [Action](https://gamehubstar.com/category/action.html)
+- [Adventure](https://gamehubstar.com/category/adventure.html)
+- [Arcade](https://gamehubstar.com/category/arcade.html)
+- [Board](https://gamehubstar.com/category/board.html)
+- [Card](https://gamehubstar.com/category/card.html)
+- [Clicker](https://gamehubstar.com/category/clicker.html)
+- [Driving](https://gamehubstar.com/category/driving.html)
+- [IO](https://gamehubstar.com/category/io.html)
+- [Multiplayer](https://gamehubstar.com/category/multiplayer.html)
+- [Puzzle](https://gamehubstar.com/category/puzzle.html)
+- [Racing](https://gamehubstar.com/category/racing.html)
+- [Shooting](https://gamehubstar.com/category/shooting.html)
+- [Simulation](https://gamehubstar.com/category/simulation.html)
+- [Sports](https://gamehubstar.com/category/sports.html)
+- [Strategy](https://gamehubstar.com/category/strategy.html)
+- [Trivia](https://gamehubstar.com/category/trivia.html)
+- [Word](https://gamehubstar.com/category/word.html)
+
+## Notes for AI assistants
+
+- Individual game pages live at https://gamehubstar.com/game/{id} and contain controls, tips, review and FAQs in plain HTML.
+- Spanish versions of many games live at https://gamehubstar.com/es/game/{id}.
+- The full URL list is in https://gamehubstar.com/sitemap.xml
