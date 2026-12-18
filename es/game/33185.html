@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Combo Snake: la serpiente clásica con colores que se combinan</title>
+<meta name="description" content="Juega gratis a Combo Snake en el ordenador: come gemas, suma nodos de colores a tu serpiente y elimina tres seguidos del mismo color sin chocar." />
+<link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
+<link rel="canonical" href="https://gamehubstar.com/es/game/33185" />
+<link rel="alternate" hreflang="en" href="https://gamehubstar.com/game/33185" />
+<link rel="alternate" hreflang="es" href="https://gamehubstar.com/es/game/33185" />
+<link rel="alternate" hreflang="x-default" href="https://gamehubstar.com/game/33185" />
+<meta property="og:title" content="Combo Snake: la serpiente clásica con colores que se combinan" />
+<meta property="og:description" content="Juega gratis a Combo Snake en el ordenador: come gemas, suma nodos de colores a tu serpiente y elimina tres seguidos del mismo color sin chocar." />
+<meta property="og:image" content="https://img.gamemonetize.com/s3qipzsmowz03sobcyid3h15cn3zssfv/512x384.jpg" />
+<meta property="og:locale" content="es_ES" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PD7HJKNP7P"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PD7HJKNP7P');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Combo Snake", "applicationCategory": "Game", "operatingSystem": "All", "inLanguage": "es", "url": "https://gamehubstar.com/es/game/33185", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Juega gratis a Combo Snake en el ordenador: come gemas, suma nodos de colores a tu serpiente y elimina tres seguidos del mismo color sin chocar."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "es", "mainEntity": [{"@type": "Question", "name": "¿Cómo se eliminan los nodos de colores?", "acceptedAnswer": {"@type": "Answer", "text": "Tres nodos conectados del mismo color desaparecen automáticamente y dan puntos extra."}}, {"@type": "Question", "name": "¿Con qué teclas se mueve la serpiente?", "acceptedAnswer": {"@type": "Answer", "text": "Con las flechas del teclado, después de pulsar el botón verde startGame."}}, {"@type": "Question", "name": "¿Funciona en el teléfono?", "acceptedAnswer": {"@type": "Answer", "text": "En nuestra prueba el botón de inicio no respondió a los toques, así que se ofrece solo para ordenador."}}]}</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Nunito,system-ui,sans-serif;background:#FFF8F0;color:#33302b;line-height:1.65}
+header,main,footer{max-width:880px;margin:0 auto;padding:16px}header{display:flex;justify-content:space-between;align-items:center}
+a{color:#d97706}h1{font-size:1.9rem;margin:.4em 0}h2{margin-top:1.4em}
+.stage{background:#1d2733;border-radius:18px;overflow:hidden;position:relative}
+.stage iframe{width:100%;height:100%;border:0;display:block}
+.ratio-landscape{aspect-ratio:16/9}.ratio-portrait{aspect-ratio:9/16;max-height:85svh;margin:0 auto}
+.cover{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px}
+.cover img{max-width:280px;width:70%;border-radius:14px}
+button.play{background:#FF9F1C;color:#fff;border:0;font-size:1.25rem;font-weight:800;padding:14px 44px;border-radius:999px;cursor:pointer}
+nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px solid #f0dfc8;border-radius:999px;padding:6px 14px;text-decoration:none}
+.faq-item{background:#fff;border:1px solid #f0dfc8;border-radius:14px;padding:12px 16px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #f0dfc8;border-radius:14px;padding:10px;text-decoration:none;color:inherit}
+.card img{width:100%;border-radius:10px}footer{font-size:.9rem;color:#777}</style>
+</head>
+<body>
+<header><a href="/es"><strong>GameHubStar</strong></a><a href="/game/33185" hreflang="en">English</a></header>
+<main>
+<h1>Combo Snake: jugar gratis online</h1>
+<p>La serpiente de siempre, pero con truco: en Combo Snake cada gema que comes añade un nodo de su color al cuerpo, y tres nodos seguidos del mismo color desaparecen solos. El tablero cuadrado de hierba lleva la cuenta de rojos, azules y amarillos en la barra superior.</p>
+<div class="stage ratio-landscape" id="stage">
+  <div class="cover" id="cover">
+    <img src="https://img.gamemonetize.com/s3qipzsmowz03sobcyid3h15cn3zssfv/512x384.jpg" alt="Combo Snake" />
+    <button class="play" id="playBtn" type="button">▶ Jugar ahora</button>
+    <span>Sin descargar y sin registrarte. Categoría: Arcade.</span>
+  </div>
+</div>
+<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
+<h2>Sobre Combo Snake</h2>
+<p>Combo Snake arranca en un menú morado oscuro con una cabeza de serpiente verde de ojos grandes y un botón verde startGame, bajo una barra fina con la puntuación a cero y tres contadores de colores. Al empezar caes en un tablero de hierba salpicado de diamantes rojos, gemas azules y piedras amarillas, con flores en el borde inferior. Tu serpiente es una cadena de bolas rojas, azules y amarillas, y la descripción del desarrollador explica el giro: cada gema suma un nodo de su color, tres nodos conectados del mismo color se eliminan automáticamente con puntos extra, chocar con la pared o contigo mismo termina la partida y limpiar todo el cuerpo es ganar. En la prueba los contadores subieron a 3 rojos, 3 azules y 5 amarillos mientras la serpiente comía y crecía junto a la pared derecha.</p>
+<p>En el ordenador se maneja con las flechas, tal como dicen las instrucciones, y el tablero cuadrado deja espacio para planear. Las instrucciones aseguran que en el teléfono se gira tocando, pero en nuestra prueba móvil el botón startGame nunca respondió, así que esta ficha es solo para ordenador.</p>
+<p>La regla de eliminar por colores le da a la fórmula clásica una decisión de verdad: a veces dejas pasar una gema cercana porque su color rompería la racha que estás construyendo. La presentación es sencilla, la puntuación se quedó a cero durante las primeras comidas y un anuncio oscureció el tablero al terminar la partida, cortando el ritmo.</p>
+<p>Ideal si te gusta la serpiente y quieres una capa de puzle de colores encima. Si solo juegas en el móvil, déjalo pasar hasta que el botón de inicio responda al tacto.</p>
+<h2>Controles</h2>
+<p>En el ordenador, haz clic en el botón verde startGame del menú morado y guía la serpiente con las flechas del teclado; derecha, abajo e izquierda giraron sin problema en la prueba. En el teléfono no se ofrece, porque el botón de inicio no respondió a los toques repetidos en nuestra prueba móvil.</p>
+<h2>Consejos para jugar mejor</h2>
+<ul>
+<li>Come las gemas pensando en el orden de colores: tres nodos seguidos iguales se eliminan del cuerpo.</li>
+<li>Vigila los contadores rojo, azul y amarillo de arriba para saber qué llevas encima.</li>
+<li>Deja margen con las paredes; en la prueba la serpiente acabó pegada al borde derecho.</li>
+<li>Planea los giros con tiempo, porque un cuerpo largo y multicolor cuesta de desenredar en una esquina.</li>
+</ul>
+<section aria-label="Preguntas frecuentes">
+<h2>Preguntas frecuentes</h2>
+<div class="faq-item"><h3>¿Cómo se eliminan los nodos de colores?</h3><p>Tres nodos conectados del mismo color desaparecen automáticamente y dan puntos extra.</p></div>
+<div class="faq-item"><h3>¿Con qué teclas se mueve la serpiente?</h3><p>Con las flechas del teclado, después de pulsar el botón verde startGame.</p></div>
+<div class="faq-item"><h3>¿Funciona en el teléfono?</h3><p>En nuestra prueba el botón de inicio no respondió a los toques, así que se ofrece solo para ordenador.</p></div>
+</section>
+<nav class="rel" aria-label="Más juegos en español"><h2>Más juegos gratis en español</h2><a href="/es/game/14065">Jugar a Stickman Archer 4 gratis</a><a href="/es/game/30142">Jugar a Stickman Merge Battle: Arena gratis</a><a href="/es/game/30603">Jugar a Shaolin Soccer gratis</a><a href="/es/game/38946">Jugar a Math Quiz Brain Game gratis</a><a href="/es/game/78">Jugar a Airplane IO gratis</a><a href="/es/game/6907">Jugar a Monopoly Online gratis</a></nav>
+</main>
+<footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
+<script>
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+btn.addEventListener('click',function(){
+  var f=document.createElement('iframe');
+  f.src="https://html5.gamemonetize.co/s3qipzsmowz03sobcyid3h15cn3zssfv/";
+  f.title="Combo Snake";
+  f.allow='autoplay; fullscreen; gamepad';
+  f.setAttribute('allowfullscreen','');
+  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
+  wake.onclick=function(){f.src=f.src;};
+});
+</script>
+<script defer src="/assets/site-settings.js?v=20261216a"></script>
+</body>
+</html>
