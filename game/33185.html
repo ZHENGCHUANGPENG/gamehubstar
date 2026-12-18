@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#57b4f9" />
+    <script>
+      // Apply the saved palette before the app and stylesheet paint.
+      try { document.documentElement.dataset.theme = localStorage.getItem('gamehubstar-theme') === 'dark' ? 'dark' : 'light'; }
+      catch { document.documentElement.dataset.theme = 'light'; }
+      document.documentElement.style.colorScheme = document.documentElement.dataset.theme;
+      // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
+    </script>
+    <meta name="description" content="Combo Snake mixes the classic snake with colour matching: eating gems adds coloured nodes to your snake." />
+    <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
+    <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
+    <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
+    <link rel="preconnect" href="https://api.gamehubstar.com" crossorigin />
+    <link rel="dns-prefetch" href="https://api.gamehubstar.com" />
+    <link rel="dns-prefetch" href="https://html5.gamemonetize.co" />
+    <script>
+      // Fire the homepage data request before the JS bundle even downloads, so the
+      // API round trip overlaps bundle download+parse. gameData.js picks up
+      // window.__bootstrapPromise instead of firing its own request.
+      // Skipped on deep-linked game pages (they don't need homepage data).
+      try {
+        if (!/^\/game\//.test(location.pathname) && !new URLSearchParams(location.search).get('game')) {
+          window.__bootstrapPromise = fetch('https://api.gamehubstar.com/api/bootstrap').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+        }
+      } catch (e) { window.__bootstrapPromise = null; }
+    </script>
+    <script>
+      // Prioritize the initial homepage illustration, without delaying deep-linked games.
+      if (location.pathname === '/' && !location.search) {
+        for (const href of ['/home-cat-character.webp', '/home-star-character.webp', matchMedia('(max-width:720px)').matches ? '/home-mobile-tall-sky.webp' : '/home-interactive-landscape.webp']) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = href; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <script>
+      // Start only the current banner character before React renders the page.
+      {
+        const query = new URLSearchParams(location.search);
+        const collections = {"recent":"/collection-recent-koala.webp","favorites":"/mascots/mascot-01.webp","action":"/mascots/mascot-02.webp","adventure":"/mascots/mascot-03.webp","arcade":"/mascots/mascot-04.webp","board":"/mascots/mascot-05.webp","card":"/mascots/mascot-06.webp","clicker":"/mascots/mascot-07.webp","driving":"/mascots/mascot-08.webp","io":"/mascots/mascot-09.webp","puzzle":"/mascots/mascot-10.webp","shooting":"/mascots/mascot-11.webp","simulation":"/mascots/mascot-12.webp","sports":"/mascots/mascot-13.webp","strategy":"/mascots/mascot-14.webp","trivia":"/mascots/mascot-15.webp","word":"/mascots/mascot-16.webp","multiplayer":"/mascots/mascot-17.webp","new":"/mascots/mascot-18.webp","hot":"/mascots/mascot-19.webp","updated":"/mascots/mascot-20.webp","originals":"/mascots/mascot-21.webp","leaderboard":"/mascots/mascot-22.webp","all":"/mascots/mascot-23.webp"};
+        const information = {"about":"/mascots/mascot-23.webp","privacy":"/mascots/mascot-14.webp","terms":"/mascots/mascot-10.webp","copyright":"/mascots/mascot-21.webp","contact":"/mascots/mascot-17.webp"};
+        const src = information[query.get('page')] || (query.get('collection') ? collections[query.get('value') || query.get('collection')] : null);
+        if (src) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = src; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <title>Combo Snake Online - Play Free Snake Game Game | GameHubStar</title>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PD7HJKNP7P"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PD7HJKNP7P');
+</script>
+  <script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
+  <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
+<link rel="canonical" href="https://gamehubstar.com/game/33185" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Combo Snake", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/33185", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Combo Snake mixes the classic snake with colour matching: eating gems adds coloured nodes to your snake."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Combo Snake?", "acceptedAnswer": {"@type": "Answer", "text": "On a computer, click the green startGame button on the purple menu, then steer with the arrow keys; Right, Down and Left all turned the snake in testing. On a phone this game is not offered, because the start button did not respond to repeated taps in our mobile test. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Combo Snake free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Combo Snake is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Combo Snake on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Combo Snake needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+</head>
+  <body>
+    <div id="root"><h1>Combo Snake Online</h1><p>Combo Snake starts on a deep purple menu with a green snake head, big white eyes and a green startGame button, under a thin bar showing Score 0 and three coloured counters. Clicking start drops you onto a bright grass board scattered with red diamonds, blue gems and yellow stones, with flowers along the bottom edge. Your snake is a chain of red, blue and yellow balls, and the developer description explains the twist: collecting a gem adds a node of that colour to the body, three connected nodes of the same colour are eliminated automatically for extra points, hitting a wall or yourself ends the game, and clearing the whole body wins. In testing the top counters climbed to 3 red, 3 blue and 5 yellow as the snake ate and grew along the right wall.</p><p>Controls on a computer are the arrow keys, exactly as the instructions state. Right, Down and Left each turned the snake cleanly, and the square board leaves room to plan. The instructions also claim tapping steers on a phone, but in our mobile test the startGame button never responded to taps, so this listing is desktop only.</p><p>The colour-clearing rule gives the old snake formula a real decision: sometimes you skip a nearby gem because its colour would break a run you are building. The presentation is plain, the score stayed at 0 during early eating, and an ad blacked out the board after the run ended, which breaks the flow.</p><p>This suits snake game fans who want a matching puzzle layered on top. Mobile-only players should skip it until the start button works on touch screens.</p><h2>How to Play</h2><p>On a computer, click the green startGame button on the purple menu, then steer with the arrow keys; Right, Down and Left all turned the snake in testing. On a phone this game is not offered, because the start button did not respond to repeated taps in our mobile test.</p><h2>Tips</h2><ul><li>[&#x27;Chase gems in colour order: three connected nodes of one colour clear from the body.&#x27;, &#x27;Watch the red, blue and yellow counters on the top bar to see what your snake is carrying.&#x27;, &#x27;Give the walls a wide berth; the snake ended up hugging the right edge in testing.&#x27;, &#x27;Plan turns early, because a long multicoloured body is hard to unwind in a corner.&#x27;]</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Combo Snake?</h3><p>On a computer, click the green startGame button on the purple menu, then steer with the arrow keys; Right, Down and Left all turned the snake in testing. On a phone this game is not offered, because the start button did not respond to repeated taps in our mobile test. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Combo Snake free?</h3><p>Yes. Combo Snake is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Combo Snake on mobile?</h3><p>No. Combo Snake needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Arcade games"><span>More Arcade games:</span><a href="/game/34886">Play Jumper jam online</a><a href="/game/37145">Play Flaggy Reveal online</a><a href="/game/38385">Play Kick the Zombie: Ragdoll Sandbox online</a><a href="/game/38629">Play Fart Monkeys Obby Parkour online</a><a href="/game/sheep-run">Play Sheep Run online</a><a href="/game/bug-crunch">Play Bug Crunch online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/arcade.html">More Arcade games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <footer>
+      <nav aria-label="Browse games">
+        <a href="/games.html">All Games</a>
+        <a href="/category/action.html">Action</a>
+        <a href="/category/adventure.html">Adventure</a>
+        <a href="/category/arcade.html">Arcade</a>
+        <a href="/category/board.html">Board</a>
+        <a href="/category/card.html">Card</a>
+        <a href="/category/clicker.html">Clicker</a>
+        <a href="/category/driving.html">Driving</a>
+        <a href="/category/io.html">IO</a>
+        <a href="/category/multiplayer.html">Multiplayer</a>
+        <a href="/category/puzzle.html">Puzzle</a>
+        <a href="/category/shooting.html">Shooting</a>
+        <a href="/category/simulation.html">Simulation</a>
+        <a href="/category/sports.html">Sports</a>
+        <a href="/category/strategy.html">Strategy</a>
+        <a href="/category/trivia.html">Trivia</a>
+        <a href="/category/word.html">Word</a>
+        <a href="/special/new.html">New</a>
+        <a href="/special/hot.html">Hot</a>
+        <a href="/special/updated.html">Updated</a>
+        <a href="/special/originals.html">Originals</a>
+        <a href="/special/leaderboard.html">Leaderboard</a>
+      </nav>
+      <nav aria-label="Site information">
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+      </nav>
+    </footer>
+  </body>
+</html>
