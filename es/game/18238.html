@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Deportes.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Stickman Ping Pong Match</h2>
 <p>Stickman Ping Pong Match se llama Stickman Pong en letras naranjas grandes al pie de un campo verde a rayas. Una mesa marrón pequeña está en el centro con un botón verde encima. Debajo, un stickman con gorra azul sostiene una pala naranja, con otro jugador marcado SELECT a su lado. Encima de la mesa, un rival con gorra y camiseta naranjas sostiene una pala azul con cara preocupada. Espectadores grises llenan el borde superior, animando, arrodillados y uno tumbado en la hierba. Un carrito y un botón de pantalla completa están en las esquinas inferiores. Al jugar empieza un tutorial: un recuadro de puntos cubre la mitad derecha con una mano amarilla y el texto de tocar para golpear la bola a la derecha. La descripción lo llama tenis realista rápido, lo que exagera esta sencilla escena.</p>
 <p>Los controles son toques en el lado correcto. En ordenador, clic en jugar abrió el tutorial. En el móvil en vertical, tocar jugar y luego el lado derecho destacado movió el recuadro a la izquierda, con la bola sobre la mesa, enseñando el peloteo lado a lado.</p>
@@ -70,17 +69,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/nrvq1ezin78m7vtbhiebwlobtbzrwji3/";
   f.title="Stickman Ping Pong Match";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Arcade.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Fruits Pop</h2>
 <p>Fruits Pop es un lanzador de burbujas con un giro de rescate. El primer nivel se abre en una escena de selva nocturna, donde un racimo de naranjas, limones y ciruelas cuelga en el centro de la pantalla con un pollito atrapado en un hexágono en su interior. Abajo está el lanzador, cargado con una naranja y un limón. La descripción del juego dice que el objetivo es liberar a las mascotas atrapadas dentro de la fruta, y el cartel del tutorial del primer nivel lo repite en palabras claras: «Despeja las frutas y salva a las mascotas». Disparar contra dos o más frutas iguales las elimina del tablero, así que cada tiro es un pequeño puzle de emparejar y, a la vez, una prueba de puntería.</p>
 <p>Los controles son deslizar y soltar. En el ordenador, mueve el ratón para apuntar con el lanzador y haz clic para disparar la fruta contra el racimo. En el móvil, desliza el dedo para apuntar y levántalo para disparar; la pantalla de título está pensada para un teléfono en vertical, con un gran botón azul de jugar y un botón de sonido bajo la fruta que cae. El botón de pausa está arriba a la derecha del nivel, y la puntuación y el récord, arriba en el centro, así que los números están siempre a la vista mientras apuntas.</p>
@@ -70,17 +69,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/jrkzac7i18hbvjnub9dl0d7lgztbmyjz/";
   f.title="Fruits Pop";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

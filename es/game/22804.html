@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Arcade.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Merge Rush 2048</h2>
 <p>Un runner con un giro claro: así es Merge Rush 2048. El Nivel 1 abre en una pista blanca bajo un cielo azul, con el contador de gemas a cero, botones Shop y Magic a los lados y dos figuras amarillas empujando cada una un cubo azul con un 2, un bloque rojo con X delante y cubos de 4 y 8 más arriba en el camino. Pulsar Start produjo primero una oferta de aspecto de prueba, una figura brillante sobre un botón de anuncio con Give up escrito debajo: un peaje molesto antes de la primera carrera.</p>
 <p>Al elegir Give up empezó la acción de verdad. Los corredores fueron recogiendo y pasando de doses a cuatros, un arrastre lateral juntó a la pareja alrededor de un 16 morado y pronto ambas figuras empujaban cubos de 16, con doses de 32 y una puerta redonda visibles delante y el contador de gemas aún a cero. Esa cadena de duplicaciones es la satisfacción del juego: cada cubo igual hace evidente el siguiente objetivo, y los bloques rojos con X obligan a tomar pequeñas decisiones de dirección entre fusión y fusión.</p>
@@ -70,17 +69,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/fo3sq9ajol3lbr0777yhcodnh8jz2qva/";
   f.title="Merge Rush 2048";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

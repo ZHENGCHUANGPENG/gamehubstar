@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Puzles.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Pet Block Blast</h2>
 <p>Un mapache con pañuelo rojo sobre un tocón es la cara de Pet Block Blast, señalando columnas de cubos de sol amarillo, gota azul, rombo verde y triángulo morado. Al cargar, la escena es un parque con bancos, farolas, una bicicleta y flores, y el tablero es una cuadrícula alta en el centro. Solo las filas inferiores tienen cubos: lunas azules a la izquierda, estrellas moradas y gotas verde azulado al lado. Un bocadillo dice que explotes al menos 3 cubos y una mano señala el grupo azul. Arriba, el panel TARGETS pide 26 cubos verde azulado y 19 morados, con tres estrellas vacías debajo. La descripción habla de potenciadores como bombas y cohetes, visibles pero bloqueados abajo.</p>
 <p>Todo es un clic o toque. En ordenador, el grupo azul explotó y el bocadillo cambió a completar los objetivos para terminar el nivel. En el móvil en vertical aparece el mismo tablero, y en horizontal solo sale un aviso de girar. Los botones bloqueados de bomba, cohete y arcoíris están abajo en ambas vistas.</p>
@@ -70,17 +69,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/d67o1t06ojxtk3zh4s9nw47cqt8p6nkm/";
   f.title="Pet Block Blast";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

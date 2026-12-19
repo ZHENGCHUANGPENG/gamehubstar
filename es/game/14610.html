@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Puzles.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Erase One Part</h2>
 <p>El primer nivel se abre en una página de libreta repleta de garabatos dibujados a mano: una bombilla, una pila de libros, una calculadora, unas tijeras, un globo terráqueo, una mochila, un autobús, una paleta de pintura, una regla, un tubo de ensayo y un avión de papel, todo esbozado a tinta sobre papel rayado. Arriba pone Level 1, debajo Erase everything, y un botón redondo de pista con una bombilla espera abajo a la izquierda junto a un icono de altavoz.</p>
 <p>La descripción habla de un puzle en el que borrar partes del dibujo resuelve cada nivel, y la página de garabatos es exactamente eso. La vista vertical mantiene toda la página de un vistazo, el botón de pista queda a mano y el juego no pide más que un dedo frotando el garabato correcto.</p>
@@ -68,17 +67,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/bn1uwodklkvshu6vldfpggwcjanqo1od/";
   f.title="Erase One Part";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

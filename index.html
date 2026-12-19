@@ -13,6 +13,72 @@
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
     <meta name="description" content="GameHubStar curates free browser games with original reviews, controls, strategy tips, and recommendations." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...) are still read by the bundle and
+         still generated for all/recent/favorites/copyright, so they must
+         not be 410'd. While such a query is present on the homepage shell,
+         emit noindex,follow and canonicalise to the static equivalent.
+         No-op on every other path (category/special/game pages copy this
+         shell as template). Cloudflare 301s, once live, take precedence;
+         this guard is the fallback until then. Do not remove: asserted by
+         generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          if (page) return PAGES[page] ? '/' + page : '/';
+          if (!col) return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          if (col === 'all') return '/games.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical (collection=all -> self,
+           page=* -> /); re-assert ours while a query route is active. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -63,13 +129,13 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script defer src="/assets/site-settings.js?v=20261216a"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
 <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
 </head>
   <body>
-    <div id="root"><main style="max-width:880px;margin:0 auto;padding:32px 20px;font-family:Nunito,system-ui,sans-serif;color:#5b3a1e;line-height:1.6"><h1 style="font-size:32px;margin:0 0 8px">GameHubStar · Curated Browser Games</h1><p style="margin:0 0 24px">A little play, every day. GameHubStar curates free browser games with original reviews, controls, strategy tips, and recommendations.</p><!-- recently-reviewed:start --><section class="home-featured"><h2>Featured</h2><ul><li><a href="/game/15851">Drift City</a></li></ul></section><section class="recently-reviewed"><h2>Recently Reviewed</h2><ul><li><a href="/game/19222">Moto Bike Extra</a></li><li><a href="/game/16521">Bentley Supersports Convertible Puzzle</a></li><li><a href="/game/16562">Squid Game Challenge Honeycomb</a></li><li><a href="/game/7659">impossible car stunt mega ramp 3d</a></li><li><a href="/game/35962">Dummy Speed Bridger</a></li><li><a href="/game/29645">Among vs Garten of Banban</a></li><li><a href="/game/17803">Squid Dalgona Candy</a></li><li><a href="/game/38946">Math Quiz Brain Game</a></li><li><a href="/game/30603">Shaolin Soccer</a></li><li><a href="/game/33185">Combo Snake</a></li><li><a href="/game/30142">Stickman Merge Battle: Arena</a></li><li><a href="/game/14065">Stickman Archer 4</a></li></ul></section><!-- recently-reviewed:end --><section class="home-faq"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>What is GameHubStar?</h3><p>GameHubStar is a free online games website with hundreds of browser games you can play instantly, including puzzle, arcade, action, racing, shooting, sports and .io games. Every game on GameHubStar is free to play, with no downloads, no sign-ups and no payments. New free games are added every day, and you can browse by category or discover trending and top-rated games from the home page.</p></div><div class="faq-item"><h3>How to play games for free on GameHubStar?</h3><p>Playing free games on GameHubStar takes seconds. Browse the home page or pick a category such as puzzle, arcade or racing, click any game, then press the Play button to start instantly in your browser. There is nothing to install and no account to create. Use your mouse, keyboard or touch screen to control the game, and press the expand button for a bigger view.</p></div><div class="faq-item"><h3>Do I need to download anything?</h3><p>No. Every game on GameHubStar runs directly in your web browser, so there is nothing to download or install. Just open the site, choose a free game and press Play. Because the games are browser-based, they also work on shared or school computers where installing software is not allowed, and they never take up storage space on your device.</p></div><div class="faq-item"><h3>What devices can I play on?</h3><p>GameHubStar works on desktop computers, laptops, tablets and phones. Most free games support both keyboard and mouse controls and touch controls, so you can play on whatever device you have. Portrait games are made for phones and play best held upright, while landscape games look best on a wider screen — rotate your phone sideways for the full view.</p></div></section></main></div>
+    <div id="root"><main style="max-width:880px;margin:0 auto;padding:32px 20px;font-family:Nunito,system-ui,sans-serif;color:#5b3a1e;line-height:1.6"><h1 style="font-size:32px;margin:0 0 8px">GameHubStar · Curated Browser Games</h1><p style="margin:0 0 24px">A little play, every day. GameHubStar curates free browser games with original reviews, controls, strategy tips, and recommendations.</p><!-- recently-reviewed:start --><section class="home-featured"><h2>Featured</h2><ul><li data-touch="0" data-orientation="landscape"><a href="/game/15851">Drift City</a></li></ul></section><section class="recently-reviewed"><h2>Recently Reviewed</h2><ul><li data-touch="0" data-orientation="portrait"><a href="/game/23739">Crazy Goal : Soccer Stickman</a></li><li data-touch="0" data-orientation="unknown"><a href="/game/29645">Among vs Garten of Banban</a></li><li data-touch="2" data-orientation="portrait"><a href="/game/33977">Merge Master: Weapons Craft</a></li><li data-touch="2" data-orientation="landscape"><a href="/game/35032">Solitaire Freecell Frenzy</a></li><li data-touch="0" data-orientation="landscape"><a href="/game/35621">Mad Day Special</a></li><li data-touch="2" data-orientation="landscape"><a href="/game/35962">Dummy Speed Bridger</a></li><li data-touch="2" data-orientation="landscape"><a href="/game/38556">Santa Magic Sort</a></li><li data-touch="0" data-orientation="landscape"><a href="/game/5602">Grand Prix Hero</a></li><li data-touch="2" data-orientation="landscape"><a href="/game/14065">Stickman Archer 4</a></li><li data-touch="0" data-orientation="landscape"><a href="/game/16425">Home Run Master</a></li><li data-touch="0" data-orientation="landscape"><a href="/game/16472">Truck Parking 2 - Truck Driver</a></li><li data-touch="0" data-orientation="landscape"><a href="/game/16713">Drift City Racing 3D</a></li></ul></section><!-- recently-reviewed:end --><!-- player-tools:start --><section class="home-player-tools"><h2>Free Player Tools</h2><ul><li><a href="/tools/cps-test/">CPS Test - Click Speed Test</a></li><li><a href="/tools/reaction-time-test/">Reaction Time Test</a></li><li><a href="/guide/play-browser-games-on-mobile/">How to Play Browser Games on Mobile</a></li><li><a href="/topic/low-spec-browser-games/">Low Spec Browser Games</a></li></ul></section><!-- player-tools:end --><section class="home-faq"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>What is GameHubStar?</h3><p>GameHubStar is a free online games website with hundreds of browser games you can play instantly, including puzzle, arcade, action, racing, shooting, sports and .io games. Every game on GameHubStar is free to play, with no downloads, no sign-ups and no payments. New free games are added every day, and you can browse by category or discover trending and top-rated games from the home page.</p></div><div class="faq-item"><h3>How to play games for free on GameHubStar?</h3><p>Playing free games on GameHubStar takes seconds. Browse the home page or pick a category such as puzzle, arcade or racing, click any game, then press the Play button to start instantly in your browser. There is nothing to install and no account to create. Use your mouse, keyboard or touch screen to control the game, and press the expand button for a bigger view.</p></div><div class="faq-item"><h3>Do I need to download anything?</h3><p>No. Every game on GameHubStar runs directly in your web browser, so there is nothing to download or install. Just open the site, choose a free game and press Play. Because the games are browser-based, they also work on shared or school computers where installing software is not allowed, and they never take up storage space on your device.</p></div><div class="faq-item"><h3>What devices can I play on?</h3><p>GameHubStar works on desktop computers, laptops, tablets and phones. Most free games support both keyboard and mouse controls and touch controls, so you can play on whatever device you have. Portrait games are made for phones and play best held upright, while landscape games look best on a wider screen — rotate your phone sideways for the full view.</p></div></section></main></div>
     <footer>
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>

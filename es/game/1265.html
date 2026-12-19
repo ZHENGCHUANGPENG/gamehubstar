@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Disparos.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Winter Clash 3D</h2>
 <p>La nieve cae sobre una escena invernal oscura, una luz cálida brilla arriba, una pancarta con el título cruza el centro y un botón redondo de jugar espera debajo. Dominan azules y morados, con la nieve dando a toda la pantalla un aire de temporada. La nota oficial cuenta una historia navideña: elfos malvados planean apoderarse del lugar secreto de Papá Noel e invocar a la malvada Baba Yaga, también conocida como el Ídolo Pagano, y el jugador toma el papel de un poderoso Papá Noel que debe capturar el ídolo de una isla faro desierta y quemarlo en un fuego de Navidad. Es un shooter por equipos, con multijugador en las etiquetas.</p>
 <p>La premisa es el gancho: un shooter festivo que pone al jugador como Papá Noel contra elfos y un ídolo pagano es más extraño y memorable que otro mapa militar gris, y el conjunto completo de teclado —movimiento, salto, agacharse, apuntar y tabla de puntuación— muestra un FPS de verdad bajo el tema. La brecha está entre la historia y lo que la prueba pudo ver: solo apareció la pantalla nevada de título, así que la isla faro, el ídolo y las peleas por equipos son afirmaciones del desarrollador hasta que cargue una partida, una barra de anuncio corre abajo en los teléfonos y el tema navideño se siente fuera de temporada la mayor parte del año.</p>
@@ -68,17 +67,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/ya6quof6a1n40xzz3thz9xekh349abp8/";
   f.title="Winter Clash 3D";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

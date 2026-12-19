@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Trivia.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Hoop Master Basketball Trivia Challenge</h2>
 <p>No hay menú que aprender. En nuestras pruebas el juego abrió en la primera pregunta: contador 0/10 arriba, un balón en primer plano sobre una pista pulida y la duda de cuántos jugadores de cada equipo pueden estar en pista, con 4, 6, 5 y 7 como opciones. Al elegir 5, el contador pasó a 1/10 y llegó una pregunta sobre el reloj de posesión: a cuánto se reinicia tras un rebote ofensivo en la NBA, con 20, 24, 30 y 14 segundos. Una tercera pantalla preguntaba por el tiempo máximo para intentar un tiro tras ganar la posesión. Ese arranque centrado en las reglas conviene conocerlo, porque la descripción del desarrollador habla de jugadores icónicos, partidos legendarios y estadísticas sorprendentes, mientras que las preguntas que vimos trataban de cómo se arbitra el juego.</p>
 <p>Los controles no pueden ser más simples: un clic o un toque responde, y la siguiente foto y pregunta sustituyen a las anteriores al momento. La vista vertical en el móvil funcionó bien en nuestras pruebas, con toda la tarjeta visible, mientras que de lado la fila inferior de respuestas quedaba recortada, un fallo de diseño real en un juego construido alrededor de cuatro botones. La presentación también es irregular: las fotos del pabellón son luminosas y la barra de la pregunta se lee bien, pero el marco gris, los botones blancos sin gracia y un logotipo medio oculto en una esquina hacen que parezca montado a piezas más que diseñado, y entre preguntas no apareció ninguna señal clara de acierto o fallo.</p>
@@ -69,17 +68,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/q7mqysmx6prgpafi1wwcwhcqmjg0yf2u/";
   f.title="Hoop Master Basketball Trivia Challenge";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

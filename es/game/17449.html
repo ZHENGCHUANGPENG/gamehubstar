@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Arcade.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre StickMan Parkour 2</h2>
 <p>StickMan Parkour 2 mantiene todo deliberadamente sencillo. La pantalla de título es un fondo beige con el nombre del juego, un botón verde PLAY y un logotipo pequeño en la esquina. Al jugar aparece una cuadrícula de doce niveles, el primero en azul y el resto bloqueados, con un botón HOME debajo. En el primer nivel, un stickman negro pequeño está sobre una plataforma oscura con el borde superior azul brillante, y un texto grande indica moverse con A y D. Al mantener D en la prueba, la figura avanzó hacia una fila de pinchos triangulares rosas, el primer obstáculo real.</p>
 <p>En el ordenador los controles siguen la indicación: A y D mueven y W salta. La vista con el móvil de lado es mejor de lo esperado para un plataformas pensado para teclado, porque aparecen flechas táctiles grandes y translúcidas abajo a izquierda y derecha, incluida una flecha hacia arriba para saltar. Eso hace que el juego sea realmente jugable en el móvil, no solo visible.</p>
@@ -68,17 +67,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/ybbprvnzp8v7kixeiid7aum3fbxdty96/";
   f.title="StickMan Parkour 2";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

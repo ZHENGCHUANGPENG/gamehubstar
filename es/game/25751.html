@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Deportes.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Stickman Soccer</h2>
 <p>Stickman Soccer mantiene el fútbol tan simple como puede ser sin dejar de parecer un partido. El menú es una pantalla azul brillante con tres tarjetas: Single Player, Two Player y Penalty Kicks. Al elegir Single Player aparece una breve explicación sobre el campo oscurecido: LEFT CLICK, clic para apuntar y disparar, y la misión en rojo, quien marque más goles en 90 segundos gana, sobre una ancha franja naranja START. El partido se juega en una pequeña arena indoor con paredes azules y balones decorando los laterales. Cinco figuras azules, cada una en un anillo amarillo, se enfrentan a cinco rivales rojos, con portero en cada portería y el balón en el centro. La barra superior marca YOU contra CPU con el reloj bajando desde 01:30, y en la prueba pasó de 01:26 a 01:21 mientras los jugadores se movían alrededor del balón.</p>
 <p>En el ordenador todo el juego es un botón del ratón: eliges modo, pulsas START y mantienes el botón izquierdo para apuntar y lo sueltas para disparar, como describen la pantalla de explicación y las instrucciones del desarrollador. No hay teclas de movimiento que aprender. En el móvil la pantalla inicial se veía, pero el botón PLAY no respondió a los toques en las pruebas, así que este juego pertenece al ordenador.</p>
@@ -69,17 +68,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/y0efnodyebgaivqvz0sypzce51sxufot/";
   f.title="Stickman Soccer";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

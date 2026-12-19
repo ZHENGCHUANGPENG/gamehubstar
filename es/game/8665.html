@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: .io.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Fidget Spinner.io</h2>
 <p>El menú parece un letrero de neón: FIDGET SPINNER en rosa y verde sobre dos botones, con iconos laterales para las apariencias y los ajustes, todo en formato vertical como si cupiera en la pantalla de un móvil, aunque el juego en sí solo funciona en ordenador. La descripción lo resume sin rodeos: usa la mejor peonza, hazla girar, crece, conquista el territorio más grande y derrota a las demás peonzas para convertirte en el rey de la zona.</p>
 <p>Es la fórmula io de siempre, pero con un juguete antiestrés en el centro, y el menú deja ver los dos botones que ponen todo en marcha. Los colores de neón y las letras gruesas le dan un aire arcade muy llamativo, y la idea del territorio hace que cada giro tenga un rumbo, no sea girar por girar. Con el ratón, la partida sigue el patrón conocido: girar, crecer, conquistar y defender.</p>
@@ -68,17 +67,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/8auxv6p4xwkhmfwqgdyyo8gz25erlc0u/";
   f.title="Fidget Spinner.io";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

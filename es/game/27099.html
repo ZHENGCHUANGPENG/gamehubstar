@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Clicker.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Idle Miner</h2>
 <p>Idle Miner es una pantalla de gestión muy completa construida alrededor de un gato trabajador. A la izquierda está la mina, una cuadrícula alta de bloques de barro bajo el encabezado Mine Level 0 con una insignia AUTO, y el gato golpea la fila superior por su cuenta. Durante la prueba, el barro de la lista de recursos subió de 12 a 16 y luego a 21 sin ninguna entrada, que es la promesa idle funcionando. El panel central muestra el Common Mud Pickaxe equipado con DPS 2 y velocidad de 0,5 segundos, una sección CRAFT que pide Mud x10, un cristal, un botón Forge con coste 10 y botones Equip y Sell debajo. El tutorial de bienvenida explica el ciclo en palabras claras: consigue barro y véndelo para ganar dinero.</p>
 <p>Todo funciona con ratón. En el ordenador avanzas por el tutorial, vendes con los botones de moneda junto a cada recurso, eliges la cantidad con los selectores 1, 10%, 50% y ALL, y pulsas Forge cuando una receta está lista. Con el móvil de lado se mantenía la composición de tres columnas, pero los toques no respondían en las pruebas, así que el ratón del ordenador es la opción fiable. Una campana bajo la mina y el indicador Cat Speed al 100% invitan a hacer clic para acelerar al gato, y un botón AUTOSELL permite vender sin manos.</p>
@@ -69,17 +68,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/z5n3xbhvanspeyho21ja5rboh0ln7d64/";
   f.title="Idle Miner";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

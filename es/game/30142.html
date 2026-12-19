@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Estrategia.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Stickman Merge Battle: Arena</h2>
 <p>Tras la carga de Made with Unity aparece una arena azul pálido donde un único stickman cian espera sobre cuatro casillas rosas y moradas. Al fondo, una puerta con barrotes; arriba, 40 monedas; y un botón verde con un cubo gris ofrece otra casilla por 20 monedas, con una flecha blanca botando encima. La descripción del desarrollador pone el objetivo: levantar un ejército de stickmen, ordenar su formación, fusionar unidades iguales para subir de nivel y frenar a los invasores rojos, con jefes cada diez niveles según promete. En el móvil en horizontal, comprar dejó las monedas en 20, sumó una casilla junto a las cuatro originales y colocó un botón verde de espada marcado con 10 en la esquina inferior izquierda, también con su flecha.</p>
 <p>Los controles son clics y arrastres: botón de espada para comprar unidades, botón de casilla para ampliar el tablero, arrastrar para recolocar y fusionar dos unidades del mismo tipo para obtener la siguiente categoría. El botón FIGHT espera abajo hasta que la formación te parezca lista, y en el móvil todo responde al toque igual de bien.</p>
@@ -70,17 +69,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/obyhafhugknxn37yy4vsed6yknb9d6rl/";
   f.title="Stickman Merge Battle: Arena";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

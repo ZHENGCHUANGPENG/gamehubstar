@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Deportes.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Soccer Kick Ball</h2>
 <p>Super Footpool es fútbol jugado como billar. El título es un campo verde con muros de piedra y porterías de madera. Al jugar aparece un cuadro con ocho escudos, entre ellos Bélgica, Países Bajos con KNVB, Italia, Inglaterra, Portugal, Alemania y España, con casillas vacías y un trofeo dorado en el centro. El partido empieza 0:0, con el balón en el centro, tres discos de banderas a la izquierda y tres discos de Bélgica a la derecha.</p>
 <p>Los menús son de ratón o toque. En ordenador ambos botones respondieron; en el móvil en horizontal, tocar jugar abrió el cuadro a pantalla completa y el segundo toque trajo un anuncio. El desarrollador menciona ratón o teclado para jugar.</p>
@@ -70,17 +69,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/ehoki50oc7tomvrbft0kd4g0blinjd0x/";
   f.title="Soccer Kick Ball";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

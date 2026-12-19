@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Cartas.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Solitaire 2048</h2>
 <p>Honesto con su única idea: así se presenta Solitaire 2048. Tras saltar un anuncio, una tarjeta de tutorial naranja muestra dos cartas rojas con un 8 y te dice que arrastres y sueltes la carta con el mismo número para fusionarla y duplicarla —escribiendo double como Dobule—, con un botón SKIP y tres puntos de progreso debajo. El tablero en sí es austero: un trofeo y una puntuación a cero, una barra de nivel del 1 al 2, cuatro huecos grises vacíos arriba, un mazo abajo con la siguiente carta asomando tras la superior y una caja DISCARD a la derecha.</p>
 <p>En el ordenador colocamos un 16 rosa en el primer hueco y un 2 en el segundo, revelando un 8 tras un 4 en el mazo. En el móvil en vertical, el mismo arrastre puso cartas naranjas con un 4 en los dos primeros huecos. Nada en los controles se resistió, y las cartas grandes se leen y se mueven con facilidad. El atractivo está en planificar con calma qué hueco merece cada número, porque solo cuatro huecos separan el orden de un tablero lleno de extraños.</p>
@@ -70,17 +69,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/9keexmu33kt0g09nk32aeox4a3b4tuzs/";
   f.title="Solitaire 2048";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Deportes.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Shaolin Soccer</h2>
 <p>Shaolin Soccer abre con un menú vertical morado: título en naranja y verde, un monje de túnica naranja, un rival calvo de negro, balones a sus pies y el cartel Level 0 sobre un botón amarillo de jugar. Al pulsarlo pasas a un campo verde luminoso: el personaje espera sobre un rombo morado en la parte alta, el balón descansa en una plataforma morada en el centro y un icono de reintento vigila la esquina superior derecha. La descripción del desarrollador es genérica y no encaja con lo que se ve, así que juzga el juego por el campo: arrastra para jugar el balón hacia la zona de gol, y si sale mal, la pantalla corta a GAMEOVER con el mensaje TRAIN HARDER, los dos personajes junto a un muñeco de entrenamiento de madera y botones amarillos de RETRY y grises de MENU. Ahí acabaron exactamente nuestros primeros arrastres.</p>
 <p>En el ordenador todo es clic y arrastre con el ratón, como dice la línea de instrucciones: el botón de jugar, el arrastre en el campo y el flujo de reintento respondieron. En el teléfono, en cambio, la prueba nunca pasó de la pantalla morada de carga y la página se colgó, así que esta ficha es solo para ordenador pese al formato vertical.</p>
@@ -70,17 +69,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/1re3k4h9vkknttyops13remtr23af95n/";
   f.title="Shaolin Soccer";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

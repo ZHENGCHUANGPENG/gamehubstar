@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Disparos.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Stickman Archer Bow Fight</h2>
 <p>El menú se llama Archer Hero: un stickman negro tensando el arco dentro de un círculo de atardecer rojo, con pinos, nubes y el título debajo. Los botones rosas SHOP y LEVELS están a la izquierda con un altavoz verde, y PLAY espera bajo el título. El nivel 1 es un bosque brumoso bajo un cielo estrellado: tu arquero en una plataforma oscura a la izquierda y el enemigo a la derecha, pequeños ante troncos altos y luciérnagas. SCORE 0 y LEVEL 1 están arriba a la izquierda, COIN SCORE 0 en amarillo arriba y un botón azul de casa a la derecha. Cuatro iconos redondos de potenciador están abajo, cada uno con un interrogante. La descripción menciona escudo, combos de flechas, lluvia de flechas y botiquín, que encajan con esos iconos.</p>
 <p>Apuntar es arrastrar. En ordenador, arrastrar hacia el enemigo y soltar envió una flecha que se clavó en el suelo antes del objetivo, así que el ángulo y la fuerza importan. En el móvil en horizontal, tocar PLAY abrió el mismo duelo a pantalla completa.</p>
@@ -70,17 +69,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/79tq8bz4t8p6wer1vuwiixv16ocbs42p/";
   f.title="Stickman Archer Bow Fight";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

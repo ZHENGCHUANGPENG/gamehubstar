@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Arcade.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Circle Run 3D</h2>
 <p>Circle Run 3D es una carrera arcade sencilla construida alrededor de una sola imagen: un muñeco verde que sujeta un aro amarillo sobre la cabeza mientras se desliza por un fino raíl rojo sobre un agua azul brillante. El nivel 1 se abre con el contador de monedas a cero en la esquina superior izquierda, un botón de tienda a la derecha, un botón de sonido bajo el contador y el texto «toca para empezar» cruzando el centro de la pantalla. El muñeco está sobre una plataforma blanca al principio del raíl, una moneda brilla más adelante en la vía y dos flechas en la parte inferior marcan el recorrido del deslizamiento de izquierda a derecha. La descripción es de una sola línea, así que es la propia pantalla la que lo explica todo.</p>
 <p>El control es un único arrastre lateral. En el ordenador, arrastra el ratón a izquierda o derecha y el muñeco se desliza hacia ese lado por el raíl; en el móvil, desliza el dedo. Al tocar para empezar arranca la carrera, y desde ahí el trabajo es dirigir: mantener al corredor sobre el raíl rojo, recoger las monedas que hay en la vía y no salirse por el borde hacia el agua de abajo. El contador sube con cada moneda, y el botón de tienda espera en la pantalla del nivel para más adelante.</p>
@@ -70,17 +69,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/v2t1xpnaymq7tz1nl5gogfgb3qjm6vsj/";
   f.title="Circle Run 3D";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

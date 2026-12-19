@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Deportes.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Soccer Rush</h2>
 <p>Soccer Rush convierte un ataque de fútbol en una carrera de esquivas. El objetivo es el que marca la descripción: dejar atrás a los ultras y a los defensas, llegar al área y rematar a portería. La pantalla de título presenta la jugada en 3D, con el número 7 de rojo llevando el balón, un defensa de blanco cerrándole el paso y una figura de negro, con aire de ultra, rondando cerca. En esa misma pantalla hay un botón de sonido y el aviso de que el juego ha cargado al 100 %, y todo se plantea como un esprint hacia la portería, no como un partido completo.</p>
 <p>Los controles van con flechas. En el ordenador se dirige la carrera con las teclas de flecha; en el móvil hacen lo mismo las flechas que aparecen en pantalla. Al tocar el título se abre una pantalla de instrucciones que resume los tres movimientos —tocar las flechas para saltar, agacharse o golpear— y debajo espera el botón de selección de equipo. La puesta en marcha es rápida: título, instrucciones, elección de equipo y a correr. El botón de sonido de la pantalla de título permite ajustar el audio antes de empezar.</p>
@@ -70,17 +69,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/ua7epaxcqir3003gq4f1fw9m1ixxacfx/";
   f.title="Soccer Rush";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

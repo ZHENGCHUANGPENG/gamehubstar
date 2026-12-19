@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Estrategia.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Idle Archer Tower Defense RPG</h2>
 <p>La pantalla de título dice exactamente qué fantasía se ofrece: un letrero de madera con Idle Archer Tower Defense RPG, un claro del bosque y un gran botón START. El arte de carga muestra la imagen central del juego, un arquero con capucha en una torre de piedra gris con puerta roja, apuntando a enemigos redondos amarillos tipo abeja que vuelan desde la izquierda. Esa única imagen explica el género mejor que la descripción del desarrollador: una torre, un arquero, oleadas que vienen a ti.</p>
 <p>Pulsar START abre un mapa del mundo en vez de una batalla: un camino serpenteante de nodos de nivel entre colinas verdes, sobre un río y hasta una isla con un volcán de lava. Todos los nodos menos el primero tienen candado, y el primero está marcado con una bandera roja junto a un castillo pequeño, así que el progreso se ve de un vistazo. Los controles son solo de ratón y mínimos: clic en START, clic en el nodo disponible y flecha BACK para volver. No hay esquema de teclado que aprender, lo que encaja con la mitad idle del título: el arquero dispara mientras tú decides dónde luchar después.</p>
@@ -69,17 +68,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/l52877duuk1ge26w3ccw5re4bqbbq44b/";
   f.title="Idle Archer Tower Defense RPG";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Puzles.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Bubble Shoot Merge Box 2048</h2>
 <p>Dos ideas de puzle familiares apiladas en un tablero de madera: Bubble Shoot Merge Box 2048 toma el disparo de burbujas y la fusión de números y los junta. El marco es una pared de ladrillos morados salpicada de cubos flotantes, el tablero en sí es un rectángulo alto de tablones y el Nivel 1 empieza con 100 monedas, puntuación cero y un único cubo con número esperando arriba. Tocar para jugar retira el aviso, y hacer clic o tocar el tablero dispara tu cubo dentro; en nuestras pruebas un 1 rosa se asentó abajo mientras un 4 verde aparecía como siguiente cubo arriba. El objetivo, como coinciden el título y la descripción del desarrollador, es fusionar cajas con números idénticos en valores mayores en la tradición del 2048, pero disparando y colocando en vez de deslizar fichas.</p>
 <p>Los controles son de un solo toque: un clic o toque empieza el nivel y dispara cada cubo, y los dos botones potenciadores marcados x5 se sientan bajo el tablero, donde los pulgares llegan bien. La disposición está claramente diseñada para móviles en vertical: en una pantalla alta el tablero llena el marco, el contador de monedas y el letrero de Nivel 1 se sientan arriba y nada importante queda oculto. En el ordenador, el mismo tablero se sitúa en el centro de un fondo morado más ancho, que se ve bien pero desperdicia los lados. La presentación es alegre y gruesa, con cubos brillantes y un icono de mano que muestra dónde tocar, y los primeros disparos se sienten con respuesta.</p>
@@ -69,17 +68,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/itojgi1jp1w75wsxdje8tv1ndlm8a0mb/";
   f.title="Bubble Shoot Merge Box 2048";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

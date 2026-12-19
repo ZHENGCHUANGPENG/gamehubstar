@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Deportes.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Gumball Penalty Kick</h2>
 <p>La pantalla de título está llena de personajes: Gumball en el centro, un oso marrón saludando a la derecha y un arcoíris sobre una grada con confeti. Al pulsar jugar aparece la instrucción de elegir un capitán y un portero, con dos rejillas etiquetadas de seis retratos cada una.</p>
 <p>Todo se controla con clic o toque. En ordenador los clics en los retratos registraron bien durante la prueba; en el móvil en horizontal la pantalla se llenó por completo y el toque respondió, aunque apareció un anuncio antes de continuar la selección.</p>
@@ -70,17 +69,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/4xd3zmb4c3t3z466bzhck4rjm5a2hs94/";
   f.title="Gumball Penalty Kick";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Clicker.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Kick The Teddy Bear</h2>
 <p>Un osito remendado está sentado en medio de una habitación desgastada y una fila de armas espera en la parte superior de la pantalla. Eso es Kick The Teddy Bear, un juego antiestrés en el que todo consiste en darle al oso lo suyo. La habitación está dibujada con detalle y tonos cálidos: suelo de madera con tablas rotas, una escalera a la derecha, telarañas en las esquinas y un cuadro de un cactus en la pared.</p>
 <p>En la fila de armas hay una pistola, un cuchillo, un shuriken, una silla y un cohete, y la descripción dice que se pueden comprar más armas para usar contra el muñeco. El contador de monedas marca cero, la barra verde de salud recorre la parte inferior y una insignia de LEVEL 1 ocupa una esquina, así que cada golpe lleva su número. El oso, por su parte, parece no inmutarse, y ahí está la gracia. Elige un arma, haz clic en el oso y mira cómo se mueve la barra.</p>
@@ -68,17 +67,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/h2htm0j9mjzlggavmsyt962dd4zjpmj6/";
   f.title="Kick The Teddy Bear";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Clicker.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Heroes Unite Idle Clicker</h2>
 <p>Heroes Unite Idle Clicker abre en una calle de ciudad de cómic con rascacielos, un botón verde PLAY y un interruptor de sonido, además de un aviso pequeño de que es un juego de fans no oficial. Al empezar aparece una tarjeta de inicio rápido con cuatro pasos: tocar para atacar, reclutar héroes, derrotar jefes y hacer prestigio para ganar poder. La pantalla de combate es cargada pero ordenada. Arriba, el nivel 1 y un contador de 1/10 hasta el jefe se sitúan sobre City Zone 1, donde un robot gris con un ojo rojo espera en la calle bajo el aviso de tocar al villano para atacar.</p>
 <p>Su barra de salud marcaba 45/45 al principio y al tocar en el móvil bajó a 40, confirmando el ciclo clicker al instante. Bajo el combate hay iconos de habilidad bloqueados y después las pestañas HEROES, UPGRADES y PRESTIGE. La lista de héroes muestra a Spiderman en nivel 0 con un coste de contratación de 10 de oro, seguido de Iron Man bloqueado hasta el nivel 10, Flash en el 25, Hulk en el 45, Captain America en el 70 y Thor en el 100. Esos hitos visibles dan forma clara a la progresión idle.</p>
@@ -68,17 +67,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/iihfqvqvo0z3i1d674vvdvgae4jbiv3s/";
   f.title="Heroes Unite Idle Clicker";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

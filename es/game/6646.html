@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Puzles.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Koenigsegg Jesko Absolut Slide</h2>
 <p>El juego se abre en una pantalla blanca y limpia con dos elecciones sencillas: escoge una dificultad y luego una imagen. Bajo el primer encabezado esperan tres cuadrículas, 3x3, 4x4 y 5x5, y bajo el segundo, tres fotografías del Koenigsegg Jesko Absolut: una con el coche plateado de frente en una carretera, otra desde atrás a toda velocidad y otra en un estudio oscuro. Nada más compite por tu atención, así que todo el planteamiento lleva segundos. Al tocar una casilla de dificultad se ilumina en azul, y al tocar una foto aparece una vista a pantalla completa del coche con un único botón grande de jugar en el centro. Es un puzle deslizante en el sentido clásico: la foto se corta en piezas, las piezas se mezclan y el trabajo consiste en deslizarlas de vuelta a su sitio.</p>
 <p>Los controles son los mismos en ambos tipos de dispositivo. En el ordenador haces clic en la casilla de dificultad, clic en una foto y clic en el botón de jugar, y arrastras o haces clic en las piezas para deslizarlas por la cuadrícula. En el móvil tocas los mismos puntos, y el juego está pensado para una pantalla en horizontal, de modo que la foto y las piezas quedan una junto a otra en un marco ancho. Dos iconos pequeños ocupan las esquinas de la pantalla inicial, uno para el sonido y otro para la pantalla completa, y ambos responden al toque o al clic. No hay nada escondido que aprender antes del primer puzle.</p>
@@ -70,17 +69,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/utnng1b3gr21uwveel5kjh4ateubq8xl/";
   f.title="Koenigsegg Jesko Absolut Slide";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Arcade.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Santa Dash</h2>
 <p>Santa Dash abre en un bosque nocturno nevado, con Papá Noel corriendo ante pinos morados, luna llena y el título helado en el centro. Coins 0 está en una barra con nieve arriba a la izquierda, ajustes, me gusta y música a la izquierda y un botón Play oscuro abajo. Play no empieza a correr: primero aparece 1, 2 o Coming Soon sobre un valle nevado. Elegir 1 abre una cuadrícula de casillas heladas, una con Papá Noel y el resto con candados, bajo pinos con luz rosa. Solo entonces empieza el nivel 1: Papá Noel junto a un cartel de madera en un camino nevado, Score 0 y Level 1 arriba, montañas y pinos detrás y un gran muñeco de nieve con nariz de zanahoria delante.</p>
 <p>El movimiento cambia según el dispositivo. En ordenador, las flechas mueven a izquierda, derecha y saltan. En el móvil en horizontal aparecen flechas heladas abajo, izquierda y derecha juntas y salto a la derecha, y tocar la flecha derecha movió a Papá Noel en la prueba.</p>
@@ -70,17 +69,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/rknengrq9tntzjn84bsav8hlq1x2o50t/";
   f.title="Santa Dash";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

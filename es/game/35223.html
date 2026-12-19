@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Puzles.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Stickman Archer Kick</h2>
 <p>Un stickman colgado, un arco a la izquierda y tres flechas para resolverlo: esa es la propuesta de Stickman Archer Kick, y el primer nivel la muestra con claridad. La pantalla de título usa una cara negra y roja con ojos brillantes, y después una cuadrícula de niveles con veinticinco huecos, solo el primero desbloqueado al empezar. El nivel 1 coloca el arco a media altura a la izquierda, una horca sobre una plataforma oscura a la derecha, otra plataforma debajo y agua azul en la parte baja. Se ven dos estrellas amarillas, una sobre la viga de la horca y otra sobre la plataforma inferior.</p>
 <p>Los controles son de arrastre. Al tirar con el ratón, el arco giró y al soltar salió una flecha, bajando el contador de tres a dos en la prueba. Con el móvil en vertical se llegó a la misma cuadrícula de niveles tras el botón de jugar, y el formato vertical encaja con apuntar con una mano. La escena es colorida y fácil de leer, con la cuerda, las plataformas y el agua bien separados.</p>
@@ -68,17 +67,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/ztlovnynr83cl5osxdm27wwr0v16owsn/";
   f.title="Stickman Archer Kick";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

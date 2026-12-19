@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Aventura.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Angry Bird Friends</h2>
 <p>El juego se abre con un mapa de niveles en lugar de un único póster de título. Cuatro tarjetas altas se alinean bajo un cielo azul pálido, sobre un suelo rocoso oscuro bordeado de hierba verde. La primera, POACHED EGGS, muestra cerdos verdes en un nido, un cerdo coronado al frente y un contador de estrellas en 0 de 60. La segunda, MIGHTY HOAX, y la tercera, DANGER ABOVE, llevan grandes candados plateados, con 10 y 20 estrellas impresas debajo. La cuarta, GOLDEN EGGS, es un campo de oro con un huevo gigante y brillante y ningún candado. Abajo a la izquierda hay un crédito de Unity WebGL y abajo a la derecha, el nombre Angry Bird Friends. La ficha plantea el juego en torno a los torneos de la Star Cup, con niveles nuevos, retos uno contra uno, potenciadores y clasificaciones.</p>
 <p>El esquema de control es solo con ratón, porque las instrucciones no enumeran nada más. Haz clic en una tarjeta de episodio para abrir sus niveles, empezando por POACHED EGGS, la única sin candado. Las estrellas que recojas en el episodio abierto son la moneda para el resto: MIGHTY HOAX pide 10 y DANGER ABOVE pide 20, ambas cifras impresas con claridad bajo sus candados. No hay ninguna tecla que aprender ni un segundo botón en el mapa, así que la primera sesión consiste en elegir la tarjeta abierta y jugar sus niveles para ir guardando estrellas.</p>
@@ -70,17 +69,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/rdylgy1egu6lehy3206c566mwcenx0up/";
   f.title="Angry Bird Friends";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

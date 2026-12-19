@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Cartas.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Merge Royal 2048</h2>
 <p>Merge Royal 2048 es un puzzle de apilar cartas con un aspecto oscuro de neón. La carga tarda, pero el juego abre con un tutorial de verdad en lugar de dejarte en el tablero. La primera página How to Play muestra dos cartas 8 y la regla en texto claro: combina cartas con el mismo número para fusionarlas. Al pulsar NEXT se explica que los errores permitidos se muestran en la esquina izquierda, y el tablero detrás ya marca 10 errores restantes. Otro NEXT lleva a la regla de arrastre, que indica que el número de cartas que puedes arrastrar a la vez se muestra en la esquina derecha, donde el tablero marca 5, antes de un botón OK que cierra la introducción. Alrededor hay una barra de progreso de 0 a 1, una puntuación de 0, iconos de pausa e información, y una barra inferior con una bomba y un símbolo de mezcla, cada uno con un 1.</p>
 <p>En el ordenador avanzas con NEXT y OK y luego arrastras cartas entre pilas con el ratón, exactamente como dicen las instrucciones del desarrollador. Con el móvil de lado se mantiene el tablero ancho y los arrastres con el dedo sustituyen al ratón; los botones del tutorial son grandes y cómodos de tocar. Lo que hay que vigilar no es el arrastre en sí, sino los dos contadores, errores a la izquierda y cartas arrastrables a la derecha.</p>
@@ -69,17 +68,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/25r9f4p2wvx39zl81xmfz0s6v6txvyoa/";
   f.title="Merge Royal 2048";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

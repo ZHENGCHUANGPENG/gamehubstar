@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Arcade.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Piano Master</h2>
 <p>Piano Master es un juego musical construido sobre una idea de sobra conocida: elige una canción e interprétala tocando las teclas en el momento justo. La lista de canciones es lo primero en pantalla y nombra seis temas —HAPPY BIRTHDAY, LITTLE STAR, MERRY CHRISTMAS, PIECES, BEETHOVEN y CHILDHOOD—, cada fila con una tecla amarilla de nota musical, una marca de dificultad de tres notas y un botón verde de jugar. Sobre la lista hay un gran logotipo de PIANO MASTER con un disco de vinilo, de modo que todo el juego se presenta primero como una gramola y después como un reto.</p>
 <p>Los controles son tocar o hacer clic, y la descripción del propio desarrollador sirve de guía: elige la canción que quieres tocar, empieza la partida e intenta tocar todas las teclas en el momento justo para interpretar el tema. Fallar una tecla termina la partida, según el desarrollador, así que el ritmo lo es todo. Cada canción arranca desde su propio botón verde de jugar, y la marca de tres notas de la fila muestra su dificultad. El toque de teclas en sí no se vio en las pruebas, así que esta parte recoge la descripción del desarrollador y no una partida observada.</p>
@@ -70,17 +69,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/q0mrnyr9ucvgdqgooq9cq0y7fntuwzjj/";
   f.title="Piano Master";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

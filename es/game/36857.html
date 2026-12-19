@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Trivia.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Stickman Trivia Fall IO</h2>
 <p>Una pregunta de test impresa en una tarjeta es algo familiar; Stickman Trivia Fall IO te hace pararte físicamente sobre tu respuesta. Cada ronda abre con un banner de pregunta en lo alto de la pantalla y una pista de baldosas debajo, dividida en cuatro zonas etiquetadas. Las preguntas del Nivel 1 que vimos eran de cultura general: qué presidente estadounidense estuvo implicado en el escándalo Watergate, con Obama, Dixon, Trump y Kennedy como baldosas, y qué país produce más café en el mundo, con Alemania, China, Brasil y Japón. Tu stickman azul empieza rodeado por un círculo en el centro de la pista mientras figuras rivales con pequeños iconos de banderas corren hacia sus elecciones, lo que da a cada pregunta un punto de pánico que un test estático nunca consigue.</p>
 <p>Los controles son deliberadamente simples. Dos botones READY te llevan por el título y una pantalla de instrucciones que detalla las reglas: mueve tu avatar a la baldosa de respuesta correcta, los aciertos suben tu puntuación y tu barra de progreso, los fallos bajan tu posición y el reloj siempre corre. Al jugar, haces doble clic en una respuesta en el ordenador o tocas su zona en el móvil, y el stickman corre hasta allí. No hay que escribir ni bucear en menús, así que la ronda se decide solo por lo rápido que leas, recuerdes y te comprometas.</p>
@@ -69,17 +68,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/cybh6ym22ww2ehlpu23d6azrudls31ar/";
   f.title="Stickman Trivia Fall IO";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Puzles.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Santa Magic Sort</h2>
 <p>El menú muestra a Papá Noel con un vaso rojo en forma de árbol junto a una cabaña nevada, con botones de madera Play, Challenges, Glass Gallery y Shop y cinco banderas de idioma. Al jugar entras en el nivel 1 de 30: un patio de tierra con valla, ovejas, renos fuera y botellas de colores alrededor de un gran vaso central, con un contador de 0 / 4 doses.</p>
 <p>Todo es clic o toque. En ordenador hay que apuntar a la botella misma, porque un clic al lado no registró. En el móvil en horizontal, tocar la botella hizo que Papá Noel caminara llevándola, y el texto cambió a pedir tocar el gran vaso para verter.</p>
@@ -70,17 +69,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/3a3qfcwtkw6gggedhhodr5exrru5gsmo/";
   f.title="Santa Magic Sort";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

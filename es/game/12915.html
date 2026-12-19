@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Deportes.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre FOOTBALL LEGENDS 2021</h2>
 <p>La pantalla de título se presenta como FOOTBALL KING, con un estadio al fondo, los botones de un jugador y dos jugadores debajo y el crédito de FreezeNova Games de 2023 en la parte inferior. Al tocar el modo de un jugador se abre el cuadro del torneo: un trofeo en el centro rodeado de escudos de equipos, entre ellos dragones, lobos, tigres, toros y panteras, con las flechas de volver y jugar esperando en las esquinas inferiores.</p>
 <p>La descripción invita a elegir tu equipo favorito y entrar en un torneo donde solo los mejores pelean por el título, en solitario contra la IA o con un amigo, y la pantalla del cuadro muestra exactamente esa elección. La iluminación del estadio y el diseño de los escudos le dan al menú un aire arcade muy vivo, y la disposición del cuadro hace que el camino hasta el trofeo se lea de un vistazo. Para un aficionado al fútbol, el atractivo es el torneo en sí: un equipo, un cuadro y una copa por ganar.</p>
@@ -68,17 +67,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/2ty9rfatt20f1974ewxkm0g3lk1ndtyt/";
   f.title="FOOTBALL LEGENDS 2021";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Puzles.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Pop-Pop Jingle</h2>
 <p>Pop-Pop Jingle es una versión festiva del lanzaburbujas, construida enteramente con adornos de Navidad. En vez de bolas de colores disparas bolas pintadas con árboles verdes, calcetines rojos, estrellas plateadas y campanas doradas, colgando sobre un fondo rojo oscuro con copos de nieve. La pantalla How to Play del juego expone las reglas con claridad: conectar tres bolas idénticas o más las hace explotar, limpiar todas gana el nivel, y pierdes si los adornos llegan abajo o el reloj se acaba. Terminar más rápido gana más estrellas, y el desarrollador describe un gran conjunto de niveles festivos por recorrer.</p>
 <p>Apuntar es el punto fuerte: una línea de trayectoria de puntos se extiende desde el lanzador de abajo, así que ves exactamente por dónde viajará la bola y puedes alinear tiros en las costuras entre grupos. El adorno actual se sienta en un soporte circular con el siguiente asomando al lado, el número de nivel va impreso en una barra azul nevada y un medidor de estrellas con cuenta atrás en segundos mantiene la presión visible. El ratón en el ordenador es preciso, y tocar o arrastrar en el teléfono funciona igual en vertical.</p>
@@ -70,17 +69,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/u0h8k51yrtt1odvqrd5hqsvor9ckllmf/";
   f.title="Pop-Pop Jingle";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

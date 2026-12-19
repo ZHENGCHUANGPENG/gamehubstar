@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Estrategia.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Merge Tower Defense</h2>
 <p>El campo de batalla de Merge Tower Defense es de lo más sencillo: un camino blanco que se aleja de la cámara, una línea morada cruzándolo, burbujas azules flotando a ambos lados y quince parcelas claras en tres filas esperando torres. Esa sencillez es justo la idea. Los enemigos son figuritas stickman con una barra roja de salud sobre la cabeza y caminan directos por el camino hacia tu cuadrícula, así que cada decisión va de qué ocupa esas parcelas y cuándo puedes pagarlo.</p>
 <p>La prueba empezó con 45 monedas, un botón verde de START y un cartel que decía Tap To Buy 1 Tower, con una mano de dibujos animados señalando la cuadrícula. Comprar costó 20 monedas, dejó 25 en la bolsa y soltó una pequeña torre naranja de nivel 1 en la fila del medio mientras el primer enemigo ya iba camino abajo. Los controles encajan con la etiqueta hipercasual: un clic o un toque pone en marcha la partida y otro compra una torre, con el precio y tu total de monedas siempre visibles.</p>
@@ -69,17 +68,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/ffi24xjr8og67e8jwgi5m6h16zjczysx/";
   f.title="Merge Tower Defense";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

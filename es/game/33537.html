@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Deportes.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Penalty Shooters</h2>
 <p>El encanto de Penalty Shooters llega antes de que se chute un solo balón. La pantalla de título es un estadio de confeti abarrotado de caras de dibujos animados, y al pulsar jugar te pide elegir un capitán y un portero para crear tu equipo, con seis retratos pentagonales a cada lado. En nuestras pruebas, escoger a Wonder Woman de capitana y a Bumblebee de portero colocó a ambos personajes bajo la cuadrícula, con sus nombres en barras de colores y un botón de jugar entre ellos. Desde ahí, la pantalla de progreso del torneo muestra todo el camino: primera ronda abierta y luego segunda ronda, cuartos, semifinal y final, todo con candado.</p>
 <p>Al empezar la primera ronda llegó una cuenta atrás de anuncio y después una pantalla de enfrentamiento con bocadillo de diálogo: Wonder Woman contra Gumball en una partida y contra Apple en otra, bajo el letrero Lets play, get ready to shoot. La pantalla de cómo chutar que sigue es una animación gris muy apañada de una mano que desliza desde el balón hacia la esquina superior mientras un portero en silueta se estira, con carteles de Toon Cup 2020 tras la portería de verdad y un 0-0 abajo. Todo se maneja con toques y clics en los menús, y la vista horizontal en el móvil llevó la selección sin problemas.</p>
@@ -69,17 +68,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/ikh1qxnldwl6x7lc8xapp1src26tbdtj/";
   f.title="Penalty Shooters";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

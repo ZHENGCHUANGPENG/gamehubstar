@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Deportes.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Crazy Goal : Soccer Stickman</h2>
 <p>El título de la ficha no se cumple: tras saltar el anuncio sobre un campo borroso en vertical aparece un campo de fútbol americano, con jugadores de negro y rojo, gradas a los lados, un engranaje arriba a la izquierda y 250$ arriba a la derecha. En el centro, NAME YOUR TEAM sobre la casilla My Team y TAP TO PLAY abajo. El nivel 1 pone MY TEAM contra WARHAWKS en 0-0, con barra de progreso y una ruta de puntos hacia la defensa.</p>
 <p>En ordenador funciona con ratón: clic en SKIP y arrastre para dibujar la ruta, y el jugador avanzó por la línea de puntos. En el móvil el anuncio llenó la pantalla vertical y al saltarlo quedó en blanco repetidamente, así que es solo ordenador.</p>
@@ -70,17 +69,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/2kshclpd7if70wcazbwv5psbeno4b5bd/";
   f.title="Crazy Goal : Soccer Stickman";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

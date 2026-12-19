@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Arcade.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Fat 2 Fit Online</h2>
 <p>Un corredor con camiseta roja y pantalón azul trota por una calle oscura entre altas torres azules, bajo un cielo luminoso, mientras hamburguesas y comida con aspecto de dónut le esperan más adelante en el camino. Arriba cruza una barra de progreso con un número uno y una bandera a cuadros al final; en la esquina superior izquierda hay un contador de gemas verdes y el marcador marca cero. La ficha lo vende como una carrera para ponerse en forma esquivando hamburguesas ricas pero malas, alimentándose de pepinos y esprintando hacia la victoria, y la calle llena de comida encaja con esa idea. La vista en vertical mantiene al corredor bien grande y el camino fácil de leer, y la bandera de la barra deja clara dónde está la meta. Un anuncio tapó el primer vistazo al juego, pero al saltarlo apareció la carrera de verdad, con su corredor, su calle y su comida, todo en su sitio.</p>
 <h2>Controles</h2>
@@ -67,17 +66,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/0gonq4j5cv10hovvectmbrvfyj1qspes/";
   f.title="Fat 2 Fit Online";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

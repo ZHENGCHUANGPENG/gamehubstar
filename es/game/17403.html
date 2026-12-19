@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Arcade.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Subway Santa Runner Christmas</h2>
 <p>Papá Noel está en medio de unas vías nevadas, con regalos apilados en los andenes, edificios cálidos detrás y copos cayendo. Debajo hay un botón Play rojo con acebo, un trofeo y un botón More Apps. Al pulsar Play aparece Character Select, con Papá Noel girando entre flechas rojas.</p>
 <p>En ordenador todo es ratón, como indica el desarrollador, y el formato vertical se mantiene con paneles laterales difuminados. En el móvil se detiene en el aviso de Unity WebGL no compatible, y la carga mostró una barra de progreso un buen rato.</p>
@@ -70,17 +69,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/yojqzj372a7bvuxli6zcawswdtj8ueix/";
   f.title="Subway Santa Runner Christmas";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

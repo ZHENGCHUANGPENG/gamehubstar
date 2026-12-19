@@ -1,4 +1,4 @@
-/* GameHubStar player-v2 (2026-12-19 gray rollout, 20 games).
+/* GameHubStar player-v2 (2026-12-19c gray rollout, 20 games).
    Click-to-Play: no iframe exists until the single Play button is pressed.
    Loaded only on gray-listed game pages (player_v2_graylist.json). */
 
@@ -32,7 +32,8 @@ body.ghs-pv2-active .player-shell { display: none !important; }
   touch-action: manipulation;
   overscroll-behavior: none;
 }
-/* Portrait games: upright 9/16 stage, height-capped by dynamic viewport. */
+/* landscape/both/unknown keep the 16:9 stage above. Portrait games:
+   upright 9/16 stage, height-capped by dynamic viewport. */
 .ghs-pv2[data-orientation="portrait"] .ghs-pv2-stage {
   width: min(100%, calc(82vh * 9 / 16));
   width: min(100%, calc(82dvh * 9 / 16));
@@ -108,28 +109,35 @@ body.ghs-pv2-active .player-shell { display: none !important; }
 }
 .ghs-pv2-frame-slot iframe { border: 0; display: block; background: #000; }
 
-.ghs-pv2-expand, .ghs-pv2-close {
+/* Exit X only (fullscreen entry is the toolbar button below the stage,
+   never floating). 36px, opacity .55, always inside the safe area. */
+.ghs-pv2-close {
   position: absolute;
   z-index: 5;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 8px 14px;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
   border: 0;
-  border-radius: 999px;
+  border-radius: 50%;
   background: rgba(11, 18, 32, .78);
   color: #fff;
   font: inherit;
-  font-size: 15px;
+  font-size: 22px;
   font-weight: 800;
+  line-height: 1;
+  opacity: .55;
   cursor: pointer;
   touch-action: manipulation;
+  right: max(10px, env(safe-area-inset-right));
+  top: max(10px, env(safe-area-inset-top));
 }
-.ghs-pv2-expand { right: 10px; bottom: 10px; }
-.ghs-pv2-close { right: 10px; top: 10px; font-size: 24px; line-height: 1; padding: 6px 14px; }
-.ghs-pv2-expand[hidden], .ghs-pv2-close[hidden] { display: none; }
+.ghs-pv2-close:hover, .ghs-pv2-close:focus-visible { opacity: 1; }
+.ghs-pv2-close[hidden] { display: none; }
 
 /* 15s loading-timeout bar: sits below the stage, never covers the canvas. */
 .ghs-pv2-timeout {
@@ -196,3 +204,51 @@ body.ghs-pv2-scroll-lock { overflow: hidden !important; }
   .ghs-pv2-skeleton { animation: none; }
   .ghs-pv2-spinner { animation-duration: 2s; }
 }
+
+/* --- full version additions (2026-12-19b) --- */
+/* Ad exclusion contract: future ad slots must keep >=150px from the stage
+   (data-ad-exclusion-px on the section). Reserved only; nothing rendered. */
+.ghs-pv2 { --ghs-pv2-ad-exclusion: 150px; }
+
+/* Fullscreen (native or iOS pseudo): site topbar hidden. */
+body.ghs-pv2-fs .topbar { display: none !important; }
+.ghs-pv2-stage:fullscreen { width: 100%; height: 100%; max-height: none; aspect-ratio: auto; border-radius: 0; background: #000; }
+/* Close (x) stays 36px / opacity .55 in fullscreen too (Neon spec),
+   pinned to the safe area so notches never cover it. */
+.ghs-pv2-stage.ghs-pv2-pseudo .ghs-pv2-close,
+.ghs-pv2-stage:fullscreen .ghs-pv2-close {
+  width: 36px; height: 36px; min-width: 36px; min-height: 36px;
+  font-size: 22px; opacity: .55;
+  right: max(10px, env(safe-area-inset-right));
+  top: max(10px, env(safe-area-inset-top));
+}
+
+/* Mobile touch hint above Play (non-blocking) + touch alternatives below. */
+.ghs-pv2-touch-hint {
+  margin: 0 0 10px; padding: 10px 14px; border-radius: 12px;
+  background: #fff7e6; color: #5b3a1e; font-size: 15px; font-weight: 700;
+}
+.ghs-pv2-touch-hint[hidden] { display: none; }
+.ghs-pv2-touch-alts, .ghs-pv2-desktop-alts { margin-top: 12px; }
+.ghs-pv2-touch-alts[hidden], .ghs-pv2-desktop-alts[hidden] { display: none; }
+.ghs-pv2-touch-alts-title { margin: 0 0 8px; font-size: 16px; font-weight: 800; }
+.ghs-pv2-alt-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (min-width: 640px) { .ghs-pv2-alt-grid { grid-template-columns: repeat(4, 1fr); } }
+.ghs-pv2-alt-card {
+  display: block; border-radius: 12px; overflow: hidden; text-decoration: none;
+  background: #eef4ff; color: #27406b; font-size: 14px; font-weight: 700;
+  touch-action: manipulation;
+}
+.ghs-pv2-alt-card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.ghs-pv2-alt-card span { display: block; padding: 8px 10px; }
+
+/* Reload / Report Broken / Fullscreen toolbar (below stage, after Play). */
+.ghs-pv2-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.ghs-pv2-toolbar[hidden] { display: none; }
+.ghs-pv2-toolbar button {
+  min-height: 44px; padding: 8px 18px; border-radius: 999px;
+  border: 2px solid #27406b; background: #fff; color: #27406b;
+  font: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
+  touch-action: manipulation;
+}
+.ghs-pv2-toolbar button:disabled { opacity: .55; cursor: default; }

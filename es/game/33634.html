@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Trivia.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Dragon Ball Trivia Showdown</h2>
 <p>Dragon Ball Trivia Showdown va directo al grano. La prueba empezó en la primera pregunta, con un contador en 0/10 sobre una ilustración de grupo de Goku y sus amigos. La primera tarjeta pregunta quién es el autor de Dragon Ball, con Eiichiro Oda, Masashi Kishimoto, Akira Toriyama y Yoshihiro Togashi como opciones, una prueba más justa de lo que parece porque los cuatro son creadores reales y famosos. Al responder, el contador pasó a 1/10 y apareció Goku con el joven Gohan junto a la pregunta sobre su primer maestro de artes marciales, con Kami, King Kai, Korin y Master Roshi como opciones. La tercera tarjeta, en 2/10, preguntaba qué personaje es el Príncipe de los Saiyans, con Vegeta, Broly, Raditz y Goku.</p>
 <p>Los controles no pueden ser más simples: un clic en uno de los cuatro botones blancos y la siguiente tarjeta aparece al instante. No hay confirmación, ni teclado, ni temporizador visible. En el móvil la tarjeta se veía en vertical, pero los toques en las respuestas no respondían en las pruebas, así que el ordenador es la forma fiable de jugar.</p>
@@ -69,17 +68,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/ys8sy6t84keayfz8sig4lw1oliew06wa/";
   f.title="Dragon Ball Trivia Showdown";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Clicker.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Capybara Beaver Evolution: Idle Clicker</h2>
 <p>La mayoría de los idle clickers abren con una galleta o una mina; este abre con un huevo. Un huevo moteado azul pálido se sienta en una colina verde bajo un cielo luminoso, y tocarlo es todo el juego inicial: cada clic suma una moneda, el contador superior avanza y una barra blanca bajo el huevo se llena hacia 100. En nuestras pruebas, nueve clics produjeron nueve monedas y una barra de 9/100, así que el ciclo de respuesta es honesto e inmediato. La mitad derecha de la pantalla es una cuadrícula SHOP de doce mejoras, que empieza en +1 por 100 monedas y +5 por 250, y luego sube por +20, +150 y más allá hasta precios de ocho cifras. Esa escalera visible es el verdadero gancho, porque siempre ves la siguiente cosa que tus toques están comprando.</p>
 <p>Los controles no pueden ser más simples: clic o toque en el huevo y luego clic en una casilla de la tienda cuando puedas pagarla. La cabecera mantiene tres números siempre a la vista —tu total de monedas, el ritmo por toque y un ritmo por segundo que empieza en 0/S—, lo que explica en silencio la mitad idle del género sin tutorial. Un botón naranja x30 con icono de reproducción se sienta en la esquina superior izquierda para quien quiera ver un anuncio en vídeo, y es fácil de ignorar si no quieres.</p>
@@ -69,17 +68,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/bz6qvqpnf9fgmomalylvms1w9iwmx1ww/";
   f.title="Capybara Beaver Evolution: Idle Clicker";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

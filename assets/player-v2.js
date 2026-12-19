@@ -1,4 +1,12 @@
-/* GameHubStar player-v2 (2026-12-19 gray rollout, 20 games).
+/* GameHubStar player-v2 full version (2026-12-19c, gray rollout 20 games;
+   mode=all full rollout armed in player_v2_graylist.json, gate 2026-12-26).
+   Device gates (Neon 2026-12-19): ONE device formula, identical in
+   site-settings.js -- isMobileMode = matchMedia('(pointer: coarse)')
+   .matches, innerWidth<768 only when matchMedia is unavailable, no UA.
+   Desktop hard-gates ONLY orientation=portrait; mobile soft-hints ONLY
+   touch_ready 0/1 (or -1 + strong keyboard keywords), Play never locked.
+   orientation unknown/both/landscape always passes. Fullscreen lives in
+   the toolbar below the stage (Reload/Report/Fullscreen), never floating.
    Click-to-Play: the iframe is created synchronously inside the Play
    click handler (no await / setTimeout before insertion), so the user
    gesture is preserved for autoplay/fullscreen permissions.
@@ -26,12 +34,16 @@
   var playBtn = section.querySelector('.ghs-pv2-play');
   var skeleton = section.querySelector('.ghs-pv2-skeleton');
   var slot = section.querySelector('.ghs-pv2-frame-slot');
-  var expandBtn = section.querySelector('.ghs-pv2-expand');
   var closeBtn = section.querySelector('.ghs-pv2-close');
   var timeoutBar = section.querySelector('.ghs-pv2-timeout');
-  var reloadBtn = section.querySelector('.ghs-pv2-reload');
-  var reportBtn = section.querySelector('.ghs-pv2-report');
+  var toolbar = section.querySelector('.ghs-pv2-toolbar');
+  var reloadBtns = section.querySelectorAll('.ghs-pv2-reload');
+  var reportBtns = section.querySelectorAll('.ghs-pv2-report');
+  var fsBtns = section.querySelectorAll('.ghs-pv2-fs');
+  var touchHint = section.querySelector('.ghs-pv2-touch-hint');
+  var touchAlts = section.querySelector('.ghs-pv2-touch-alts');
   var phoneOnly = section.querySelector('.ghs-pv2-phoneonly');
+  var desktopAlts = section.querySelector('.ghs-pv2-desktop-alts');
   if (!stage || !playBtn || !slot) return;
 
   document.body.classList.add('ghs-pv2-active');
@@ -85,20 +97,50 @@
   var routeTimer = setInterval(function () {
     if (location.pathname === ownPath) return;
     clearInterval(routeTimer);
+    exitPseudo(true);
     document.body.classList.remove('ghs-pv2-active');
     document.body.classList.remove('ghs-pv2-scroll-lock');
+    document.body.classList.remove('ghs-pv2-fs');
     section.remove();
   }, 500);
 
-  /* Portrait games stay phone-only on desktop (standing site rule). */
-  var desktopPointer = window.matchMedia('(pointer: fine) and (min-width: 1024px)');
-  function applyPortraitGate() {
-    var gated = cfg.orientation === 'portrait' && desktopPointer.matches && !started;
-    playBtn.hidden = gated;
-    if (phoneOnly) phoneOnly.hidden = !gated;
+  /* THE device formula (identical in site-settings.js; keep in sync):
+     coarse pointer decides; innerWidth<768 is only the fallback when
+     matchMedia is unavailable. No UA, no touch-point heuristics. */
+  function isMobileMode() {
+    try {
+      var mq = window.matchMedia('(pointer: coarse)');
+      if (mq && typeof mq.matches === 'boolean') return mq.matches;
+    } catch (e) { /* fall through to width fallback */ }
+    return window.innerWidth < 768;
   }
-  applyPortraitGate();
-  if (desktopPointer.addEventListener) desktopPointer.addEventListener('change', applyPortraitGate);
+  window.__ghsIsMobileMode = isMobileMode;
+
+  /* PlayerGate, absorbed into player-v2 (Neon 2026-12-19):
+     - Desktop: hard gate ONLY for orientation=portrait -- Play hidden,
+       "open on your phone" prompt + 4 same-category desktop cards.
+       landscape/both/unknown always pass.
+     - Mobile: soft hint ONLY for touch_ready 0/1, or -1 (unverified)
+       with strong keyboard-only keywords in controls -- hint + 4
+       touch_ready=2 alternatives, Play stays fully usable.
+     The gear device filter never touches this gate. */
+  function applyGates() {
+    var mobile = isMobileMode();
+    var gated = !mobile && cfg.orientation === 'portrait' && !started;
+    if (!started) playBtn.hidden = gated;
+    if (phoneOnly) phoneOnly.hidden = !gated;
+    if (desktopAlts) desktopAlts.hidden = !gated;
+    var hint = mobile && (cfg.touchReady === 0 || cfg.touchReady === 1 ||
+      (cfg.touchReady === -1 && cfg.strongKeyboard === true));
+    if (touchHint) touchHint.hidden = !hint;
+    if (touchAlts) touchAlts.hidden = !hint;
+  }
+  applyGates();
+  try {
+    var coarseMq = window.matchMedia('(pointer: coarse)');
+    if (coarseMq.addEventListener) coarseMq.addEventListener('change', applyGates);
+  } catch (e) { /* width fallback re-evaluates on resize below */ }
+  window.addEventListener('resize', applyGates);
 
   function buildIframe() {
     var f = document.createElement('iframe');
@@ -108,7 +150,7 @@
     f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-pointer-lock allow-modals allow-orientation-lock allow-presentation');
     f.setAttribute('allow', 'autoplay; fullscreen; accelerometer; gyroscope; gamepad; clipboard-write; web-share');
     f.setAttribute('allowfullscreen', '');
-    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.referrerPolicy = 'strict-origin';
     f.addEventListener('load', onIframeLoad);
     return f;
   }
@@ -147,8 +189,9 @@
     if (cover) cover.hidden = true;
     playBtn.hidden = true;
     if (phoneOnly) phoneOnly.hidden = true;
+    if (desktopAlts) desktopAlts.hidden = true;
     if (skeleton) skeleton.hidden = false;
-    if (expandBtn) expandBtn.hidden = false;
+    if (toolbar) toolbar.hidden = false;
     armTimeoutBar();
   }
 
@@ -166,7 +209,7 @@
     if (reported) return;
     reported = true;
     ga('broken_reported', { reason: reason, reload_count: reloadTimes.length, load_ms: loadMs });
-    if (reportBtn) { reportBtn.disabled = true; reportBtn.textContent = 'Thanks, reported'; }
+    reportBtns.forEach(function (b) { b.disabled = true; b.textContent = 'Thanks, reported'; });
     var payload = {
       game_id: cfg.gameId,
       type: 'loading',
@@ -197,7 +240,7 @@
     } catch (e) { /* ignore */ }
   }
 
-  if (reloadBtn) reloadBtn.addEventListener('click', function () {
+  reloadBtns.forEach(function (reloadBtn) { reloadBtn.addEventListener('click', function () {
     var now = Date.now();
     reloadTimes = reloadTimes.filter(function (t) { return now - t < 60000; });
     reloadTimes.push(now);
@@ -206,47 +249,104 @@
     if (iframe) iframe.remove();
     startGame();
     if (reloadTimes.length >= 2) reportBroken('double_reload_60s');
-  });
+  }); });
 
-  if (reportBtn) reportBtn.addEventListener('click', function () {
+  reportBtns.forEach(function (reportBtn) { reportBtn.addEventListener('click', function () {
     reportBroken('report_button');
-  });
+  }); });
 
-  /* Fullscreen: native where available, iOS pseudo-fullscreen otherwise. */
+  /* Fullscreen (Neon 2026-12-19): the button lives in the toolbar
+     below the stage next to Reload/Report -- never floating over the
+     game. requestFullscreen first; iOS (no element fullscreen on
+     iPhone Safari) gets pseudo-fullscreen: fixed inset 0, 100dvh,
+     z-index 9999, body scroll locked. The iOS UA check exists ONLY
+     to pick pseudo-fullscreen; it never feeds device gating.
+     Exit X is 36px, opacity .55, pinned inside the safe area.
+     orientation.lock is best-effort (silent try/catch). Pseudo mode
+     pushes a history state so the back button exits fullscreen first
+     instead of leaving the page. */
   var isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var pseudoPushed = false;
+
+  function lockOrientation() {
+    try {
+      if (screen.orientation && screen.orientation.lock) {
+        var p = screen.orientation.lock(
+          cfg.orientation === 'portrait' ? 'portrait' : 'landscape');
+        if (p && p.catch) p.catch(function () {});
+      }
+    } catch (e) { /* unsupported: stay silent */ }
+  }
+  function unlockOrientation() {
+    try {
+      if (screen.orientation && screen.orientation.unlock)
+        screen.orientation.unlock();
+    } catch (e) { /* silent */ }
+  }
 
   function enterPseudo() {
+    if (stage.classList.contains('ghs-pv2-pseudo')) return;
     stage.classList.add('ghs-pv2-pseudo');
     document.body.classList.add('ghs-pv2-scroll-lock');
+    document.body.classList.add('ghs-pv2-fs'); /* hides the site topbar */
     if (closeBtn) closeBtn.hidden = false;
-    if (expandBtn) expandBtn.hidden = true;
+    try {
+      history.pushState({ ghsPv2Fs: 1 }, '');
+      pseudoPushed = true;
+    } catch (e) { pseudoPushed = false; }
+    lockOrientation();
   }
-  function exitPseudo() {
+  function exitPseudo(fromPopstate) {
+    if (!stage.classList.contains('ghs-pv2-pseudo')) return;
     stage.classList.remove('ghs-pv2-pseudo');
     document.body.classList.remove('ghs-pv2-scroll-lock');
+    document.body.classList.remove('ghs-pv2-fs');
     if (closeBtn) closeBtn.hidden = true;
-    if (expandBtn && started) expandBtn.hidden = false;
+    unlockOrientation();
+    if (pseudoPushed && !fromPopstate) {
+      /* Consume the state we pushed so back-stack stays clean; the
+         resulting popstate finds pseudo already off and no-ops. */
+      pseudoPushed = false;
+      try { history.back(); } catch (e) { /* ignore */ }
+    } else {
+      pseudoPushed = false;
+    }
   }
+  window.addEventListener('popstate', function () {
+    if (stage.classList.contains('ghs-pv2-pseudo')) exitPseudo(true);
+  });
 
-  if (expandBtn) expandBtn.addEventListener('click', function () {
+  function enterFullscreen() {
     if (!isIOS && stage.requestFullscreen) {
-      var p = stage.requestFullscreen();
-      if (p && p.catch) p.catch(enterPseudo);
-      if (closeBtn) closeBtn.hidden = false;
+      document.body.classList.add('ghs-pv2-fs');
+      var p;
+      try { p = stage.requestFullscreen(); } catch (e) { p = null; }
+      if (p && p.then) {
+        p.then(function () {
+          if (closeBtn) closeBtn.hidden = false;
+          lockOrientation();
+        }).catch(function () { enterPseudo(); });
+      } else {
+        if (closeBtn) closeBtn.hidden = false;
+        lockOrientation();
+      }
     } else {
       enterPseudo();
     }
-  });
+  }
+  fsBtns.forEach(function (b) { b.addEventListener('click', enterFullscreen); });
 
   if (closeBtn) closeBtn.addEventListener('click', function () {
-    if (stage.classList.contains('ghs-pv2-pseudo')) exitPseudo();
+    if (stage.classList.contains('ghs-pv2-pseudo')) exitPseudo(false);
     else if (document.fullscreenElement) document.exitFullscreen();
   });
 
   document.addEventListener('fullscreenchange', function () {
     if (!document.fullscreenElement && !stage.classList.contains('ghs-pv2-pseudo')) {
       if (closeBtn) closeBtn.hidden = true;
+      document.body.classList.remove('ghs-pv2-fs');
+      unlockOrientation();
     }
   });
 })();

@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Arcade.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Stickman Parkours</h2>
 <p>Stickman Parkours es un juego de correr y saltar, y su pantalla de título lo dice de un vistazo: un gran logotipo azul de STICKMAN PARKOUR con una estrella en el centro, un botón azul de inicio debajo, pentágonos grises repartidos por el fondo y la marca HYHYGAMES arriba. La descripción promete un muñeco valiente, niveles desafiantes llenos de trampas traicioneras, movimientos acrobáticos y gemas por ganar. Al tocar el botón de inicio se abre un selector de niveles con diez casillas en dos filas —el nivel 1 en azul y abierto, el resto con candados— y un botón para volver al inicio esperando bajo la cuadrícula.</p>
 <p>Los controles son dos esquemas para los mismos movimientos. En el ordenador, las flechas mueven y saltan, o bien la A y la D mueven mientras la S salta; pulsando la D varias veces se escala. En el móvil, el camino de entrada es tocar el botón de inicio y luego el nivel 1, y las casillas de nivel responden a los toques igual que a un clic del ratón. La puesta en marcha es rápida: título, inicio, selector de niveles y a correr. No hay nada más en la pantalla de título, así que no existe menú en el que perderse.</p>
@@ -70,17 +69,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/xcepjor1hywkvqoy3vlq7jf46q20zt46/";
   f.title="Stickman Parkours";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

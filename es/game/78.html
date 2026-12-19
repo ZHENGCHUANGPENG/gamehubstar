@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: .io.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Airplane IO</h2>
 <p>Airplane IO es un juego de arena ligero construido alrededor de un único botón naranja Continue sobre un cielo azul, con forma de avioncito de hélice. Pasada esa puerta, el bucle según la descripción del desarrollador son tres ideas: volar por cielo abierto, absorber los puntos de energía repartidos por el mapa para hacerte más fuerte y no tocar nunca un avión enemigo, porque una colisión termina la partida. No hay niveles, ni temporizador, ni armas que recoger: el concurso es volar suave y leer el espacio que te rodea. En la prueba, un anuncio se sentó sobre la pantalla Continue con su cuenta atrás para saltarlo, así que el primer vuelo puede tardar un momento en llegar.</p>
 <p>El control es solo ratón, y esto importa: el tacto no funciona de forma fiable, así que un teléfono no seguirá tu dedo y el ordenador es el camino. Mueves el ratón y el avión sigue el cursor en arcos amplios de balanceo; no hay comandos de teclado en las instrucciones. Los giros suaves son toda la habilidad, porque un golpe brusco manda el avión cruzando el mapa hacia los rivales. Empieza en Continue, mantén las curvas tranquilas y deja espacio de sobra a los demás.</p>
@@ -70,17 +69,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/1i9ar314046uj5v6p91kcl8em378zm60/";
   f.title="Airplane IO";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

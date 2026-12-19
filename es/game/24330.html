@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Arcade.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Stickman Hook Animation</h2>
 <p>La pantalla de título de Stickman Hook Animation explica el juego sin un párrafo de tutorial. Un stickman rojo cuelga de una línea fina unida al punto rojo dentro de la palabra HOOK, balanceándose sobre un fondo morado. Debajo, un botón azul PLAY marca 1/20 y una casilla de personaje marca 1/6, lo que sugiere veinte fases y seis personajes en esta versión, aunque la descripción del desarrollador hable de muchos más niveles. Fíate de la pantalla: los contadores visibles son los que importan.</p>
 <p>Al empezar el primer recorrido, el fondo cambia a naranja y amarillo, con botón de pausa arriba a la izquierda, una barra de progreso marcada de 1 a 2, plataformas verdes y negras abajo y un círculo discontinuo alrededor de un punto de gancho a la derecha. Al hacer clic durante el recorrido, la figura roja bajó hacia una plataforma en la prueba, en línea con el ciclo descrito de mantener para engancharse y soltar para dejarse ir. El atractivo es el impulso: engancharse, balancearse, soltar y tratar de caer o alcanzar el siguiente punto sin perder velocidad.</p>
@@ -68,17 +67,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/4c8hos7j7bg1tehtpkl4e8j7jk15487m/";
   f.title="Stickman Hook Animation";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

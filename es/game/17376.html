@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Arcade.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Tomb Of The Dash Game</h2>
 <p>Tomb Of The Dash Game mantiene su puerta de entrada sencilla: letras verdes de píxel que forman el título sobre un fondo oscuro, un botón azul de inicio en el centro, un interruptor de sonido debajo y el nombre PuzzleGame.Com recorriendo la parte inferior. Toca el botón de inicio y aparece una pantalla de selección de nivel: el nivel 1 abierto, las casillas siguientes bloqueadas con candados amarillos y un botón de menú para retroceder. El desarrollador describe lo que espera dentro como laberintos verticales en una tumba donde recoges monedas y tres estrellas repartidas por el suelo, esquivas trampas y potenciadores y le ganas a un reloj que no deja de correr.</p>
 <p>Los controles encajan con el diseño. Las instrucciones dicen que se juega con el ratón o tocando, y tanto el título como el selector de niveles respondieron a los toques en el móvil y a los clics en el ordenador sin protestar. Todo está dimensionado para un pulgar: botones grandes, marco en vertical y ni rastro de teclado. El interruptor de sonido incluso cambia su icono al tocarlo, una pequeña señal de que la interfaz está viva y escucha.</p>
@@ -70,17 +69,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/f2q2lxmfujozhtn8wbug5ai7bewbqzcb/";
   f.title="Tomb Of The Dash Game";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

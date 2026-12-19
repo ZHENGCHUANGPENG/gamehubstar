@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Puzles.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Mahjong Solitaire Crush Game</h2>
 <p>Aquí no empiezas emparejando fichas, sino diciendo quién eres. El panel de perfil ofrece ocho avatares —desde una mujer de morado hasta un lobo, un zorro y un búho con bufanda roja— junto al nombre Good Player y un botón EDIT. Al guardar llegas a la pantalla de título de verdad: Mahjong Blaze en letras doradas sobre una calle de faroles y tejados, con un único botón verde de Nivel 1 sobre los adoquines. Es una entrada bonita, aunque lenta: en nuestras pruebas la carga se hizo esperar y antes de jugar apareció un anuncio con cuenta atrás para saltarlo, así que la primera ficha tarda en llegar.</p>
 <p>El tablero, en cambio, es todo lo contrario a un agobio. Sobre una mesa burdeos oscuro hay dos montoncitos de fichas crema, casi todas del palo de bambú en verde, con una ficha de ave azul y roja asomando al fondo del montón izquierdo. Arriba se ven el Nivel 1, las parejas (Matches 1) y la puntuación a cero, y abajo tres botones redondos: mezclar y pista, cada uno con cinco usos, y deshacer, que empieza a cero. La regla es la clásica del solitario de mahjong que describe el desarrollador: toca dos fichas libres idénticas para retirarlas y piensa el orden en el que destapas las que quedan debajo.</p>
@@ -69,17 +68,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/87m41lzssuxpzmxs7tbno578cjg3j3tm/";
   f.title="Mahjong Solitaire Crush Game";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

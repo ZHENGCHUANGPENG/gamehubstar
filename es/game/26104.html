@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Clicker.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Stickman Idle Clicker Miner: Imposter among us</h2>
 <p>La mayoría de los juegos idle esconden el trabajo tras un número; este te enseña una pared. La pantalla es el corte transversal de una mina, vetas de oro y roca marrón empaquetadas en una cuadrícula, con tuberías y cadenas a lo largo del techo de la cueva, un reloj colgante y una pequeña jaula de ascensor cerca de la parte superior. Un panel de estadísticas en la esquina enumera la velocidad del recolector, la minería básica, el multiplicador y la minería por segundo, todo empezando en 1. Abajo hay cuatro compras: mejorar herramientas por 5, velocidad del recolector por 100, multiplicador x2 por 100 y crear un stickman por 1, con un indicador de progreso del tren de investigación al 0 por ciento a la derecha. La pantalla de título es un stickman solitario saludando junto a un taladro naranja y cuatro montones brillantes de oro, lo que marca el tono con honestidad.</p>
 <p>Jugar consiste sobre todo en contratar. Hacer clic en Create Stickman gastó la primera moneda, puso a un trabajador diminuto en la pared de roca con un número sobre la cabeza y subió el siguiente precio a 2; otro clic lo puso en 4 y apareció un segundo trabajador más a la derecha. Empezaron a abrirse agujeros en el oro donde excavaban y el contador de la esquina superior avanzaba a medida que entraba el mineral. No tocas la pared tú mismo ni hay esquema de teclado: solo eliges a qué botón de abajo alimentan tus ganancias, con el desarrollador prometiendo excavar más hondo y piezas de tren como objetivo final.</p>
@@ -69,17 +68,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/wm39u7ou2xd1bhemxh1953aw109nxlh2/";
   f.title="Stickman Idle Clicker Miner: Imposter among us";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

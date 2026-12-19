@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Arcade.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Combo Snake</h2>
 <p>Combo Snake arranca en un menú morado oscuro con una cabeza de serpiente verde de ojos grandes y un botón verde startGame, bajo una barra fina con la puntuación a cero y tres contadores de colores. Al empezar caes en un tablero de hierba salpicado de diamantes rojos, gemas azules y piedras amarillas, con flores en el borde inferior. Tu serpiente es una cadena de bolas rojas, azules y amarillas, y la descripción del desarrollador explica el giro: cada gema suma un nodo de su color, tres nodos conectados del mismo color se eliminan automáticamente con puntos extra, chocar con la pared o contigo mismo termina la partida y limpiar todo el cuerpo es ganar. En la prueba los contadores subieron a 3 rojos, 3 azules y 5 amarillos mientras la serpiente comía y crecía junto a la pared derecha.</p>
 <p>En el ordenador se maneja con las flechas, tal como dicen las instrucciones, y el tablero cuadrado deja espacio para planear. Las instrucciones aseguran que en el teléfono se gira tocando, pero en nuestra prueba móvil el botón startGame nunca respondió, así que esta ficha es solo para ordenador.</p>
@@ -70,17 +69,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/s3qipzsmowz03sobcyid3h15cn3zssfv/";
   f.title="Combo Snake";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

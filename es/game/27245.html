@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Deportes.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Tap Goal</h2>
 <p>Tap Goal reduce el fútbol a tocar un balón por un carril de obstáculos. La vista inicial mira por una pista rosa a cuadros salpicada de plataformas amarillas gruesas con bordes naranjas, una portería pequeña encuadrada al fondo y una pancarta START a cuadros extendida abajo, con el balón descansando encima dentro de un aviso blanco de mano y anillo. Un contador morado de balones que marca 3 se sienta en la esquina superior junto a un botón morado de pausa, y colores borrosos de estadio enmarcan la columna vertical en el ordenador. El desarrollador describe tocar perfectamente en el momento justo para regatear y marcar gol entre retos locos, y el carril lleno de plataformas encaja con esa promesa.</p>
 <p>Un toque empieza la carrera y la pantalla se oscurece un instante antes de que el balón ruede hacia adelante, con la cámara siguiéndolo pista arriba más allá de las primeras plataformas. Más toques lo mantuvieron en movimiento, con anillos blancos de toque brillando donde caían los clics y la portería y su público creciendo en claridad arriba. En el móvil la misma pista vertical llenó la pantalla, los toques movieron el balón igual y, tras una carrera corta, apareció una pausa de anuncio con botón SKIP y cuenta atrás, algo a tener en cuenta antes de una sesión rápida.</p>
@@ -70,17 +69,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/gmghz6l2waphpn3g1qpvp67a0qoit17s/";
   f.title="Tap Goal";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

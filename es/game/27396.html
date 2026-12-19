@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Estrategia.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Merge Defense: Pixel Blocks</h2>
 <p>Merge Defense: Pixel Blocks mezcla la fusión de números con una pequeña fortaleza isométrica. La pantalla de carga es honesta sobre la espera, mostrando el título, una imagen de cañón de bloques y un porcentaje que subió del 75% al 98% durante la prueba antes de que apareciera el juego. El patio es una plataforma de piedra elevada con filas de plataformas cuadradas, árboles de bloques en tonos otoñales y azules, una bandera cerca de la entrada y una pila de dinero verde junto a la puerta. Arriba están los botones de nivel 1, 2 y 3, con el primero destacado. Abajo a la derecha se ve una bolsa de 20 G y un gran botón naranja de compra de 4 G, con una mano animada señalándolo para que el primer movimiento sea obvio. Un panel Upgrade espera abajo a la izquierda.</p>
 <p>En el ordenador todo es trabajo de ratón: clic en el botón de compra, un bloque cae en el patio y la bolsa baja de 20 G a 16 G, y arrastre de bloques entre plataformas para fusionarlos, que es lo que describen las instrucciones del desarrollador con ratón o toque. Con el móvil de lado se mantiene todo el patio y ambos paneles en pantalla, y los arrastres con el dedo sustituyen al ratón. El único control que hay que evitar es el botón verde con signo más marcado AD junto a la bolsa, que es un atajo publicitario y no parte del juego.</p>
@@ -69,17 +68,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/fx3u236fbmq547qf9h4b5g2kjhnbmq98/";
   f.title="Merge Defense: Pixel Blocks";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

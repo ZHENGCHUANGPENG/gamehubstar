@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Trivia.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Quiz Runner.io</h2>
 <p>Quiz Runner.io empieza con una pequeña ceremonia: una pantalla de bienvenida que te pide fijar tu país, diez banderas pixeladas, de Reino Unido y Francia a Grecia y Turquía, y una clasificación a la izquierda con puntuaciones de 3000 a 1754. Al elegir Francia, esa bandera quedó sobre el botón Play y sobre tu corredor azul en la carrera. El nivel 1 es una pista luminosa de carriles azules, verdes, amarillos y naranjas que corre hacia un fondo de montañas, interrumpida por líneas de cuadros y muros de preguntas.</p>
 <p>El primer cartel preguntaba por la primera letra del alfabeto sobre carriles marcados Z, A y C; el siguiente, quién es un personaje de Disney, con Madonna, Blancanieves, Rihanna y Trump como opciones; y un tercero, qué es un deporte, ofreciendo Rugby, Matemáticas y Dudley entre sus carriles. Tu corredor avanza automáticamente, así que la única decisión es en qué carril estar al llegar a cada muro. El desarrollador describe movimiento con W, A y D, además de doble clic para cambiar a izquierda o derecha en el ordenador, y tocar la pantalla funciona con el móvil en horizontal, donde en la prueba cargaron la misma pantalla de banderas, el botón Play y la carrera.</p>
@@ -69,17 +68,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/o265mdiouhnx82t87q3p0t5jgspwsdoy/";
   f.title="Quiz Runner.io";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

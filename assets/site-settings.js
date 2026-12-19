@@ -7,11 +7,25 @@
    The choice is saved in localStorage (gamehubstar-lang) and restored on
    refresh. Game names and article body text are never translated (exact
    whole-string matches against the UI dictionary only).
-   Exception: on a game page, switching to a language that has a real
-   translated page for that game navigates to it (/game/{id} <->
-   /es/game/{id}); without one it stays and translates the UI shell.
-   The /es.html landing page still exists for SEO but the switcher no
+   Exception (Neon 2026-12-19 language defense): switching language
+   first checks <head> for <link rel="alternate" hreflang="{code}">;
+   only when that link exists does it navigate (to its href, e.g.
+   /game/{id} <-> /es/game/{id}); without one it stays and translates
+   the UI shell in place -- it NEVER guesses a translated URL. The
+   /es.html landing page still exists for SEO but the switcher no
    longer sends anyone there.
+
+   Device filter (Neon 2026-12-19): gear segmented control stored in
+   localStorage key ghs_device_filter (auto/all/mobile/desktop,
+   permanent). It ONLY filters static list cards carrying
+   data-touch/data-orientation (CSS hiding; the static HTML always
+   keeps every <a href> for SEO) -- it never changes the player gate
+   or fullscreen. auto resolves through THE device formula, identical
+   in player-v2.js: isMobileMode = matchMedia('(pointer: coarse)')
+   .matches, innerWidth<768 only when matchMedia is unavailable, no
+   UA. SPA-rendered lists are still governed by the bundle's own
+   device filter (bundle cannot be rebuilt; see
+   neon-plan/spa-source-closeout.md) -- static pages go first.
 
    Adding a language later = one row in LANGUAGES + one STR entry + one
    I18N dictionary below. No other code changes. */
@@ -24,7 +38,9 @@
     { code: 'en', label: 'English', prefix: '' },
     { code: 'es', label: 'Español', prefix: '/es',
       /* Game ids that have a Spanish page. Synced from
-         gamehubstar-d1/es_pages.json by generate_es_pages.py. */
+         gamehubstar-d1/es_pages.json by generate_es_pages.py.
+         Registry mirror only: navigation is decided by the head
+         hreflang link, never by this list (language defense). */
       gameIds: ["1042", "13251", "17030", "17376", "19040", "20339", "22019", "26323", "6646", "7295", "12915", "14610", "16985", "18592", "26104", "35960", "36265", "3918", "5081", "8665", "12301", "22804", "26819", "29193", "29837", "33507", "33537", "34564", "36857", "37588", "17449", "24330", "32949", "35223", "37312", "33634", "27099", "25751", "37463", "27396", "23574", "12625", "35800", "17403", "14777", "38556", "12075", "23739", "33977", "35032", "39004", "36575", "35976", "32668", "18238", "14065", "30142", "33185", "30603", "38946", "78", "6907", "27245", "5619", "1265"] }
   ];
 
@@ -33,11 +49,15 @@
     en: { settings: 'Settings', language: 'Language', appearance: 'Appearance',
           light: 'Light', dark: 'Dark', links: 'More', account: 'Account',
           signIn: 'Sign in / Register', myGames: 'My Games', deviceFilter: 'Device filter',
+          filterAuto: 'Auto', filterAll: 'All', filterMobile: 'Mobile', filterDesktop: 'Desktop',
+          showAll: 'Show all games',
           allGames: 'All Games', about: 'About', faq: 'FAQ',
           contact: 'Contact', privacy: 'Privacy', terms: 'Terms' },
     es: { settings: 'Configuración', language: 'Idioma', appearance: 'Apariencia',
           light: 'Claro', dark: 'Oscuro', links: 'Más', account: 'Cuenta',
           signIn: 'Iniciar sesión / Registrarse', myGames: 'Mis juegos', deviceFilter: 'Filtro de dispositivo',
+          filterAuto: 'Auto', filterAll: 'Todos', filterMobile: 'Móvil', filterDesktop: 'PC',
+          showAll: 'Mostrar todos los juegos',
           allGames: 'Todos los juegos', about: 'Nosotros', faq: 'Preguntas frecuentes',
           contact: 'Contacto', privacy: 'Privacidad', terms: 'Términos' }
   };
@@ -304,6 +324,128 @@
   try { pref = localStorage.getItem('gamehubstar-lang'); } catch (e) {}
   var effCode = (pref && langByCode(pref)) ? pref : pageLang().code;
 
+  /* ---- device formula + list filter (Neon 2026-12-19) ----
+     THE device formula (identical in player-v2.js; keep in sync):
+     coarse pointer decides; innerWidth<768 only when matchMedia is
+     unavailable. No UA. The gear filter (ghs_device_filter:
+     auto/all/mobile/desktop, localStorage, permanent) only hides
+     static cards via CSS -- anchors stay in the DOM for SEO -- and
+     never touches the player gate or fullscreen.
+     Matrix: mobile = touch_ready 2 pinned first, then -1, hide 0/1;
+     desktop = everything except orientation=portrait (unknown shows);
+     all = everything with Mobile/PC badges; auto = mobile/desktop by
+     isMobileMode(). A "Show all" link under a filtered list switches
+     the stored filter to all. */
+  function isMobileMode() {
+    try {
+      var mq = window.matchMedia('(pointer: coarse)');
+      if (mq && typeof mq.matches === 'boolean') return mq.matches;
+    } catch (e) { /* fall through to width fallback */ }
+    return window.innerWidth < 768;
+  }
+  window.__ghsIsMobileMode = isMobileMode;
+
+  var FILTER_KEY = 'ghs_device_filter';
+  var FILTER_VALUES = ['auto', 'all', 'mobile', 'desktop'];
+  function deviceFilter() {
+    var v = null;
+    try { v = localStorage.getItem(FILTER_KEY); } catch (e) {}
+    return FILTER_VALUES.indexOf(v) !== -1 ? v : 'auto';
+  }
+  function setDeviceFilter(v) {
+    if (FILTER_VALUES.indexOf(v) === -1) return;
+    try { localStorage.setItem(FILTER_KEY, v); } catch (e) {}
+    applyDeviceFilter();
+    if (panel) syncFilterSeg();
+  }
+  function effectiveFilter() {
+    var v = deviceFilter();
+    return v === 'auto' ? (isMobileMode() ? 'mobile' : 'desktop') : v;
+  }
+  function cardVisible(card, mode) {
+    var touch = card.getAttribute('data-touch');
+    var orient = card.getAttribute('data-orientation') || 'unknown';
+    if (mode === 'mobile') return touch === '2' || touch === '-1';
+    if (mode === 'desktop') return orient !== 'portrait';
+    return true; /* all: unknown orientation/touch always show */
+  }
+  var applyingFilter = false;
+  function applyDeviceFilter() {
+    if (!document.body || applyingFilter) return;
+    applyingFilter = true;
+    try { applyDeviceFilterInner(); } finally { applyingFilter = false; }
+  }
+  function applyDeviceFilterInner() {
+    var mode = effectiveFilter();
+    var cards = document.querySelectorAll('[data-touch][data-orientation]');
+    var parents = [];
+    cards.forEach(function (card) {
+      if (card.dataset.ghsIdx == null && card.parentNode) {
+        card.dataset.ghsIdx = String(
+          Array.prototype.indexOf.call(card.parentNode.children, card));
+      }
+      card.classList.toggle('ghs-dev-hidden', !cardVisible(card, mode));
+      /* Mobile/PC badge only in "all" mode. */
+      var badge = card.querySelector(':scope > .ghs-dev-badge');
+      var label = mode === 'all'
+        ? (card.getAttribute('data-touch') === '2' ? 'Mobile'
+          : (card.getAttribute('data-touch') === '0' ||
+             card.getAttribute('data-touch') === '1') ? 'PC' : '')
+        : '';
+      if (label && !badge) {
+        badge = el('span', 'ghs-dev-badge', label);
+        card.appendChild(badge);
+      } else if (badge && !label) {
+        badge.remove();
+      } else if (badge && badge.textContent !== label) {
+        badge.textContent = label;
+      }
+      if (card.parentNode && parents.indexOf(card.parentNode) === -1)
+        parents.push(card.parentNode);
+    });
+    parents.forEach(function (parent) {
+      var kids = Array.prototype.filter.call(parent.children, function (c) {
+        return c.hasAttribute && c.hasAttribute('data-touch');
+      });
+      /* Mobile: touch=2 pinned first, then -1 (stable). Other modes
+         restore the static HTML order. DOM reorder only; the source
+         HTML order (SEO) never changes. */
+      function rank(c) {
+        if (mode !== 'mobile') return 0;
+        if (c.getAttribute('data-touch') === '2') return 0;
+        if (c.getAttribute('data-touch') === '-1') return 1;
+        return 2; /* hidden 0/1 sink last */
+      }
+      var sorted = kids.slice().sort(function (a, b) {
+        if (rank(a) !== rank(b)) return rank(a) - rank(b);
+        return Number(a.dataset.ghsIdx || 0) - Number(b.dataset.ghsIdx || 0);
+      });
+      sorted.forEach(function (c) { parent.appendChild(c); });
+      /* "Show all" link under the list while anything is hidden. */
+      var hiddenCount = kids.filter(function (c) {
+        return c.classList.contains('ghs-dev-hidden');
+      }).length;
+      var foot = parent.nextElementSibling;
+      if (!foot || !foot.classList.contains('ghs-show-all')) foot = null;
+      if (hiddenCount > 0 && mode !== 'all') {
+        if (!foot) {
+          foot = el('p', 'ghs-show-all');
+          var link = el('a', '', (STR[effCode] || STR.en).showAll);
+          link.href = '#';
+          link.addEventListener('click', function (e) {
+            e.preventDefault();
+            setDeviceFilter('all');
+          });
+          foot.appendChild(link);
+          parent.parentNode.insertBefore(foot, parent.nextSibling);
+        }
+        foot.hidden = false;
+      } else if (foot) {
+        foot.hidden = true;
+      }
+    });
+  }
+
   /* ---- in-place translation engine ---- */
   var origText = new WeakMap();   /* text node -> original English */
   var origAttr = new WeakMap();   /* element -> {attr: original} */
@@ -437,7 +579,14 @@
     + '@media (max-width:640px){body.ghs-has-search .ghs-gear{top:42px;right:52px;width:40px;height:40px}'
     + 'body.ghs-has-search .ghs-gear svg{width:21px;height:21px}'
     + 'body.ghs-has-search .ghs-panel{top:92px}}'
-    + '@media (prefers-reduced-motion:reduce){.ghs-gear,.ghs-panel,.ghs-backdrop,.ghs-row{transition:none}}';
+    + '@media (prefers-reduced-motion:reduce){.ghs-gear,.ghs-panel,.ghs-backdrop,.ghs-row{transition:none}}'
+    /* Device filter: CSS hiding only, anchors stay in DOM for SEO. */
+    + '.ghs-dev-hidden{display:none!important}'
+    + '.ghs-dev-badge{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;'
+    + 'background:#FFF1DE;color:#B25E00;font-size:11px;font-weight:800;vertical-align:middle}'
+    + 'html[data-theme="dark"] .ghs-dev-badge{background:#3A2E1C;color:#FFB84D}'
+    + '.ghs-show-all{margin:10px 0;text-align:center}'
+    + '.ghs-show-all a{color:#B25E00;font-weight:800}';
 
   function el(tag, cls, html) {
     var e = document.createElement(tag);
@@ -460,28 +609,48 @@
       b.classList.toggle('on', (b.dataset.themeSet === 'dark') === dark);
     });
   }
+  function syncFilterSeg() {
+    if (!panel) return;
+    var v = deviceFilter();
+    panel.querySelectorAll('[data-device-filter]').forEach(function (b) {
+      b.classList.toggle('on', b.dataset.deviceFilter === v);
+      b.setAttribute('aria-pressed', String(b.dataset.deviceFilter === v));
+    });
+  }
   function syncTriggerRows() {
     panel.querySelectorAll('[data-trigger]').forEach(function (row) {
       row.style.display = document.querySelector(row.dataset.trigger) ? '' : 'none';
     });
   }
 
-  /* Pick a language: save preference, then either navigate to the real
-     translated game page (only on game pages that have one) or translate
-     the current page in place. Never goes to a language landing page. */
+  /* Pick a language (Neon 2026-12-19 language defense): save the
+     preference, then check <head> for an alternate link with
+     hreflang="{code}". Only if that link exists do we navigate, and
+     only to its exact href (same origin). Without it we stay and
+     translate the UI in place -- never guess /{code}/... URLs, never
+     go to a language landing page. Taking an /es page down must also
+     remove the English page's hreflang (generate_es_pages.py --remove
+     and the registry-driven injection in generate_game_pages.py), or
+     this check would send users to a dead URL. */
   function setLanguage(code) {
     var L = langByCode(code);
     if (!L) return;
     try { localStorage.setItem('gamehubstar-lang', code); } catch (e) {}
-    var p = location.pathname.replace(/\.html$/, '');
-    var m = p.match(/^(?:\/[a-z]{2})?\/game\/([^/]+)$/);
-    if (m && pageLang().code !== code) {
-      var id = m[1];
-      if (!L.prefix) { location.href = '/game/' + id; return; }
-      if (L.gameIds && L.gameIds.indexOf(id) !== -1) {
-        location.href = L.prefix + '/game/' + id; return;
+    if (pageLang().code !== code) {
+      var alt = document.querySelector(
+        'link[rel="alternate"][hreflang="' + code + '"]');
+      var href = alt && alt.getAttribute('href');
+      if (href) {
+        try {
+          var url = new URL(href, location.href);
+          if (url.origin === location.origin &&
+              url.pathname !== location.pathname) {
+            location.href = url.pathname + url.search;
+            return;
+          }
+        } catch (e) { /* malformed hreflang: stay in place */ }
       }
-      /* no translated page for this game: stay, translate UI shell */
+      /* no hreflang for this language: stay, translate UI shell */
     }
     effCode = code;
     document.documentElement.lang = code;
@@ -513,7 +682,12 @@
       + '<h3>' + t.account + '</h3>'
       + '<button type="button" class="ghs-row" data-trigger=".community-account-trigger">👤 ' + t.signIn + '</button>'
       + '<button type="button" class="ghs-row" data-trigger=".my-games-button">🎮 ' + t.myGames + '</button>'
-      + '<button type="button" class="ghs-row" data-trigger=".device-filter-trigger">🎛 ' + t.deviceFilter + '</button>'
+      + '<h3>' + t.deviceFilter + '</h3>'
+      + '<div class="ghs-seg" role="group" aria-label="' + t.deviceFilter + '">'
+      + '<button type="button" data-device-filter="auto">' + t.filterAuto + '</button>'
+      + '<button type="button" data-device-filter="all">' + t.filterAll + '</button>'
+      + '<button type="button" data-device-filter="mobile">' + t.filterMobile + '</button>'
+      + '<button type="button" data-device-filter="desktop">' + t.filterDesktop + '</button></div>'
       + '<h3>' + t.links + '</h3><div class="ghs-links">'
       + '<a href="/games.html">' + t.allGames + '</a>'
       + '<a href="/faq.html">' + t.faq + '</a>'
@@ -549,6 +723,12 @@
         syncTheme();
       });
     });
+    panel.querySelectorAll('[data-device-filter]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        setDeviceFilter(b.dataset.deviceFilter);
+      });
+    });
+    syncFilterSeg();
     /* Panel entries trigger the hidden original top-bar buttons so the
        login / My Games flows stay exactly as the bundle built them. */
     panel.querySelectorAll('[data-trigger]').forEach(function (row) {
@@ -612,6 +792,35 @@
         });
       gear.style.visibility = modalOpen ? 'hidden' : '';
     }, 400);
+
+    /* Device filter on static cards; auto re-resolves when the
+       pointer type or (fallback) width changes. A light observer
+       re-applies when static cards appear late; SPA-rendered lists
+       carry no data-touch cards and stay under the bundle's filter. */
+    applyDeviceFilter();
+    try {
+      var coarseMq = window.matchMedia('(pointer: coarse)');
+      if (coarseMq.addEventListener)
+        coarseMq.addEventListener('change', applyDeviceFilter);
+    } catch (e) { /* width fallback below */ }
+    var resizeTimer = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(applyDeviceFilter, 150);
+    });
+    var filterQueued = false;
+    new MutationObserver(function (records) {
+      if (applyingFilter || filterQueued) return;
+      var relevant = records.some(function (r) {
+        return Array.prototype.some.call(r.addedNodes, function (n) {
+          return n.nodeType === 1 && (n.hasAttribute('data-touch') ||
+            (n.querySelector && n.querySelector('[data-touch]')));
+        });
+      });
+      if (!relevant) return;
+      filterQueued = true;
+      setTimeout(function () { filterQueued = false; applyDeviceFilter(); }, 60);
+    }).observe(document.body, { childList: true, subtree: true });
 
     /* Restore saved language: translate UI in place (SPA content that
        renders later is caught by the MutationObserver). */

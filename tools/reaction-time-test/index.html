@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#57b4f9" />
+    <script>
+      // Apply the saved palette before the app and stylesheet paint.
+      try { document.documentElement.dataset.theme = localStorage.getItem('gamehubstar-theme') === 'dark' ? 'dark' : 'light'; }
+      catch { document.documentElement.dataset.theme = 'light'; }
+      document.documentElement.style.colorScheme = document.documentElement.dataset.theme;
+      // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
+    </script>
+    <meta name="description" content="Free reaction time test: click when the pad turns green, five rounds, average in milliseconds compared with the typical human average of about 250 ms." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...) are still read by the bundle and
+         still generated for all/recent/favorites/copyright, so they must
+         not be 410'd. While such a query is present on the homepage shell,
+         emit noindex,follow and canonicalise to the static equivalent.
+         No-op on every other path (category/special/game pages copy this
+         shell as template). Cloudflare 301s, once live, take precedence;
+         this guard is the fallback until then. Do not remove: asserted by
+         generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          if (page) return PAGES[page] ? '/' + page : '/';
+          if (!col) return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          if (col === 'all') return '/games.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical (collection=all -> self,
+           page=* -> /); re-assert ours while a query route is active. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
+    <link rel="canonical" href="https://gamehubstar.com/tools/reaction-time-test/" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "Reaction Time Test", "url": "https://gamehubstar.com/tools/reaction-time-test/", "description": "Free reaction time test: click when the pad turns green, five rounds, average in milliseconds compared with the typical human average of about 250 ms.", "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Soccer Random", "url": "https://gamehubstar.com/game/15843"}, {"@type": "ListItem", "position": 2, "name": "Basket Random", "url": "https://gamehubstar.com/game/15891"}, {"@type": "ListItem", "position": 3, "name": "Soccer Physics Online", "url": "https://gamehubstar.com/game/1042"}, {"@type": "ListItem", "position": 4, "name": "Flap Hero", "url": "https://gamehubstar.com/game/34484"}]}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does this reaction time test work?", "acceptedAnswer": {"@type": "Answer", "text": "Click to start a round and wait for the pad to turn green after a random 1.5 to 4.5 second delay. Click as fast as you can; the test records the milliseconds between green and your press. Five rounds produce your average and best score."}}, {"@type": "Question", "name": "What is the average human reaction time?", "acceptedAnswer": {"@type": "Answer", "text": "About 250 milliseconds for a simple visual signal like this one. Most people score between 200 and 300 milliseconds depending on device, age, sleep and focus. Under 200 is very fast."}}, {"@type": "Question", "name": "Why did my round not count?", "acceptedAnswer": {"@type": "Answer", "text": "You clicked before the pad turned green. Anticipating the signal is guessing, not reacting, so early clicks void the round and you start that round again."}}, {"@type": "Question", "name": "Why is my phone score slower than my mouse score?", "acceptedAnswer": {"@type": "Answer", "text": "Touchscreens sample touches at a limited rate and add processing delay, and a fingertip travels further than a mouse switch. The difference is the device, not your reflexes, so compare scores only on the same setup."}}, {"@type": "Question", "name": "Can I improve my reaction time?", "acceptedAnswer": {"@type": "Answer", "text": "Within limits, yes. Sleep, alertness, a wired mouse and relaxed focus all help immediately, and short daily practice sharpens the see-and-click loop. Expect gradual gains in your average rather than a single dramatic drop."}}]}]}</script>
+    <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
+    <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
+    <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
+    <link rel="preconnect" href="https://api.gamehubstar.com" crossorigin />
+    <link rel="dns-prefetch" href="https://api.gamehubstar.com" />
+    <link rel="dns-prefetch" href="https://html5.gamemonetize.co" />
+    <script>
+      // Fire the homepage data request before the JS bundle even downloads, so the
+      // API round trip overlaps bundle download+parse. gameData.js picks up
+      // window.__bootstrapPromise instead of firing its own request.
+      // Skipped on deep-linked game pages (they don't need homepage data).
+      try {
+        if (!/^\/game\//.test(location.pathname) && !new URLSearchParams(location.search).get('game')) {
+          window.__bootstrapPromise = fetch('https://api.gamehubstar.com/api/bootstrap').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+        }
+      } catch (e) { window.__bootstrapPromise = null; }
+    </script>
+    <script>
+      // Prioritize the initial homepage illustration, without delaying deep-linked games.
+      if (location.pathname === '/' && !location.search) {
+        for (const href of ['/home-cat-character.webp', '/home-star-character.webp', matchMedia('(max-width:720px)').matches ? '/home-mobile-tall-sky.webp' : '/home-interactive-landscape.webp']) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = href; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <script>
+      // Start only the current banner character before React renders the page.
+      {
+        const query = new URLSearchParams(location.search);
+        const collections = {"recent":"/collection-recent-koala.webp","favorites":"/mascots/mascot-01.webp","action":"/mascots/mascot-02.webp","adventure":"/mascots/mascot-03.webp","arcade":"/mascots/mascot-04.webp","board":"/mascots/mascot-05.webp","card":"/mascots/mascot-06.webp","clicker":"/mascots/mascot-07.webp","driving":"/mascots/mascot-08.webp","io":"/mascots/mascot-09.webp","puzzle":"/mascots/mascot-10.webp","shooting":"/mascots/mascot-11.webp","simulation":"/mascots/mascot-12.webp","sports":"/mascots/mascot-13.webp","strategy":"/mascots/mascot-14.webp","trivia":"/mascots/mascot-15.webp","word":"/mascots/mascot-16.webp","multiplayer":"/mascots/mascot-17.webp","new":"/mascots/mascot-18.webp","hot":"/mascots/mascot-19.webp","updated":"/mascots/mascot-20.webp","originals":"/mascots/mascot-21.webp","leaderboard":"/mascots/mascot-22.webp","all":"/mascots/mascot-23.webp"};
+        const information = {"about":"/mascots/mascot-23.webp","privacy":"/mascots/mascot-14.webp","terms":"/mascots/mascot-10.webp","copyright":"/mascots/mascot-21.webp","contact":"/mascots/mascot-17.webp"};
+        const src = information[query.get('page')] || (query.get('collection') ? collections[query.get('value') || query.get('collection')] : null);
+        if (src) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = src; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <title>Reaction Time Test | GameHubStar</title>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PD7HJKNP7P"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PD7HJKNP7P');
+</script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+
+  <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
+  <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
+</head>
+  <body>
+    <style>.collection-game-list{columns:3;list-style:none;padding:0;margin:0}@media(max-width:900px){.collection-game-list{columns:2}}@media(max-width:560px){.collection-game-list{columns:1}}.collection-game-list li{margin:6px 0;break-inside:avoid}.collection-game-list a{color:#b25e00;text-decoration:none;font-weight:700}.collection-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.collection-nav a{background:#fff;border:2px solid #f0d9ae;border-radius:999px;padding:6px 14px;color:#633321;text-decoration:none;font-weight:800}</style><div id="root"><div class="app-shell plush-home plush-info"><header class="topbar"><button type="button" class="menu-button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="game-sidebar" onclick="var s=document.getElementById('game-sidebar');s.classList.toggle('sidebar--open');this.setAttribute('aria-expanded',s.classList.contains('sidebar--open'))"><svg class="" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button type="button" class="brand" onclick="location.href='/'" aria-label="GameHubStar home"><span class="interactive-logo" aria-hidden="true"><img src="/gamehubstar-logo-512.png" alt=""><span class="interactive-logo__eyes"><i><b></b></i><i><b></b></i></span></span><span>GAMEHUB<span>STAR</span></span></button><form class="search-box" action="/" method="get" role="search"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" name="q" placeholder="Search games and categories" aria-label="Search games and categories"></form><div class="header-actions"></div></header><aside id="game-sidebar" class="sidebar"><nav aria-label="Game categories"><div class="nav-group"><button type="button" title="Home" style="--icon-color:#48bda5" onclick="location.href='/'"><svg class="nav-toy-icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Home</span></button><button type="button" title="Recently Played" style="--icon-color:#a276e6" onclick="location.href='/'"><svg class="nav-toy-icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Recently Played</span></button><button type="button" title="Favorites" style="--icon-color:#f36d8e" onclick="location.href='/'"><svg class="nav-toy-icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span>Favorites</span></button></div><div class="nav-group"><button type="button" title="New Games" style="--icon-color:#369fdd" onclick="location.href='/special/new.html'"><svg class="nav-toy-icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg><span>New Games</span></button><button type="button" title="Trending" style="--icon-color:#f89132" onclick="location.href='/special/hot.html'"><svg class="nav-toy-icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span>Trending</span></button><button type="button" title="Recently Updated" style="--icon-color:#488fcf" onclick="location.href='/special/updated.html'"><svg class="nav-toy-icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>Recently Updated</span></button><button type="button" title="Editor Picks" style="--icon-color:#cd72dc" onclick="location.href='/special/originals.html'"><svg class="nav-toy-icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 14 4-4-4-4"/><path d="m18 22 4-4-4-4"/><path d="M2 18h4l10-10h6"/><path d="M2 6h4l2.5 2.5"/><path d="M13.5 13.5 16 16h6"/></svg><span>Editor Picks</span></button><button type="button" title="Multiplayer" style="--icon-color:#8e73e6" onclick="location.href='/category/multiplayer.html'"><svg class="nav-toy-icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Multiplayer</span></button><button type="button" title="Top Rated" style="--icon-color:#349cda" onclick="location.href='/special/leaderboard.html'"><svg class="nav-toy-icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span>Top Rated</span></button><button type="button" title="Games for School Chromebook" style="--icon-color:#edb232" onclick="location.href='/special/school-chromebook.html'"><svg class="nav-toy-icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg><span>Games for School Chromebook</span></button><button type="button" title="Games to Play on Your Commute" style="--icon-color:#d58455" onclick="location.href='/special/commute.html'"><svg class="nav-toy-icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg><span>Games to Play on Your Commute</span></button><button type="button" title="No WiFi Games" style="--icon-color:#df6fa1" onclick="location.href='/special/no-wifi.html'"><svg class="nav-toy-icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg><span>No WiFi Games</span></button><button type="button" title="Games for Slow Internet" style="--icon-color:#657ec9" onclick="location.href='/special/slow-internet.html'"><svg class="nav-toy-icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg><span>Games for Slow Internet</span></button><button type="button" title="Quick Games Under 5 Minutes" style="--icon-color:#727de0" onclick="location.href='/special/under-5-minutes.html'"><svg class="nav-toy-icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg><span>Quick Games Under 5 Minutes</span></button></div><div class="nav-group"><button type="button" title="Action" style="--icon-color:#ac7cda" onclick="location.href='/category/action.html'"><svg class="nav-toy-icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 17.5-5 5"/><path d="m9.5 6.5 8 8"/><path d="m14.5 6.5-8 8"/><path d="m9.5 17.5 5 5"/></svg><span>Action</span></button><button type="button" title="Adventure" style="--icon-color:#54a9c2" onclick="location.href='/category/adventure.html'"><svg class="nav-toy-icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/></svg><span>Adventure</span></button><button type="button" title="Arcade" style="--icon-color:#56a9aa" onclick="location.href='/category/arcade.html'"><svg class="nav-toy-icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h4"/><path d="M8 10v4"/><path d="M15 13h.01"/><path d="M18 11h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg><span>Arcade</span></button><button type="button" title="Board" style="--icon-color:#ad84ce" onclick="location.href='/category/board.html'"><svg class="nav-toy-icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/></svg><span>Board</span></button><button type="button" title="Card" style="--icon-color:#df8d4f" onclick="location.href='/category/card.html'"><svg class="nav-toy-icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg><span>Card</span></button><button type="button" title="Clicker" style="--icon-color:#64a8d1" onclick="location.href='/category/clicker.html'"><svg class="nav-toy-icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 9 5 12 1.8-5.2L21 14Z"/><path d="M7.2 2.2 8 5.1"/><path d="M5.1 8 2.2 7.2"/><path d="M14 4.1 12 6"/><path d="m6 12-1.9 2"/></svg><span>Clicker</span></button><button type="button" title="Driving" style="--icon-color:#77b06a" onclick="location.href='/category/driving.html'"><svg class="nav-toy-icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg><span>Driving</span></button><button type="button" title=".io" style="--icon-color:#8c91d9" onclick="location.href='/category/io.html'"><svg class="nav-toy-icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>.io</span></button><button type="button" title="Puzzle" style="--icon-color:#a274be" onclick="location.href='/category/puzzle.html'"><svg class="nav-toy-icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 7V4a2 2 0 0 0-4 0v3H7a2 2 0 0 0-2 2v3H2v4a2 2 0 0 0 2 2h3v3a2 2 0 0 0 4 0v-3h3a2 2 0 0 0 2-2v-3h3a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3Z"/></svg><span>Puzzle</span></button><button type="button" title="Shooting" style="--icon-color:#6b99c1" onclick="location.href='/category/shooting.html'"><svg class="nav-toy-icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M22 12h-4M6 12H2M12 6V2M12 22v-4"/></svg><span>Shooting</span></button><button type="button" title="Simulation" style="--icon-color:#48bda5" onclick="location.href='/category/simulation.html'"><svg class="nav-toy-icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg><span>Simulation</span></button><button type="button" title="Sports" style="--icon-color:#a276e6" onclick="location.href='/category/sports.html'"><svg class="nav-toy-icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l1.767-1.768a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="m6.404 12.768-2.893 2.893a2.41 2.41 0 0 1-3.408 0L2.5 12.5a2.41 2.41 0 0 1 0-3.408l2.893-2.893a2.41 2.41 0 0 1 3.408 0L12.5 9.5a2.41 2.41 0 0 1 0 3.408z"/></svg><span>Sports</span></button><button type="button" title="Strategy" style="--icon-color:#f36d8e" onclick="location.href='/category/strategy.html'"><svg class="nav-toy-icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M12 5v13"/></svg><span>Strategy</span></button><button type="button" title="Trivia" style="--icon-color:#369fdd" onclick="location.href='/category/trivia.html'"><svg class="nav-toy-icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>Trivia</span></button><button type="button" title="Word" style="--icon-color:#f89132" onclick="location.href='/category/word.html'"><svg class="nav-toy-icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg><span>Word</span></button><button type="button" title="CPS Test" style="--icon-color:#e08a00" onclick="location.href='/tools/cps-test/'"><svg class="nav-toy-icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 9 5 12 1.8-5.2L21 14Z"/><path d="M7.2 2.2 8 5.1"/><path d="M5.1 8 2.2 7.2"/><path d="M14 4.1 12 6"/><path d="m6 12-1.9 2"/></svg><span>CPS Test</span></button><button type="button" title="Reaction Time Test" style="--icon-color:#34c759" onclick="location.href='/tools/reaction-time-test/'"><svg class="nav-toy-icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span>Reaction Time Test</span></button><button type="button" title="All Games" style="--icon-color:#488fcf" onclick="location.href='/games.html'"><svg class="nav-toy-icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg><span>All Games</span></button></div></nav></aside><main class="page-main"><section class="page-hero page-hero--about"><div class="info-hero-copy"><span class="info-eyebrow">TOOLS</span><h1>Reaction Time Test</h1><p>This reaction time test measures how quickly you respond to a visual signal, in milliseconds. Click the pad to start a round, wait while it stays red, and click the instant it turns green. Green arrives after a random delay between 1.5 and 4.5 seconds, so you cannot count your way to a good score, and clicking early voids the round instead of rewarding a guess. Five rounds make your average, because a single attempt says more about luck and focus than about your reflexes.</p><p>Timing uses the browser performance clock at the moment of your press, not the release, which keeps mouse and touchscreen scores as honest as a web page can make them. At the end you get your average, your best round, and a plain-language verdict against the typical human average of about 250 milliseconds — plus a result you can copy and send to whoever thinks they are faster than you.</p></div><div class="info-hero-art" aria-hidden="true"><span class="info-art-halo"></span><img class="info-plush-character" src="/collection-recent-koala.webp" width="256" height="256" alt="" loading="eager" fetchpriority="high" decoding="sync" draggable="false"></div></section>
+<section class="tool-box" aria-label="Reaction time test">
+<style>
+.tool-box{background:#fff;border:2px solid #f0d9ae;border-radius:18px;padding:18px;margin:18px 0}
+.tool-pad{height:280px;border-radius:16px;background:linear-gradient(160deg,#57b4f9,#247ba4);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;text-align:center;padding:16px}
+.tool-pad strong{font-size:34px;line-height:1.1}.tool-pad span{font-size:17px;opacity:.95}
+.tool-stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-weight:700;color:#633321}
+.tool-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tool-actions button{background:#fff7e8;border:2px solid #f0d9ae;border-radius:999px;padding:8px 16px;font-weight:800;color:#633321;cursor:pointer}
+.reaction-pad{background:linear-gradient(160deg,#e05252,#b91c1c)}
+.reaction-pad.is-green{background:linear-gradient(160deg,#34c759,#15803d)}
+.reaction-pad.is-idle{background:linear-gradient(160deg,#57b4f9,#247ba4)}
+[data-theme=dark] .tool-box{background:#2e3b4f;border-color:#53647d}
+[data-theme=dark] .tool-stats{color:#e3d7c5}
+</style>
+<div class="tool-pad reaction-pad is-idle" id="rt-pad" role="button" tabindex="0" aria-label="Reaction test area. Click to start a round.">
+<strong id="rt-main">Click to start</strong>
+<span id="rt-sub">Wait for green, then click as fast as you can. Five rounds make your average.</span>
+</div>
+<div class="tool-stats">
+<span>Round: <b id="rt-round">0 / 5</b></span>
+<span>Last: <b id="rt-last">-</b></span>
+<span>Average: <b id="rt-avg">-</b></span>
+<span>Best: <b id="rt-best">-</b></span>
+</div>
+<div class="tool-actions">
+<button type="button" id="rt-reset">Reset</button>
+<button type="button" id="rt-copy" disabled>Copy my result</button>
+</div>
+<script>
+(function(){
+var state='idle',timeoutId=null,greenAt=0,times=[],lastResult='';
+var pad=document.getElementById('rt-pad'),main=document.getElementById('rt-main'),
+sub=document.getElementById('rt-sub'),roundEl=document.getElementById('rt-round'),
+lastEl=document.getElementById('rt-last'),avgEl=document.getElementById('rt-avg'),
+bestEl=document.getElementById('rt-best'),copyBtn=document.getElementById('rt-copy');
+function verdict(ms){if(ms<180)return 'elite - faster than most competitive players';
+if(ms<220)return 'very fast';if(ms<270)return 'around the typical human average of about 250 ms';
+if(ms<340)return 'a little slower than average - try a mouse instead of a trackpad';
+return 'slow this time - distractions and tiredness show up here first';}
+function paint(cls,title,text){pad.className='tool-pad reaction-pad '+cls;
+main.textContent=title;sub.textContent=text;}
+function stats(){roundEl.textContent=times.length+' / 5';
+if(times.length){var avg=times.reduce(function(a,b){return a+b;},0)/times.length;
+lastEl.textContent=Math.round(times[times.length-1])+' ms';
+avgEl.textContent=Math.round(avg)+' ms';
+bestEl.textContent=Math.round(Math.min.apply(null,times))+' ms';return avg;}
+lastEl.textContent='-';avgEl.textContent='-';bestEl.textContent='-';return 0;}
+function startRound(){state='waiting';
+paint('','Wait for green...','Do not click yet. Green can come at any moment.');
+timeoutId=setTimeout(function(){state='green';greenAt=performance.now();
+paint('is-green','Click!','');},1500+Math.random()*3000);}
+function finishSet(){state='done';var avg=stats();
+paint('is-idle','Average: '+Math.round(avg)+' ms',
+'That is '+verdict(avg)+'. Click to run another five rounds.');
+lastResult='My average reaction time is '+Math.round(avg)+' ms over 5 rounds (best '+Math.round(Math.min.apply(null,times))+' ms) on the GameHubStar reaction time test: https://gamehubstar.com/tools/reaction-time-test/';
+copyBtn.disabled=false;
+var prev=Number(localStorage.getItem('ghs-rt-best-avg')||0);
+if(!prev||avg<prev){localStorage.setItem('ghs-rt-best-avg',String(avg));}}
+function press(e){e.preventDefault();
+if(state==='idle'||state==='done'){if(state==='done'){times=[];copyBtn.disabled=true;stats();}
+startRound();return;}
+if(state==='waiting'){clearTimeout(timeoutId);state='idle';
+paint('','Too soon!','You clicked before green, so that round does not count. Click to try again.');
+return;}
+if(state==='green'){var ms=performance.now()-greenAt;times.push(ms);state='idle';stats();
+if(times.length>=5){finishSet();}
+else{paint('is-idle',Math.round(ms)+' ms','Round '+(times.length+1)+' of 5 next. Click when ready.');}}}
+pad.addEventListener('pointerdown',press);
+pad.addEventListener('dblclick',function(e){e.preventDefault();});
+pad.addEventListener('contextmenu',function(e){e.preventDefault();});
+pad.addEventListener('keydown',function(e){if(e.code==='Space'||e.code==='Enter'){press(e);}});
+document.getElementById('rt-reset').addEventListener('click',function(){
+clearTimeout(timeoutId);state='idle';times=[];copyBtn.disabled=true;stats();
+paint('is-idle','Click to start','Wait for green, then click as fast as you can. Five rounds make your average.');});
+copyBtn.addEventListener('click',function(){
+function ok(){copyBtn.textContent='Copied!';setTimeout(function(){copyBtn.textContent='Copy my result';},2000);}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastResult).then(ok);}
+else{var ta=document.createElement('textarea');ta.value=lastResult;document.body.appendChild(ta);
+ta.select();document.execCommand('copy');document.body.removeChild(ta);ok();}});
+stats();
+})();
+</script>
+</section>
+<section class="legal-sections"><article><span>★</span><div><h2>What is a good reaction time?</h2><p>For a simple visual reaction — see green, click — the commonly cited human average is about 250 milliseconds, and most healthy adults land somewhere between 200 and 300. Scores under 220 milliseconds are fast, under 200 is very fast, and under 180 puts you near competitive gaming territory, where players train this exact skill. If your average is above 340, do not panic: a trackpad, a wireless mouse with a sleepy receiver, a 60Hz screen, tiredness and plain distraction each add their own delay before your finger even moves.</p><p>Age and state matter more than talent at this scale. Reaction time improves into the mid-twenties, then drifts slowly upward, and a bad night of sleep can cost more milliseconds than a decade of ageing. That is why five rounds and an average beat a single heroic attempt: the spread between your best and worst round is itself useful information about your focus today.</p></div></article></section><section class="legal-sections"><article><span>★</span><div><h2>How to get a score you can trust</h2><p>Use the same setup every time you compare scores. A wired mouse on a desktop will almost always beat a laptop trackpad, and a phone touchscreen adds its own sampling delay, so a 260 on a phone and a 230 on a mouse may describe exactly the same reflexes. Sit comfortably, rest your finger on the button, and look at the pad rather than your hand; peripheral vision is slower at colour change than direct gaze.</p><p>Do not try to anticipate the green. The random delay exists precisely to defeat counting, and early clicks void the round. The honest technique is boring: relax, watch, react. Players who tense up and hover often score worse than players who treat it as a waiting game, because a half-pressed button still has to travel.</p></div></article></section><section class="legal-sections"><article><span>★</span><div><h2>Where reaction time wins games</h2><p>Raw reaction speed decides one-button duels, goalkeeper moments, and every game where the window to act is shorter than the time to think. It matters less in strategy and puzzle games, where seeing the right move beats making a fast one — which is why the recommendations below are timing games rather than brain games. Soccer Random and Basket Random turn a single well-timed press into a goal or a basket, and a flappy-style timing game punishes every late tap immediately.</p><p>Train it the way you would train anything: short sessions, full attention, stop when scores slide. Reaction time responds to alertness more than repetition, so five focused rounds a day will tell you more than fifty distracted ones. Track your average across days, not your single best round, and expect your best scores in the late morning rather than at midnight.</p></div></article></section><section class="legal-sections"><article><span>★</span><div><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How does this reaction time test work?</h3><p>Click to start a round and wait for the pad to turn green after a random 1.5 to 4.5 second delay. Click as fast as you can; the test records the milliseconds between green and your press. Five rounds produce your average and best score.</p></div><div class="faq-item"><h3>What is the average human reaction time?</h3><p>About 250 milliseconds for a simple visual signal like this one. Most people score between 200 and 300 milliseconds depending on device, age, sleep and focus. Under 200 is very fast.</p></div><div class="faq-item"><h3>Why did my round not count?</h3><p>You clicked before the pad turned green. Anticipating the signal is guessing, not reacting, so early clicks void the round and you start that round again.</p></div><div class="faq-item"><h3>Why is my phone score slower than my mouse score?</h3><p>Touchscreens sample touches at a limited rate and add processing delay, and a fingertip travels further than a mouse switch. The difference is the device, not your reflexes, so compare scores only on the same setup.</p></div><div class="faq-item"><h3>Can I improve my reaction time?</h3><p>Within limits, yes. Sleep, alertness, a wired mouse and relaxed focus all help immediately, and short daily practice sharpens the see-and-click loop. Expect gradual gains in your average rather than a single dramatic drop.</p></div></div></article></section><section class="legal-sections"><article><span>★</span><div><h2>Play these games free online</h2><ul class="collection-game-list"><li><a href="/game/15843">Play Soccer Random online</a></li><li><a href="/game/15891">Play Basket Random online</a></li><li><a href="/game/1042">Play Soccer Physics Online online</a></li><li><a href="/game/34484">Play Flap Hero online</a></li></ul><nav class="collection-nav" aria-label="Browse games"><a href="/">Home</a><a href="/games.html">All Games</a><a href="/category/action.html">Action</a><a href="/category/adventure.html">Adventure</a><a href="/category/arcade.html">Arcade</a><a href="/category/board.html">Board</a><a href="/category/card.html">Card</a><a href="/category/clicker.html">Clicker</a><a href="/category/driving.html">Driving</a><a href="/category/io.html">.io</a><a href="/category/multiplayer.html">Multiplayer</a><a href="/category/puzzle.html">Puzzle</a><a href="/category/racing.html">Racing</a><a href="/category/shooting.html">Shooting</a><a href="/category/simulation.html">Simulation</a><a href="/category/sports.html">Sports</a><a href="/category/strategy.html">Strategy</a><a href="/category/trivia.html">Trivia</a><a href="/category/word.html">Word</a><a href="/special/new.html">New</a><a href="/special/hot.html">Hot</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/brain-games-for-seniors.html">Brain Games for Seniors</a><a href="/special/two-player-games-with-friend.html">Two Player Games</a><a href="/special/stickman-puzzle-browser-games.html">Stickman Puzzles</a><a href="/tools/cps-test/">CPS Test</a><a href="/tools/reaction-time-test/">Reaction Time Test</a><a href="/guide/play-browser-games-on-mobile/">Mobile Guide</a><a href="/topic/low-spec-browser-games/">Low Spec Games</a></nav></div></article></section><style>.site-footer .footer-browse{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;position:relative}.site-footer .footer-browse a{color:#93654c;background:#fffaf0;border:1px solid #e9d7bd;border-radius:999px;padding:5px 12px;font:800 11px/1.4 Nunito,sans-serif;text-decoration:none;white-space:nowrap}.site-footer .footer-browse a:hover{color:#247ba4;background:#e8f6ff;border-color:#aed9ed}[data-theme=dark] .site-footer .footer-browse a{color:#e3d7c5;background:#2e3b4f;border-color:#53647d}</style><footer class="site-footer" data-footer="v2"><div class="footer-brand"><svg class="plush-icon" width="42" height="42" viewBox="0 0 24 24" fill="#ffb020" stroke="#e08a00" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg><div class="footer-brand-copy"><strong>GameHubStar</strong><small>A little play, every day.</small></div></div><nav class="footer-links" aria-label="Site information"><a href="/about"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>About</a><a href="/contact"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Contact</a><a href="/privacy"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Privacy Policy</a><a href="/terms"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Terms of Service</a></nav><nav class="footer-browse" aria-label="Browse games"><a href="/games.html">All Games</a><a href="/category/action.html">Action</a><a href="/category/adventure.html">Adventure</a><a href="/category/arcade.html">Arcade</a><a href="/category/board.html">Board</a><a href="/category/card.html">Card</a><a href="/category/clicker.html">Clicker</a><a href="/category/driving.html">Driving</a><a href="/category/io.html">IO</a><a href="/category/multiplayer.html">Multiplayer</a><a href="/category/puzzle.html">Puzzle</a><a href="/category/shooting.html">Shooting</a><a href="/category/simulation.html">Simulation</a><a href="/category/sports.html">Sports</a><a href="/category/strategy.html">Strategy</a><a href="/category/trivia.html">Trivia</a><a href="/category/word.html">Word</a><a href="/special/new.html">New</a><a href="/special/hot.html">Hot</a><a href="/special/updated.html">Updated</a><a href="/special/originals.html">Originals</a><a href="/special/leaderboard.html">Leaderboard</a><a href="/tools/cps-test/">CPS Test</a><a href="/tools/reaction-time-test/">Reaction Time Test</a></nav><div class="footer-meta"><span>© 2026 GameHubStar</span><span>Games delivered through GameMonetize</span></div></footer></main></div></div>
+    
+  </body>
+</html>

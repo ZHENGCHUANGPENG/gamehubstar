@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Disparos.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Stickman Sniper Western Gun</h2>
 <p>A pesar del nombre Western Gun, la primera escena no es un pueblo del oeste. La prueba abrió sobre un campo de fútbol verde dentro de gradas naranjas, con carreteras, focos y edificios más allá del muro del estadio. Una figura roja esperaba en el círculo central bajo un marcador del mismo color, con el rifle y la mira en la parte baja de la pantalla. La descripción del desarrollador promete escenas distintas según el nivel, como una cancha de baloncesto o una calle, pero el primer nivel verificado es este disparo en el estadio.</p>
 <p>Empezar es sencillo. El botón amarillo Start lleva al nivel 1, aunque antes puede aparecer una tarjeta Skin Trial con un botón Claim y una opción menor, No, thanks. Después, el propio juego enseña el gesto importante: mantener para apuntar, con una mano blanca grande sobre el campo. Al mantener y arrastrar, la cámara pasó del estadio completo a una vista cercana de la figura roja, y los iconos de bala cambiaron con el intento. El mismo gesto funcionó con el móvil de lado, que encuadra bien el campo.</p>
@@ -68,17 +67,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/58o5c66cu7kdk0y2pap14twa0dx24btb/";
   f.title="Stickman Sniper Western Gun";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>

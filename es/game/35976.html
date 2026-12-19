@@ -45,7 +45,6 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
     <span>Sin descargar y sin registrarte. Categoría: Clicker.</span>
   </div>
 </div>
-<p><button id="wakeBtn" type="button" hidden>↻ Toca aquí si se queda cargando</button></p>
 <h2>Sobre Idle Chop Miner</h2>
 <p>Idle Chop Miner abre con un panel de piedra sobre un campamento forestal. Un leñador de camisa roja a cuadros blande un hacha junto al texto que explica que los leñadores producen monedas talando, y otra línea dice que toques los árboles para ganar más. TAP TO CONTINUE espera abajo, el contador marca 100 y tres piedras de mejora asoman: Wood Chopping Lv 0, Lumberjack Number Lv 0 y Offline Earning Lv 0. Tras el panel, el campamento es luminoso: árboles redondos, entrada de mina con hachas cruzadas, un carro sobre raíles, un farol y un leñador junto a un árbol. Las piedras detallan efectos: Wood Chopping de 0 a 5 por ciento por 100 monedas, Lumberjack Number de 1 a 2 por 100 y Offline Earning de 1 a 3 por ciento por 180.</p>
 <p>Jugar es hacer clic. En ordenador, continuar y tocar árboles subió el contador de 100 a 110. En el móvil en horizontal funcionaron los mismos toques y aparecieron troncos y tocones junto a los árboles de la izquierda. Un icono de bruja calabaza y otro de carro minero están en las esquinas inferiores.</p>
@@ -70,17 +69,16 @@ nav.rel a{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px s
 </main>
 <footer><a href="/es">Juegos en español</a> · <a href="/">GameHubStar</a> · <a href="/games.html">Todos los juegos</a></footer>
 <script>
-var btn=document.getElementById('playBtn'),stage=document.getElementById('stage'),wake=document.getElementById('wakeBtn');
+var btn=document.getElementById('playBtn'),stage=document.getElementById('stage');
 btn.addEventListener('click',function(){
   var f=document.createElement('iframe');
   f.src="https://html5.gamemonetize.co/a2z9ezpa0q579b66zi76b1nuq9bxfd5e/";
   f.title="Idle Chop Miner";
   f.allow='autoplay; fullscreen; gamepad';
   f.setAttribute('allowfullscreen','');
-  stage.innerHTML='';stage.appendChild(f);wake.hidden=false;
-  wake.onclick=function(){f.src=f.src;};
+  stage.innerHTML='';stage.appendChild(f);
 });
 </script>
-<script defer src="/assets/site-settings.js?v=20261216a"></script>
+<script defer src="/assets/site-settings.js?v=20261219c"></script>
 </body>
 </html>
