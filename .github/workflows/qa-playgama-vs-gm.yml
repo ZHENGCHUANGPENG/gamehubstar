@@ -1,0 +1,47 @@
+name: QA Playgama vs GM (T1/T2/T3)
+on:
+  workflow_dispatch:
+    inputs:
+      throttle:
+        description: "throttle"
+        type: choice
+        options: [none, fast4g]
+        default: none
+      workers:
+        description: "workers"
+        type: string
+        default: "4"
+      window:
+        description: "window seconds"
+        type: string
+        default: "90"
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright
+        run: |
+          pip install playwright pillow
+          python -m playwright install --with-deps chromium
+      - name: Run QA
+        env:
+          PLAYGAMA_CLID: ${{ secrets.PLAYGAMA_CLID }}
+        run: |
+          python3 tools/qa_playgama_vs_gm.py tools/qa_targets.json qa-out --workers "${{ inputs.workers }}" --throttle "${{ inputs.throttle }}" --window "${{ inputs.window }}"
+      - name: Summary
+        if: always()
+        run: cat qa-out/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-playgama-vs-gm-${{ github.run_number }}
+          path: qa-out/
+          retention-days: 30
