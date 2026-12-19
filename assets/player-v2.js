@@ -113,7 +113,12 @@
 
   /* SPA route watcher: leaving this game restores the legacy player. */
   var routeTimer = setInterval(function () {
-    if (location.pathname === ownPath) return;
+    if (location.pathname === ownPath) {
+      /* React re-render can wipe the relocated section (desktop portrait
+         detail column); re-insert it instead of losing the player. */
+      if (!started && !section.isConnected) { relocated = false; if (!relocate()) document.body.appendChild(section); }
+      return;
+    }
     clearInterval(routeTimer);
     exitPseudo(true);
     document.body.classList.remove('ghs-pv2-active');
