@@ -46,6 +46,15 @@
   var desktopAlts = section.querySelector('.ghs-pv2-desktop-alts');
   if (!stage || !playBtn || !slot) return;
 
+  /* Soft-hint copy (Neon 2026-12-19): point mobile users at a desktop
+     keyboard, or a Bluetooth keyboard/gamepad paired with the phone.
+     Set here so gray-rollout pages and future generated pages agree. */
+  if (touchHint) {
+    touchHint.textContent = 'Desktop keyboard recommended (or connect a ' +
+      'Bluetooth keyboard/gamepad). Touch controls may not work well on ' +
+      'this one \u2014 you can still try, or pick a touch-friendly game below.';
+  }
+
   document.body.classList.add('ghs-pv2-active');
 
   var started = false;
