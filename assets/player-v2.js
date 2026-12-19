@@ -82,7 +82,16 @@
   function relocate() {
     if (relocated) return true;
     var shell = document.querySelector('.player-shell');
-    if (!shell || !shell.parentNode) return false;
+    if (!shell || !shell.parentNode) {
+      /* Desktop portrait: legacy gate never renders .player-shell, so
+         park inside the detail column as soon as it exists instead of
+         overlapping the hero at #root top (BUG-2, 2026-12-19). */
+      if (!started && !isMobileMode() && cfg.orientation === 'portrait') {
+        var host = document.querySelector('main.detail-main .detail-primary, main.detail-main');
+        if (host) { host.insertBefore(section, host.firstChild); relocated = true; return true; }
+      }
+      return false;
+    }
     if (!started) shell.parentNode.insertBefore(section, shell);
     relocated = true;
     return true;
