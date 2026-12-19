@@ -12,7 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Bubble Shooter Easter is a classical bubble shooter with an Easter theme: aim and release the egg to combine it with other similar eggs." />
+    <meta name="description" content="Bubble Shooter Easter swaps bubbles for patterned Easter eggs." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -63,15 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
 <link rel="canonical" href="https://gamehubstar.com/game/2914" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Bubble Shooter Easter", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/2914", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Bubble Shooter Easter is a classical bubble shooter with an Easter theme: aim and release the egg to combine it with other similar eggs."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Bubble Shooter Easter?", "acceptedAnswer": {"@type": "Answer", "text": "On a computer, aim with the mouse and click to release the egg, as the instructions say mouse or touchscreen play. On a phone, tap and drag on the screen to aim the same way, then lift your finger to shoot. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Bubble Shooter Easter free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Bubble Shooter Easter is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Bubble Shooter Easter on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Bubble Shooter Easter works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Bubble Shooter Easter", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/2914", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Bubble Shooter Easter swaps bubbles for patterned Easter eggs."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Bubble Shooter Easter?", "acceptedAnswer": {"@type": "Answer", "text": "On desktop, click in the direction you want to shoot and the egg fires immediately, with the launcher arrow following your aim. On touch screens, tap the target direction the same way. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Bubble Shooter Easter free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Bubble Shooter Easter is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Bubble Shooter Easter on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Bubble Shooter Easter works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Bubble Shooter Easter Online</h1><p>The start screen is friendly and uncluttered. A white panel carries a cartoon spotted dog with its tongue out and a dark START button below it, framed by a thin brown border, and that is the whole opening: one mascot, one button, and a board waiting behind it. The feed description defines the game behind that screen, a classical bubble shooter with new items and power-ups, where you aim and release the egg to combine it with other similar eggs, and use power-ups to overcome the challenges. That is the familiar bubble-shooter loop, dressed for Easter: point, match the colour, and watch the group pop.</p><p>The strength is how little it asks of the player: one finger or one mouse, one colour to match, and a board that rewards a careful shot more than a fast one. The Easter dressing and the dog mascot give a plain formula some warmth, and the power-ups add a small decision to each crowded board. The weak spots are the formula itself, since bubble shooters differ mostly in dressing, and the listing never names the new items, so their variety is a promise rather than a fact on the screen.</p><p>Suited to puzzle fans who like relaxed aiming and clearing a board one good shot at a time, in short sessions at a desk or on a phone, while players after fast action or a deep campaign should look elsewhere.</p><h2>How to Play</h2><p>On a computer, aim with the mouse and click to release the egg, as the instructions say mouse or touchscreen play. On a phone, tap and drag on the screen to aim the same way, then lift your finger to shoot. Line the egg up with a group of the same colour before you let go, since a matching shot is what clears the board. Save the power-ups for a board that looks stuck, and use them when the eggs are crowded.</p><h2>Tips</h2><ul><li>Aim at a group of matching eggs before shooting, rather than firing at the first cluster you see.</li><li>Save power-ups for a crowded board, since one clears more when the eggs are packed tight.</li><li>Look for a shot that drops a whole hanging group, because one good angle can clear more than several direct hits.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Bubble Shooter Easter?</h3><p>On a computer, aim with the mouse and click to release the egg, as the instructions say mouse or touchscreen play. On a phone, tap and drag on the screen to aim the same way, then lift your finger to shoot. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Bubble Shooter Easter free?</h3><p>Yes. Bubble Shooter Easter is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Bubble Shooter Easter on mobile?</h3><p>Yes. Bubble Shooter Easter works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/4860">Play Hero Rescue Puzzle online</a><a href="/game/4996">Play LadyBug Jigsaw Puzzle Collection online</a><a href="/game/5308">Play Pull Him Out Online online</a><a href="/game/5619">Play Pop-Pop Jingle online</a><a href="/game/5639">Play Fairway Solitaire - Classic Cards Game online</a><a href="/game/6061">Play Zumba Mania online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/slow-internet.html">Games for Slow Internet</a></nav></div>
+    <div id="root"><h1>Bubble Shooter Easter Online</h1><p>Bubble Shooter Easter dresses the classic bubble shooter in jungle greens and decorated eggs. The menu carries the title over foliage and painted eggs, with sound, flag, fullscreen, gamepad, help and play buttons along the bottom, and the level select page shows only level 1 unlocked while its neighbours sit behind padlocks, with arrows to page further. It is a familiar structure, but the egg theme is carried through properly rather than pasted on.</p><p>Level 1 hangs a cluster of patterned red, blue, green, gold and purple eggs from the top of the screen, with a single current egg loaded in the launcher below and a HUD showing Level 1, Score and a 5:00 countdown. Clicking a direction fires immediately, the arrow tracking your aim, and the same tap works on touch screens. Our first attempt showed the danger clearly: four missed shots stuck beneath the cluster, the dangling chain hung too low, and the game ended at score 0.</p><p>The restart showed the reward side just as clearly. A proper colour match cleared eggs, translucent shells dropped away and the score jumped to 160, with wooden round buttons for home, level select and restart on the end panel. Getting in took patience, though: a LOFGAMES start page needed a click after a long wait, then a loading screen and a skippable ad followed before the menu appeared. Once playing, the five-minute timer is generous and the patterns make colours easy to tell apart.</p><p>Choose it if you like bubble shooters and want a seasonal skin with a timer and level structure rather than endless play. The aim-and-fire click is immediate and satisfying when a match cascades. Players who hate locked level grids or slow starts will feel both before the first egg is fired.</p><h2>How to Play</h2><p>On desktop, click in the direction you want to shoot and the egg fires immediately, with the launcher arrow following your aim. On touch screens, tap the target direction the same way. Arrow keys and space had no effect in testing.</p><h2>Tips</h2><ul><li>Only level 1 is unlocked at first, the rest of the page sits behind locks</li><li>The HUD shows Level 1, your score and a 5:00 countdown</li><li>Missed eggs stick under the cluster and form a dangling chain</li><li>Four careless shots were enough to end our first attempt at score 0</li><li>A clean colour match dropped eggs and jumped the score to 160</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Bubble Shooter Easter?</h3><p>On desktop, click in the direction you want to shoot and the egg fires immediately, with the launcher arrow following your aim. On touch screens, tap the target direction the same way. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Bubble Shooter Easter free?</h3><p>Yes. Bubble Shooter Easter is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Bubble Shooter Easter on mobile?</h3><p>Yes. Bubble Shooter Easter works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/4860">Play Hero Rescue Puzzle online</a><a href="/game/4996">Play LadyBug Jigsaw Puzzle Collection online</a><a href="/game/5308">Play Pull Him Out Online online</a><a href="/game/5619">Play Pop-Pop Jingle online</a><a href="/game/5639">Play Fairway Solitaire - Classic Cards Game online</a><a href="/game/6061">Play Zumba Mania online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/slow-internet.html">Games for Slow Internet</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

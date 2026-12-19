@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Epic Basketball is a physics basketball game: drag to aim, release to launch, and try to put the ball through the hoop against crazy characters and a..." />
-    <link rel="canonical" href="https://gamehubstar.com/game/4527" />
+    <meta name="description" content="Epic Basketball is a 60-second street shootout: pick JAVI, touch and hold to charge, release to shoot at a chain-net hoop." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Epic Basketball", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/4527", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Epic Basketball is a physics basketball game: drag to aim, release to launch, and try to put the ball through the hoop against crazy characters and a..."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Epic Basketball?", "acceptedAnswer": {"@type": "Answer", "text": "Hold the left mouse button, pull back to set the arc, and let go to shoot on desktop; phones use the same hold, drag and release gesture with a finger. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Epic Basketball free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Epic Basketball is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Epic Basketball on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Epic Basketball works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/4527" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Epic Basketball", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/4527", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Epic Basketball is a 60-second street shootout: pick JAVI, touch and hold to charge, release to shoot at a chain-net hoop."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Epic Basketball?", "acceptedAnswer": {"@type": "Answer", "text": "Tap the player to select him, then touch and hold to charge the shot and release to shoot, exactly as the TOUCH & HOLD tutorial shows with a finger icon. A mouse hold works the same way on desktop. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Epic Basketball free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Epic Basketball is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Epic Basketball on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Epic Basketball works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Epic Basketball Online</h1><p>Epic Basketball gets its fun from physics you can feel. The drag-and-release shot is simple to explain and hard to master, because the ball has weight, the arc has a drop, and the hoop does not forgive a rushed release. The crazy characters give each shot a bit of theatre, and the world ranking gives a reason to keep shooting after a good run, but the core pleasure is quieter: a drag that feels right, a release that feels clean, and a ball that drops through the net. The bright loading photographed during the playtest, with its bold character icon, sets that playful tone before play even starts. Touch play is a natural fit, since dragging with a finger is how the shot was meant to feel. It is a pastime that rewards patience in small doses: slow down, aim properly, and the baskets start coming.</p><h2>How to Play</h2><p>Hold the left mouse button, pull back to set the arc, and let go to shoot on desktop; phones use the same hold, drag and release gesture with a finger.</p><h2>Tips</h2><ul><li>Drag slowly and watch the aim line settle before you release, instead of flicking quickly.</li><li>Aim slightly above the hoop on longer shots, since the ball drops as it travels.</li><li>Use your first few shots to learn the bounce and weight of the ball, then start aiming for clean swishes.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Epic Basketball?</h3><p>Hold the left mouse button, pull back to set the arc, and let go to shoot on desktop; phones use the same hold, drag and release gesture with a finger. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Epic Basketball free?</h3><p>Yes. Epic Basketball is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Epic Basketball on mobile?</h3><p>Yes. Epic Basketball works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Sports games"><span>More Sports games:</span><a href="/game/5561">Play European Cup Champion online</a><a href="/game/5912">Play Archery World Tour online</a><a href="/game/5991">Play Tiny Archer online</a><a href="/game/6858">Play Cool Run 3D online</a><a href="/game/8786">Play Football Heads online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/sports.html">More Sports games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Epic Basketball Online</h1><p>Epic Basketball frames a one-minute shootout as street theatre. After the Share Dreams Studios splash, the title screen offers an orange play button, EXIT and a star counter at 0, and the select screen invites you to tap a player: JAVI in a blue jersey and red headband stands in colour holding the ball, while PLIN PLIN the clown waits greyed and locked beside him. The court is a 2D street scene of brick walls, graffiti and a chain-net hoop mounted centre-high.</p><p>The tutorial could not be clearer: TOUCH &amp; HOLD, then release. Holding started the 60-second countdown above the backboard, releasing sent the shot, and the ball returned to JAVI&#x27;s feet for the next attempt, with a scoreboard on the left and a pause button at the top right. A prompt also pointed at a smaller side hoop, promising special gifts for scoring there. The loop is instantly understood, which makes what happened next more frustrating.</p><p>Across holds of roughly 0.7, 1.2, 1.8 and 2.6 seconds, not one shot scored, and the results panel closed the minute at 0 PUNTOS. Either the sweet spot is very narrow, the release timing is stricter than the tutorial implies, or the shot simply needs a rhythm our testing never found. Ads before the title added delay, but the real question the game leaves is whether a new player will ever see the net move. The presentation deserves a basket; the tuning, in our hands, withheld it.</p><p>Try Epic Basketball if you enjoy timing-based shooting and are stubborn enough to hunt for the release window, because the street art and 60-second structure are appealing. Casual players who expect to score within their first minute should be warned: we did not, and the game gives little feedback about why.</p><h2>How to Play</h2><p>Tap the player to select him, then touch and hold to charge the shot and release to shoot, exactly as the TOUCH &amp; HOLD tutorial shows with a finger icon. A mouse hold works the same way on desktop. Dragging and space showed no clear shooting effect.</p><h2>Tips</h2><ul><li>The countdown above the backboard starts at 60 seconds</li><li>JAVI is the starting player, PLIN PLIN sits greyed and locked beside him</li><li>A small side hoop is flagged for special gifts if you score there</li><li>The ball returns to your feet after every attempt, so keep shooting</li><li>The results panel reports your total in PUNTOS with home and restart buttons</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Epic Basketball?</h3><p>Tap the player to select him, then touch and hold to charge the shot and release to shoot, exactly as the TOUCH &amp; HOLD tutorial shows with a finger icon. A mouse hold works the same way on desktop. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Epic Basketball free?</h3><p>Yes. Epic Basketball is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Epic Basketball on mobile?</h3><p>Yes. Epic Basketball works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Sports games"><span>More Sports games:</span><a href="/game/5561">Play European Cup Champion online</a><a href="/game/5912">Play Archery World Tour online</a><a href="/game/5991">Play Tiny Archer online</a><a href="/game/6858">Play Cool Run 3D online</a><a href="/game/7911">Play Ben 10 Soccer Penalties online</a><a href="/game/8786">Play Football Heads online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/sports.html">More Sports games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

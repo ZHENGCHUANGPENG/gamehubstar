@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="A two-sided escape game on a tutorial map. A blue masked character waits in the left room and a red one in the right, each with its own arrow buttons." />
-    <link rel="canonical" href="https://gamehubstar.com/game/16504" />
+    <meta name="description" content="Masquerades vs impostors is a two-character pixel puzzle: blue moves with WASD, red with the arrow keys." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Masquerades vs impostors", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/16504", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A two-sided escape game on a tutorial map. A blue masked character waits in the left room and a red one in the right, each with its own arrow buttons."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Masquerades vs impostors?", "acceptedAnswer": {"@type": "Answer", "text": "With a desktop, move the blue character with WASD and the red one with the arrow keys, as the map itself says. On a phone, use the on-screen arrow buttons at the bottom, with the blue jump button in the center. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Masquerades vs impostors free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Masquerades vs impostors is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Masquerades vs impostors on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Masquerades vs impostors works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/16504" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Masquerades vs impostors", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/16504", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Masquerades vs impostors is a two-character pixel puzzle: blue moves with WASD, red with the arrow keys."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Masquerades vs impostors?", "acceptedAnswer": {"@type": "Answer", "text": "On a keyboard, move the blue character with WASD and the red character with the arrow keys, exactly as the tutorial room spells out; hold the keys rather than tapping, because movement is slow. A double-arrow button sits at the bottom centre, but its touch function could not be confirmed, so a keyboard is the reliable way to play. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Masquerades vs impostors free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Masquerades vs impostors is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Masquerades vs impostors on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Masquerades vs impostors works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Masquerades vs impostors Online</h1><p>The tutorial map shows two beige rooms side by side on a dark background, a blue masked character in the left room under the words Move with WASD and a red masked character in the right room under Move with Arrow Keys. Blue and red mask icons sit at the top next to a speaker and a pause button, a coin counter reads zero at the top left, and small yellow coins wait in each room. At the bottom, each side gets its own left and right arrow buttons with a blue jump button in the center. The listing describes masked characters escaping a spaceship where only same-color impostors can kill, plus zombies to watch for, and the two-room map with its color split matches that setup. The wide view keeps both rooms visible at once, and the touch buttons put both characters under the thumbs.</p><h2>How to Play</h2><p>With a desktop, move the blue character with WASD and the red one with the arrow keys, as the map itself says. On a phone, use the on-screen arrow buttons at the bottom, with the blue jump button in the center. Double jump is available.</p><h2>Tips</h2><ul><li>Only impostors of the same color can kill, mind the colors</li><li>Jump on enemies to kill them</li><li>Grab the small yellow coins in each room</li><li>The pause button sits next to the speaker at the top</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Masquerades vs impostors?</h3><p>With a desktop, move the blue character with WASD and the red one with the arrow keys, as the map itself says. On a phone, use the on-screen arrow buttons at the bottom, with the blue jump button in the center. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Masquerades vs impostors free?</h3><p>Yes. Masquerades vs impostors is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Masquerades vs impostors on mobile?</h3><p>Yes. Masquerades vs impostors works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Arcade games"><span>More Arcade games:</span><a href="/game/16741">Play Brazen Ball online</a><a href="/game/17030">Play Stickman Parkours online</a><a href="/game/17376">Play Tomb Of The Dash Game online</a><a href="/game/17461">Play Squid Games Red Light online</a><a href="/game/18194">Play Noob Escape Run online</a><a href="/game/18288">Play ZigZag Snow Ski online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/arcade.html">More Arcade games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Masquerades vs impostors Online</h1><p>Masquerades vs impostors borrows the impostor look and turns it into a small colour-matching puzzle. The title screen shows crowned blue and red pixel characters beside open-mouthed monsters, and the tutorial level is a beige building split into two rooms. Blue waits on the left, red on the right, coin strings curve through both rooms, and the instructions are written on the floor: move with WASD, move with arrow keys, blue can kill only blue impostors, red only red, kill all impostors.</p><p>That split control scheme is the whole idea. One player can run both characters on a single keyboard, or two people can share it, each owning a colour. In testing, holding the direction keys did move both characters and the coin counter climbed from 0 to 3, but progress was slow and tapping barely registered. A double-arrow button at the bottom centre hints at touch play, yet pressing it coincided with an ad, so its purpose stayed unconfirmed and keyboard control remains the honest recommendation.</p><p>The session never reached a kill or a win screen, which says something about the pacing: the tutorial room is more about learning the colour rule than finishing quickly. Ads arrived before the title, after tapping start and again mid-room, and after one interruption the camera had panned and cropped the tutorial text. For a game this small, that much wrapping feels heavy, and the slow movement makes every interruption cost more momentum.</p><p>Try it if you like shared-keyboard puzzles and the discipline of checking colours before acting. The rule is clear, the pixel art is readable, and coordinating two characters is a genuinely different challenge from a normal platformer. Solo players who want fast action, or anyone planning to play on a phone, will probably find it sluggish and uncertain.</p><h2>How to Play</h2><p>On a keyboard, move the blue character with WASD and the red character with the arrow keys, exactly as the tutorial room spells out; hold the keys rather than tapping, because movement is slow. A double-arrow button sits at the bottom centre, but its touch function could not be confirmed, so a keyboard is the reliable way to play.</p><h2>Tips</h2><ul><li>Blue can only kill blue impostors and red only red ones, check colours first</li><li>Coin strings in each room are safe to collect while you learn the layout</li><li>Hold movement keys down, short taps barely shift either character</li><li>The pause and sound icons sit together at the top of the screen</li><li>Ads can interrupt mid-room, wait for Skip Ad rather than clicking through</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Masquerades vs impostors?</h3><p>On a keyboard, move the blue character with WASD and the red character with the arrow keys, exactly as the tutorial room spells out; hold the keys rather than tapping, because movement is slow. A double-arrow button sits at the bottom centre, but its touch function could not be confirmed, so a keyboard is the reliable way to play. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Masquerades vs impostors free?</h3><p>Yes. Masquerades vs impostors is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Masquerades vs impostors on mobile?</h3><p>Yes. Masquerades vs impostors works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Arcade games"><span>More Arcade games:</span><a href="/game/16741">Play Brazen Ball online</a><a href="/game/17030">Play Stickman Parkours online</a><a href="/game/17376">Play Tomb Of The Dash Game online</a><a href="/game/17403">Play Subway Santa Runner Christmas online</a><a href="/game/17449">Play StickMan Parkour 2 online</a><a href="/game/17461">Play Squid Games Red Light online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/arcade.html">More Arcade games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

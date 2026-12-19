@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="A downhill mountain biking game. The title screen has a rider in a red helmet jumping a bike off a cliff over a dirt track." />
-    <link rel="canonical" href="https://gamehubstar.com/game/15841" />
+    <meta name="description" content="Cycle Extreme is a 2D downhill balance game: gravity does the pedalling while you lean the rider with A and D or the arrow keys." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Cycle Extreme", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/15841", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A downhill mountain biking game. The title screen has a rider in a red helmet jumping a bike off a cliff over a dirt track."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Cycle Extreme?", "acceptedAnswer": {"@type": "Answer", "text": "With a keyboard, ride with the WASD controls or the arrow keys to lean and balance, the instructions say: WASD and arrows to lean and balance. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Cycle Extreme free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Cycle Extreme is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Cycle Extreme on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Cycle Extreme needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/15841" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Cycle Extreme", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/15841", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Cycle Extreme is a 2D downhill balance game: gravity does the pedalling while you lean the rider with A and D or the arrow keys."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Cycle Extreme?", "acceptedAnswer": {"@type": "Answer", "text": "Lean and balance with the left and right arrow keys or A and D, as the help page states; the bike rolls downhill by gravity on its own. Help also mentions on-screen buttons, but none appeared on desktop, so a keyboard is the confirmed control. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Cycle Extreme free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Cycle Extreme is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Cycle Extreme on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Cycle Extreme needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Cycle Extreme Online</h1><p>The title screen displays a rider in a red helmet and green jacket jumping a blue bike off a dirt cliff, with CYCLE EXTREME in big blue and orange letters at the right and a big green play button along the bottom right. A speaker button sits at the upper left, a blue help button with a question mark along the bottom left, and a skippable ad overlay sits over the scene with a skip control near the bottom right. According to the listing, it is a downhill biking game where the rider leans and balances down the track, and the rider mid-jump over the cliff lines up with the listing. The wide view keeps the rider, the title and the play button in a single look, and the green play button is the way in. A keyboard steers this game, with WASD and the arrows doing the leaning, so the phone stays out of it.</p><h2>How to Play</h2><p>With a keyboard, ride with the WASD controls or the arrow keys to lean and balance, the instructions say: WASD and arrows to lean and balance.</p><h2>Tips</h2><ul><li>The green play button is near the bottom right of the title screen</li><li>Lean forward on the descents to keep the speed</li><li>The help button at the base left explains the controls</li><li>The dirt track winds down the cliff, watch the bends</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Cycle Extreme?</h3><p>With a keyboard, ride with the WASD controls or the arrow keys to lean and balance, the instructions say: WASD and arrows to lean and balance. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Cycle Extreme free?</h3><p>Yes. Cycle Extreme is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Cycle Extreme on mobile?</h3><p>No. Cycle Extreme needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Sports games"><span>More Sports games:</span><a href="/game/15843">Play Soccer Random online</a><a href="/game/15891">Play Basket Random online</a><a href="/game/16052">Play Moto Maniac 3 online</a><a href="/game/16205">Play Slap champ online</a><a href="/game/16424">Play Skateboard city online</a><a href="/game/16425">Play Home Run Master online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/sports.html">More Sports games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Cycle Extreme Online</h1><p>Cycle Extreme opens on a red-clad rider poised at a green cliff edge above desert rock mountains, with sound and help buttons, a green play button and a v1.0.10 tag in the corner. The help page is admirably blunt: balance with the left and right arrows or A and D, reach the finish, try backflips on the way, and remember that landing on your head fails the run. Level 1 then drops you into a 2D downhill where gravity provides all the speed and the timer starts immediately.</p><p>The HUD is minimal, LEVEL 1 and pause at the top left, the clock at top centre and restart at the bottom right, with no coins, score or health to manage. Leaning inputs did affect the bike&#x27;s posture in testing, matching the help text, but the slopes are steep, the drops are sudden and barrels sit in the line, so our rider flipped within seconds of the start again and again. One attempt was effectively over before it began, because an ad played while the bike was already airborne at the cliff edge.</p><p>That difficulty is either the point or the problem, depending on taste. The physics are twitchy, the speed builds quickly, and recovery from a bad lean is rare, so progress comes from memorising the first slope rather than reacting to it. The help page mentions on-screen buttons for touch play, but none appeared in the desktop view, leaving the keyboard as the only confirmed way to balance. The scenery, at least, is bright and readable, so you can always see the drop that is about to ruin you.</p><p>Choose Cycle Extreme if you enjoy brutal balance games where finishing level 1 feels earned and restarting is part of the ritual. It suits patient keyboard players with quick fingers. Anyone wanting a relaxing ride, gentle learning curve or confirmed touch buttons should steer clear, because this hill does not forgive.</p><h2>How to Play</h2><p>Lean and balance with the left and right arrow keys or A and D, as the help page states; the bike rolls downhill by gravity on its own. Help also mentions on-screen buttons, but none appeared on desktop, so a keyboard is the confirmed control. Space had no effect.</p><h2>Tips</h2><ul><li>Head-first landings end the run, according to the help page</li><li>Backflips are possible on the drops, but balance comes first</li><li>The timer starts the moment the level loads, there is no countdown</li><li>Barrels and cliff edges arrive fast once the slope steepens</li><li>Ads can run while the bike is already moving, so restart promptly after skipping</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Cycle Extreme?</h3><p>Lean and balance with the left and right arrow keys or A and D, as the help page states; the bike rolls downhill by gravity on its own. Help also mentions on-screen buttons, but none appeared on desktop, so a keyboard is the confirmed control. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Cycle Extreme free?</h3><p>Yes. Cycle Extreme is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Cycle Extreme on mobile?</h3><p>No. Cycle Extreme needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Sports games"><span>More Sports games:</span><a href="/game/15843">Play Soccer Random online</a><a href="/game/15891">Play Basket Random online</a><a href="/game/16052">Play Moto Maniac 3 online</a><a href="/game/16205">Play Slap champ online</a><a href="/game/16424">Play Skateboard city online</a><a href="/game/16425">Play Home Run Master online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/sports.html">More Sports games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

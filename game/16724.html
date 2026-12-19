@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="A wood block puzzle that opens through a neon splash screen. Tapping its orange Play button opens a wooden menu with blocky rabbit and cat figures and..." />
-    <link rel="canonical" href="https://gamehubstar.com/game/16724" />
+    <meta name="description" content="Woody Block Puzzles is a calm wooden jigsaw: drag pieces from a three-piece tray into matching gaps on a 10x10 board." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Woody Block Puzzles", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/16724", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A wood block puzzle that opens through a neon splash screen. Tapping its orange Play button opens a wooden menu with blocky rabbit and cat figures and..."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Woody Block Puzzles?", "acceptedAnswer": {"@type": "Answer", "text": "On a computer, click and drag the blocks into the slots. On a phone, drag the blocks by touch. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Woody Block Puzzles free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Woody Block Puzzles is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Woody Block Puzzles on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Woody Block Puzzles works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/16724" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Woody Block Puzzles", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/16724", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Woody Block Puzzles is a calm wooden jigsaw: drag pieces from a three-piece tray into matching gaps on a 10x10 board."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Woody Block Puzzles?", "acceptedAnswer": {"@type": "Answer", "text": "Drag each wooden piece from the tray on the right into the gap it matches; a mouse drag works on desktop and a finger drag on touch screens. Clicking handles the menus. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Woody Block Puzzles free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Woody Block Puzzles is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Woody Block Puzzles on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Woody Block Puzzles works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Woody Block Puzzles Online</h1><p>A neon sign reading best game spot in yellow, blue and pink sits on a dark screen above a big orange pill button marked Play. Tapping it opened the game menu: a wooden board with Woody Block Puzzle in blocky yellow and red letters, a blocky rabbit on the left and a blocky cat on the right, and two blue buttons in the middle marked Play and More games, with a sound toggle near the top. Its write-up presents a simple puzzle for kids where blocks are placed on the perfect slot, and the wooden menu with its block animals matches that style. The wide view keeps the title, the animals and the buttons in one view, and the two taps it took to reach the menu show the game responding on a phone. The board itself sits one more tap past the menu Play button.</p><h2>How to Play</h2><p>On a computer, click and drag the blocks into the slots. On a phone, drag the blocks by touch. The listing says drag and drop.</p><h2>Tips</h2><ul><li>Drag blocks into the matching slots</li><li>The Play button on the wooden menu opens the board</li><li>The rabbit and cat figures mark the menu screen</li><li>The speaker icon at the top right mutes the sound</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Woody Block Puzzles?</h3><p>On a computer, click and drag the blocks into the slots. On a phone, drag the blocks by touch. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Woody Block Puzzles free?</h3><p>Yes. Woody Block Puzzles is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Woody Block Puzzles on mobile?</h3><p>Yes. Woody Block Puzzles works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/16792">Play Impostor Rescue Online online</a><a href="/game/17111">Play Baby Repeater online</a><a href="/game/17430">Play Peppa Pig Love Egg online</a><a href="/game/17576">Play Tom Jigsaw Puzzle online</a><a href="/game/17803">Play Squid Dalgona Candy online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Woody Block Puzzles Online</h1><p>Woody Block Puzzles is a jigsaw in wooden clothing. The title screen pairs a wood-grain background with a rabbit and cat built from blocks, a blue Play button and an orange More games button, and the level pages show eighteen tiles at a time with only level 1 unlocked and arrows to page onward. Level 1 itself is a 10x10 board that arrives almost full, with a few dark, irregular gaps waiting, and a tray on the right holding three candidate pieces.</p><p>Play is pure shape matching. Dragging a 3x2 rectangle or a corner piece over its matching gap snaps it into place and removes it from the tray, and filling every gap produced a WELL DONE panel with level-select and next-stage buttons. Level 2 kept the same rules with a different layout and more gaps. The HUD never grows beyond LEVEL, home, restart and sound buttons; there is no score, coin counter, timer or life system pressuring the fitting, which keeps the mood closer to a tabletop puzzle than an arcade game.</p><p>The interruptions are the usual ones: a skippable ad before the menu and another after pressing Play. The locked level pages also mean the total amount of content is hidden until you progress, so the eighteen-tile pages promise more than they prove. None of that undermines the core pleasure, though, because the drag, snap and tray refill loop is tactile and immediately understandable on either a mouse or a touchscreen.</p><p>Choose it for a quiet, untimed puzzle session, especially if you like wooden textures and shape logic over speed. It suits short breaks and younger players who can drag accurately. Players who want scores, combos or a race against the clock will find the calm deliberate, and possibly too slow.</p><h2>How to Play</h2><p>Drag each wooden piece from the tray on the right into the gap it matches; a mouse drag works on desktop and a finger drag on touch screens. Clicking handles the menus. Space had no effect, and no virtual buttons are needed.</p><h2>Tips</h2><ul><li>The tray always offers three pieces, including rectangles and corner shapes</li><li>Pieces snap in only when the shape matches the dark gap</li><li>Level pages show 18 tiles with locks, only level 1 starts open</li><li>There is no timer or score, so study the whole board before placing</li><li>WELL DONE offers level select or the next stage when the board is full</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Woody Block Puzzles?</h3><p>Drag each wooden piece from the tray on the right into the gap it matches; a mouse drag works on desktop and a finger drag on touch screens. Clicking handles the menus. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Woody Block Puzzles free?</h3><p>Yes. Woody Block Puzzles is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Woody Block Puzzles on mobile?</h3><p>Yes. Woody Block Puzzles works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/16792">Play Impostor Rescue Online online</a><a href="/game/17111">Play Baby Repeater online</a><a href="/game/17351">Play Poppy Playtime online</a><a href="/game/17430">Play Peppa Pig Love Egg online</a><a href="/game/17576">Play Tom Jigsaw Puzzle online</a><a href="/game/17803">Play Squid Dalgona Candy online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

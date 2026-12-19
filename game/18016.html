@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="A collection of small games for kids on a bright blue stage, with the rainbow Kids Games Collection title above three game icons and a line inviting..." />
-    <link rel="canonical" href="https://gamehubstar.com/game/18016" />
+    <meta name="description" content="Kids Games Collection is a gentle toy box of three activities: an eight-key xylophone, a colouring page with pencils and eraser, and a five-drum stage kit." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Kids Games Collection", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/18016", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A collection of small games for kids on a bright blue stage, with the rainbow Kids Games Collection title above three game icons and a line inviting..."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Kids Games Collection?", "acceptedAnswer": {"@type": "Answer", "text": "On a computer, click a game icon to open that mini-game. On mobile, tap the icon, according to the posted instructions: use the mouse or touch the screen to play. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Kids Games Collection free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Kids Games Collection is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Kids Games Collection on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Kids Games Collection works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/18016" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Kids Games Collection", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/18016", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Kids Games Collection is a gentle toy box of three activities: an eight-key xylophone, a colouring page with pencils and eraser, and a five-drum stage kit."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Kids Games Collection?", "acceptedAnswer": {"@type": "Answer", "text": "Click or tap the big icons to open each activity, then click or tap the xylophone keys and drum skins, and drag with the mouse or a finger to draw on the colouring page. Everything uses large tap targets, so it works with a mouse or on a touch screen. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Kids Games Collection free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Kids Games Collection is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Kids Games Collection on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Kids Games Collection works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Kids Games Collection Online</h1><p>The first screen looks like a small stage: a bright blue background, the words Kids Games Collection in rainbow letters, and three game icons glowing underneath, with a line at the bottom inviting the player to choose a favorite game. That sums up the whole idea, a bundle of piano, drawing, coloring, and drums in one place, and the listing describes it the same way. Held upright, the screen suits a phone in the hand, the icons are big enough for a small finger, and there is nothing to learn before the first tap. The result is a collection rather than a single game, so the value is variety: a few minutes of piano, then a drawing, then the drums, all from the same menu. The art is loud and friendly, and the menu does the guiding. The stage lighting and the glowing icons make the menu feel like a show, and each mini-game opens at once without a wait.</p><h2>How to Play</h2><p>On a computer, click a game icon to open that mini-game. On mobile, tap the icon, according to the posted instructions: use the mouse or touch the screen to play.</p><h2>Tips</h2><ul><li>Tap one icon at a time and try each mini-game once</li><li>The piano and drums are the quickest to pick up</li><li>Drawing and coloring suit a quieter, slower session</li><li>Go back to the menu to switch games instead of closing the page</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Kids Games Collection?</h3><p>On a computer, click a game icon to open that mini-game. On mobile, tap the icon, according to the posted instructions: use the mouse or touch the screen to play. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Kids Games Collection free?</h3><p>Yes. Kids Games Collection is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Kids Games Collection on mobile?</h3><p>Yes. Kids Games Collection works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/18251">Play Hit Masters Rush online</a><a href="/game/18426">Play PixelArt online</a><a href="/game/18627">Play Pop it Superstars online</a><a href="/game/19345">Play Impostor Warline 456 Survival online</a><a href="/game/19831">Play Sugar Cookie Battle online</a><a href="/game/20388">Play Noob Ninja Guardian online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Kids Games Collection Online</h1><p>Kids Games Collection keeps its promise small and clear: a rainbow title, the words CHOOSE YOUR FAVOURITE GAME, and exactly three big icons. One is a DO RE MI xylophone, one is a colouring palette and one is a drum kit, all on a bright stage-like background. There is no score, timer, health bar or win screen anywhere in the collection, which makes it a toy box rather than a game with goals, and for young children that is arguably the right shape.</p><p>Each activity responded properly in testing. The xylophone has eight coloured keys numbered 1 to 8 with A, B and C buttons above them and a home key for returning. The colouring page, titled COLORING OBJECTS for kids, shows a smiley-face outline on graph paper with a row of coloured pencils, an eraser and X1, X2 and X3 thickness options; choosing the red pencil and dragging drew free lines rather than filling regions, and an arrow moves on to a kitten outline. The drum kit puts five coloured drums and two cymbals under stage spotlights, and every skin and cymbal reacts to a tap.</p><p>The one real complaint is advertising. Layered ad timers appeared at launch, and entering each activity or returning home triggered another skippable ad, which is a lot of interruption for a children&#x27;s toy. The collection is also only three activities deep, so a child who wants puzzles, matching or counting games will exhaust it quickly. Within those limits, the large targets and immediate responses are well judged for small hands and short attention spans.</p><p>Choose it for a calm, pressure-free few minutes for a young child who likes making noise and scribbling, ideally with an adult nearby to skip the ads. It is honest about being a tiny collection. Parents wanting educational structure, progress tracking or an ad-light experience should look for something bigger.</p><h2>How to Play</h2><p>Click or tap the big icons to open each activity, then click or tap the xylophone keys and drum skins, and drag with the mouse or a finger to draw on the colouring page. Everything uses large tap targets, so it works with a mouse or on a touch screen.</p><h2>Tips</h2><ul><li>There are only three activities: xylophone, colouring and drums</li><li>The xylophone keys are numbered 1 to 8, with A, B and C buttons above</li><li>Colouring is free drawing with pencils, not tap-to-fill, and X1 to X3 set line thickness</li><li>The arrow on the colouring page moves from the smiley face to a kitten outline</li><li>Expect an ad when entering each activity and when returning home</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Kids Games Collection?</h3><p>Click or tap the big icons to open each activity, then click or tap the xylophone keys and drum skins, and drag with the mouse or a finger to draw on the colouring page. Everything uses large tap targets, so it works with a mouse or on a touch screen. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Kids Games Collection free?</h3><p>Yes. Kids Games Collection is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Kids Games Collection on mobile?</h3><p>Yes. Kids Games Collection works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/18251">Play Hit Masters Rush online</a><a href="/game/18426">Play PixelArt online</a><a href="/game/18627">Play Pop it Superstars online</a><a href="/game/19345">Play Impostor Warline 456 Survival online</a><a href="/game/19831">Play Sugar Cookie Battle online</a><a href="/game/20388">Play Noob Ninja Guardian online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Bump.io is a car arena contest where a field of rivals fights it out on one track." />
-    <link rel="canonical" href="https://gamehubstar.com/game/2935" />
+    <meta name="description" content="Bump.io is a portrait car arena on a round platform with a saw-toothed edge." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Bump.iо", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/2935", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Bump.io is a car arena contest where a field of rivals fights it out on one track."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Bump.iо?", "acceptedAnswer": {"@type": "Answer", "text": "Steer the blue car with the mouse on a desktop, or with a fingertip on a phone, from the red play button onward. Small steering adjustments work better than wild swings when rivals crowd in, so keep the car rolling and leave space around it. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Bump.iо free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Bump.iо is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Bump.iо on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Bump.iо works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/2935" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Bump.iо", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/2935", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Bump.io is a portrait car arena on a round platform with a saw-toothed edge."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Bump.iо?", "acceptedAnswer": {"@type": "Answer", "text": "Hold and drag to steer the car, introduced by a finger tracing a loop on screen; a mouse drag works on desktop and a finger drag on touch screens. Keyboard steering could not be confirmed, and no virtual joystick or buttons appear. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Bump.iо free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Bump.iо is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Bump.iо on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Bump.iо works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Bump.iо Online</h1><p>The menu is a warm peach arena with a yellow title across the top and a blue car waiting in the centre like a showroom model. Yellow arrows point in from both sides, a red play button anchors the bottom, and a small menu tile sits beside it. The developer description presents a contest of sixteen cars where bumps decide the outcome: impact rival vehicles to gain energy, and knock vehicles out to grow bigger, while avoiding collisions with monsters and boundaries. The menu sells the arena half of that promise well, one car, open space, and a clear invitation to drive into the pack.</p><p>The appeal is the scrappy shape of the bout: sixteen cars, one arena, and a rule that rewards hitting rivals while punishing the wrong collisions, so every turn is a small gamble. The toy-like warmth of the peach menu and the chunky lettering suit short rounds between other things. The rough edge is the listing itself, which never explains what the monsters are or how a boundary hit is judged, and only the menu was seen, so the bumping, the growth and the sixteen-car field are the developer&#x27;s claims until a round loads.</p><p>Best for io and car-battle fans who like short, chaotic multiplayer bouts, whether on a desktop or a phone, and for players who enjoy bumping rivals around an arena, not for anyone after realistic driving or a long campaign.</p><h2>How to Play</h2><p>Steer the blue car with the mouse on a desktop, or with a fingertip on a phone, from the red play button onward. Small steering adjustments work better than wild swings when rivals crowd in, so keep the car rolling and leave space around it. Bump rival cars to gain energy and grow, as the listing says, but steer clear of the monsters and the arena boundaries, since the same listing says those collisions end the run.</p><h2>Tips</h2><ul><li>Keep the car rolling and avoid sitting still in the middle of the arena.</li><li>Bump rivals to grow, but steer wide of the boundaries and whatever the listing calls monsters.</li><li>Check both flanks before turning, since the yellow side arrows mark where rivals come in.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Bump.iо?</h3><p>Steer the blue car with the mouse on a desktop, or with a fingertip on a phone, from the red play button onward. Small steering adjustments work better than wild swings when rivals crowd in, so keep the car rolling and leave space around it. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Bump.iо free?</h3><p>Yes. Bump.iо is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Bump.iо on mobile?</h3><p>Yes. Bump.iо works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Io games"><span>More Io games:</span><a href="/game/3209">Play Parkour Run 3D.IO online</a><a href="/game/7929">Play Slither Dragon.io online</a><a href="/game/8665">Play Fidget Spinner.io online</a><a href="/game/11344">Play Drop Balls online</a><a href="/game/12823">Play Dogod.io online</a><a href="/game/13426">Play Dash &amp; Boat online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/io.html">More Io games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Bump.iо Online</h1><p>Bump.io keeps its arena honest: a round platform, a saw-toothed cutting edge, and a field of little cars trying to shove each other off it. The menu shows a white-and-blue car with blue ice spikes between yellow switch arrows, a GARAGE button, an IRON 1 shield badge with two stars and a big red PLAY button. A countdown starts each match, and the only HUD element is a KILL counter, which tells you exactly what the game values.</p><p>Steering is hold-and-drag, taught by an animated finger looping on screen, and it genuinely works: our first run, left untouched, ended at rank 11 with no kills, the second with tentative dragging finished rank 12, and the third with continuous steering reached rank 10 with 2 kills. That progression proves both halves of the loop, because survival alone was not enough and deliberate bumping changed the result. Falling or being knocked past the cutter edge ends your run immediately.</p><p>The wrapping is less impressive. Two ads needed waiting and skipping before the menu, another appeared after the second match, and the portrait canvas sits between grey side bars on desktop. We did not enter the GARAGE, so car unlocks and upgrades remain unjudged rather than promised. Within a match, though, there is nothing to learn beyond steering and timing your bumps, and the rank and kill results are shown plainly with a green CONTINUE back to the menu.</p><p>Choose Bump.io for quick portrait arena scraps where one drag does everything and every bump matters. It suits short sessions and players who like physical, pushy competition. Anyone wanting races, laps or deep car customisation should treat the garage badge as a question mark and look for a fuller driving game.</p><h2>How to Play</h2><p>Hold and drag to steer the car, introduced by a finger tracing a loop on screen; a mouse drag works on desktop and a finger drag on touch screens. Keyboard steering could not be confirmed, and no virtual joystick or buttons appear.</p><h2>Tips</h2><ul><li>The edge of the round platform is a saw-toothed cutter, stay away from it</li><li>The HUD only counts KILL, so rank is decided by survival and bumps</li><li>Doing nothing ended our first run at rank 11 with no kills</li><li>Steady dragging reached rank 10 with 2 kills in the third run</li><li>GARAGE and the IRON 1 shield badge sit on the menu for car options</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Bump.iо?</h3><p>Hold and drag to steer the car, introduced by a finger tracing a loop on screen; a mouse drag works on desktop and a finger drag on touch screens. Keyboard steering could not be confirmed, and no virtual joystick or buttons appear. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Bump.iо free?</h3><p>Yes. Bump.iо is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Bump.iо on mobile?</h3><p>Yes. Bump.iо works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Io games"><span>More Io games:</span><a href="/game/3209">Play Parkour Run 3D.IO online</a><a href="/game/7929">Play Slither Dragon.io online</a><a href="/game/8665">Play Fidget Spinner.io online</a><a href="/game/11344">Play Drop Balls online</a><a href="/game/12823">Play Dogod.io online</a><a href="/game/13426">Play Dash &amp; Boat online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/io.html">More Io games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

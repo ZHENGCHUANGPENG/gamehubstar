@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="A battle-car game set on the sea. Level 1 opens with a pirate-sailed car, a purple sail with a skull, a spiked wheel and a red hull." />
-    <link rel="canonical" href="https://gamehubstar.com/game/35989" />
+    <meta name="description" content="Car Eats Car: Sea Adventure sends a black monster car with a red claw across wooden piers over the sea." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Car Eats Car: Sea Adventure", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/35989", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A battle-car game set on the sea. Level 1 opens with a pirate-sailed car, a purple sail with a skull, a spiked wheel and a red hull."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Car Eats Car: Sea Adventure?", "acceptedAnswer": {"@type": "Answer", "text": "With a keyboard, drive via WASD or the arrow keys, and press Space to use the weapon, as the instructions word it: Space to use weapon, WASD and arrows to drive. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Car Eats Car: Sea Adventure free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Car Eats Car: Sea Adventure is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Car Eats Car: Sea Adventure on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Car Eats Car: Sea Adventure needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/35989" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Car Eats Car: Sea Adventure", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/35989", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Car Eats Car: Sea Adventure sends a black monster car with a red claw across wooden piers over the sea."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Car Eats Car: Sea Adventure?", "acceptedAnswer": {"@type": "Answer", "text": "Keyboard driving: W or Up is gas, S or Down is brake, A and D or Left and Right lean the car, X or Left Shift is turbo and Space drops bombs, all listed on the HOW TO PLAY panel. No on-screen pedals or joystick appear, so a computer keyboard is required. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Car Eats Car: Sea Adventure free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Car Eats Car: Sea Adventure is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Car Eats Car: Sea Adventure on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Car Eats Car: Sea Adventure needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Car Eats Car: Sea Adventure Online</h1><p>Level 1 opens on a black screen with a battle car in the middle: a red hull with an angry eye, a purple pirate sail with a skull and crossbones, one plain wheel and one spiked wheel, sitting on a patch of gold light. LEVEL 1 is written up on the left, 60 percent at the top right, and PIRATES - KEEP CALM AND SAY ARR runs across the bottom in big white letters. The listing calls it a car-eating battle game where the car drives, eats enemy cars and upgrades, and the pirate sail, the spiked wheel and the level counter match that idea. The wide layout keeps the whole car in a single view, and the level text sets the stage before the driving begins. A keyboard drives this game, with WASD and the arrows doing the steering and Space firing the weapon, which keeps it on the computer.</p><h2>How to Play</h2><p>With a keyboard, drive via WASD or the arrow keys, and press Space to use the weapon, as the instructions word it: Space to use weapon, WASD and arrows to drive.</p><h2>Tips</h2><ul><li>The spiked wheel is the weapon, drive into the enemy cars</li><li>Level 1 is the pirate stage, the sail marks it</li><li>Space fires the weapon once the car is in range</li><li>The progress counter at the top right tracks the level</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Car Eats Car: Sea Adventure?</h3><p>With a keyboard, drive via WASD or the arrow keys, and press Space to use the weapon, as the instructions word it: Space to use weapon, WASD and arrows to drive. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Car Eats Car: Sea Adventure free?</h3><p>Yes. Car Eats Car: Sea Adventure is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Car Eats Car: Sea Adventure on mobile?</h3><p>No. Car Eats Car: Sea Adventure needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Racing games"><span>More Racing games:</span><a href="/game/635">Play Urban Derby Stunt And Drift online</a><a href="/game/2127">Play Car Chase online</a><a href="/game/2128">Play Slope Racing online</a><a href="/game/2135">Play Tractor Trial online</a><a href="/game/2174">Play Sportbike Drive online</a><a href="/game/3330">Play Real City Driving 2 online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/racing.html">More Racing games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Car Eats Car: Sea Adventure Online</h1><p>Car Eats Car: Sea Adventure swaps the usual scrapyard for a bright seaside course. Level 1 loads over a pirate-flavoured illustration, then the HOW TO PLAY panel lists the full keyboard layout before a black monster car with a red mechanical claw and an orange eye appears on a wooden pier. Islands, palm trees and reefs fill the background, dolphins leap under the bridge and shark fins cruise past, giving the cartoon scene more life than the driving strictly needs.</p><p>The car is a physics toy as much as a vehicle. W or Up provides gas, A and D lean the body, and leaning too hard in testing flipped the car onto its roof, from where the opposite lean rolled it upright again. Ruby strings along the pier raised the counter from 0 to 3, while the HUD showed three shield icons, a red health bar, a blue turbo bar, a bomb count sitting at 0 and a pause button. Turbo and bombs are on X or Shift and Space, but with no bombs collected, Space had nothing to drop.</p><p>No enemy car, failure screen or finish appeared during the session, so the battle promise in the title stayed unproven; what we actually played was a bouncy pier drive with collectibles and a skull-marked platform tucked under the bridge. That is still enjoyable, because the flip-and-recover physics creates its own small dramas, and notably no fullscreen ad interrupted the run. The trade-off is that progress feels aimless until a rival shows up.</p><p>Choose it for relaxed keyboard driving with cartoon physics and a cheerful sea setting, especially if you like rescuing a flipped car with careful leans. Players who want immediate car combat, touch pedals or a clear race structure may be underwhelmed by how gentle the opening stretch is.</p><h2>How to Play</h2><p>Keyboard driving: W or Up is gas, S or Down is brake, A and D or Left and Right lean the car, X or Left Shift is turbo and Space drops bombs, all listed on the HOW TO PLAY panel. No on-screen pedals or joystick appear, so a computer keyboard is required.</p><h2>Tips</h2><ul><li>Lean with A and D to recover when the car starts to roll</li><li>Rubies line the pier in strings, drive through them to raise the counter</li><li>Bombs start at 0, so Space does nothing until you have picked some up</li><li>Watch the red health bar and blue turbo bar at the top centre</li><li>The skull-marked platform under the bridge is worth approaching carefully</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Car Eats Car: Sea Adventure?</h3><p>Keyboard driving: W or Up is gas, S or Down is brake, A and D or Left and Right lean the car, X or Left Shift is turbo and Space drops bombs, all listed on the HOW TO PLAY panel. No on-screen pedals or joystick appear, so a computer keyboard is required. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Car Eats Car: Sea Adventure free?</h3><p>Yes. Car Eats Car: Sea Adventure is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Car Eats Car: Sea Adventure on mobile?</h3><p>No. Car Eats Car: Sea Adventure needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Racing games"><span>More Racing games:</span><a href="/game/635">Play Urban Derby Stunt And Drift online</a><a href="/game/2127">Play Car Chase online</a><a href="/game/2128">Play Slope Racing online</a><a href="/game/2135">Play Tractor Trial online</a><a href="/game/2174">Play Sportbike Drive online</a><a href="/game/3330">Play Real City Driving 2 online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/racing.html">More Racing games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

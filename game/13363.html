@@ -12,7 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="A collecting race where a green stickman carries colored blocks across a track to build stairs." />
+    <meta name="description" content="Bridge Race is a portrait collecting race: drag a green stickman around a brown field, stack green planks on his back." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -63,15 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
 <link rel="canonical" href="https://gamehubstar.com/game/13363" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Bridge Race", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/13363", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A collecting race where a green stickman carries colored blocks across a track to build stairs."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Bridge Race?", "acceptedAnswer": {"@type": "Answer", "text": "Slide to play, per the posted controls. The screen shows Level 1 with a green stickman carrying a block, colored blocks scattered on the brown ground, wooden hurdles ahead, a restart button and a home button at the top, and a finger-drag hint at the bottom. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Bridge Race free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Bridge Race is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Bridge Race on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Bridge Race works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Bridge Race", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/13363", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Bridge Race is a portrait collecting race: drag a green stickman around a brown field, stack green planks on his back."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Bridge Race?", "acceptedAnswer": {"@type": "Answer", "text": "Press and drag to move the green runner, like a virtual joystick; the opening tutorial shows a finger sliding in a loop. A mouse drag works on desktop and a finger drag on touch screens. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Bridge Race free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Bridge Race is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Bridge Race on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Bridge Race works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Bridge Race Online</h1><p>A green stickman carries a block across a brown track, and colored blocks lie scattered ahead of him. That is Bridge Race, a game that combines collecting and racing. The screen shows Level 1 already running, with red, green and blue blocks on the ground, wooden hurdles further up the track, a restart button and a home button at the top, and a finger-drag hint at the bottom. The listing describes the job as collecting your colored blocks to build the stairs to the next floor, collecting quickly and keeping rivals off your stairs, and the screen matches that shape: the stickman, the blocks and the hurdles are all in view. The art is flat and bright, the track is wide and brown, and the blocks are the only things to watch. The control is a slide, which keeps the race readable. One round plays like this: slide, collect the blocks, build the stairs.</p><h2>How to Play</h2><p>Slide to play, per the posted controls. The screen shows Level 1 with a green stickman carrying a block, colored blocks scattered on the brown ground, wooden hurdles ahead, a restart button and a home button at the top, and a finger-drag hint at the bottom. That same slide is a mouse drag on a desktop.</p><h2>Tips</h2><ul><li>Pick up your own color first, the blocks match the runner</li><li>Carry the block to the stairs, the bridge only grows when you deliver</li><li>The hurdles sit ahead, keep the runner moving</li><li>Level 1 opens the game, the track is the whole race</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Bridge Race?</h3><p>Slide to play, per the posted controls. The screen shows Level 1 with a green stickman carrying a block, colored blocks scattered on the brown ground, wooden hurdles ahead, a restart button and a home button at the top, and a finger-drag hint at the bottom. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Bridge Race free?</h3><p>Yes. Bridge Race is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Bridge Race on mobile?</h3><p>Yes. Bridge Race works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Arcade games"><span>More Arcade games:</span><a href="/game/13964">Play Sheep Run online</a><a href="/game/14195">Play Among Impostors online</a><a href="/game/14522">Play SUSHI CHEF online</a><a href="/game/15078">Play Super Wings online</a><a href="/game/15100">Play Zumba Ocean online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/arcade.html">More Arcade games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/under-5-minutes.html">Quick Games Under 5 Minutes</a></nav></div>
+    <div id="root"><h1>Bridge Race Online</h1><p>Bridge Race is a small portrait race about carrying building materials faster than two rivals. Level 1 opens on brown ground scattered with red, blue, green and yellow planks under a blue sky with white clouds and a low fence. You control the green stickman, red and blue opponents work the same field, and each runner only picks up planks of its own colour, stacking them visibly on its back as it runs.</p><p>Movement is a press-and-drag virtual joystick, introduced by a finger tracing a loop on screen. Dragging gathered a stack of green planks, carrying them to the water&#x27;s edge turned them into green stair steps one by one, and when the stack ran out halfway across, the only option was to turn back and collect more. That collect-carry-build rhythm is the entire game, and the HUD respects it: just Level 1, a restart icon and a home icon, with no score, timer or health bar.</p><p>The pressure comes from watching the red and blue stairs grow while yours stalls. In our session we never reached the far side, so the finish and any results screen remain unseen, and a black-screen ad with a five-second wait preceded the first run. The menu also shows two blank white boxes, like artwork that failed to load. Within the race itself, though, everything is readable: colours tell you what to grab, the stack tells you how far you can build, and rivals tell you how fast to hurry.</p><p>This suits short portrait sessions and players who like tidy resource races over combat or speed. The drag control feels natural on a phone and perfectly fine with a mouse. If you need variety beyond collecting and building, or a visible finish-line payoff in every attempt, the loop may feel thin after a few levels.</p><h2>How to Play</h2><p>Press and drag to move the green runner, like a virtual joystick; the opening tutorial shows a finger sliding in a loop. A mouse drag works on desktop and a finger drag on touch screens. WASD, arrow keys and space had no effect in testing.</p><h2>Tips</h2><ul><li>Only green planks stick to the green runner, ignore the other colours</li><li>Carry a full stack to the bridge mouth so the stairs grow several steps at once</li><li>When the stack runs out mid-bridge, turn back and collect again</li><li>Red and blue rivals build their own stairs, glance at their progress</li><li>The HUD is only level, restart and home, so watch the field not the corners</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Bridge Race?</h3><p>Press and drag to move the green runner, like a virtual joystick; the opening tutorial shows a finger sliding in a loop. A mouse drag works on desktop and a finger drag on touch screens. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Bridge Race free?</h3><p>Yes. Bridge Race is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Bridge Race on mobile?</h3><p>Yes. Bridge Race works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Arcade games"><span>More Arcade games:</span><a href="/game/13910">Play Subway Surfer Seoul online</a><a href="/game/13964">Play Sheep Run online</a><a href="/game/14195">Play Among Impostors online</a><a href="/game/14522">Play SUSHI CHEF online</a><a href="/game/14777">Play Stickman Hook Pro online</a><a href="/game/15078">Play Super Wings online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/arcade.html">More Arcade games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/under-5-minutes.html">Quick Games Under 5 Minutes</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>
