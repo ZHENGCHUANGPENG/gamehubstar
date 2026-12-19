@@ -1,0 +1,198 @@
+/* GameHubStar player-v2 (2026-12-19 gray rollout, 20 games).
+   Click-to-Play: no iframe exists until the single Play button is pressed.
+   Loaded only on gray-listed game pages (player_v2_graylist.json). */
+
+/* Hide the legacy SPA player shell on gray pages so there is exactly one
+   Play button. The SPA bundle itself is untouched; player-v2.js adds the
+   body class and removes it again if the SPA navigates to another game. */
+body.ghs-pv2-active .player-shell { display: none !important; }
+
+.ghs-pv2 {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 960px;
+  margin: 12px auto;
+  padding: 0 12px;
+  font-family: Nunito, system-ui, -apple-system, "Segoe UI", sans-serif;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+}
+.ghs-pv2 *, .ghs-pv2 *::before, .ghs-pv2 *::after { box-sizing: border-box; }
+
+.ghs-pv2-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 82vh;
+  max-height: 82dvh;
+  margin: 0 auto;
+  background: #0b1220;
+  border-radius: 16px;
+  overflow: hidden;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+}
+/* Portrait games: upright 9/16 stage, height-capped by dynamic viewport. */
+.ghs-pv2[data-orientation="portrait"] .ghs-pv2-stage {
+  width: min(100%, calc(82vh * 9 / 16));
+  width: min(100%, calc(82dvh * 9 / 16));
+  aspect-ratio: 9 / 16;
+}
+
+.ghs-pv2-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ghs-pv2-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 14px 34px;
+  border: 0;
+  border-radius: 999px;
+  background: #22c55e;
+  color: #fff;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+  touch-action: manipulation;
+  z-index: 3;
+}
+.ghs-pv2-play:hover, .ghs-pv2-play:focus-visible { background: #16a34a; outline: 3px solid #fff; outline-offset: 2px; }
+.ghs-pv2-play svg { width: 22px; height: 22px; fill: currentColor; flex: none; }
+
+.ghs-pv2-skeleton {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #e5eefc;
+  background: linear-gradient(110deg, #0b1220 40%, #16233d 50%, #0b1220 60%);
+  background-size: 200% 100%;
+  animation: ghs-pv2-shimmer 1.6s linear infinite;
+  text-align: center;
+  padding: 16px;
+}
+.ghs-pv2-skeleton[hidden] { display: none; }
+@keyframes ghs-pv2-shimmer { from { background-position: 120% 0; } to { background-position: -80% 0; } }
+.ghs-pv2-spinner {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 5px solid rgba(255, 255, 255, .25);
+  border-top-color: #22c55e;
+  animation: ghs-pv2-spin .8s linear infinite;
+}
+@keyframes ghs-pv2-spin { to { transform: rotate(360deg); } }
+.ghs-pv2-skeleton p { margin: 0; font-size: 16px; font-weight: 700; }
+
+.ghs-pv2-frame-slot, .ghs-pv2-frame-slot iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ghs-pv2-frame-slot iframe { border: 0; display: block; background: #000; }
+
+.ghs-pv2-expand, .ghs-pv2-close {
+  position: absolute;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(11, 18, 32, .78);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.ghs-pv2-expand { right: 10px; bottom: 10px; }
+.ghs-pv2-close { right: 10px; top: 10px; font-size: 24px; line-height: 1; padding: 6px 14px; }
+.ghs-pv2-expand[hidden], .ghs-pv2-close[hidden] { display: none; }
+
+/* 15s loading-timeout bar: sits below the stage, never covers the canvas. */
+.ghs-pv2-timeout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fff7e6;
+  color: #5b3a1e;
+  font-size: 15px;
+  font-weight: 700;
+}
+.ghs-pv2-timeout[hidden] { display: none; }
+.ghs-pv2-timeout button, .ghs-pv2-timeout a {
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 2px solid #5b3a1e;
+  background: #fff;
+  color: #5b3a1e;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  touch-action: manipulation;
+}
+.ghs-pv2-timeout button:disabled { opacity: .55; cursor: default; }
+
+.ghs-pv2-phoneonly {
+  margin: 10px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #eef4ff;
+  color: #27406b;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+}
+.ghs-pv2-phoneonly[hidden] { display: none; }
+
+/* iOS pseudo-fullscreen (no element Fullscreen API on iPhone Safari). */
+.ghs-pv2-stage.ghs-pv2-pseudo {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  aspect-ratio: auto;
+  border-radius: 0;
+  z-index: 9999;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+}
+body.ghs-pv2-scroll-lock { overflow: hidden !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ghs-pv2-skeleton { animation: none; }
+  .ghs-pv2-spinner { animation-duration: 2s; }
+}

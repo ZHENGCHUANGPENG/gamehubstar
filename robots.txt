@@ -4,7 +4,7 @@
 User-agent: *
 Allow: /
 Crawl-delay: 2
-Sitemap: https://gamehubstar.com/sitemap.xml
+Sitemap: https://gamehubstar.com/sitemap-index.xml
 
 # 拒绝已知的内容抓取/镜像类爬虫
 User-agent: MJ12bot
