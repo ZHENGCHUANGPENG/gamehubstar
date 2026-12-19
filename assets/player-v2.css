@@ -7,6 +7,11 @@
    body class and removes it again if the SPA navigates to another game. */
 body.ghs-pv2-active .player-shell { display: none !important; }
 
+/* hidden must always win over component display rules (play/cover use
+   inline-flex/block, which otherwise override the UA [hidden] rule and
+   leave a dead Play button floating over the game / gate click-through). */
+.ghs-pv2 [hidden] { display: none !important; }
+
 .ghs-pv2 {
   box-sizing: border-box;
   width: 100%;

@@ -15,14 +15,17 @@
     <meta name="description" content="Free reaction time test: click when the pad turns green, five rounds, average in milliseconds compared with the typical human average of about 250 ms." />
     <script>
       /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
-         (/?collection=... and /?page=...) are still read by the bundle and
-         still generated for all/recent/favorites/copyright, so they must
-         not be 410'd. While such a query is present on the homepage shell,
-         emit noindex,follow and canonicalise to the static equivalent.
-         No-op on every other path (category/special/game pages copy this
-         shell as template). Cloudflare 301s, once live, take precedence;
-         this guard is the fallback until then. Do not remove: asserted by
-         generate_collection_pages.py. */
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
       (function () {
         if (location.pathname !== '/') return;
         var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
@@ -32,13 +35,18 @@
           var q = new URLSearchParams(location.search);
           var page = q.get('page'), col = q.get('collection');
           var val = q.get('value') || q.get('amp;value') || '';
-          if (page) return PAGES[page] ? '/' + page : '/';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
           if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
           if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
           if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
           if (CATS[col]) return '/category/' + col + '.html';
           if (SPECIALS[col]) return '/special/' + col + '.html';
-          if (col === 'all') return '/games.html';
           return '/';
         }
         function apply() {
@@ -49,6 +57,16 @@
               if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
               else robots.remove();
               delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
             }
             return;
           }
@@ -69,11 +87,17 @@
             document.head.appendChild(can);
           }
           var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
           if (can.href !== href) can.href = href;
         }
         apply();
-        /* The bundle Seo effect rewrites canonical (collection=all -> self,
-           page=* -> /); re-assert ours while a query route is active. */
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
         new MutationObserver(apply).observe(document.head,
           {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
         addEventListener('popstate', apply);

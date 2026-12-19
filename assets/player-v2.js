@@ -1,4 +1,4 @@
-/* GameHubStar player-v2 full version (2026-12-19c, gray rollout 20 games;
+/* GameHubStar player-v2 full version (2026-12-19d, gray rollout 20 games;
    mode=all full rollout armed in player_v2_graylist.json, gate 2026-12-26).
    Device gates (Neon 2026-12-19): ONE device formula, identical in
    site-settings.js -- isMobileMode = matchMedia('(pointer: coarse)')
@@ -90,7 +90,16 @@
   if (!relocate()) {
     var mo = new MutationObserver(function () { if (relocate()) mo.disconnect(); });
     mo.observe(document.body, { childList: true, subtree: true });
-    setTimeout(function () { mo.disconnect(); }, 30000);
+    setTimeout(function () {
+      mo.disconnect();
+      /* Desktop portrait pages may never render .player-shell (legacy gate);
+         park the section inside the detail layout instead of body level. */
+      if (!relocated && !started) {
+        var host = document.querySelector('#game-player, main.detail-main, main, #root');
+        if (host && section.parentNode !== host) host.insertBefore(section, host.firstChild);
+        relocated = true;
+      }
+    }, 8000);
   }
 
   /* SPA route watcher: leaving this game restores the legacy player. */
@@ -127,7 +136,7 @@
   function applyGates() {
     var mobile = isMobileMode();
     var gated = !mobile && cfg.orientation === 'portrait' && !started;
-    if (!started) playBtn.hidden = gated;
+    if (!started) { playBtn.hidden = gated; playBtn.disabled = gated; }
     if (phoneOnly) phoneOnly.hidden = !gated;
     if (desktopAlts) desktopAlts.hidden = !gated;
     var hint = mobile && (cfg.touchReady === 0 || cfg.touchReady === 1 ||
@@ -150,7 +159,7 @@
     f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-pointer-lock allow-modals allow-orientation-lock allow-presentation');
     f.setAttribute('allow', 'autoplay; fullscreen; accelerometer; gyroscope; gamepad; clipboard-write; web-share');
     f.setAttribute('allowfullscreen', '');
-    f.referrerPolicy = 'strict-origin';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
     f.addEventListener('load', onIframeLoad);
     return f;
   }
@@ -197,6 +206,9 @@
 
   playBtn.addEventListener('click', function () {
     if (started) return;
+    /* Defense in depth: re-check the desktop portrait hard gate at click
+       time so it can never be clicked through. */
+    if (!isMobileMode() && cfg.orientation === 'portrait') { applyGates(); return; }
     started = true;
     if (!playClickedSent) {
       playClickedSent = true;
