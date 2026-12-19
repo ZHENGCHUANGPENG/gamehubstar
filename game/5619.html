@@ -13,6 +13,96 @@
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
     <meta name="description" content="Pop-Pop Jingle is a Christmas bubble shooter where you launch baubles decorated with trees, stockings, stars and bells." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -63,7 +153,8 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
 <link rel="canonical" href="https://gamehubstar.com/game/5619" />
@@ -74,7 +165,7 @@
 <link rel="alternate" hreflang="x-default" href="https://gamehubstar.com/game/5619" />
 </head>
   <body>
-    <div id="root"><h1>Pop-Pop Jingle Online</h1><p>Pop-Pop Jingle is a festive take on the bubble shooter, built entirely from Christmas ornaments. Instead of coloured balls you fire baubles painted with green trees, red stockings, silver stars and golden bells, all hanging over a deep red background patterned with snowflakes. The in-game How to Play screen lays out the rules plainly: connecting three or more identical baubles makes them pop, clearing every bauble wins the level, and you lose if the ornaments reach the bottom or the clock runs out. Finishing faster earns more stars, and the developer describes a large set of holiday levels to work through.</p><p>Aiming is the strong point. A dotted trajectory line stretches from the launcher at the bottom, so you can see exactly where a bauble will travel and line up shots into the seams between clusters. The current ornament sits in a circular holder with the next one peeking beside it, the level number is printed on a snowy blue bar, and a star meter with a seconds countdown keeps the pressure visible. Mouse play on desktop is precise, and tapping or dragging on a phone works the same way in portrait.</p><p>Visually it commits to the theme: icy blue title lettering dusted with snow, orange menu buttons, falling snowflakes and glossy ornaments that read clearly even in a dense cluster. The timer adds urgency that plain bubble shooters lack. The trade-off is that the countdown can feel strict when a board needs careful setup shots, and outside the holiday season the Christmas dressing may not be what everyone wants. It is also, underneath the tinsel, a standard match-three shooter with no extra mechanics beyond speed.</p><p>Pop-Pop Jingle fits players who enjoy timed puzzle rounds and seasonal games they can dip into for a few minutes. If you like bubble shooters and want one with a clock pushing you to shoot faster, this cheerful Christmas version delivers exactly that.</p><p class="lang-switch"><a href="/es/game/5619" hreflang="es">Español: jugar gratis online</a></p><h2>How to Play</h2><p>On desktop, move the mouse to aim — a dotted line shows the bauble flight path — and click to shoot. The next ornament waits beside the launcher at the bottom. On a phone, tap the spot you want to hit or drag to adjust the dotted aim line before releasing. The level number, star bar and countdown timer all sit along the bottom edge.</p><h2>Tips</h2><ul><li>The dotted aim line is honest — use it to thread baubles into tight gaps instead of guessing angles.</li><li>Prioritise the lowest-hanging ornaments, because the board ends if baubles reach the bottom.</li><li>Stars come from speed, so keep shooting while the timer bar is still yellow rather than over-planning.</li><li>Stars and bells break up the tree and stocking clusters; clear around them early so they do not block your matches.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Pop-Pop Jingle?</h3><p>On desktop, move the mouse to aim — a dotted line shows the bauble flight path — and click to shoot. The next ornament waits beside the launcher at the bottom. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Pop-Pop Jingle free?</h3><p>Yes. Pop-Pop Jingle is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Pop-Pop Jingle on mobile?</h3><p>Yes. Pop-Pop Jingle works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/5639">Play Fairway Solitaire - Classic Cards Game online</a><a href="/game/6061">Play Zumba Mania online</a><a href="/game/6161">Play Among Space Escape online</a><a href="/game/6198">Play Christmas Block Collapse online</a><a href="/game/6265">Play Mahjong Quest online</a><a href="/game/6646">Play Koenigsegg Jesko Absolut Slide online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Pop-Pop Jingle Online</h1><p>Pop-Pop Jingle is a festive take on the bubble shooter, built entirely from Christmas ornaments. Instead of coloured balls you fire baubles painted with green trees, red stockings, silver stars and golden bells, all hanging over a deep red background patterned with snowflakes. The in-game How to Play screen lays out the rules plainly: connecting three or more identical baubles makes them pop, clearing every bauble wins the level, and you lose if the ornaments reach the bottom or the clock runs out. Finishing faster earns more stars, and the developer describes a large set of holiday levels to work through.</p><p>Aiming is the strong point. A dotted trajectory line stretches from the launcher at the bottom, so you can see exactly where a bauble will travel and line up shots into the seams between clusters. The current ornament sits in a circular holder with the next one peeking beside it, the level number is printed on a snowy blue bar, and a star meter with a seconds countdown keeps the pressure visible. Mouse play on desktop is precise, and tapping or dragging on a phone works the same way in portrait.</p><p>Visually it commits to the theme: icy blue title lettering dusted with snow, orange menu buttons, falling snowflakes and glossy ornaments that read clearly even in a dense cluster. The timer adds urgency that plain bubble shooters lack. The trade-off is that the countdown can feel strict when a board needs careful setup shots, and outside the holiday season the Christmas dressing may not be what everyone wants. It is also, underneath the tinsel, a standard match-three shooter with no extra mechanics beyond speed.</p><p>Pop-Pop Jingle fits players who enjoy timed puzzle rounds and seasonal games they can dip into for a few minutes. If you like bubble shooters and want one with a clock pushing you to shoot faster, this cheerful Christmas version delivers exactly that.</p><p class="lang-switch"><a href="/es/game/5619" hreflang="es">Español: jugar gratis online</a></p><h2>How to Play</h2><p>On desktop, move the mouse to aim — a dotted line shows the bauble flight path — and click to shoot. The next ornament waits beside the launcher at the bottom. On a phone, tap the spot you want to hit or drag to adjust the dotted aim line before releasing. The level number, star bar and countdown timer all sit along the bottom edge. Start every level by reading the board before you shoot. The dotted aim line from the launcher shows the exact flight path, so use it to test angles before committing: move the mouse on desktop, or drag on a phone, until the line threads into the seam you actually want, then click or release. Connecting three or more identical ornaments pops them, and the next bauble waiting beside the launcher is part of the plan, not a surprise, so check it before firing the current one; a shot that looks average now can be the setup that lets the next ornament finish a cluster. Work from the bottom of the board upward whenever you can. The level is lost if the ornaments reach the bottom or the countdown runs out, which means low-hanging baubles are always the urgent ones, even when a prettier match is available higher up. Stars and bells sitting between tree and stocking clusters act as blockers, so clear around them early instead of letting them seal off a whole section. The star meter and timer along the bottom edge set the pace: finishing faster earns more stars, so once a shot is lined up, take it rather than re-aiming for perfection, but never fire blind just because the clock is moving. A steady rhythm of read, aim, shoot, and glance at the next bauble beats both panic tapping and over-planning, and it is what turns a crowded festive board into a cleared one.</p><h2>Tips</h2><ul><li>The dotted aim line is honest — use it to thread baubles into tight gaps instead of guessing angles.</li><li>Prioritise the lowest-hanging ornaments, because the board ends if baubles reach the bottom.</li><li>Stars come from speed, so keep shooting while the timer bar is still yellow rather than over-planning.</li><li>Stars and bells break up the tree and stocking clusters; clear around them early so they do not block your matches.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Pop-Pop Jingle?</h3><p>On desktop, move the mouse to aim — a dotted line shows the bauble flight path — and click to shoot. The next ornament waits beside the launcher at the bottom. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Pop-Pop Jingle free?</h3><p>Yes. Pop-Pop Jingle is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Pop-Pop Jingle on mobile?</h3><p>Yes. Pop-Pop Jingle works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/5639">Play Fairway Solitaire - Classic Cards Game online</a><a href="/game/6061">Play Zumba Mania online</a><a href="/game/6161">Play Among Space Escape online</a><a href="/game/6198">Play Christmas Block Collapse online</a><a href="/game/6265">Play Mahjong Quest online</a><a href="/game/6646">Play Koenigsegg Jesko Absolut Slide online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -107,6 +198,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

@@ -13,6 +13,96 @@
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
     <meta name="description" content="Airplane IO is a light arena flyer where a plane drifts across a shared map." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -63,7 +153,8 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
 <link rel="canonical" href="https://gamehubstar.com/game/78" />
@@ -74,7 +165,7 @@
 <link rel="alternate" hreflang="x-default" href="https://gamehubstar.com/game/78" />
 </head>
   <body>
-    <div id="root"><h1>Airplane IO Online</h1><p>Airplane IO is a light arena flyer built around a single orange Continue button on a blue sky, shaped like a little propeller plane. Past that gate, the loop from the developer description is three ideas: steer across open sky, absorb the energy points scattered over the map to grow stronger, and never touch an enemy plane, because one collision ends the run. There are no levels, no timer and no weapons to pick up, so the contest is purely smooth flying and reading the space around you. In testing, an ad overlay sat over the Continue screen with a skip countdown, so the first flight can take a moment to reach.</p><p>Steering is mouse only, and this matters: touch steering does not work reliably, so a phone will not follow your finger and a desktop or laptop is the way to play. Move the mouse and the plane follows the cursor in wide banking arcs; there are no keyboard commands in the listed instructions. Gentle turns are the whole skill, because a sharp flick sends the plane swinging across the map toward rival planes. Start from Continue, then keep curves smooth and give other planes a wide berth.</p><p>The strength is honesty: one button, one rule, and a sky that never hides what to do. The weak side is thin feedback and friction at the door. The menu shows no score or best result, the flat blue sky offers little scenery, and the ad gate before the first run is a real interruption for such a small game. Long sessions can feel samey once the gentle rhythm is learned, with growth hard to judge from the screen alone.</p><p>This suits players who want a calm, low-commitment arena game in short bursts on a computer, a few minutes of gentle flying between other things. It is not for anyone hunting upgrades, levels or a leaderboard, and phone players should skip it until touch steering works. As a mouse-steered survival loop, it is simple, readable and easy to restart.</p><p class="lang-switch"><a href="/es/game/78" hreflang="es">Español: jugar gratis online</a></p><h2>How to Play</h2><p>Best played on a computer with a mouse: press Continue, then move the mouse and the plane follows the cursor, steering in wide arcs toward the energy points. There are no keyboard commands, so gentle mouse turns are the whole input. Touch steering does not work reliably, so on a phone the plane will not follow your finger; use a desktop or laptop instead.</p><h2>Tips</h2><ul><li>Steer with gentle curves so the plane never jerks into a rival path.</li><li>Sweep the open sky for energy points instead of hugging one corner of the map.</li><li>Give other planes a wide berth, since hitting an enemy ends the run.</li><li>Expect an ad gate on the Continue screen before the first flight.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Airplane IO?</h3><p>Best played on a computer with a mouse: press Continue, then move the mouse and the plane follows the cursor, steering in wide arcs toward the energy points. There are no keyboard commands, so gentle mouse turns are the whole input. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Airplane IO free?</h3><p>Yes. Airplane IO is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Airplane IO on mobile?</h3><p>No. Airplane IO needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Io games"><span>More Io games:</span><a href="/game/89">Play Snaker.io online</a><a href="/game/278">Play Shark Attack online</a><a href="/game/286">Play Penguin.io online</a><a href="/game/470">Play Inky Snakes online</a><a href="/game/2262">Play TrafficControl.io online</a><a href="/game/2289">Play PenguinBattle.io online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/io.html">More Io games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Airplane IO Online</h1><p>Airplane IO is a light arena flyer built around a single orange Continue button on a blue sky, shaped like a little propeller plane. Past that gate, the loop from the developer description is three ideas: steer across open sky, absorb the energy points scattered over the map to grow stronger, and never touch an enemy plane, because one collision ends the run. There are no levels, no timer and no weapons to pick up, so the contest is purely smooth flying and reading the space around you. In testing, an ad overlay sat over the Continue screen with a skip countdown, so the first flight can take a moment to reach.</p><p>Steering is mouse only, and this matters: touch steering does not work reliably, so a phone will not follow your finger and a desktop or laptop is the way to play. Move the mouse and the plane follows the cursor in wide banking arcs; there are no keyboard commands in the listed instructions. Gentle turns are the whole skill, because a sharp flick sends the plane swinging across the map toward rival planes. Start from Continue, then keep curves smooth and give other planes a wide berth.</p><p>The strength is honesty: one button, one rule, and a sky that never hides what to do. The weak side is thin feedback and friction at the door. The menu shows no score or best result, the flat blue sky offers little scenery, and the ad gate before the first run is a real interruption for such a small game. Long sessions can feel samey once the gentle rhythm is learned, with growth hard to judge from the screen alone.</p><p>This suits players who want a calm, low-commitment arena game in short bursts on a computer, a few minutes of gentle flying between other things. It is not for anyone hunting upgrades, levels or a leaderboard, and phone players should skip it until touch steering works. As a mouse-steered survival loop, it is simple, readable and easy to restart.</p><p class="lang-switch"><a href="/es/game/78" hreflang="es">Español: jugar gratis online</a></p><h2>How to Play</h2><p>Best played on a computer with a mouse: press Continue, then move the mouse and the plane follows the cursor, steering in wide arcs toward the energy points. There are no keyboard commands, so gentle mouse turns are the whole input. Touch steering does not work reliably, so on a phone the plane will not follow your finger; use a desktop or laptop instead. A good first flight is mostly about patience. After the Continue screen, keep the cursor a short distance ahead of the plane rather than dragging it across the whole window, because the plane banks toward the pointer in wide arcs and a long mouse sweep turns into a long, committed swing. Small corrections made early are far safer than one sharp flick made late. Treat the energy points as a route instead of a checklist: pick a loose line of points that keeps you in open sky, sweep through them in one smooth curve, and only change direction when the next stretch of sky is visibly clear. Chasing a single point into a crowded corner is how runs end, since the corner leaves you no room to turn away when another plane crosses your path. Watch rival planes the way you watch traffic at a junction: if one is drifting toward the space you want, give it the space and loop around behind it instead of trying to slip past its nose. One touch ends the run, so survival always outranks one more energy point. When the sky gets busy, fly slower curves through the emptiest area you can find and let the crowd thin out before collecting again. There is no timer pushing you and no level to finish, so a calm rhythm of wide turns, open-sky routes and early avoidance is the whole strategy, and restarting after a collision is quick once you are past the opening screen.</p><h2>Tips</h2><ul><li>Steer with gentle curves so the plane never jerks into a rival path.</li><li>Sweep the open sky for energy points instead of hugging one corner of the map.</li><li>Give other planes a wide berth, since hitting an enemy ends the run.</li><li>Expect an ad gate on the Continue screen before the first flight.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Airplane IO?</h3><p>Best played on a computer with a mouse: press Continue, then move the mouse and the plane follows the cursor, steering in wide arcs toward the energy points. There are no keyboard commands, so gentle mouse turns are the whole input. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Airplane IO free?</h3><p>Yes. Airplane IO is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Airplane IO on mobile?</h3><p>No. Airplane IO needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Io games"><span>More Io games:</span><a href="/game/89">Play Snaker.io online</a><a href="/game/278">Play Shark Attack online</a><a href="/game/286">Play Penguin.io online</a><a href="/game/470">Play Inky Snakes online</a><a href="/game/2262">Play TrafficControl.io online</a><a href="/game/2289">Play PenguinBattle.io online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/io.html">More Io games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -107,6 +198,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

@@ -13,7 +13,96 @@
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
     <meta name="description" content="Fairway Solitaire opens on a teal patterned card table, with four aces fanned above Solitaire Game in white script — a red heart ace." />
-    <link rel="canonical" href="https://gamehubstar.com/game/5639" />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
+<link rel="canonical" href="https://gamehubstar.com/game/5639" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Fairway Solitaire - Classic Cards Game", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/5639", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Fairway Solitaire opens on a teal patterned card table, with four aces fanned above Solitaire Game in white script — a red heart ace."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Fairway Solitaire - Classic Cards Game?", "acceptedAnswer": {"@type": "Answer", "text": "【电脑专属，需键盘鼠标，手机无法操作】The posted control is a single word, Mouse, so pick and move cards with clicks on a computer. Tap Play to deal the first grid, and Help when the golf-solitaire rules need a reminder. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Fairway Solitaire - Classic Cards Game free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Fairway Solitaire - Classic Cards Game is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Fairway Solitaire - Classic Cards Game on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Fairway Solitaire - Classic Cards Game needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Fairway Solitaire - Classic Cards Game Online</h1><p>The card table is calm and tidy: a teal patterned cloth with a wooden frame at the top and bottom, four aces fanned in the middle above Solitaire Game in white script, tied with a red ribbon and a gold swirl. The front ace is a black spade carrying a small Solitaire mark, the next is a red heart, and two more aces hide behind them, so the fan reads as a winning hand before any card is played. Green Play and Help buttons sit at the lower corners, a gold star hangs above BEST: 0 in the middle, and a speaker icon sits near the upper left. The listing calls it a simple, funny golf solitaire, where the job is to remove every card from the grid and win as many rounds as possible, with a side promise of keeping the brain sharp. No grid of cards is dealt in the captured frame, so the play itself is described only in the feed entry, while the aces, the buttons and the best score prove the setting. One deck, one grid, and no rush, that is the promise for quiet card-game players.</p><h2>How to Play</h2><p>【电脑专属，需键盘鼠标，手机无法操作】The posted control is a single word, Mouse, so pick and move cards with clicks on a computer. Tap Play to deal the first grid, and Help when the golf-solitaire rules need a reminder. The BEST: 0 line under the star tracks the top score so far. No keyboard keys are listed, so the whole game runs on the mouse.</p><h2>Tips</h2><ul><li>Clear cards from the grid in runs where you can, since the note frames removal as the goal.</li><li>Check Help before the first deal if golf solitaire is new, because the button sits beside Play for a reason.</li><li>Aim to empty the grid each round, since the note counts winning rounds, not single moves.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Fairway Solitaire - Classic Cards Game?</h3><p>【电脑专属，需键盘鼠标，手机无法操作】The posted control is a single word, Mouse, so pick and move cards with clicks on a computer. Tap Play to deal the first grid, and Help when the golf-solitaire rules need a reminder. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Fairway Solitaire - Classic Cards Game free?</h3><p>Yes. Fairway Solitaire - Classic Cards Game is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Fairway Solitaire - Classic Cards Game on mobile?</h3><p>No. Fairway Solitaire - Classic Cards Game needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/6061">Play Zumba Mania online</a><a href="/game/6161">Play Among Space Escape online</a><a href="/game/6198">Play Christmas Block Collapse online</a><a href="/game/6265">Play Mahjong Quest online</a><a href="/game/6646">Play Koenigsegg Jesko Absolut Slide online</a><a href="/game/6696">Play Koenigsegg Jesko Absolut Puzzle online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Fairway Solitaire - Classic Cards Game Online</h1><p>The card table is calm and tidy: a teal patterned cloth with a wooden frame at the top and bottom, four aces fanned in the middle above Solitaire Game in white script, tied with a red ribbon and a gold swirl. The front ace is a black spade carrying a small Solitaire mark, the next is a red heart, and two more aces hide behind them, so the fan reads as a winning hand before any card is played. Green Play and Help buttons sit at the lower corners, a gold star hangs above BEST: 0 in the middle, and a speaker icon sits near the upper left. The listing calls it a simple, funny golf solitaire, where the job is to remove every card from the grid and win as many rounds as possible, with a side promise of keeping the brain sharp. No grid of cards is dealt in the captured frame, so the play itself is described only in the feed entry, while the aces, the buttons and the best score prove the setting. One deck, one grid, and no rush, that is the promise for quiet card-game players.</p><h2>How to Play</h2><p>【电脑专属，需键盘鼠标，手机无法操作】The posted control is a single word, Mouse, so pick and move cards with clicks on a computer. Tap Play to deal the first grid, and Help when the golf-solitaire rules need a reminder. The BEST: 0 line under the star tracks the top score so far. No keyboard keys are listed, so the whole game runs on the mouse. Press Play on the menu and the game deals seven columns of face-up cards on the teal table, with the draw pile along the bottom and a round counter in the corner. The goal, as the in-game Help screen puts it, is to remove all the cards from the grid. A card can be removed when it is one rank higher or one rank lower than the visible card at the bottom right, and suits do not matter, so a red seven can follow a black eight just as happily as a red one. Aces count as both high and low, which means a queen or an ace can be placed on a king, and jokers are wildcards that any card can be placed on top of. When no exposed card fits the visible card, click the draw pile to turn up a new one and keep going. Before you draw, scan the foot of every column for a run: chaining several removals in a row, stepping up and down in rank, clears far more of the grid than taking the first match you spot, so it is worth checking whether a card you are about to remove is also the only bridge to the card beneath it. Save jokers for moments when they unlock a long sequence rather than spending them on a single easy removal. The counters at the top of the table track your progress through the round, the home button returns to the menu, and the circular arrow restarts, so a bad deal is never a dead end. Everything runs on mouse clicks, with no keyboard needed.</p><h2>Tips</h2><ul><li>Clear cards from the grid in runs where you can, since the note frames removal as the goal.</li><li>Check Help before the first deal if golf solitaire is new, because the button sits beside Play for a reason.</li><li>Aim to empty the grid each round, since the note counts winning rounds, not single moves.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Fairway Solitaire - Classic Cards Game?</h3><p>【电脑专属，需键盘鼠标，手机无法操作】The posted control is a single word, Mouse, so pick and move cards with clicks on a computer. Tap Play to deal the first grid, and Help when the golf-solitaire rules need a reminder. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Fairway Solitaire - Classic Cards Game free?</h3><p>Yes. Fairway Solitaire - Classic Cards Game is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Fairway Solitaire - Classic Cards Game on mobile?</h3><p>No. Fairway Solitaire - Classic Cards Game needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/6061">Play Zumba Mania online</a><a href="/game/6161">Play Among Space Escape online</a><a href="/game/6198">Play Christmas Block Collapse online</a><a href="/game/6265">Play Mahjong Quest online</a><a href="/game/6646">Play Koenigsegg Jesko Absolut Slide online</a><a href="/game/6696">Play Koenigsegg Jesko Absolut Puzzle online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>
