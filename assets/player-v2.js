@@ -137,6 +137,7 @@
     var mobile = isMobileMode();
     var gated = !mobile && cfg.orientation === 'portrait' && !started;
     if (!started) { playBtn.hidden = gated; playBtn.disabled = gated; }
+    section.classList.toggle('ghs-pv2-gated', gated);
     if (phoneOnly) phoneOnly.hidden = !gated;
     if (desktopAlts) desktopAlts.hidden = !gated;
     var hint = mobile && (cfg.touchReady === 0 || cfg.touchReady === 1 ||

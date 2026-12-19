@@ -188,6 +188,10 @@ body.ghs-pv2-active .player-shell { display: none !important; }
   text-align: center;
 }
 .ghs-pv2-phoneonly[hidden] { display: none; }
+/* Desktop portrait hard gate: shrink the unplayable stage so the
+   phone-only prompt + desktop alternatives land in the first screen
+   instead of below a full-height blank stage (BUG-2, 2026-12-19). */
+.ghs-pv2-gated .ghs-pv2-stage { width: min(100%, 240px); max-height: 46dvh; }
 
 /* iOS pseudo-fullscreen (no element Fullscreen API on iPhone Safari). */
 .ghs-pv2-stage.ghs-pv2-pseudo {
