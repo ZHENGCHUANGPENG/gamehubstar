@@ -261,3 +261,10 @@ body.ghs-pv2-fs .topbar { display: none !important; }
   touch-action: manipulation;
 }
 .ghs-pv2-toolbar button:disabled { opacity: .55; cursor: default; }
+
+/* Cover failure fallback card (Neon 2026-12-19): shown only if both the
+   self-hosted WebP and the remote thumb fail; Play button stays usable. */
+.ghs-pv2-cover-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#fff3df,#ffe3c2);color:#633321;text-align:center;padding:24px;box-sizing:border-box}
+.ghs-pv2-cover-fallback[hidden]{display:none!important}
+.ghs-pv2-cover-fallback-title{font-size:26px;font-weight:800;line-height:1.2}
+.ghs-pv2-cover-fallback-sub{font-size:14px;font-weight:600;opacity:.75}
