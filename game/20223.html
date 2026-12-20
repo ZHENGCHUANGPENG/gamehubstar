@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Poppy It Playtime is a pop-it puzzle game: complete all the Poppy pop-it toys to escape from the factory, and try to do it as fast as you can." />
-    <link rel="canonical" href="https://gamehubstar.com/game/20223" />
+    <meta name="description" content="Poppy It Playtime is a portrait pop-it race against a 15-second timer: tap every bubble on a blue monster-shaped board before TIME runs out." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Poppy It Playtime", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/20223", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Poppy It Playtime is a pop-it puzzle game: complete all the Poppy pop-it toys to escape from the factory, and try to do it as fast as you can."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Poppy It Playtime?", "acceptedAnswer": {"@type": "Answer", "text": "With keyboard and mouse, click to play, using just one click touch to play as listed in the instructions. On a phone, tap the toys on the screen in the same way, with one tap for each pop-it toy. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Poppy It Playtime free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Poppy It Playtime is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Poppy It Playtime on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Poppy It Playtime works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/20223" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Poppy It Playtime", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/20223", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Poppy It Playtime is a portrait pop-it race against a 15-second timer: tap every bubble on a blue monster-shaped board before TIME runs out."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Poppy It Playtime?", "acceptedAnswer": {"@type": "Answer", "text": "Tap or click the bubbles directly on the monster-shaped board; there are no extra buttons during a round. A mouse click works on desktop and a fingertip works on a phone. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Poppy It Playtime free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Poppy It Playtime is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Poppy It Playtime on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Poppy It Playtime works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Poppy It Playtime Online</h1><p>Testing on Poppy It Playtime shows exactly what the name promises: a title screen that reads POPPY IT PLAYTIME, a big play arrow in the middle, and colourful pop-it toys in pink and blue around it. The official blurb notes the job is to complete all the Poppy pop-it toys to escape from the factory, and to do it as fast as you can, and the screen matches that simple goal. There is no complicated menu to learn, which fits a one-click puzzle: you see the toys, you pop them, and you move on. The toys themselves are the visual hook, bright and rounded against a dark red background, so the game reads clearly even in a quick screenshot. It is a light, cheerful puzzle for fans of tapping games without any extra systems to learn.</p><h2>How to Play</h2><p>With keyboard and mouse, click to play, using just one click touch to play as listed in the instructions. On a phone, tap the toys on the screen in the same way, with one tap for each pop-it toy.</p><h2>Tips</h2><ul><li>Tap the toys in order instead of tapping at random, so you do not lose track of which ones are done.</li><li>Work through one toy at a time, because finishing one cleanly beats half-finishing several.</li><li>If you are aiming for speed, keep your taps steady rather than rushing and missing.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Poppy It Playtime?</h3><p>With keyboard and mouse, click to play, using just one click touch to play as listed in the instructions. On a phone, tap the toys on the screen in the same way, with one tap for each pop-it toy. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Poppy It Playtime free?</h3><p>Yes. Poppy It Playtime is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Poppy It Playtime on mobile?</h3><p>Yes. Poppy It Playtime works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/20585">Play Happy Glass : Fill the Glass by Draw Lines online</a><a href="/game/21055">Play Сrossroads online</a><a href="/game/21237">Play Animal Tiles online</a><a href="/game/22167">Play Island Puzzle online</a><a href="/game/22321">Play Tricky Puzzle - Brain Test online</a><a href="/game/24099">Play Huggy Wuggy Jigsaw online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Poppy It Playtime Online</h1><p>Poppy It Playtime is a fan-made pop-it game and says so on its title screen: POPPY IT PLAY TIME, with the subtitle ANOTHER POP IT FAN GAME BY MAPI GAMES 2022, flanked by pink and blue long-legged monsters and a MORE button. The board itself is a blue monster shape covered in bubbles, presented in portrait with two numbers doing all the talking, LEFT: 33 and TIME: 15, above a CLICK TO PLAY prompt. That pairing is the whole design: clear thirty-three bubbles before fifteen seconds run out.</p><p>Playing it could not be simpler. You tap or click each raised bubble to pop it, with no tools, menus or keyboard involved, which makes it equally at home under a mouse or a fingertip. The challenge is purely hand speed and scanning, finding the unpopped bubbles on a busy blue shape while the timer drains. In our session the clock ran down to 2 before an advertisement stepped in, and after skipping it the game presented a red GAME OVER with a CLICK HERE TO GOBACK HOME line, grammar and all.</p><p>That advertising rhythm is the real opponent. Fullscreen ads appeared when entering, when pressing play, near the end of the timer and again around the trip home, which is a lot of wrapping for a fifteen-second round. Because of the interruption at the end, we also could not confirm the LEFT counter ticking down bubble by bubble, even though the setup clearly intends it to. The board and timer themselves read clearly and respond to taps.</p><p>Try this if you want a thirty-second fidget challenge and enjoy beating a visible clock. The monster board is charming, the rules need no explanation and a round fits into any spare moment. Players who find frequent fullscreen ads infuriating, or who want levels and variety beyond one timed board, will run out of patience before the timer does.</p><h2>How to Play</h2><p>Tap or click the bubbles directly on the monster-shaped board; there are no extra buttons during a round. A mouse click works on desktop and a fingertip works on a phone. The board shows CLICK TO PLAY before the timer starts, so be ready to move as soon as you tap.</p><h2>Tips</h2><ul><li>The HUD pairs LEFT: 33 with TIME: 15, so roughly two bubbles a second clears the board</li><li>The title screen credits MAPI GAMES 2022 and calls it another pop it fan game</li><li>Ads arrived at entry, on play, near the timer&#x27;s end and on the way home, expect interruptions</li><li>Running out of time brings a red GAME OVER and a CLICK HERE TO GOBACK HOME prompt</li><li>Work across the blue monster in rows instead of chasing bubbles at random</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Poppy It Playtime?</h3><p>Tap or click the bubbles directly on the monster-shaped board; there are no extra buttons during a round. A mouse click works on desktop and a fingertip works on a phone. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Poppy It Playtime free?</h3><p>Yes. Poppy It Playtime is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Poppy It Playtime on mobile?</h3><p>Yes. Poppy It Playtime works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/20585">Play Happy Glass : Fill the Glass by Draw Lines online</a><a href="/game/21055">Play Сrossroads online</a><a href="/game/21237">Play Animal Tiles online</a><a href="/game/22167">Play Island Puzzle online</a><a href="/game/22321">Play Tricky Puzzle - Brain Test online</a><a href="/game/24099">Play Huggy Wuggy Jigsaw online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-<!-- health_status=degraded since 2026-12-19 (Neon B-class, observe 30d) --><section class="ghs-degraded-notice" data-health-status="degraded" role="note" style="max-width:960px;margin:24px auto;padding:20px;background:#FFF8F0;border:2px solid #FF9F1C;border-radius:16px;text-align:center;font-family:Nunito,sans-serif"><h2 style="margin:0 0 8px;color:#633321">This game is loading slowly right now</h2><p style="margin:0 0 12px;color:#633321">We are checking its connection. Meanwhile, these similar games play well on phones:</p><a href="/game/5619" style="display:inline-block;margin:6px;padding:10px 16px;background:#fff;border:2px solid #f0d9ae;border-radius:999px;color:#b25e00;font-weight:700;text-decoration:none">Pop-Pop Jingle</a><a href="/game/16724" style="display:inline-block;margin:6px;padding:10px 16px;background:#fff;border:2px solid #f0d9ae;border-radius:999px;color:#b25e00;font-weight:700;text-decoration:none">Woody Block Puzzles</a><a href="/game/15747" style="display:inline-block;margin:6px;padding:10px 16px;background:#fff;border:2px solid #f0d9ae;border-radius:999px;color:#b25e00;font-weight:700;text-decoration:none">Paper Fold</a><a href="/game/18670" style="display:inline-block;margin:6px;padding:10px 16px;background:#fff;border:2px solid #f0d9ae;border-radius:999px;color:#b25e00;font-weight:700;text-decoration:none">Tile Match Fun</a></section></body>
+  </body>
 </html>

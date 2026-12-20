@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="NextBoot Horror Online is a 3D horror chase game with an unusual villain: relentless boots that hunt you through a nightmarish streetscape." />
-    <link rel="canonical" href="https://gamehubstar.com/game/28965" />
+    <meta name="description" content="NextBoot Horror Online is a backrooms survival game: endure the yellow corridors with five nextbots somewhere inside, watch the survived timer." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "NextBoot Horror Online", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/28965", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "NextBoot Horror Online is a 3D horror chase game with an unusual villain: relentless boots that hunt you through a nightmarish streetscape."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play NextBoot Horror Online?", "acceptedAnswer": {"@type": "Answer", "text": "This listing is computer-only, so play it with a keyboard and mouse on a desktop. Arrow keys or WASD move, Shift runs, and the mouse looks around. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is NextBoot Horror Online free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. NextBoot Horror Online is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play NextBoot Horror Online on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. NextBoot Horror Online needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/28965" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "NextBoot Horror Online", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/28965", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "NextBoot Horror Online is a backrooms survival game: endure the yellow corridors with five nextbots somewhere inside, watch the survived timer."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play NextBoot Horror Online?", "acceptedAnswer": {"@type": "Answer", "text": "Drag the mouse to look around the backrooms; the view turns clearly, even up to the ceiling and down to your own body. W, A, arrow keys and space produced no confirmed movement in testing, and no movement joystick appears, though a green run icon and white X button sit on screen. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is NextBoot Horror Online free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. NextBoot Horror Online is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play NextBoot Horror Online on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. NextBoot Horror Online needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>NextBoot Horror Online</h1><p>The boot villain is absurd, and that is why it works: horror is often scarier when the threat is unfamiliar, and a pair of hunting boots is deeply unfamiliar. The screenshot&#x27;s night street with a looming figure shows real 3D atmosphere, not a flat scare image. The chase structure, outsmart and outrun, is the genre&#x27;s core, and the shift-to-run mechanic gives the player a stamina decision. The description&#x27;s emphasis on suspense and immersive sound suggests the audio design is doing work. For players tired of the usual monsters, the boots are a memorable, genuinely creepy twist on the chase formula.</p><p>The villain makes it: relentless boots hunting you through a nightmarish streetscape is a twist no other monster in this batch has, and the night street with real 3D depth makes the chase feel like a place rather than a backdrop. The stamina decision, when to run and when to walk, adds a layer the genre needs. The limit is familiarity: the chase is the genre&#x27;s core with nothing else attached, no combat, no puzzles, just run, hide, and outsmart. It is also computer-only, with keyboard and mouse as the only controls.</p><p>Made for horror-chase fans who enjoy being hunted, stamina decisions, and a villain they have never seen before. Not for players after combat or puzzles, and not for phone players, since this one stays on the computer.</p><h2>How to Play</h2><p>This listing is computer-only, so play it with a keyboard and mouse on a desktop. Arrow keys or WASD move, Shift runs, and the mouse looks around. It is the standard horror-exploration kit. There is no combat mentioned; the verbs are run, hide, and outsmart. The night setting means visibility is limited and sound matters, so listen for the boots, since their sound is the early warning. Run only when spotted, because walking conserves stamina for escapes, and learn the street layout, since corners are both cover and traps.</p><h2>Tips</h2><ul><li>Run only when spotted; walking conserves stamina for escapes.</li><li>Learn the street layout; corners are both cover and traps.</li><li>Listen for the boots; their sound is the early warning.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play NextBoot Horror Online?</h3><p>This listing is computer-only, so play it with a keyboard and mouse on a desktop. Arrow keys or WASD move, Shift runs, and the mouse looks around. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is NextBoot Horror Online free?</h3><p>Yes. NextBoot Horror Online is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play NextBoot Horror Online on mobile?</h3><p>No. NextBoot Horror Online needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Adventure games"><span>More Adventure games:</span><a href="/game/33631">Play John is a lifeguard online</a><a href="/game/34971">Play Bandits Bane online</a><a href="/game/36129">Play Space Destroyer  online</a><a href="/game/homescapes">Play Homescapes online</a><a href="/game/skyblock-3d">Play Skyblock 3D online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/adventure.html">More Adventure games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>NextBoot Horror Online</h1><p>NextBoot Horror Online opens on a night street with lamps and trees, a blocky capped boy in the foreground and a poster of a red-eyed, fanged monster, under menu options for SURVIVAL MOD, TWO PLAYERS, CUSTOMIZE and SETTINGS and a version 3.0 label. Choosing survival leads to a map screen naming BACKROOMS, 5 NEXTBOTS and EASY difficulty, with PLAY and BACK buttons and slightly ghosted side arrows. An advertisement interrupts before the map, setting the tone for the patience this game demands.</p><p>Pressing PLAY brings a black screen where the goal types itself out: survive until you hear a signal to run to the exit, the longer you survive the greater the reward, with greater spelled GRATER. That black screen lasted more than forty-five seconds in our session, ignoring clicks, space, W and drags, until a white X circle in the corner was clicked and the first-person backrooms finally appeared: yellow walls, brown carpet, ceiling lights, a white centre dot, a SURVIVED timer and a green running icon.</p><p>Mouse dragging turns the view convincingly, up to the ceiling tiles and down to a black-shirted body, but movement keys produced no confirmed displacement, and the survived timer jumped from 154 to 148 to 199 seconds for no visible reason. We saw no nextbot, no exit and no result. The backrooms themselves look right, which makes the broken pacing sadder: the horror is in the waiting, and not in the intended way.</p><p>Try this only if you are a backrooms fan with unusual patience for black screens and unverified movement. The yellow corridors and five-nextbot premise are atmospheric. Players who want to actually run, hide and escape within a minute of pressing play should survive a different horror game.</p><h2>How to Play</h2><p>Drag the mouse to look around the backrooms; the view turns clearly, even up to the ceiling and down to your own body. W, A, arrow keys and space produced no confirmed movement in testing, and no movement joystick appears, though a green run icon and white X button sit on screen. Clicking the X reveals the scene after the long black intro.</p><h2>Tips</h2><ul><li>The menu offers SURVIVAL MOD, TWO PLAYERS, CUSTOMIZE and SETTINGS, version 3.0 at bottom left</li><li>The map is BACKROOMS with 5 NEXTBOTS on EASY, chosen with PLAY and BACK buttons</li><li>The goal text warns to survive until a signal to run to the exit, spelling greater as GRATER</li><li>Black intro text lasted over 45 seconds before the white X circle revealed the yellow corridors</li><li>The SURVIVED timer jumped from 154 to 148 to 199 seconds, so treat it as decoration</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play NextBoot Horror Online?</h3><p>Drag the mouse to look around the backrooms; the view turns clearly, even up to the ceiling and down to your own body. W, A, arrow keys and space produced no confirmed movement in testing, and no movement joystick appears, though a green run icon and white X button sit on screen. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is NextBoot Horror Online free?</h3><p>Yes. NextBoot Horror Online is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play NextBoot Horror Online on mobile?</h3><p>No. NextBoot Horror Online needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Adventure games"><span>More Adventure games:</span><a href="/game/31002">Play Poppy Playtime Chapter 3 online</a><a href="/game/33631">Play John is a lifeguard online</a><a href="/game/34971">Play Bandits Bane online</a><a href="/game/36129">Play Space Destroyer  online</a><a href="/game/homescapes">Play Homescapes online</a><a href="/game/skyblock-3d">Play Skyblock 3D online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/adventure.html">More Adventure games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

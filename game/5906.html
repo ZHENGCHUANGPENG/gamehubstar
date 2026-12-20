@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Tower Boxer is a quick timing game about punching a skyscraper down with your fists." />
-    <link rel="canonical" href="https://gamehubstar.com/game/5906" />
+    <meta name="description" content="Tower Boxer is a portrait timing game: punch floors off a blue-windowed skyscraper from the left or right, switch sides to dodge the falling balconies." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Tower Boxer", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/5906", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Tower Boxer is a quick timing game about punching a skyscraper down with your fists."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Tower Boxer?", "acceptedAnswer": {"@type": "Answer", "text": "On a computer, click the left or right side of the screen to punch from that side, following the instructions. On a phone, tap the left or right side in the same way, starting from the yellow play button under the tower. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Tower Boxer free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tower Boxer is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Tower Boxer on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tower Boxer works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/5906" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Tower Boxer", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/5906", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Tower Boxer is a portrait timing game: punch floors off a blue-windowed skyscraper from the left or right, switch sides to dodge the falling balconies."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Tower Boxer?", "acceptedAnswer": {"@type": "Answer", "text": "Press the left or right arrow key to switch sides and punch, or tap the white left and right arrow buttons at the bottom of the screen; the right button was confirmed in testing. Each punch scores one point and drops the tower a floor. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Tower Boxer free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tower Boxer is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Tower Boxer on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tower Boxer works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Tower Boxer Online</h1><p>Tower Boxer earns its laugh in the first second. The menu is a cartoon city street: pale apartment blocks, round green trees, a grey road, and one very tall blue tower standing in the middle of it all. Across the tower hangs a yellow sign with two red gloves and the name in heavy black letters, while the boxer himself waits at the base with his gloves up. Below the tower sit three yellow buttons, a play triangle in the middle, and a small flag button underneath. The official description states the job plainly: punch the tower from the left or the right to chop it down, and watch out for balconies coming down the sides. That is the whole game, and the menu shows exactly why it works: one tower, two fists, and a constant choice about which side to hit next.</p><h2>How to Play</h2><p>On a computer, click the left or right side of the screen to punch from that side, following the instructions. On a phone, tap the left or right side in the same way, starting from the yellow play button under the tower.</p><h2>Tips</h2><ul><li>Look at which side the next balcony is coming from before you punch, because punching the wrong side is what gets you caught.</li><li>Switch sides early instead of waiting until the balcony is right on top of you, since a late switch leaves no room to recover.</li><li>Keep a steady rhythm on one side while it is clear, and only change sides when the tower tells you to.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Tower Boxer?</h3><p>On a computer, click the left or right side of the screen to punch from that side, following the instructions. On a phone, tap the left or right side in the same way, starting from the yellow play button under the tower. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Tower Boxer free?</h3><p>Yes. Tower Boxer is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Tower Boxer on mobile?</h3><p>Yes. Tower Boxer works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Arcade games"><span>More Arcade games:</span><a href="/game/6277">Play Rubber Basement online</a><a href="/game/6477">Play Hide &#x27;N Seek! online</a><a href="/game/7463">Play Dune Surfer 3d online</a><a href="/game/13251">Play Fat 2 Fit Online online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/arcade.html">More Arcade games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Tower Boxer Online</h1><p>Tower Boxer does exactly what its title promises. A boxer stands beside a tall building with blue windows in a portrait frame, and every punch knocks one floor off the tower, dropping the whole structure a step closer to the ground. Balconies with green plants ride down with the building, and if one reaches you on your side, the run ends. The menu is a yellow panel over a blue-grey city skyline with beige buildings, green trees and grass, offering information, a yellow play button, a character switcher and a flag button.</p><p>Control is two inputs. The left and right arrow keys switch sides and punch in one motion, scoring a point per floor, and matching white arrow buttons at the bottom of the screen do the same job for fingers; the right button was confirmed with four taps for four points. The character button cycles through at least four unnamed boxers, including one in a black hat with red gloves and a blond fighter in red pants. A red and black bar at the top drains throughout, apparently a timer, though the game never labels it.</p><p>Scoring is honest and immediate. Our runs finished at 2, 4, 3, 0, 8, 3 and 1, each closing on a GAME OVER panel with SCORE, BEST and a trophy, and the best mark climbed from 2 to 8 within the session. The serious flaw is advertising: three fullscreen ads appeared, and the game timer kept running behind them, so one return from an ad found the run already over and another found half the bar gone. The instructions text also overflows its panel.</p><p>Choose this if you like one-thumb timing games where every tap visibly shortens a tower and the danger is readable at a glance. The side-switching rhythm is addictive and a run lasts seconds. Players who cannot stand ads eating their timer, or who want levels beyond an endless score chase, should punch a different building.</p><h2>How to Play</h2><p>Press the left or right arrow key to switch sides and punch, or tap the white left and right arrow buttons at the bottom of the screen; the right button was confirmed in testing. Each punch scores one point and drops the tower a floor. WASD and space do nothing, so stick to the arrows.</p><h2>Tips</h2><ul><li>The instructions say to chop down as much of the skyscraper as you can and switch sides to avoid balconies</li><li>Balconies with green plants descend with the tower, standing on their side ends the run</li><li>The red and black bar at the top drains as you play, and the orange capsule shows your score</li><li>Our runs scored 2, 4, 3, 0, 8, 3 and 1, with BEST climbing from 2 to 8 in one session</li><li>Ads can cover the game while its timer keeps running, one return found GAME OVER already waiting</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Tower Boxer?</h3><p>Press the left or right arrow key to switch sides and punch, or tap the white left and right arrow buttons at the bottom of the screen; the right button was confirmed in testing. Each punch scores one point and drops the tower a floor. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Tower Boxer free?</h3><p>Yes. Tower Boxer is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Tower Boxer on mobile?</h3><p>Yes. Tower Boxer works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Arcade games"><span>More Arcade games:</span><a href="/game/6277">Play Rubber Basement online</a><a href="/game/6377">Play Among Us Christmas Run online</a><a href="/game/6477">Play Hide &#x27;N Seek! online</a><a href="/game/6890">Play Sonic Jump Fever 2 online</a><a href="/game/7463">Play Dune Surfer 3d online</a><a href="/game/13251">Play Fat 2 Fit Online online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/arcade.html">More Arcade games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

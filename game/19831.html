@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="A dalgona honeycomb game built around the squid candy challenge." />
-    <link rel="canonical" href="https://gamehubstar.com/game/19831" />
+    <meta name="description" content="Sugar Cookie Battle is a portrait dalgona tracing game: drag a needle along the dashed triangle on a round honeycomb cookie and try to cut the shape..." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Sugar Cookie Battle", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/19831", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A dalgona honeycomb game built around the squid candy challenge."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Sugar Cookie Battle?", "acceptedAnswer": {"@type": "Answer", "text": "With a desktop, click Start, then trace the dashed shape with the mouse. With a phone, tap Start and trace the shape by fingertip. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Sugar Cookie Battle free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Sugar Cookie Battle is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Sugar Cookie Battle on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Sugar Cookie Battle works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/19831" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Sugar Cookie Battle", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/19831", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Sugar Cookie Battle is a portrait dalgona tracing game: drag a needle along the dashed triangle on a round honeycomb cookie and try to cut the shape..."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Sugar Cookie Battle?", "acceptedAnswer": {"@type": "Answer", "text": "Press Start, then drag the black needle with the red ball along the dashed outline with mouse or fingertip; holding and tracing the edge turns the dark dashes into light blue segments. The portrait layout and large cookie suit touch, and no keyboard input is needed or effective. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Sugar Cookie Battle free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Sugar Cookie Battle is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Sugar Cookie Battle on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Sugar Cookie Battle works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Sugar Cookie Battle Online</h1><p>The screen opens on a round honeycomb cookie in a metal tin, a dashed triangle drawn across its golden surface, with a needle tool leaning against the shape, its red ball handle at the lower right. A Start button sits below the tin on a blue background scattered with faint triangle, circle and square outlines. Tapping Start opened a shape select row: five round icons, the triangle open and the rest locked behind small padlocks. The developer write-up presents a dalgona candy challenge where the shape must be carved out without breaking the cookie, and the cookie, the needle and the Start button all match that idea. The upright layout keeps the cookie large and the needle easy to follow, and the shape select makes the next step obvious. What showed was the cookie, the tool and the menu, and the tracing itself is the game that follows.</p><h2>How to Play</h2><p>With a desktop, click Start, then trace the dashed shape with the mouse. With a phone, tap Start and trace the shape by fingertip. Its instructions call for the mouse.</p><h2>Tips</h2><ul><li>The triangle is the open shape, start there</li><li>Trace slowly along the dashed line instead of rushing</li><li>Locked shapes open as earlier ones are finished</li><li>The needle tool is what does the carving</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Sugar Cookie Battle?</h3><p>With a desktop, click Start, then trace the dashed shape with the mouse. With a phone, tap Start and trace the shape by fingertip. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Sugar Cookie Battle free?</h3><p>Yes. Sugar Cookie Battle is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Sugar Cookie Battle on mobile?</h3><p>Yes. Sugar Cookie Battle works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/20388">Play Noob Ninja Guardian online</a><a href="/game/20992">Play Jump Impostor Hurry Up online</a><a href="/game/22036">Play Crush These Ants online</a><a href="/game/22111">Play Rocky Rampage Online online</a><a href="/game/22938">Play Food Gang Run online</a><a href="/game/23153">Play Kill The King online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Sugar Cookie Battle Online</h1><p>Sugar Cookie Battle is a dalgona honeycomb game that skips the title screen entirely: a blue background, one large round cookie with a dashed triangle, a black needle with a red ball and a Start button. After a brief black screen and a row of five cookie options along the bottom, plus a fullscreen ad, the round begins against a backdrop of blue sky, a fence and sand. The orange-yellow cookie sits in the centre with its triangle outline, back and settings icons at the top, and the shape selector below showing the triangle green-selected while the other four shapes stay locked behind play icons.</p><p>Playing means tracing. Dragging the needle along the dashed triangle, holding it against the edge or clicking along the line, turns the dark dashes into light blue segments, which is satisfying feedback that your cut is registering. The portrait frame and oversized cookie make it natural for a fingertip, and a mouse traces just as well. Keyboard keys do nothing, which is fine for a game about one careful line.</p><p>What is missing is any frame around the tracing. There is no timer, score, lives counter or instruction text, and repeated tracing in our session never released the triangle or produced a result, so the completion condition stayed unverified. Whether you must trace once perfectly, trace repeatedly or avoid some hidden crack rule is left for the player to guess. The locked shapes promise variety, but the first cookie does not explain how to earn it.</p><p>Try this if you enjoy the dalgona challenge and calm, precise tracing on a phone held upright. The line feedback is clear and the cookie looks the part. Players who want rules, a timer, a score or a visible win state will find the silence around the tracing more puzzling than the shape itself.</p><h2>How to Play</h2><p>Press Start, then drag the black needle with the red ball along the dashed outline with mouse or fingertip; holding and tracing the edge turns the dark dashes into light blue segments. The portrait layout and large cookie suit touch, and no keyboard input is needed or effective.</p><h2>Tips</h2><ul><li>The start screen has no title, just a blue background, a big triangle cookie and Start</li><li>Five cookie shapes sit along the bottom, the triangle is green-selected and the rest are locked</li><li>Tracing changes the dashed line to light blue segments, showing where you have cut</li><li>There is no timer, score or lives display, and no instructions beyond the dashed shape</li><li>A fullscreen ad can appear after Start, before the tracing begins</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Sugar Cookie Battle?</h3><p>Press Start, then drag the black needle with the red ball along the dashed outline with mouse or fingertip; holding and tracing the edge turns the dark dashes into light blue segments. The portrait layout and large cookie suit touch, and no keyboard input is needed or effective. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Sugar Cookie Battle free?</h3><p>Yes. Sugar Cookie Battle is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Sugar Cookie Battle on mobile?</h3><p>Yes. Sugar Cookie Battle works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/20388">Play Noob Ninja Guardian online</a><a href="/game/20992">Play Jump Impostor Hurry Up online</a><a href="/game/22036">Play Crush These Ants online</a><a href="/game/22111">Play Rocky Rampage Online online</a><a href="/game/22938">Play Food Gang Run online</a><a href="/game/23153">Play Kill The King online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

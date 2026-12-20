@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="A jigsaw puzzle about the Koenigsegg Jesko Absolut. The game opens by asking the player to rotate the device." />
-    <link rel="canonical" href="https://gamehubstar.com/game/6696" />
+    <meta name="description" content="Koenigsegg Jesko Absolut Puzzle is a jigsaw of a silver supercar: choose one of three images and 16, 36, 64 or 100 pieces." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Koenigsegg Jesko Absolut Puzzle", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/6696", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A jigsaw puzzle about the Koenigsegg Jesko Absolut. The game opens by asking the player to rotate the device."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Koenigsegg Jesko Absolut Puzzle?", "acceptedAnswer": {"@type": "Answer", "text": "On a computer, click and drag the puzzle pieces with the mouse. On a phone, rotate the device to landscape first, then tap and drag the pieces by touch. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Koenigsegg Jesko Absolut Puzzle free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Koenigsegg Jesko Absolut Puzzle is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Koenigsegg Jesko Absolut Puzzle on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Koenigsegg Jesko Absolut Puzzle works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/6696" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Koenigsegg Jesko Absolut Puzzle", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/6696", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Koenigsegg Jesko Absolut Puzzle is a jigsaw of a silver supercar: choose one of three images and 16, 36, 64 or 100 pieces."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Koenigsegg Jesko Absolut Puzzle?", "acceptedAnswer": {"@type": "Answer", "text": "Click the arrows to switch between the three silver supercar images, pick a piece count, then drag pieces onto the board with mouse or fingertip. Dragging suits touch, but pieces overlap at the edges and some sit partly off-screen, so a mouse gives finer control. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Koenigsegg Jesko Absolut Puzzle free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Koenigsegg Jesko Absolut Puzzle is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Koenigsegg Jesko Absolut Puzzle on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Koenigsegg Jesko Absolut Puzzle works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Koenigsegg Jesko Absolut Puzzle Online</h1><p>The game opened on a black screen with the words Please rotate your device, which is the whole first impression: this is a landscape puzzle that wants the phone turned sideways. The write-up describes a jigsaw game with six pictures of the Koenigsegg Jesko Absolut, and four piece counts for each picture, 16, 36, 64 and 100 pieces. The rotate prompt is the game itself asking for the right orientation before the pictures appear, and that fits a jigsaw, where a wide board matters more than a tall one. What the listing promises is a car puzzle with a clear difficulty ladder, from a quick 16-piece solve up to a long 100-piece one, and the prompt shows the game is set up to deliver it sideways. The trial stopped at the prompt, which is the honest limit of what was seen on a phone held upright.</p><h2>How to Play</h2><p>On a computer, click and drag the puzzle pieces with the mouse. On a phone, rotate the device to landscape first, then tap and drag the pieces by touch. The listing says to use the mouse to play.</p><h2>Tips</h2><ul><li>Rotate the phone to landscape before starting</li><li>Pick a picture, then a piece count</li><li>Start with 16 pieces for the easiest solve</li><li>The car pictures are the subject of every puzzle</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Koenigsegg Jesko Absolut Puzzle?</h3><p>On a computer, click and drag the puzzle pieces with the mouse. On a phone, rotate the device to landscape first, then tap and drag the pieces by touch. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Koenigsegg Jesko Absolut Puzzle free?</h3><p>Yes. Koenigsegg Jesko Absolut Puzzle is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Koenigsegg Jesko Absolut Puzzle on mobile?</h3><p>Yes. Koenigsegg Jesko Absolut Puzzle works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/7265">Play Imposter Galaxy Killer online</a><a href="/game/7298">Play Fruit Bubble Shooters online</a><a href="/game/7313">Play Impostor Killer online</a><a href="/game/7445">Play Love Balls 2D online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Koenigsegg Jesko Absolut Puzzle Online</h1><p>Koenigsegg Jesko Absolut Puzzle is a jigsaw built around one silver supercar, shown from the rear on its title screen beside a red PLAY button and a COOL GAMES credit. The title itself is partly hidden, its left end covered by orange info, sound and fullscreen icons so only the tail of the name is readable. Choosing to play opens CHOOSE AN IMAGE with three silver supercar pictures and arrows to switch between them, then a piece count of 16, 36, 64 or 100, which is a sensible difficulty ladder for a picture puzzle.</p><p>The board is a green puzzle-pattern background with a translucent ghost image of the car in the centre, so you always know where pieces belong. Dragging pieces with the mouse works, and a TIME counter ticked from 00:00 to 00:58 during our unfinished 16-piece attempt, giving the solve a gentle race element. Orange buttons for sound, restart, close and rotation sit around the board; tapping the rotate control added a red cross to its icon, though exactly what state that toggles was not clear.</p><p>The friction is in the piece handling. Loose pieces overlap each other along the sides and some sit partly clipped by the screen edge, which makes grabbing the one you want fiddly, especially by fingertip. Fullscreen ads appear before the menu and again after choosing an image. We did not finish the puzzle or see a victory screen, so the reward for completing the car remains unverified, but the ghost outline and timer make progress easy to judge.</p><p>Choose this if you like supercar pictures and relaxed jigsaws with a choice of piece counts. Sixteen pieces is a coffee-break solve and a hundred is a real sit-down. Players who want tidy piece trays, precise touch handling or an ad-free puzzle should look for a neater jigsaw.</p><h2>How to Play</h2><p>Click the arrows to switch between the three silver supercar images, pick a piece count, then drag pieces onto the board with mouse or fingertip. Dragging suits touch, but pieces overlap at the edges and some sit partly off-screen, so a mouse gives finer control. Orange buttons handle sound, restart and rotation.</p><h2>Tips</h2><ul><li>CHOOSE AN IMAGE offers three silver supercar pictures before you pick 16, 36, 64 or 100 pieces</li><li>The board shows a translucent ghost of the car over a green puzzle-pattern background</li><li>TIME counts up from 00:00, reaching 00:58 in our unfinished 16-piece attempt</li><li>The title&#x27;s left end hides behind orange info, sound and fullscreen icons</li><li>Ads appear before the menu and after choosing an image, wait for the skip control</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Koenigsegg Jesko Absolut Puzzle?</h3><p>Click the arrows to switch between the three silver supercar images, pick a piece count, then drag pieces onto the board with mouse or fingertip. Dragging suits touch, but pieces overlap at the edges and some sit partly off-screen, so a mouse gives finer control. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Koenigsegg Jesko Absolut Puzzle free?</h3><p>Yes. Koenigsegg Jesko Absolut Puzzle is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Koenigsegg Jesko Absolut Puzzle on mobile?</h3><p>Yes. Koenigsegg Jesko Absolut Puzzle works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/6907">Play Monopoly Online online</a><a href="/game/7265">Play Imposter Galaxy Killer online</a><a href="/game/7298">Play Fruit Bubble Shooters online</a><a href="/game/7313">Play Impostor Killer online</a><a href="/game/7445">Play Love Balls 2D online</a><a href="/game/8488">Play Among Us Color Defense online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

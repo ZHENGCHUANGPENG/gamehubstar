@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="【电脑专属，需键盘鼠标，手机无法操作】A 3D horror puzzle set in an abandoned toy factory, where a blue furry monster with a red mouth and yellow hands stands in an..." />
-    <link rel="canonical" href="https://gamehubstar.com/game/18001" />
+    <meta name="description" content="Poppy Playtime Online Port is a first-person vent crawl under a Huggy Wuggy title screen: dark metal ducts, chequered floors and a white centre dot." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Poppy Playtime Online Port", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/18001", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "【电脑专属，需键盘鼠标，手机无法操作】A 3D horror puzzle set in an abandoned toy factory, where a blue furry monster with a red mouth and yellow hands stands in an..."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Poppy Playtime Online Port?", "acceptedAnswer": {"@type": "Answer", "text": "【电脑专属，需键盘鼠标，手机无法操作】Move with the mouse or a finger, per the posted instructions. The captured frame shows the blue monster in the yard, a white button on the left and the game scene behind an ad overlay. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Poppy Playtime Online Port free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Poppy Playtime Online Port is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Poppy Playtime Online Port on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Poppy Playtime Online Port needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/18001" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Poppy Playtime Online Port", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/18001", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Poppy Playtime Online Port is a first-person vent crawl under a Huggy Wuggy title screen: dark metal ducts, chequered floors and a white centre dot."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Poppy Playtime Online Port?", "acceptedAnswer": {"@type": "Answer", "text": "Click Start with the mouse, then use W or the up arrow to move and drag the mouse to look around the vent. A yellow hand icon sits at the bottom left, but no joystick or movement buttons appear, so a keyboard and mouse are the reliable way to play; displacement itself was hard to verify between ads. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Poppy Playtime Online Port free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Poppy Playtime Online Port is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Poppy Playtime Online Port on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Poppy Playtime Online Port needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Poppy Playtime Online Port Online</h1><p>A blue furry monster with a red mouth and yellow hands stands in a wide yard under a blue sky. That is Poppy Playtime Online Port, a 3D horror puzzle set in an abandoned toy factory. The screen shows the monster in the middle of the yard, brown ground below and blue sky above, with a white button on the left and the game scene visible behind an ad overlay. Per the listing, staying alive in a horror puzzle adventure, surviving the vengeful toys waiting in the abandoned toy factory, using a GrabPack to hack electrical circuits or grab anything from afar, and exploring the mysterious facility without getting caught. The posted control is to move with the mouse or a finger, which gives the exploration a clear layout on a desktop. It is 3D and open, the yard is the whole scene, and the monster is the warning. One round plays like this: move, explore, do not get caught.</p><h2>How to Play</h2><p>【电脑专属，需键盘鼠标，手机无法操作】Move with the mouse or a finger, per the posted instructions. The captured frame shows the blue monster in the yard, a white button on the left and the game scene behind an ad overlay. Desktop only, no mobile play.</p><h2>Tips</h2><ul><li>Move with the mouse, the yard is wide and open</li><li>Watch the blue monster, it is the first thing in the yard</li><li>The white button opens the next step, look for it on the left</li><li>Explore the facility, the listing names the GrabPack and the circuits</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Poppy Playtime Online Port?</h3><p>【电脑专属，需键盘鼠标，手机无法操作】Move with the mouse or a finger, per the posted instructions. The captured frame shows the blue monster in the yard, a white button on the left and the game scene behind an ad overlay. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Poppy Playtime Online Port free?</h3><p>Yes. Poppy Playtime Online Port is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Poppy Playtime Online Port on mobile?</h3><p>No. Poppy Playtime Online Port needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/18670">Play Tile Match Fun online</a><a href="/game/18700">Play Mortal Brothers Survival Friends online</a><a href="/game/19445">Play Tangle Master 3D online</a><a href="/game/19587">Play Tribal Zuma online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Poppy Playtime Online Port Online</h1><p>Poppy Playtime Online Port presents itself under a different name: the title screen reads Huggy wuggy vent scene, with the tall blue monster occupying the right half of the frame and a Start option on the left. Starting drops you into a first-person view inside a dark metal ventilation duct, where pink and blue and pink and yellow chequered flooring runs beneath the ductwork and a single white dot marks the centre of your view. There is no score, health bar or timer anywhere, just the vent, the dot and a yellow hand icon at the bottom left.</p><p>Movement is meant to be keyboard and mouse, W or the up arrow to advance and mouse drags to look around, and the menu buttons certainly respond to clicks. What we could not honestly verify was progress through the vent, because fullscreen advertisements interrupted the session twice and the skip control was slow to appear. At one point the ad break gave way to a blue sky and grey ground with a blue Huggy figure and a You are dead message above a menu button, suggesting the monster caught up while the game was hidden behind advertising.</p><p>That is the defining experience here: a moody little vent scene wrapped in very heavy ad breaks. The chequered floors and dark ducts do create the toy-factory atmosphere the name promises, and the absence of HUD keeps the view clean. But with no visible objectives, no touch joystick and movement we could not confirm between interruptions, it is hard to recommend on gameplay evidence alone.</p><p>Try this only if you are a Poppy Playtime fan curious about a short Huggy Wuggy vent scene and tolerant of frequent fullscreen ads. The setting is recognisable and the first-person view is atmospheric. Players who want verified controls, clear goals or phone-friendly play will find the advertising more memorable than the crawl.</p><h2>How to Play</h2><p>Click Start with the mouse, then use W or the up arrow to move and drag the mouse to look around the vent. A yellow hand icon sits at the bottom left, but no joystick or movement buttons appear, so a keyboard and mouse are the reliable way to play; displacement itself was hard to verify between ads.</p><h2>Tips</h2><ul><li>The title screen reads Huggy wuggy vent scene, with the blue monster filling the right side</li><li>There is no score, health or timer HUD, just a white dot at the centre of the view</li><li>Pink and blue and pink and yellow chequered floors mark the vent route</li><li>Two fullscreen ads interrupted one short session and the skip button was slow to appear</li><li>A You are dead screen with a menu button can appear after an ad break</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Poppy Playtime Online Port?</h3><p>Click Start with the mouse, then use W or the up arrow to move and drag the mouse to look around the vent. A yellow hand icon sits at the bottom left, but no joystick or movement buttons appear, so a keyboard and mouse are the reliable way to play; displacement itself was hard to verify between ads. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Poppy Playtime Online Port free?</h3><p>Yes. Poppy Playtime Online Port is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Poppy Playtime Online Port on mobile?</h3><p>No. Poppy Playtime Online Port needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/18670">Play Tile Match Fun online</a><a href="/game/18700">Play Mortal Brothers Survival Friends online</a><a href="/game/19043">Play 123 Squid Game Challenge Jigsaw online</a><a href="/game/19172">Play Kissy Missy and Huggy Wuggy online</a><a href="/game/19445">Play Tangle Master 3D online</a><a href="/game/19587">Play Tribal Zuma online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

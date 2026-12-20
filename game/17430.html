@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="A physics puzzle with Peppa Pig, built around a level grid. The select screen shows green tiles with question marks and an open level one." />
-    <link rel="canonical" href="https://gamehubstar.com/game/17430" />
+    <meta name="description" content="Peppa Pig Love Egg is a portrait Chinese children&#x27;s puzzle about collecting an egg in a forest: follow the white hand pointer." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Peppa Pig Love Egg", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/17430", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A physics puzzle with Peppa Pig, built around a level grid. The select screen shows green tiles with question marks and an open level one."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Peppa Pig Love Egg?", "acceptedAnswer": {"@type": "Answer", "text": "On a PC, click a level tile, then click to send Peppa toward the egg. On a touchscreen, tap the level tile and tap to play, per the instructions: click or tap to play. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Peppa Pig Love Egg free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Peppa Pig Love Egg is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Peppa Pig Love Egg on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Peppa Pig Love Egg works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/17430" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Peppa Pig Love Egg", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/17430", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Peppa Pig Love Egg is a portrait Chinese children's puzzle about collecting an egg in a forest: follow the white hand pointer."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Peppa Pig Love Egg?", "acceptedAnswer": {"@type": "Answer", "text": "Tap the flower switch and drag the blue mechanism as the white hand tutorial pointer indicates; large portrait icons suit a fingertip, and a mouse click works the same way. Arrow keys and space showed no effect. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Peppa Pig Love Egg free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Peppa Pig Love Egg is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Peppa Pig Love Egg on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Peppa Pig Love Egg works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Peppa Pig Love Egg Online</h1><p>A cartoon landscape fills the screen with green trees, a blue lake, rolling hills and a pale sky, and across it sits a grid of green tiles, most of them marked with white question marks, with level one open in the bottom-left corner. A speaker button stands at the top right, and along the bottom sit a back arrow and a gamepad icon. The developer note outlines a physics game where Peppa Pig must be sent to the egg, and the level grid is the way in: pick a tile, solve the puzzle, open the next one. The portrait layout keeps the grid large and the landscape calm behind it, and the single open tile makes the first step obvious. What showed was the grid and the scenery, and the physics puzzle itself sits one tap past the open tile.</p><h2>How to Play</h2><p>On a PC, click a level tile, then click to send Peppa toward the egg. On a touchscreen, tap the level tile and tap to play, per the instructions: click or tap to play.</p><h2>Tips</h2><ul><li>Level 1 is the open tile, start there</li><li>Green tiles with question marks are the locked levels</li><li>The gamepad icon low on the screen opens the levels</li><li>The speaker button at the top right mutes the sound</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Peppa Pig Love Egg?</h3><p>On a PC, click a level tile, then click to send Peppa toward the egg. On a touchscreen, tap the level tile and tap to play, per the instructions: click or tap to play. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Peppa Pig Love Egg free?</h3><p>Yes. Peppa Pig Love Egg is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Peppa Pig Love Egg on mobile?</h3><p>Yes. Peppa Pig Love Egg works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/17576">Play Tom Jigsaw Puzzle online</a><a href="/game/17803">Play Squid Dalgona Candy online</a><a href="/game/18001">Play Poppy Playtime Online Port online</a><a href="/game/18670">Play Tile Match Fun online</a><a href="/game/18700">Play Mortal Brothers Survival Friends online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Peppa Pig Love Egg Online</h1><p>Peppa Pig Love Egg is a Chinese children&#x27;s game, its title shown in Chinese characters above a menu of green hills and a dirt path where Peppa stands in a red dress and yellow boots beside George in blue and a blue-spotted pig balloon. A pink play triangle, gamepad and sound icons complete the screen. Level selection is a green tile marked 1 among question-mark tiles, over a backdrop of lakes, trees and paths, and loading shows a percentage with a Powered by GameMonetize.com credit before an advertisement.</p><p>Level 1 sets an egg counter at 0/1 above a forest scene with a big tree, a river, a dirt path, yellow and blue platforms, a blue mechanism and a flower switch, while a white hand pointer acts as the tutorial. Tapping the switch it indicated made the pink pig and spotted egg disappear from the scene, and the hand kept travelling between the left and right platforms. Dragging the blue mechanism produced a two-hand pointer and a white dashed trail, suggesting a pulling action, but the egg counter stayed at 0/1 through repeated taps on both platforms.</p><p>That is the honest state of play: the scene is bright, the icons are large and touch friendly, and the hand pointer clearly wants a specific sequence, but the sequence never explained itself and no win or fail screen appeared. Arrow keys and space do nothing. For a young child tapping colourful objects, the forest and characters may be entertainment enough; for anyone trying to actually collect the egg, the guidance is too vague to follow with confidence.</p><p>Choose this for a Peppa fan who enjoys tapping around a cheerful forest scene on a phone held upright. The art is gentle and the targets are big. Players, or parents, who want a puzzle that teaches its own rules and confirms progress should look for a clearer children&#x27;s game.</p><h2>How to Play</h2><p>Tap the flower switch and drag the blue mechanism as the white hand tutorial pointer indicates; large portrait icons suit a fingertip, and a mouse click works the same way. Arrow keys and space showed no effect. Level 1 is chosen from a green tile among question-mark tiles.</p><h2>Tips</h2><ul><li>The menu shows Peppa in a red dress and yellow boots, George in blue and a spotted pig balloon</li><li>Level select is a green 1 tile beside question-mark tiles over lakes, trees and paths</li><li>Level 1 shows an egg counter at 0/1 above a forest, river, dirt path and yellow and blue platforms</li><li>Tapping the switch made the pink pig and spotted egg vanish, and the hand pointer kept moving</li><li>Dragging the blue mechanism drew a white dashed trail, but the egg counter never left 0/1</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Peppa Pig Love Egg?</h3><p>Tap the flower switch and drag the blue mechanism as the white hand tutorial pointer indicates; large portrait icons suit a fingertip, and a mouse click works the same way. Arrow keys and space showed no effect. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Peppa Pig Love Egg free?</h3><p>Yes. Peppa Pig Love Egg is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Peppa Pig Love Egg on mobile?</h3><p>Yes. Peppa Pig Love Egg works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/17576">Play Tom Jigsaw Puzzle online</a><a href="/game/17803">Play Squid Dalgona Candy online</a><a href="/game/18001">Play Poppy Playtime Online Port online</a><a href="/game/18670">Play Tile Match Fun online</a><a href="/game/18700">Play Mortal Brothers Survival Friends online</a><a href="/game/19043">Play 123 Squid Game Challenge Jigsaw online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

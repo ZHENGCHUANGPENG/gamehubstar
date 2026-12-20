@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="The fourth episode of City Car Stunt, opening in a garage with an orange sports car and a menu of RACING, FREE DRIVING, GARAGE, and MORE STUNTS." />
-    <link rel="canonical" href="https://gamehubstar.com/game/6424" />
+    <meta name="description" content="City Car Stunt 4 is a desktop stunt driver with RACING and FREE DRIVING modes, a garage of selectable cars and a city plaza of arches and ramps." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "City Car Stunt 4", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/6424", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "The fourth episode of City Car Stunt, opening in a garage with an orange sports car and a menu of RACING, FREE DRIVING, GARAGE, and MORE STUNTS."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play City Car Stunt 4?", "acceptedAnswer": {"@type": "Answer", "text": "On a desktop Player 1 moves with the arrow keys and uses N for nitro, Player 2 moves with WASD and uses T for nitro, per the posted instructions. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is City Car Stunt 4 free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. City Car Stunt 4 is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play City Car Stunt 4 on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. City Car Stunt 4 needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/6424" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "City Car Stunt 4", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/6424", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "City Car Stunt 4 is a desktop stunt driver with RACING and FREE DRIVING modes, a garage of selectable cars and a city plaza of arches and ramps."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play City Car Stunt 4?", "acceptedAnswer": {"@type": "Answer", "text": "Desktop keyboard only for driving: Player 1 uses the arrow keys with N for nitro, and Player 2 can share the keyboard on WASD with T for nitro. Menus respond to mouse clicks, but the driving screen shows no touch pedals or steering buttons, so hold the keys down rather than tapping them. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is City Car Stunt 4 free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. City Car Stunt 4 is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play City Car Stunt 4 on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. City Car Stunt 4 needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>City Car Stunt 4 Online</h1><p>Opening it shows a garage with an orange sports car parked in the middle and a menu down the left side: RACING, FREE DRIVING, GARAGE, and MORE STUNTS, with the City Car Stunt 4 logo at the top. That sums up the game, the fourth episode of a stunt-driving series, and the listing describes the same map: collect diamonds, unlock new cars on the huge free-driving map, catch the bonus boxes, and use the blue teleport points to reach the hills faster. The scene runs wide, the car is bright orange against the grey garage floor, and the menu lays out the four modes at once. Control is the keyboard, with two-player support on the same keys, so it remains a desktop game. It is a stunt driver with a garage to show off in and a big map to explore.</p><h2>How to Play</h2><p>On a desktop Player 1 moves with the arrow keys and uses N for nitro, Player 2 moves with WASD and uses T for nitro, per the posted instructions.</p><h2>Tips</h2><ul><li>Start in FREE DRIVING to learn the map and find the diamonds</li><li>Use the blue teleport points to reach the hills faster</li><li>Climb to the top of the buildings for the diamonds up there</li><li>Save the nitro for the long straight runs</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play City Car Stunt 4?</h3><p>On a desktop Player 1 moves with the arrow keys and uses N for nitro, Player 2 moves with WASD and uses T for nitro, per the posted instructions. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is City Car Stunt 4 free?</h3><p>Yes. City Car Stunt 4 is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play City Car Stunt 4 on mobile?</h3><p>No. City Car Stunt 4 needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Racing games"><span>More Racing games:</span><a href="/game/6550">Play Fall Race: Season 2 online</a><a href="/game/6571">Play Sky City Riders online</a><a href="/game/6576">Play Drifty Master online</a><a href="/game/7112">Play City Bike Stunt 2 online</a><a href="/game/7167">Play Ramp Car Stunts Impossible online</a><a href="/game/7396">Play Monster Truck Extreme Racing online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/racing.html">More Racing games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>City Car Stunt 4 Online</h1><p>City Car Stunt 4 opens, after a loading bar that stalled halfway on our first attempt and needed a refresh, on a garage menu with an orange sports car and four choices: RACING, FREE DRIVING, GARAGE and MORE STUNTS. Choosing FREE DRIVING and then 1 PLAYER leads to a car selection screen where the highlighted car is named GREEN BEE despite wearing an orange body, with coin and diamond counters at 0 and SELECT, UPGRADE and NEXT buttons below. It is a familiar two-player stunt-game shell, and the menus all respond cleanly to clicks.</p><p>The driving scene is a city plaza with a large arch, surrounding buildings and red markers painted on the ground. The HUD is fuller than many rivals: a gem counter reading 0/200, a minimap, a Nitro label, a speed readout in km/H and pause and reset buttons. What we could not verify was the driving itself, because repeated taps on W, the up arrow, space and enter left the speed at 0; this is a hold-the-key game, and short presses are simply not the input it wants. There are no touch pedals or steering buttons on screen.</p><p>That gap between a complete-looking HUD and unresponsive-feeling taps is the honest summary. The structure around the driving, modes, garage, upgrades and a second player on WASD with T for nitro against Player 1 on arrows with N, is all present and legible. Ads interrupt after mode selection, the first load can hang, and a car named for one colour wearing another suggests the polish is thin in places.</p><p>Pick this if you have a keyboard, a second player to share it with, and patience for hold-to-drive stunt games in an open city plaza. The mode and garage structure gives it more to explore than a single-track racer. Phone players and anyone expecting tap-friendly controls should skip it, because nothing on the driving screen is built for fingers.</p><h2>How to Play</h2><p>Desktop keyboard only for driving: Player 1 uses the arrow keys with N for nitro, and Player 2 can share the keyboard on WASD with T for nitro. Menus respond to mouse clicks, but the driving screen shows no touch pedals or steering buttons, so hold the keys down rather than tapping them.</p><h2>Tips</h2><ul><li>If the first loading bar stalls around half over a blurry city, refresh and it reaches the menu</li><li>FREE DRIVING then 1 PLAYER leads to car selection, where GREEN BEE oddly wears an orange body</li><li>The driving HUD shows gems at 0/200, a minimap, a Nitro label and a km/H speed readout</li><li>Coins and diamonds both started at 0 beside SELECT, UPGRADE and NEXT in the garage</li><li>An ad can appear after choosing FREE DRIVING, before you reach the car list</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play City Car Stunt 4?</h3><p>Desktop keyboard only for driving: Player 1 uses the arrow keys with N for nitro, and Player 2 can share the keyboard on WASD with T for nitro. Menus respond to mouse clicks, but the driving screen shows no touch pedals or steering buttons, so hold the keys down rather than tapping them. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is City Car Stunt 4 free?</h3><p>Yes. City Car Stunt 4 is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play City Car Stunt 4 on mobile?</h3><p>No. City Car Stunt 4 needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Racing games"><span>More Racing games:</span><a href="/game/6550">Play Fall Race: Season 2 online</a><a href="/game/6571">Play Sky City Riders online</a><a href="/game/6576">Play Drifty Master online</a><a href="/game/7112">Play City Bike Stunt 2 online</a><a href="/game/7167">Play Ramp Car Stunts Impossible online</a><a href="/game/7396">Play Monster Truck Extreme Racing online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/racing.html">More Racing games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

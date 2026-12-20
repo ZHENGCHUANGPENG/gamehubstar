@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="A realistic-style military shooter where you take on zombies, enemy soldiers, and online opponents." />
-    <link rel="canonical" href="https://gamehubstar.com/game/2575" />
+    <meta name="description" content="Combat Zombie Warfare, titled Zombie Apocalypse in game, is a first-person campaign shooter." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Combat Zombie Warfare", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/2575", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A realistic-style military shooter where you take on zombies, enemy soldiers, and online opponents."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Combat Zombie Warfare?", "acceptedAnswer": {"@type": "Answer", "text": "Move with W A S D, aim and shoot with the mouse, jump with Space, run with Shift, and open the menu with Tab, exactly as the instructions list. Pick a weapon and a map before each round, then work through the campaign levels or join a regional server. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Combat Zombie Warfare free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Combat Zombie Warfare is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Combat Zombie Warfare on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Combat Zombie Warfare works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/2575" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Combat Zombie Warfare", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/2575", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Combat Zombie Warfare, titled Zombie Apocalypse in game, is a first-person campaign shooter."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Combat Zombie Warfare?", "acceptedAnswer": {"@type": "Answer", "text": "Desktop keyboard and mouse for combat: WASD to move, drag the mouse to look, click to shoot, Tab for the menu and 1-2 to change guns, as the HUD prompts state. Menus respond to clicks, but no joystick or fire button appears in battle, so touch cannot fight properly. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Combat Zombie Warfare free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Combat Zombie Warfare is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Combat Zombie Warfare on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Combat Zombie Warfare works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Combat Zombie Warfare Online</h1><p>The menu tells you most of what you need: a 3D soldier stands in a tropical compound, with region buttons for Europe, America, Russia and Asia beside a Quick Play option, which signals both a campaign and multiplayer in one package. The official description fills in the rest: fight enemy zombies, soldiers and real players around the world, choose your weapon and your favourite map, then finish all the levels of the campaign. The 3D visuals are detailed for a browser game, the soldier model, the foliage and the compound walls suggesting a proper map rather than an arena box.</p><p>The appeal is the completeness: a level-based campaign for solo play, regional servers for multiplayer, and the classic PC shooter layout, so anyone who has played the genre can start at once. Quick Play removes the wait between deciding and shooting. The risk is the part the menu cannot prove: multiplayer lives on population, and an empty regional server turns the online half of the game into a promise, while the campaign has to carry the game on quiet hours, and the zombie-soldier mix may split the focus between two kinds of fight.</p><p>Suited to shooter fans who want a full FPS package in the browser, campaign levels plus online rounds, in short desktop sessions, not the choice for players after a single polished mode, or for anyone who wants the shooting on a small phone screen.</p><h2>How to Play</h2><p>Move with W A S D, aim and shoot with the mouse, jump with Space, run with Shift, and open the menu with Tab, exactly as the instructions list. Pick a weapon and a map before each round, then work through the campaign levels or join a regional server. On a phone, expect on-screen sticks and fire buttons, as is standard for this genre, since the posted keys are for a keyboard.</p><h2>Tips</h2><ul><li>Use Quick Play first to learn the maps before joining a regional server.</li><li>Keep moving, since a still target is the first to fall in zombie rounds.</li><li>Save the sprint for repositioning, not for crossing open ground under fire.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Combat Zombie Warfare?</h3><p>Move with W A S D, aim and shoot with the mouse, jump with Space, run with Shift, and open the menu with Tab, exactly as the instructions list. Pick a weapon and a map before each round, then work through the campaign levels or join a regional server. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Combat Zombie Warfare free?</h3><p>Yes. Combat Zombie Warfare is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Combat Zombie Warfare on mobile?</h3><p>Yes. Combat Zombie Warfare works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Shooting games"><span>More Shooting games:</span><a href="/game/2588">Play PGA3 Survival online</a><a href="/game/2870">Play Stickman Zombie 3D online</a><a href="/game/4876">Play Zombie Parade Defense online</a><a href="/game/5311">Play Brutal Battle Royale online</a><a href="/game/5360">Play Drunken Duel online</a><a href="/game/5548">Play Brutal Zombies online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/shooting.html">More Shooting games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Combat Zombie Warfare Online</h1><p>Combat Zombie Warfare calls itself Zombie Apocalypse in the browser tab and never shows its listing name in game. The menu greets you with Welcome back Survivor 518 above MULTIPLAYER (PLAY IN EUROPE), PLAY CAMPAIGN, QUICK PLAY and SETTINGS, set among palm trees, a cornfield, fences and an armed character. Campaign mode opens a NORTH AMERICA map whose nodes include KILL TO SURVIVE already unlocked with stars, several padlocked stages and RUN TO SURVIVE further along, a clear ladder of missions.</p><p>The mission itself is first-person at night, palms, buildings and walls around you, with a busy HUD: XP: 0, KILL 3, PISTOL, KILLS: 0, AI REMAINING 0/3 and an AMMO SHOP, plus prompts for Tab menu and 1-2 to change guns and a grenade icon in the corner. WASD moved the view, mouse dragging turned it, and clicking to shoot left bullet holes in a wall with a red laser line, so the gun works. Then, with the enemy barely seen, the screen announced YOU DIED with KILLS: 0, EXIT and RESTART buttons and a beige zombie beside the fallen viewpoint.</p><p>That abrupt death sums up the session: the structure is complete, the shooting functions, but the threat arrives faster than a new player can read the scene. Two fullscreen ads interrupted loading and campaign selection, bottom buttons can be cropped, and there are no touch combat controls despite the clickable menus. The campaign map and XP framing suggest longer-term progression for players who survive the learning curve.</p><p>Pick this if you have a keyboard and mouse and like first-person zombie missions with map nodes and kill targets. The HUD, gun feedback and campaign structure are all present. Players who want a fair first fight, visible enemies before death or phone controls should defend a different cornfield.</p><h2>How to Play</h2><p>Desktop keyboard and mouse for combat: WASD to move, drag the mouse to look, click to shoot, Tab for the menu and 1-2 to change guns, as the HUD prompts state. Menus respond to clicks, but no joystick or fire button appears in battle, so touch cannot fight properly.</p><h2>Tips</h2><ul><li>The menu greets Welcome back Survivor 518 with MULTIPLAYER, PLAY CAMPAIGN, QUICK PLAY and SETTINGS</li><li>Campaign nodes on the NORTH AMERICA map include KILL TO SURVIVE unlocked and RUN TO SURVIVE among locks</li><li>The HUD shows XP: 0, KILL 3, PISTOL, KILLS: 0, AI REMAINING 0/3 and an AMMO SHOP</li><li>Clicking to shoot left bullet holes in a wall with a red laser line before YOU DIED appeared</li><li>Two fullscreen ads interrupted loading and campaign selection, and bottom buttons can be cropped</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Combat Zombie Warfare?</h3><p>Desktop keyboard and mouse for combat: WASD to move, drag the mouse to look, click to shoot, Tab for the menu and 1-2 to change guns, as the HUD prompts state. Menus respond to clicks, but no joystick or fire button appears in battle, so touch cannot fight properly. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Combat Zombie Warfare free?</h3><p>Yes. Combat Zombie Warfare is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Combat Zombie Warfare on mobile?</h3><p>Yes. Combat Zombie Warfare works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Shooting games"><span>More Shooting games:</span><a href="/game/2588">Play PGA3 Survival online</a><a href="/game/2870">Play Stickman Zombie 3D online</a><a href="/game/4876">Play Zombie Parade Defense online</a><a href="/game/5311">Play Brutal Battle Royale online</a><a href="/game/5360">Play Drunken Duel online</a><a href="/game/5548">Play Brutal Zombies online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/shooting.html">More Shooting games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

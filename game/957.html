@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Archery Training opens on a grass field with a blue target board headed ARCHERY TRAINING PLAY in yellow and red letters." />
-    <link rel="canonical" href="https://gamehubstar.com/game/957" />
+    <meta name="description" content="Archery Training is a landscape target game with 12 levels, a shop-bought bow and drag-to-aim shooting: pull the red aiming ring, release." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Archery Training", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/957", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Archery Training opens on a grass field with a blue target board headed ARCHERY TRAINING PLAY in yellow and red letters."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Archery Training?", "acceptedAnswer": {"@type": "Answer", "text": "Aim and shoot with the mouse on a computer, or touch the screen on a phone: the listed instructions name both, and the landscape layout fits either hand. Line up the shot on the centre of the board before releasing, and hold your aim steady, because the wind the description warns about grows stronger with every round. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Archery Training free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Archery Training is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Archery Training on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Archery Training works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/957" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Archery Training", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/957", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Archery Training is a landscape target game with 12 levels, a shop-bought bow and drag-to-aim shooting: pull the red aiming ring, release."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Archery Training?", "acceptedAnswer": {"@type": "Answer", "text": "Drag the red aiming ring with mouse or fingertip and release to loose the arrow; menus and the shop use large tap targets, so touch works fully. Keyboard input was not confirmed and is not needed. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Archery Training free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Archery Training is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Archery Training on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Archery Training works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Archery Training Online</h1><p>Green grass stretches across the frame, a blue board in the middle carrying ARCHERY in chunky yellow letters, TRAINING in red below it, and PLAY in white at the foot of the board, with a bow and a pair of arrows drawn diagonally across the whole sign. Underneath sits a fat yellow disc with a white triangle, the play button, and a small gamepad icon waits in the top corner. The developer&#x27;s note adds only one idea: practice your aim by shooting test arrows and trying to catch them in the centre of the target, and every round brings more wind to make the target harder.</p><p>The opening frame is the strongest part of the whole package: no ad bar, no loading spinner, just the range, the board, and the button, the cleanest title screen of its kind. The wind is a smart piece of design too, a single variable that keeps the same target interesting round after round. The thin part is how little there is beyond it: one target, no modes, and no archer or bow to choose from, so the game is a single skill practised in a straight line, and long sessions can feel samey once the wind is learned.</p><p>A good fit for casual players who want a calm aim trainer in short sessions, a few arrows on a phone or a desktop between other things. Not the pick for tournaments, unlocks, or a campaign.</p><h2>How to Play</h2><p>Aim and shoot with the mouse on a computer, or touch the screen on a phone: the listed instructions name both, and the landscape layout fits either hand. Line up the shot on the centre of the board before releasing, and hold your aim steady, because the wind the description warns about grows stronger with every round. Start from the big round yellow play button under the target board, and spend the first arrows learning how far the wind pushes a shot before chasing the centre.</p><h2>Tips</h2><ul><li>Use the first arrows to learn how far the wind pushes a shot.</li><li>Aim slightly against the wind instead of at the centre when it picks up.</li><li>Slow down on later rounds, since the wind only gets stronger.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Archery Training?</h3><p>Aim and shoot with the mouse on a computer, or touch the screen on a phone: the listed instructions name both, and the landscape layout fits either hand. Line up the shot on the centre of the board before releasing, and hold your aim steady, because the wind the description warns about grows stronger with every round. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Archery Training free?</h3><p>Yes. Archery Training is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Archery Training on mobile?</h3><p>Yes. Archery Training works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Sports games"><span>More Sports games:</span><a href="/game/1042">Play Soccer Physics Online online</a><a href="/game/1245">Play Basketball Master online</a><a href="/game/1386">Play Basketball Run Shots online</a><a href="/game/1741">Play Basketball Strike online</a><a href="/game/2013">Play ARCHERY online</a><a href="/game/2039">Play Head Sports Basketball online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/sports.html">More Sports games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Archery Training Online</h1><p>Archery Training lays out its structure plainly. Pressing PLAY reveals twelve levels, one marked OPEN and the rest BLOCKED, with starting money of $510. The catch is that the open level will not actually start at first: a hand-gesture tutorial marches you into the shop and makes you buy a cyan bow for $500, dropping your balance to $10, and only after tapping SELECT does the level unlock. It is a forced first purchase, but at least the game is transparent about the price and the remaining balance.</p><p>Level 1 is set at 15 MT across green hills under a blue sky, facing a blue, white and red target. Shooting is a drag and release: pull the red aiming ring with mouse or fingertip, let go, and the arrow flies. Our first shot landed to the right of the target, and the results panel showed LEVEL 1, three grey stars and $: 0/10, with a greyed PLAY button beside RESTART and EXIT. RESTART, slightly annoyingly, returns to the drag tutorial rather than straight to another shot.</p><p>The controls themselves are the strongest part. Big buttons, a clear aiming ring and identical mouse and touch handling make it genuinely phone friendly, and the distance marker and star rating give each level a measurable goal. The weaknesses are the compulsory shopping trip before your first arrow, a fullscreen ad after PLAY, and a restart flow that re-teaches what you just did. Keyboard play was never confirmed, but nothing here needs it.</p><p>Pick this if you enjoy calm drag-aim target games with levels, stars and a little shop progression. The shooting reads clearly and a level takes seconds. Players who resent forced purchases, tutorial loops and ads before the first shot may find the wrapping heavier than the archery.</p><h2>How to Play</h2><p>Drag the red aiming ring with mouse or fingertip and release to loose the arrow; menus and the shop use large tap targets, so touch works fully. Keyboard input was not confirmed and is not needed. Budget for the forced first purchase, a cyan bow for $500 from your starting $510.</p><h2>Tips</h2><ul><li>The level screen shows 12 levels with one OPEN and the rest BLOCKED, starting money $510</li><li>The OPEN level will not start until the tutorial makes you buy the $500 cyan bow, leaving $10</li><li>Level 1 is marked 15 MT over green hills, with a blue, white and red target</li><li>Our first arrow landed right of the target, and the result showed LEVEL 1, three grey stars and $: 0/10</li><li>RESTART returns to the drag tutorial, EXIT leaves the level, and an ad follows PLAY</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Archery Training?</h3><p>Drag the red aiming ring with mouse or fingertip and release to loose the arrow; menus and the shop use large tap targets, so touch works fully. Keyboard input was not confirmed and is not needed. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Archery Training free?</h3><p>Yes. Archery Training is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Archery Training on mobile?</h3><p>Yes. Archery Training works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Sports games"><span>More Sports games:</span><a href="/game/1042">Play Soccer Physics Online online</a><a href="/game/1245">Play Basketball Master online</a><a href="/game/1386">Play Basketball Run Shots online</a><a href="/game/1741">Play Basketball Strike online</a><a href="/game/2013">Play ARCHERY online</a><a href="/game/2039">Play Head Sports Basketball online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/sports.html">More Sports games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

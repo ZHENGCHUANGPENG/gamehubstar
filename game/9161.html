@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Airport Manager: Flight Attendant Simulator opens on a bright blue sky full of sparkles." />
-    <link rel="canonical" href="https://gamehubstar.com/game/9161" />
+    <meta name="description" content="Airport Manager: Flight Attendant Simulator is an isometric airport where you click Check-In and fill a passenger&#x27;s ticket with destination." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Airport Manager: Flight Attendant Simulator", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/9161", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Airport Manager: Flight Attendant Simulator opens on a bright blue sky full of sparkles."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Airport Manager: Flight Attendant Simulator?", "acceptedAnswer": {"@type": "Answer", "text": "【电脑专属，需键盘鼠标，手机无法操作】No keyboard list is posted, so the desktop pass runs on the mouse: click the long yellow button to enter once it fills, then click through the passenger and security tasks the listing describes. The opening frame itself shows no passengers, desks or planes on the ground, so the work itself appears after entry. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Airport Manager: Flight Attendant Simulator free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Airport Manager: Flight Attendant Simulator is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Airport Manager: Flight Attendant Simulator on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Airport Manager: Flight Attendant Simulator needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/9161" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Airport Manager: Flight Attendant Simulator", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/9161", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Airport Manager: Flight Attendant Simulator is an isometric airport where you click Check-In and fill a passenger's ticket with destination."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Airport Manager: Flight Attendant Simulator?", "acceptedAnswer": {"@type": "Answer", "text": "Click the Check-In building with the mouse to reach the counter, then click the passport, flags, class and seat icons to complete the ticket. The icons are large, but no text instructions explain the order, and clicking or dragging flags, scanner, suitcase, passport and ticket never filled our ticket in testing. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Airport Manager: Flight Attendant Simulator free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Airport Manager: Flight Attendant Simulator is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Airport Manager: Flight Attendant Simulator on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Airport Manager: Flight Attendant Simulator needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Airport Manager: Flight Attendant Simulator Online</h1><p>The sky does all the work on this title screen: a bright blue background scattered with white sparkles and soft light flares, a cartoon plane in white, orange and purple flying above a white cloud, and Airport Manager Games written across the cloud in yellow and blue. A long yellow bar with no label sits below the logo, empty in the captured frame, and nothing else competes with it. The listing casts the player as the city airport manager, with a full shift of duties: help the passengers, keep airport security tight, manage every passenger task, get everyone boarded smoothly, and supervise the staff who keep the terminal running. No passenger, desk or check-in line appears in the opening frame, so the whole working day lives in the listing description, while the sky, the plane and the cloud prove the theme and the entry. The honest picture is a cheerful front door for a management game whose terminal only appears after the yellow bar fills. The premise is clear even before the first passenger arrives, for anyone who likes busy service games.</p><h2>How to Play</h2><p>【电脑专属，需键盘鼠标，手机无法操作】No keyboard list is posted, so the desktop pass runs on the mouse: click the long yellow button to enter once it fills, then click through the passenger and security tasks the listing describes. The opening frame itself shows no passengers, desks or planes on the ground, so the work itself appears after entry. Play it on a computer with a mouse, since no touch pass is listed here.</p><h2>Tips</h2><ul><li>Wait for the yellow bar to fill before clicking, since the capture shows it empty.</li><li>Start with the passenger tasks the note lists first, because boarding smoothly is the stated job.</li><li>Keep an eye on security duties between passenger jobs, since the note pairs the two.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Airport Manager: Flight Attendant Simulator?</h3><p>【电脑专属，需键盘鼠标，手机无法操作】No keyboard list is posted, so the desktop pass runs on the mouse: click the long yellow button to enter once it fills, then click through the passenger and security tasks the listing describes. The opening frame itself shows no passengers, desks or planes on the ground, so the work itself appears after entry. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Airport Manager: Flight Attendant Simulator free?</h3><p>Yes. Airport Manager: Flight Attendant Simulator is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Airport Manager: Flight Attendant Simulator on mobile?</h3><p>No. Airport Manager: Flight Attendant Simulator needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Simulation games"><span>More Simulation games:</span><a href="/game/13928">Play 3D Breakfast Prapare online</a><a href="/game/14047">Play Weld It online</a><a href="/game/15701">Play BitLife - Life Simulator online</a><a href="/game/17445">Play Frosty Ice Cream! Icy dessert online</a><a href="/game/23283">Play Making Beverages online</a><a href="/game/23474">Play President Simulator online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/simulation.html">More Simulation games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Airport Manager: Flight Attendant Simulator Online</h1><p>Airport Manager: Flight Attendant Simulator opens without a title or Play button, straight onto an isometric airport map with a FreeShop, a blue glass Check-In building, a parked plane, a cafe, roads and a Rate us prompt. Clicking Check-In, after an advertisement, moves to the counter: DEPARTURES 12:30 at the top, progress reading 0/3, and panels for DESTINATIONS, CLASS A B C and SEAT beside a blank ticket labelled CLASS, DESTINATION and SEAT. A suited passenger waits with a purple suitcase, plane windows behind him, and his passport opens to show London and Hawaii stamps.</p><p>The intended loop is obvious in outline and opaque in execution. We clicked and dragged the United States, Germany and United Kingdom flags, the class and seat icons, the scanner, the purple suitcase, the passport and the ticket itself, and nothing ever filled the ticket&#x27;s fields. Progress stayed at 0/3 for the whole session. A hand-shaped pointer hint appeared and then vanished, and there is no text anywhere explaining the correct order or gesture, while keyboard keys do nothing at all.</p><p>That makes this a simulation you admire rather than play, at least on first contact. The airport scene is bright and readable, the passenger and passport details are charming, and the departures board gives a clear three-passenger goal. But a management game whose first task cannot be completed by clicking or dragging every visible object has a teaching problem, compounded by ads on entry and after selecting Check-In.</p><p>Choose this only if you enjoy poking at isometric management scenes and are willing to experiment until the ticket interaction reveals itself. The setting and goal are clear, and the icons are large enough for touch. Players who want explained steps, responsive controls or a first passenger checked in within a minute should manage a different airport.</p><h2>How to Play</h2><p>Click the Check-In building with the mouse to reach the counter, then click the passport, flags, class and seat icons to complete the ticket. The icons are large, but no text instructions explain the order, and clicking or dragging flags, scanner, suitcase, passport and ticket never filled our ticket in testing.</p><h2>Tips</h2><ul><li>The isometric airport shows FreeShop, a blue glass Check-In building, a plane and a cafe</li><li>The counter reads DEPARTURES 12:30 with progress 0/3 and DESTINATIONS, CLASS A B C and SEAT options</li><li>The passport opens to show PASSPORT with London and Hawaii stamps</li><li>A suited passenger waits with a purple suitcase in front of plane windows</li><li>Ads appear on entry and after clicking Check-In, and a hand pointer hint disappears quickly</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Airport Manager: Flight Attendant Simulator?</h3><p>Click the Check-In building with the mouse to reach the counter, then click the passport, flags, class and seat icons to complete the ticket. The icons are large, but no text instructions explain the order, and clicking or dragging flags, scanner, suitcase, passport and ticket never filled our ticket in testing. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Airport Manager: Flight Attendant Simulator free?</h3><p>Yes. Airport Manager: Flight Attendant Simulator is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Airport Manager: Flight Attendant Simulator on mobile?</h3><p>No. Airport Manager: Flight Attendant Simulator needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Simulation games"><span>More Simulation games:</span><a href="/game/13928">Play 3D Breakfast Prapare online</a><a href="/game/14047">Play Weld It online</a><a href="/game/15701">Play BitLife - Life Simulator online</a><a href="/game/17445">Play Frosty Ice Cream! Icy dessert online</a><a href="/game/23283">Play Making Beverages online</a><a href="/game/23474">Play President Simulator online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/simulation.html">More Simulation games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>
