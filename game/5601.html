@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Superbike Hero is a superbike racing game set in a series spanning Europe and the Middle East." />
-    <link rel="canonical" href="https://gamehubstar.com/game/5601" />
+    <meta name="description" content="Superbike Hero is a circuit racer with four named tracks, Donnington, Misano, Barcelona and Lusail, a 500-coin balance." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Superbike Hero", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/5601", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Superbike Hero is a superbike racing game set in a series spanning Europe and the Middle East."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Superbike Hero?", "acceptedAnswer": {"@type": "Answer", "text": "【电脑专属，需键盘鼠标，手机无法操作】On desktop, steer with the cursor keys or the WASD keys, as given in the official instructions. Use boosting to pass opponents on straights and careful steering to hold your line through tight corners. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Superbike Hero free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Superbike Hero is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Superbike Hero on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Superbike Hero needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/5601" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Superbike Hero", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/5601", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Superbike Hero is a circuit racer with four named tracks, Donnington, Misano, Barcelona and Lusail, a 500-coin balance."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Superbike Hero?", "acceptedAnswer": {"@type": "Answer", "text": "Menus click with the mouse. On track the bike largely carries itself forward; holding and dragging on the screen nudged it back to the centre in testing, while W, arrow keys, A and D taps showed no clear effect. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Superbike Hero free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Superbike Hero is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Superbike Hero on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Superbike Hero needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Superbike Hero Online</h1><p>Continental variety is the first hook: the series moves between Europe and the Middle East rather than repeating one backdrop. Superbike Hero puts players into the Superbike Series, where boosting between opponents, hanging on around tight corners, and collecting coins all matter in every race. The overtaking is the heart of it, since finding the right moment to boost past a rival feels earned rather than automatic, and a sloppy corner can hand the place straight back. Coins add a longer-term reason to race well, because they fund upgrades to the superbike ahead of the next event, so a strong performance today sharpens the machine for tomorrow. That preparation loop gives the series momentum beyond individual finishes, turning each race into both a contest and an investment. The keyboard controls keep steering direct and responsive, which matters when a race is decided in a single corner. Overall, it is a confident arcade racer that balances aggression with control and rewards riders who learn when to push and when to hold their line.</p><h2>How to Play</h2><p>【电脑专属，需键盘鼠标，手机无法操作】On desktop, steer with the cursor keys or the WASD keys, as given in the official instructions. Use boosting to pass opponents on straights and careful steering to hold your line through tight corners. Testing showed phone touch steering does not operate the game, so a keyboard is required for reliable control.</p><h2>Tips</h2><ul><li>Boost only when a clear gap opens ahead, so you do not run out of room mid-overtake.</li><li>Slow in early for tight corners; a clean exit is worth more than a late dive.</li><li>Collect coins during races, since they pay for superbike upgrades.</li><li>Upgrade the bike between races rather than saving coins with no plan.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Superbike Hero?</h3><p>【电脑专属，需键盘鼠标，手机无法操作】On desktop, steer with the cursor keys or the WASD keys, as given in the official instructions. Use boosting to pass opponents on straights and careful steering to hold your line through tight corners. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Superbike Hero free?</h3><p>Yes. Superbike Hero is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Superbike Hero on mobile?</h3><p>No. Superbike Hero needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Driving games"><span>More Driving games:</span><a href="/game/5620">Play Two Punk Racing 2 online</a><a href="/game/6295">Play Grand City Stunts online</a><a href="/game/7593">Play MX OffRoad Mountain Bike online</a><a href="/game/7659">Play impossible car stunt mega ramp 3d online</a><a href="/game/14110">Play Real Car Pro Racing online</a><a href="/game/15849">Play Supercars Zombie Driving 2 online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/driving.html">More Driving games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Superbike Hero Online</h1><p>Superbike Hero opens with a clean menu, the title in full, HOW TO PLAY and PLAY NOW buttons and a hamburger menu. Play Now runs an ad, then a track select that is more specific than most browser racers: RACE 1 OF 4, with Donnington marked EASY, Misano MEDIUM, Barcelona HARD and Lusail EXPERT, and a START RACE button. That circuit list gives the game a season structure, and the race display continues the theme with 500 coins, a progress rail from START to the finish dotted with rider icons, and a position readout showing 12TH. There is no speedometer.</p><p>On track, the bike mostly carries itself. It rolled forward, mounted a kerb near the tyre stacks, and a hold on the right side of the screen dragged left brought it back to the centre of the circuit to continue. Taps of W, the up arrow, A and D produced no distinguishable acceleration or steering, so keyboard control remains unverified rather than disproven, and there are no on-screen pedals or steering buttons to fall back on. About thirty seconds in, an ad interrupted the race itself, on top of ads after loading and after Play Now.</p><p>The named circuits and position rail make progress feel real, and starting twelfth gives overtaking a purpose. But a racing game where the bike drives itself, the speed is never shown and an ad can arrive mid-race asks a lot of patience. Whether holding keys, rather than tapping, gives proper throttle and lean is the open question a longer session would need to answer.</p><p>This suits desktop racing fans who like real circuit names and a championship ladder in small doses. Phone players get menus that tap and a bike they cannot properly steer, and anyone allergic to mid-race ads should steer clear.</p><h2>How to Play</h2><p>Menus click with the mouse. On track the bike largely carries itself forward; holding and dragging on the screen nudged it back to the centre in testing, while W, arrow keys, A and D taps showed no clear effect. No touch pedals or steering buttons appear.</p><h2>Tips</h2><ul><li>Track select lists Donnington EASY, Misano MEDIUM, Barcelona HARD and Lusail EXPERT</li><li>You start 12TH with 500 coins and a progress rail of rider icons, but no speedometer</li><li>The bike runs onto kerbs near tyre stacks, a hold-and-drag pulled ours back to the centre</li><li>An ad interrupted the race about thirty seconds in, mid-corner</li><li>Keyboard acceleration and steering could not be verified with tap-style presses</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Superbike Hero?</h3><p>Menus click with the mouse. On track the bike largely carries itself forward; holding and dragging on the screen nudged it back to the centre in testing, while W, arrow keys, A and D taps showed no clear effect. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Superbike Hero free?</h3><p>Yes. Superbike Hero is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Superbike Hero on mobile?</h3><p>No. Superbike Hero needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Driving games"><span>More Driving games:</span><a href="/game/5620">Play Two Punk Racing 2 online</a><a href="/game/6295">Play Grand City Stunts online</a><a href="/game/7593">Play MX OffRoad Mountain Bike online</a><a href="/game/7659">Play impossible car stunt mega ramp 3d online</a><a href="/game/14110">Play Real Car Pro Racing online</a><a href="/game/15849">Play Supercars Zombie Driving 2 online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/driving.html">More Driving games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

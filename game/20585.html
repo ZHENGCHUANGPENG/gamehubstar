@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Happy Glass is a drawing puzzle about filling the glass by drawing lines to make the crow happy." />
-    <link rel="canonical" href="https://gamehubstar.com/game/20585" />
+    <meta name="description" content="Happy Glass, subtitled FILL IT, is a draw-the-line puzzle: sketch a ramp from the tap to the sad empty glass, watch the water flow." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Happy Glass : Fill the Glass by Draw Lines", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/20585", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Happy Glass is a drawing puzzle about filling the glass by drawing lines to make the crow happy."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Happy Glass : Fill the Glass by Draw Lines?", "acceptedAnswer": {"@type": "Answer", "text": "【电脑专属，需键盘鼠标，手机无法操作】Draw lines using the mouse by holding the left click and dragging to sketch your solution. Release the button to finish a line, then watch how it plays out and adjust your approach on the next attempt. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Happy Glass : Fill the Glass by Draw Lines free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Happy Glass : Fill the Glass by Draw Lines is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Happy Glass : Fill the Glass by Draw Lines on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Happy Glass : Fill the Glass by Draw Lines needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/20585" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Happy Glass : Fill the Glass by Draw Lines", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/20585", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Happy Glass, subtitled FILL IT, is a draw-the-line puzzle: sketch a ramp from the tap to the sad empty glass, watch the water flow."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Happy Glass : Fill the Glass by Draw Lines?", "acceptedAnswer": {"@type": "Answer", "text": "Draw with finger or mouse: press, drag to sketch your line, release to set it, and the water flows along what you drew. There is no keyboard control. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Happy Glass : Fill the Glass by Draw Lines free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Happy Glass : Fill the Glass by Draw Lines is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Happy Glass : Fill the Glass by Draw Lines on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Happy Glass : Fill the Glass by Draw Lines works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Happy Glass : Fill the Glass by Draw Lines Online</h1><p>A blank space and a line are all this puzzle hands you, and that restraint is the whole point. Happy Glass asks players to fill the glass by drawing lines, with the goal of making the crow happy, and each level invites a search for the best way through rather than one correct answer. Coming up with your own solution is explicitly part of the appeal, so the game rewards players who pause, picture a structure, and then commit to it. A line drawn in the wrong place becomes a small lesson in angles and placement, while a well-judged one feels clever precisely because nobody told you to draw it there. The mouse controls keep the interaction direct: drawing feels natural, and testing an idea takes seconds. What keeps the game engaging across levels is not complexity for its own sake but the variety of problems the same simple tool has to solve. It is a calm, creative kind of puzzling, closer to sketching a solution than to following instructions, and that freedom is what makes returning to a tricky level feel worthwhile rather than frustrating.</p><h2>How to Play</h2><p>【电脑专属，需键盘鼠标，手机无法操作】Draw lines using the mouse by holding the left click and dragging to sketch your solution. Release the button to finish a line, then watch how it plays out and adjust your approach on the next attempt. Precise mouse drawing is central to the game, and testing showed phone touch input does not operate it, so play on a computer with a mouse.</p><h2>Tips</h2><ul><li>Picture the full solution before drawing, so each line has a clear job to do.</li><li>Try a completely different shape if the obvious line keeps failing.</li><li>Keep lines simple; an overcomplicated structure often creates new problems.</li><li>Treat failed attempts as clues about angles and placement, not wasted turns.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Happy Glass : Fill the Glass by Draw Lines?</h3><p>【电脑专属，需键盘鼠标，手机无法操作】Draw lines using the mouse by holding the left click and dragging to sketch your solution. Release the button to finish a line, then watch how it plays out and adjust your approach on the next attempt. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Happy Glass : Fill the Glass by Draw Lines free?</h3><p>Yes. Happy Glass : Fill the Glass by Draw Lines is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Happy Glass : Fill the Glass by Draw Lines on mobile?</h3><p>No. Happy Glass : Fill the Glass by Draw Lines needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/21055">Play Сrossroads online</a><a href="/game/21237">Play Animal Tiles online</a><a href="/game/22167">Play Island Puzzle online</a><a href="/game/22321">Play Tricky Puzzle - Brain Test online</a><a href="/game/24099">Play Huggy Wuggy Jigsaw online</a><a href="/game/24632">Play Protect My Dog online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Happy Glass : Fill the Glass by Draw Lines Online</h1><p>Happy Glass announces itself as HAPPY GLASS, FILL IT, with a central play button and a level select of 1 to 25 where only the first tile is highlighted and the rest sit pale. Three ads played across loading, menu and pressing play, which is a lot of toll for a first level, and the portrait frame crops slightly at top and bottom, clipping the percentage and star readout. Level 1 itself is a clean diagram: a tap in the top left, a sad-faced empty glass on a platform in the bottom right, and a dashed slope labelled Draw line here.</p><p>Drawing along that dashed guide with a drag produced a black ramp, the tap opened, and water ran down the line into the glass. The percentage readout dipped to 93 percent as the pour settled, then kept filling until a COMPLETED panel appeared after roughly fifteen seconds, with next-level and replay buttons overlapping the now-happy glass. Finger and mouse drawing are the same gesture, and the line physics behaved exactly as the guide implied, which is the whole promise of the genre.</p><p>The strengths are clarity and a visible 25-level ladder, with the glass&#x27;s expression giving each level a small emotional payoff. The weaknesses are the ad load before play begins, the cropped readout, and buttons that sit on top of the scene they celebrate. Whether later levels remove the dashed guide and demand real invention is the open question, and the natural place for this game to earn its keep.</p><p>This fits puzzle players who like physics drawing in short portrait sessions, one line per level. If three ads before level 1 already exhaust your patience, the toll only makes sense once the puzzles get harder.</p><h2>How to Play</h2><p>Draw with finger or mouse: press, drag to sketch your line, release to set it, and the water flows along what you drew. There is no keyboard control. In Level 1 a dashed guide shows where the ramp belongs.</p><h2>Tips</h2><ul><li>Level select shows 1 to 25, with only level 1 highlighted at the start</li><li>Level 1 places the tap top left and the sad glass on a platform bottom right</li><li>Following the dashed Draw line here guide completed the level in about 15 seconds</li><li>The percentage readout dropped to 93 percent mid-pour before filling finished</li><li>Three ads played before the first level, and the next-level buttons overlap the glass</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Happy Glass : Fill the Glass by Draw Lines?</h3><p>Draw with finger or mouse: press, drag to sketch your line, release to set it, and the water flows along what you drew. There is no keyboard control. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Happy Glass : Fill the Glass by Draw Lines free?</h3><p>Yes. Happy Glass : Fill the Glass by Draw Lines is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Happy Glass : Fill the Glass by Draw Lines on mobile?</h3><p>Yes. Happy Glass : Fill the Glass by Draw Lines works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/21055">Play Сrossroads online</a><a href="/game/21237">Play Animal Tiles online</a><a href="/game/22167">Play Island Puzzle online</a><a href="/game/22321">Play Tricky Puzzle - Brain Test online</a><a href="/game/24099">Play Huggy Wuggy Jigsaw online</a><a href="/game/24632">Play Protect My Dog online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="A 3D demolition derby in a dirt arena. A monster buggy sits in the arena with a green Play button beside it, Monster Demolition banners on the fences." />
-    <link rel="canonical" href="https://gamehubstar.com/game/11505" />
+    <meta name="description" content="Crazy Buggy Demolition Derby is a Unity arena smasher: pick a buggy with acceleration, health and top speed bars." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Crazy Buggy Demolition Derby", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/11505", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A 3D demolition derby in a dirt arena. A monster buggy sits in the arena with a green Play button beside it, Monster Demolition banners on the fences."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Crazy Buggy Demolition Derby?", "acceptedAnswer": {"@type": "Answer", "text": "On a computer, drive with WASD, as the listing says. Steer the buggy into the other cars to smash them. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Crazy Buggy Demolition Derby free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Crazy Buggy Demolition Derby is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Crazy Buggy Demolition Derby on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Crazy Buggy Demolition Derby needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/11505" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Crazy Buggy Demolition Derby", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/11505", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Crazy Buggy Demolition Derby is a Unity arena smasher: pick a buggy with acceleration, health and top speed bars."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Crazy Buggy Demolition Derby?", "acceptedAnswer": {"@type": "Answer", "text": "Drive with WASD or the arrow keys, handbrake with space and change camera with C, as the level briefing states. Menus click with the mouse, but there are no touch pedals or steering buttons in the arena, so a phone cannot really compete. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Crazy Buggy Demolition Derby free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Crazy Buggy Demolition Derby is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Crazy Buggy Demolition Derby on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Crazy Buggy Demolition Derby needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Crazy Buggy Demolition Derby Online</h1><p>The arena is a wide dirt oval ringed with fences carrying red Monster Demolition banners, and a spiky monster buggy sits in the middle of it with a green Play button beside it and a coin count of 4000 at the top. A Unity WebGL bar runs along the bottom with the game name, and a small gamepad icon floats at the left. The listing describes a traditional demolition derby where all drivers start in opposite directions and the goal is to smash the other cars and be the last one standing, and the buggy, the arena and the Play button match that setup. The 3D view keeps the whole oval visible so the next target is easy to spot, and the green Play button is the only thing between the menu and the smashing. It is a keyboard driving game, so it stays on the computer.</p><h2>How to Play</h2><p>On a computer, drive with WASD, as the listing says. Steer the buggy into the other cars to smash them.</p><h2>Tips</h2><ul><li>Smash the other cars to be the last one standing</li><li>The arena fences carry the Monster Demolition banners</li><li>The coin counter at the top tracks the derby earnings</li><li>Keep moving so the other cars cannot corner the buggy</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Crazy Buggy Demolition Derby?</h3><p>On a computer, drive with WASD, as the listing says. Steer the buggy into the other cars to smash them. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Crazy Buggy Demolition Derby free?</h3><p>Yes. Crazy Buggy Demolition Derby is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Crazy Buggy Demolition Derby on mobile?</h3><p>No. Crazy Buggy Demolition Derby needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Racing games"><span>More Racing games:</span><a href="/game/14257">Play Rally Point 3 online</a><a href="/game/15219">Play Super Drive online</a><a href="/game/15648">Play Supercars Drift Racing Cars online</a><a href="/game/15851">Play Drift City online</a><a href="/game/16713">Play Drift City Racing 3D online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/racing.html">More Racing games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Crazy Buggy Demolition Derby Online</h1><p>Crazy Buggy Demolition Derby makes you wait for its arena. The Unity loading bar reached about 75 percent in thirty seconds, stalled near 80, and only a reload completed loading in roughly twelve seconds. The main screen shows a red buggy in a dirt arena beside a green PLAY button, with no large title. Car selection offers a white spotted buggy with acceleration, health and top speed bars and left-right arrows, and the level selection screen shows 4000 money above LEVEL 01, 02 and 03 cards rendered translucently over the background car. It is functional, if plainly assembled.</p><p>Level 01 opens with a briefing worth reading: arrows or WASD to drive, space for handbrake, C to change camera, and the objective ELIMINATE OPPONENTS. In the arena, repeated W presses drove our buggy forward into a white opponent, tilting it onto its side while the health bar along the top dropped slightly and red arrows on the minimap tracked rivals. Space and C could not be verified in the short session, and the grandstand textures rendered as stretched colour stripes, the kind of broken backdrop that undercuts the demolition fantasy. An ad overlay appeared during level loading, and the landscape canvas crops at the sides and bottom.</p><p>The collision itself is the good news: buggies meet, tilt and take visible health damage, which is the whole point of a demolition derby. The bad news is everything around it, from the stalled first load to the striped grandstands and cropped frame. Tap-style key presses also make sustained driving hard to judge, so top speed and handling remain partly unverified.</p><p>This is for desktop players who enjoy arena crashing and will forgive a rough frame for working collisions. Phone players should pass, since menus tap but the arena offers no pedals or steering, and impatient players may never get past the loading bar.</p><h2>How to Play</h2><p>Drive with WASD or the arrow keys, handbrake with space and change camera with C, as the level briefing states. Menus click with the mouse, but there are no touch pedals or steering buttons in the arena, so a phone cannot really compete.</p><h2>Tips</h2><ul><li>Loading is slow: our first attempt stalled near 80 percent and a reload finished in about 12 seconds</li><li>The level select shows 4000 money and LEVEL 01, 02 and 03 cards</li><li>The objective is printed plainly, ELIMINATE OPPONENTS, before you press play</li><li>Repeated W presses moved the buggy into a white opponent and tilted it onto its side</li><li>Grandstand textures render as stretched colour stripes, a visual bug rather than a feature</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Crazy Buggy Demolition Derby?</h3><p>Drive with WASD or the arrow keys, handbrake with space and change camera with C, as the level briefing states. Menus click with the mouse, but there are no touch pedals or steering buttons in the arena, so a phone cannot really compete. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Crazy Buggy Demolition Derby free?</h3><p>Yes. Crazy Buggy Demolition Derby is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Crazy Buggy Demolition Derby on mobile?</h3><p>No. Crazy Buggy Demolition Derby needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Racing games"><span>More Racing games:</span><a href="/game/13448">Play Subway Surfers In Berlin online</a><a href="/game/14257">Play Rally Point 3 online</a><a href="/game/15219">Play Super Drive online</a><a href="/game/15648">Play Supercars Drift Racing Cars online</a><a href="/game/15851">Play Drift City online</a><a href="/game/16713">Play Drift City Racing 3D online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/racing.html">More Racing games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

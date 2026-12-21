@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="A stacking runner where a tall tower of pancakes grows in the middle of a light blue screen dotted with fruit, under a bright Pancake Run logo." />
-    <link rel="canonical" href="https://gamehubstar.com/game/19272" />
+    <meta name="description" content="PanCake Running Game, titled Pancake Run on screen, is a portrait stacking runner: slide a plate along the track, collect pancakes and food." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PanCake Running Game", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/19272", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A stacking runner where a tall tower of pancakes grows in the middle of a light blue screen dotted with fruit, under a bright Pancake Run logo."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play PanCake Running Game?", "acceptedAnswer": {"@type": "Answer", "text": "On a desktop drag the mouse sideways to slide the stack left and right. On a phone slide a finger across the screen, the way the instructions list it: slide to move. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is PanCake Running Game free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. PanCake Running Game is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play PanCake Running Game on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. PanCake Running Game works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/19272" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PanCake Running Game", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/19272", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "PanCake Running Game, titled Pancake Run on screen, is a portrait stacking runner: slide a plate along the track, collect pancakes and food."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play PanCake Running Game?", "acceptedAnswer": {"@type": "Answer", "text": "Hold and drag left or right to slide the plate across the track; the run moves forward by itself. Finger and mouse drags both work, and the plate can be dragged past the track edge, so small movements are safer. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is PanCake Running Game free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. PanCake Running Game is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play PanCake Running Game on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. PanCake Running Game works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>PanCake Running Game Online</h1><p>The title screen is cheerful and clear: a light blue background covered in small fruit doodles, a colorful Pancake Run logo at the top, and a tall stack of pancakes with strawberries and blueberries piled in the middle. That stack is the game. The listing says the job is to make pancakes, hand them to customers, and pile them as high as possible, and the screen shows exactly that tower, with a loading bar underneath it. Sliding moves the stack, fruit joins it along the road, and traps wait to knock pieces off, so the run is a balance between grabbing more and keeping what is already stacked. The tall screen suits the tall tower, the colors are bright, and the control is one finger sliding side to side. It reads as a light arcade runner that reads in one glance.</p><h2>How to Play</h2><p>On a desktop drag the mouse sideways to slide the stack left and right. On a phone slide a finger across the screen, the way the instructions list it: slide to move.</p><h2>Tips</h2><ul><li>Keep the stack centered so it clears the gaps</li><li>Steer toward the fruit and away from the traps</li><li>Small steering moves beat big swerves</li><li>Let the stack grow tall before the road gets busy</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play PanCake Running Game?</h3><p>On a desktop drag the mouse sideways to slide the stack left and right. On a phone slide a finger across the screen, the way the instructions list it: slide to move. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is PanCake Running Game free?</h3><p>Yes. PanCake Running Game is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play PanCake Running Game on mobile?</h3><p>Yes. PanCake Running Game works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Sports games"><span>More Sports games:</span><a href="/game/19343">Play Run Of Life 3D Game online</a><a href="/game/20003">Play Mini Football online</a><a href="/game/20023">Play Penalty Kick Target online</a><a href="/game/20339">Play Soccer Rush online</a><a href="/game/21375">Play Cristiano Ronaldo Kick N Run online</a><a href="/game/21431">Play Liverpool vs Real 2022 online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/sports.html">More Sports games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>PanCake Running Game Online</h1><p>PanCake Running Game calls itself Pancake Run in both the tab and the game, and its opening screen is odd: a water scene, a sound icon, two blank white rectangles along the bottom that look like missing button textures, then a Tap to start prompt with a banana and a plate of pancakes. An ad follows the tap, and Level 1 begins with the instruction Slide to move plates. There is no level select and no numeric score display, just the track, the plate and whatever the kitchen throws at it.</p><p>Dragging left and right slides the plate convincingly, even past the edge of the track, while the course auto-scrolls and the plate collects food along the way. The scenery is a pile-up of oversized models: pancake stacks, drink bottles, spike obstacles and a giant pink-haired head with its mouth open waiting to be fed. Close to the camera these models clip and crop severely, and a grey-white overflow region sits along the bottom of the screen. Our run lasted about ten seconds before a Lose result appeared, offering Skip Level through an ad, a Replay button and a multiplier scale from 1x to 9x.</p><p>The core slide-to-collect loop is readable and the giant head is a memorable goal, but the blank menu rectangles, model clipping and bottom-screen overflow make it feel unfinished. Keyboard control with A or the arrow keys could not be verified, so this is a drag game first. Losing within seconds also suggests the track hazards arrive faster than a new player can learn the plate&#x27;s slide distance.</p><p>This fits casual runner fans who enjoy food-stacking silliness on a phone and forgive rough edges. If polished menus and fair first levels matter to you, the missing button textures and ten-second loss are honest warnings.</p><h2>How to Play</h2><p>Hold and drag left or right to slide the plate across the track; the run moves forward by itself. Finger and mouse drags both work, and the plate can be dragged past the track edge, so small movements are safer. Keyboard steering was not verified.</p><h2>Tips</h2><ul><li>The on-screen name is Pancake Run, and the first prompt is Tap to start</li><li>Level 1 tells you to Slide to move plates, there is no level select or score display</li><li>Drag gently: the plate can slide right off the edge of the track</li><li>Spikes and a giant pink-haired head with an open mouth are among the obstacles</li><li>The result screen shows a 1x to 9x multiplier scale and a Skip Level ad option after a loss</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play PanCake Running Game?</h3><p>Hold and drag left or right to slide the plate across the track; the run moves forward by itself. Finger and mouse drags both work, and the plate can be dragged past the track edge, so small movements are safer. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is PanCake Running Game free?</h3><p>Yes. PanCake Running Game is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play PanCake Running Game on mobile?</h3><p>Yes. PanCake Running Game works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Sports games"><span>More Sports games:</span><a href="/game/19343">Play Run Of Life 3D Game online</a><a href="/game/20003">Play Mini Football online</a><a href="/game/20023">Play Penalty Kick Target online</a><a href="/game/20339">Play Soccer Rush online</a><a href="/game/21375">Play Cristiano Ronaldo Kick N Run online</a><a href="/game/21431">Play Liverpool vs Real 2022 online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/sports.html">More Sports games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="A cheerful fruit-matching clicker where tapping the same fruits in a row changes the character." />
-    <link rel="canonical" href="https://gamehubstar.com/game/1706" />
+    <meta name="description" content="5 Fruit is a portrait falling-fruit stacker: fruit blocks drop into a grid, tap the left or right TAP zones to shift the current fruit a column." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "5 Fruit", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/1706", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A cheerful fruit-matching clicker where tapping the same fruits in a row changes the character."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play 5 Fruit?", "acceptedAnswer": {"@type": "Answer", "text": "Click or tap matching fruits on the board, as the posted instruction lists a left click. The title screen reads 5 FRUIT with a crown icon and a tap to play prompt, and TAP arrows point at the fruit blocks. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is 5 Fruit free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. 5 Fruit is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play 5 Fruit on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. 5 Fruit works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/1706" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "5 Fruit", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/1706", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "5 Fruit is a portrait falling-fruit stacker: fruit blocks drop into a grid, tap the left or right TAP zones to shift the current fruit a column."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play 5 Fruit?", "acceptedAnswer": {"@type": "Answer", "text": "Tap the left or right side of the screen to move the falling fruit one column that way; mouse clicks work the same. Dragging to swap does nothing, this is not a match-three swap game, and arrow keys showed no effect. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is 5 Fruit free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. 5 Fruit is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play 5 Fruit on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. 5 Fruit works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>5 Fruit Online</h1><p>The title screen is a row of fruit blocks, watermelon, kiwi, blueberry, orange and apple, with a crown icon above the 5 FRUIT name and TAP arrows pointing at the board. The instruction is as simple as the screen: tap to play, then match the same fruits by clicking on them. The posted description adds the twist that matching ten fruits turns the character into a different fruit, which gives the tapping a small goal beyond the next match. The board itself is bright and readable, with each fruit drawn in a chunky style that is easy to spot at a glance, and the tap arrows on the opening screen leave no doubt about what to do first. The phone capture shows the title screen, the fruit blocks and the tap prompt, and the matching action is the kind of thing a fingertip does without thinking. For a short session the loop is satisfying, since every tap clears something and the ten-match change keeps the eye on the count. It is a light, colourful clicker that asks for nothing more than attention and a quick finger.</p><h2>How to Play</h2><p>Click or tap matching fruits on the board, as the posted instruction lists a left click. The title screen reads 5 FRUIT with a crown icon and a tap to play prompt, and TAP arrows point at the fruit blocks. A fingertip tap on the fruit does the same match on a phone.</p><h2>Tips</h2><ul><li>Look for the biggest group of one fruit first</li><li>The board shows watermelon, kiwi, blueberry, orange and apple</li><li>Ten matches change the character into a different fruit</li><li>Tap the arrows on the title screen to start</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play 5 Fruit?</h3><p>Click or tap matching fruits on the board, as the posted instruction lists a left click. The title screen reads 5 FRUIT with a crown icon and a tap to play prompt, and TAP arrows point at the fruit blocks. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is 5 Fruit free?</h3><p>Yes. 5 Fruit is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play 5 Fruit on mobile?</h3><p>Yes. 5 Fruit works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/2164">Play Kick The Buddy online</a><a href="/game/2361">Play Crush the Zombies online</a><a href="/game/2427">Play Bubble Shooter Infinite online</a><a href="/game/2969">Play Blacksmith Clicker online</a><a href="/game/3213">Play Bubble Shooter Fruits Wheel online</a><a href="/game/3310">Play Candy Sweet online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/no-wifi.html">No WiFi Games</a></nav></div>
+    <div id="root"><h1>5 Fruit Online</h1><p>5 Fruit opens on a bright portrait title screen, 5 FRUIT in big letters, a tap to play prompt, a gamepad icon, TAP hand hints pointing at the left and right edges and a crown marking the best score. There is no level select. Tapping play runs an ad, and the board appears: a grid into which fruit blocks fall from the top and stack, with the current fruit and the score displayed above. It looks at first glance like a match-three puzzler, but the interaction is different.</p><p>Tapping the left or right TAP zone shifts the falling fruit one column in that direction, which we verified by moving a blue fruit sideways before it landed. Dragging to swap neighbours, the reflex every match-three player brings, does nothing at all, and arrow keys and space showed no effect either. The score reached 1 before the grid filled, at which point the game returned to the menu with the crown showing 1. How clears and chains actually trigger, beyond placing matching fruit together, remained unverified in that short run, and three ads surrounded the start.</p><p>The column-tap control is simple and genuinely one-thumb friendly, and the falling-stack pressure gives each placement a small decision. But the game explains almost none of this: a new player expecting swaps will waste their first board, and a score of 1 with no visible combo feedback makes the reward loop hard to read. The crown best-score at least gives repeat runs a target.</p><p>This suits casual puzzle players who enjoy falling-block placement on a phone and learn by doing. If you want the clarity of a proper match-three, with swaps and visible chains, this quieter stacker may feel opaque.</p><h2>How to Play</h2><p>Tap the left or right side of the screen to move the falling fruit one column that way; mouse clicks work the same. Dragging to swap does nothing, this is not a match-three swap game, and arrow keys showed no effect.</p><h2>Tips</h2><ul><li>Tap to play from the 5 FRUIT title screen, the crown shows your best score</li><li>Tapping the TAP zones moved a blue fruit to the adjacent column, verified in play</li><li>Drag-swapping neighbouring fruit does nothing, placement is the whole game</li><li>Our score reached only 1 before the grid filled and returned us to the menu</li><li>Three ads played around the start, two at loading and one after tapping play</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play 5 Fruit?</h3><p>Tap the left or right side of the screen to move the falling fruit one column that way; mouse clicks work the same. Dragging to swap does nothing, this is not a match-three swap game, and arrow keys showed no effect. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is 5 Fruit free?</h3><p>Yes. 5 Fruit is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play 5 Fruit on mobile?</h3><p>Yes. 5 Fruit works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/2164">Play Kick The Buddy online</a><a href="/game/2361">Play Crush the Zombies online</a><a href="/game/2427">Play Bubble Shooter Infinite online</a><a href="/game/2969">Play Blacksmith Clicker online</a><a href="/game/3213">Play Bubble Shooter Fruits Wheel online</a><a href="/game/3310">Play Candy Sweet online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/no-wifi.html">No WiFi Games</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

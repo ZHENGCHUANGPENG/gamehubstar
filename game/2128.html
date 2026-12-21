@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="A hyper-casual slope racer where a car speeds down rolling green hills and brown ramps." />
-    <link rel="canonical" href="https://gamehubstar.com/game/2128" />
+    <meta name="description" content="Slope Racing is a 2D hill-climb driver, not a 3D ball game: Snow Storm map, Concept car, BRAKE and GAS pedals." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Slope Racing", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/2128", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A hyper-casual slope racer where a car speeds down rolling green hills and brown ramps."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Slope Racing?", "acceptedAnswer": {"@type": "Answer", "text": "Use WASD or the arrow keys to move the car, per the listed keys. The title screen reads SLOPE RACING above a car on a green slope, and the game view shows the slope course with hills, ramps and a coin counter at the top left. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Slope Racing free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Slope Racing is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Slope Racing on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Slope Racing needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/2128" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Slope Racing", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/2128", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Slope Racing is a 2D hill-climb driver, not a 3D ball game: Snow Storm map, Concept car, BRAKE and GAS pedals."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Slope Racing?", "acceptedAnswer": {"@type": "Answer", "text": "Hold the GAS pedal to climb and BRAKE to slow, both on-screen buttons that work with touch or mouse hold. Keyboard control was not verified. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Slope Racing free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Slope Racing is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Slope Racing on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Slope Racing works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Slope Racing Online</h1><p>The title screen is a green slope with a car waiting at the top, and the SLOPE RACING name above it. Once the race starts the view follows the car down rolling hills and brown ramps, with a coin counter at the top left and the track curving ahead. The posted description calls it a fun addictive hyper-casual racing game, and the screen proves the hyper-casual part, since the whole race is one car, one slope and the coins scattered along it. The coins are the goal as well as the scenery, because the description says they buy new cars and new environments like the desert, which gives each run a reason beyond the distance. The art is bright and simple, green hills against a blue sky, and the speed comes from the slope itself rather than any button. A quick racing session is just this: roll, steer, collect, unlock.</p><h2>How to Play</h2><p>Use WASD or the arrow keys to move the car, per the listed keys. The title screen reads SLOPE RACING above a car on a green slope, and the game view shows the slope course with hills, ramps and a coin counter at the top left. A keyboard is required, and the car steers with the keys alone.</p><h2>Tips</h2><ul><li>Steer early on the ramps, the slope keeps the car moving</li><li>Collect the coins on the track, they unlock new cars</li><li>Keep the car on the slope, the edges are where runs end</li><li>Try a new environment once the coins allow it</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Slope Racing?</h3><p>Use WASD or the arrow keys to move the car, per the listed keys. The title screen reads SLOPE RACING above a car on a green slope, and the game view shows the slope course with hills, ramps and a coin counter at the top left. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Slope Racing free?</h3><p>Yes. Slope Racing is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Slope Racing on mobile?</h3><p>No. Slope Racing needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Racing games"><span>More Racing games:</span><a href="/game/2135">Play Tractor Trial online</a><a href="/game/2174">Play Sportbike Drive online</a><a href="/game/3330">Play Real City Driving 2 online</a><a href="/game/3918">Play City Car Stunt 3 online</a><a href="/game/4484">Play City Bike Stunt online</a><a href="/game/4511">Play Fly Car Stunt 5 online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/racing.html">More Racing games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Slope Racing Online</h1><p>Slope Racing is not the 3D rolling-ball game its name suggests. After a black load and a thirty-one-second ad, a CHOOSE MAP screen offers SNOW STORM with a Best of 0, while DESERT sits locked behind 20000 coins. Another ad, then CHOOSE CAR: a CONCEPT car available, a POLICE car locked, and an UPGRADE CAR page where multiple stats sit at level 0 of 16 with upgrades priced at 5000 coins each. An arrow in the bottom right finally starts the race. The menu structure is pure hill-climb economics: earn coins on slopes, spend them on grip and power, unlock maps.</p><p>The driving is side-view 2D over snowy ridges, with distance and coin counters, a pause button, BRAKE and GAS pedals along the bottom and a progress scale. Holding GAS for about five seconds carried the car from distance 4 to 108 and coins from 0 to 675, hugging the slope through coin strings marked 50, 50, 50 and 25. The pedals respond to touch holds exactly as they should, which is the core of the genre, and the car stayed planted on the snow in that opening stretch. Keyboard control was not verified, and neither was flipping, the usual hill-climb death.</p><p>The loop is proven and the coin economy is generous at first, 675 coins in five seconds against 5000-coin upgrades. The friction is the ad before map select and another before car select, plus lock prices that promise a long grind. Anyone arriving for 3D Slope should recalibrate: this is a two-pedal climbing game with a similar name.</p><p>This suits hill-climb fans who like pedal-feathering and upgrade ladders on a phone. If you wanted the neon 3D ball, or dislike ads between menu screens, look elsewhere.</p><h2>How to Play</h2><p>Hold the GAS pedal to climb and BRAKE to slow, both on-screen buttons that work with touch or mouse hold. Keyboard control was not verified. Feather the gas on crests so the car lands on its wheels.</p><h2>Tips</h2><ul><li>Desert map is locked behind 20000 coins and the Police car is locked too</li><li>Upgrade levels run 0/16 at 5000 coins each, a long grind from the start</li><li>Holding GAS for about five seconds took distance 4 to 108 and coins 0 to 675</li><li>Coin strings of 50, 50, 50 and 25 hang along the opening slope</li><li>This is side-view hill climbing, not the 3D Slope rolling-ball game</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Slope Racing?</h3><p>Hold the GAS pedal to climb and BRAKE to slow, both on-screen buttons that work with touch or mouse hold. Keyboard control was not verified. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Slope Racing free?</h3><p>Yes. Slope Racing is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Slope Racing on mobile?</h3><p>Yes. Slope Racing works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Racing games"><span>More Racing games:</span><a href="/game/2135">Play Tractor Trial online</a><a href="/game/2174">Play Sportbike Drive online</a><a href="/game/3330">Play Real City Driving 2 online</a><a href="/game/3918">Play City Car Stunt 3 online</a><a href="/game/4484">Play City Bike Stunt online</a><a href="/game/4511">Play Fly Car Stunt 5 online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/racing.html">More Racing games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>
