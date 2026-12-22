@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Trial Extreme Parkour showed a Unity splash — a dirt bike over wooden ramps, &#x27;Made with Unity&#x27; — then a white screen with a blue PLAY bar." />
-    <link rel="canonical" href="https://gamehubstar.com/game/trial-extreme-parkour" />
+    <meta name="description" content="Trial Extreme Parkour is a desert-town bike trial: an orange rider on a blue number 11 motorcycle picks through wooden tracks and barriers." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Trial Extreme Parkour", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/trial-extreme-parkour", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Trial Extreme Parkour showed a Unity splash — a dirt bike over wooden ramps, 'Made with Unity' — then a white screen with a blue PLAY bar."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Trial Extreme Parkour?", "acceptedAnswer": {"@type": "Answer", "text": "Tap PLAY — it's the only control that appeared. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Trial Extreme Parkour free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Trial Extreme Parkour is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Trial Extreme Parkour on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Trial Extreme Parkour needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/trial-extreme-parkour" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Trial Extreme Parkour", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/trial-extreme-parkour", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Trial Extreme Parkour is a desert-town bike trial: an orange rider on a blue number 11 motorcycle picks through wooden tracks and barriers."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Trial Extreme Parkour?", "acceptedAnswer": {"@type": "Answer", "text": "Hold or tap the right arrow key to drive forward; that is what moved the bike in our test. Pause and restart icons sit at the top right. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Trial Extreme Parkour free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Trial Extreme Parkour is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Trial Extreme Parkour on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Trial Extreme Parkour needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Trial Extreme Parkour Online</h1><p>One splash of a bike over wooden ramps, then a white screen with a PLAY bar. That&#x27;s the whole test. Trial Extreme Parkour&#x27;s captured existence is ten screenshots of almost nothing: Unity branding, a nice bit of key art (dirt bike, wooden ramps, blue water beyond), and a PLAY button floating on white. The old copy&#x27;s talk of balance, throttle, and brutal courses is unverified — plausible for a trials game, but the screenshots show no bike physics, no obstacles, no timer. The category stays driving on the title alone. The key art at least confirms the fantasy: precision bike trials over rickety ramps. But art isn&#x27;t gameplay, and this entry won&#x27;t pretend otherwise. What mobile players need to know is that the menu didn&#x27;t even load properly — desktop is the way. Re-test there before believing anything about difficulty or fairness. Until then, Trial Extreme Parkour is a good splash screen waiting for a game to happen behind it.</p><h2>How to Play</h2><p>Tap PLAY — it&#x27;s the only control that appeared.</p><h2>Tips</h2><ul><li>- The splash art shows a bike on wooden ramps — balance is clearly the game.</li><li>- PLAY is the only button seen; the test never got further.</li><li>- The menu never loaded on mobile — try desktop.</li><li>- Nothing beyond the splash was captured, so patience is required.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Trial Extreme Parkour?</h3><p>Tap PLAY — it&#x27;s the only control that appeared. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Trial Extreme Parkour free?</h3><p>Yes. Trial Extreme Parkour is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Trial Extreme Parkour on mobile?</h3><p>No. Trial Extreme Parkour needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Driving games"><span>More Driving games:</span><a href="/game/motorcycle-stunts-drive">Play Motorcycle Stunts Drive online</a><a href="/game/real-truck-fire-drive-sim">Play Real Truck Fire Drive Sim online</a><a href="/game/supercars-drift-racing-cars">Play Supercars Drift Racing Cars online</a><a href="/game/spidey-and-his-amazing-friends-swing-into-action">Play Spidey and his Amazing Friends: Swing Into Action! online</a><a href="/game/1624">Play Car Eats Car: Winter Adventure online</a><a href="/game/5601">Play Superbike Hero online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/driving.html">More Driving games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Trial Extreme Parkour Online</h1><p>Trial Extreme Parkour takes its time arriving: a HiHoy logo, a yellow PLAY button on deep blue, then another loading screen before the menu appears. That menu has no big title, just an orange rider beside a blue number 11 motorcycle in front of a desert gas station, a coin counter at 0, and buttons labeled STORYLINE, MORE, BIKE and a settings gear. The level select offers 01 CANYON in the open and 02 STRUCTURE sitting darker next to it, with a reward scale marked 0, 50, 100 and 150, which at least tells you what a good run is worth.</p><p>On the track, a rider in red with a white helmet threads the blue bike through a desert town of wooden ramps and barriers, under a HUD showing SCORE 0 and a running TIME. Pressing the right arrow genuinely drives the bike forward, and by 5.78 seconds we were moving through the course. Then the bike caught on a pole and barrier, a red downward arrow appeared as if to mark the problem, and no combination of left, A, S, down or space freed it while the timer climbed to 42.08 with the score still at zero.</p><p>The core trial-riding idea is sound and the desert setting has charm, but a bike that can wedge itself with no obvious recovery turns one mistake into a dead run; the restart icon at the top right becomes the real escape hatch. One skippable ad interrupted the level select, and no touch pedals appeared during play, which makes this a keyboard-first game despite the mobile-style menu.</p><p>Patient trials fans on a desktop will find a serviceable little obstacle course here, especially if they restart the moment the bike snags. Anyone expecting forgiving physics or phone controls should look elsewhere. The canyon is fun until the pole wins.</p><h2>How to Play</h2><p>Hold or tap the right arrow key to drive forward; that is what moved the bike in our test. Pause and restart icons sit at the top right. No touch pedals were visible, so a keyboard is the safe assumption.</p><h2>Tips</h2><ul><li>Level 01 CANYON is the open starting track; 02 STRUCTURE sits darker beside it</li><li>Getting wedged on a pole cost us most of a minute, so restart early instead</li><li>The score stayed at 0 while stuck; clean riding matters more than speed</li><li>One skippable ad appeared at the level select</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Trial Extreme Parkour?</h3><p>Hold or tap the right arrow key to drive forward; that is what moved the bike in our test. Pause and restart icons sit at the top right. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Trial Extreme Parkour free?</h3><p>Yes. Trial Extreme Parkour is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Trial Extreme Parkour on mobile?</h3><p>No. Trial Extreme Parkour needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Driving games"><span>More Driving games:</span><a href="/game/motorcycle-stunts-drive">Play Motorcycle Stunts Drive online</a><a href="/game/real-truck-fire-drive-sim">Play Real Truck Fire Drive Sim online</a><a href="/game/supercars-drift-racing-cars">Play Supercars Drift Racing Cars online</a><a href="/game/spidey-and-his-amazing-friends-swing-into-action">Play Spidey and his Amazing Friends: Swing Into Action! online</a><a href="/game/1624">Play Car Eats Car: Winter Adventure online</a><a href="/game/5601">Play Superbike Hero online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/driving.html">More Driving games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

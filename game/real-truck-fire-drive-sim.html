@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Real Truck Fire Drive Sim is a 3D fire-engine game. Our session verified the loading screen, a garage holding a detailed red ladder fire truck (with PLAY." />
-    <link rel="canonical" href="https://gamehubstar.com/game/real-truck-fire-drive-sim" />
+    <meta name="description" content="Real Truck Fire Drive Sim puts you in a red-and-white fire truck on city streets, following yellow arrows against a countdown." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Real Truck Fire Drive Sim", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/real-truck-fire-drive-sim", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Real Truck Fire Drive Sim is a 3D fire-engine game. Our session verified the loading screen, a garage holding a detailed red ladder fire truck (with PLAY."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Real Truck Fire Drive Sim?", "acceptedAnswer": {"@type": "Answer", "text": "In the garage menu, tap PLAY to enter the level select, where LEVEL 1 through LEVEL 4 buttons sit in a fire-station garage; BACK returns to the garage. The garage also holds STORE, DAILY REWARD, MORE GAMES and RATE US buttons. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Real Truck Fire Drive Sim free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Real Truck Fire Drive Sim is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Real Truck Fire Drive Sim on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Real Truck Fire Drive Sim needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/real-truck-fire-drive-sim" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Real Truck Fire Drive Sim", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/real-truck-fire-drive-sim", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Real Truck Fire Drive Sim puts you in a red-and-white fire truck on city streets, following yellow arrows against a countdown."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Real Truck Fire Drive Sim?", "acceptedAnswer": {"@type": "Answer", "text": "Drive with WASD as the tutorial card shows; W moved the truck in our test. Follow the yellow direction arrows through the city. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Real Truck Fire Drive Sim free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Real Truck Fire Drive Sim is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Real Truck Fire Drive Sim on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Real Truck Fire Drive Sim needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Real Truck Fire Drive Sim Online</h1><p>Real Truck Fire Drive Sim opens with a BEST CRAZYGAMES loading screen, then lands in a garage where a red ladder fire truck sits as a detailed 3D model — ladders, lights and all. The menu around it is straightforward: PLAY, STORE, DAILY REWARD, MORE GAMES and RATE US. Tapping PLAY moves to a level select styled as a fire-station garage interior, with LEVEL 1 through LEVEL 4 buttons and a BACK option. That is as far as our session verifiably got: no driving scene rendered in our test, on mobile or desktop, so everything about the mission itself — the burning building, the street driving — comes from the official description, not from our screenshots. What is confirmed is a clean, themed menu flow and a good-looking truck model, which is enough to say the game loads and presents itself properly. The official description frames it as a fire-engine driving game where your vehicle is the key to finishing missions, with WASD driving and SPACE braking on keyboard. If the missions load for you, expect the careful positioning play the genre implies; if they do not, you are not alone — our test never got there either. Approach it as a themed driving game with honest menus, and verify the mission content yourself before expecting the full fire-rescue fantasy.</p><h2>How to Play</h2><p>In the garage menu, tap PLAY to enter the level select, where LEVEL 1 through LEVEL 4 buttons sit in a fire-station garage; BACK returns to the garage. The garage also holds STORE, DAILY REWARD, MORE GAMES and RATE US buttons. Per the official description, the keyboard scheme is WASD to drive and SPACE to brake — our session did not get past the menus into a driving scene, so treat that as the documented scheme rather than a verified one.</p><h2>Tips</h2><ul><li>- Let the loading bar finish fully before tapping PLAY — the menus render after the complete load.</li><li>- Start with LEVEL 1; our session confirmed the level buttons but no mission scene, so treat the first tap as a loading check.</li><li>- The garage buttons (STORE, DAILY REWARD) are the only confirmed extras so far — explore those while waiting.</li><li>- If no driving scene appears after the level select on your device, the game may need a desktop session or a reload.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Real Truck Fire Drive Sim?</h3><p>In the garage menu, tap PLAY to enter the level select, where LEVEL 1 through LEVEL 4 buttons sit in a fire-station garage; BACK returns to the garage. The garage also holds STORE, DAILY REWARD, MORE GAMES and RATE US buttons. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Real Truck Fire Drive Sim free?</h3><p>Yes. Real Truck Fire Drive Sim is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Real Truck Fire Drive Sim on mobile?</h3><p>No. Real Truck Fire Drive Sim needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Driving games"><span>More Driving games:</span><a href="/game/supercars-drift-racing-cars">Play Supercars Drift Racing Cars online</a><a href="/game/spidey-and-his-amazing-friends-swing-into-action">Play Spidey and his Amazing Friends: Swing Into Action! online</a><a href="/game/1624">Play Car Eats Car: Winter Adventure online</a><a href="/game/5601">Play Superbike Hero online</a><a href="/game/5620">Play Two Punk Racing 2 online</a><a href="/game/6295">Play Grand City Stunts online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/driving.html">More Driving games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Real Truck Fire Drive Sim Online</h1><p>The garage menu of Real Truck Fire Drive Sim shows a red-and-white fire truck with STORE, DAILY REWARD, MORE GAMES, AD RATE US and PLAY buttons, a coin counter at 0, and no big title. PLAY leads to level cards starting at LEVEL 1, and choosing one brings up a vehicle page labeled Player 1 and, in the game&#x27;s spelling, FIRE FIGTER, with SPEED, BRAKE and CONTROL bars above a NEXT button. A skippable ad follows, then a tutorial card showing SPACE and WASD over the city street, where the truck itself correctly reads FIRE FIGHTER across the back.</p><p>The worrying detail is the clock. The HUD already showed three stars and a timer at 01:27 while the tutorial was up, and by the time we dismissed it the count had fallen to 01:23, meaning the countdown runs behind menus and ads alike. Once driving, W moved the truck along city roads past buildings, following yellow direction arrows, with a small steering-wheel icon at the bottom left and no visible pedals. We drove the timer down to 01:04 without any fire, hose or rescue objective appearing, so the verified game is timed arrow-following in a fire truck rather than firefighting.</p><p>That is not a bad skeleton: the truck looks the part, the arrows keep the route unambiguous, and the star rating gives a reason to drive cleanly. But a timer that starts before you do is a genuine fairness problem, and the misspelled vehicle page does not inspire confidence in the details. One ad stood between the vehicle page and the street.</p><p>Desktop players who like simple timed driving will get a serviceable few minutes per level, keyboard firmly in hand. Anyone arriving for water cannons and rescues should know none appeared in our session. Dismiss the tutorial fast; the clock is not waiting for you.</p><h2>How to Play</h2><p>Drive with WASD as the tutorial card shows; W moved the truck in our test. Follow the yellow direction arrows through the city. No accelerator or brake pedals were visible, so use a keyboard.</p><h2>Tips</h2><ul><li>The countdown runs during the tutorial, so dismiss it quickly</li><li>Level cards run from LEVEL 1 upward; start with the first</li><li>The vehicle page misspells FIRE FIGTER while the truck itself reads correctly</li><li>No water-spraying appeared in our drive; this is a driving test first</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Real Truck Fire Drive Sim?</h3><p>Drive with WASD as the tutorial card shows; W moved the truck in our test. Follow the yellow direction arrows through the city. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Real Truck Fire Drive Sim free?</h3><p>Yes. Real Truck Fire Drive Sim is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Real Truck Fire Drive Sim on mobile?</h3><p>No. Real Truck Fire Drive Sim needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Driving games"><span>More Driving games:</span><a href="/game/supercars-drift-racing-cars">Play Supercars Drift Racing Cars online</a><a href="/game/spidey-and-his-amazing-friends-swing-into-action">Play Spidey and his Amazing Friends: Swing Into Action! online</a><a href="/game/1624">Play Car Eats Car: Winter Adventure online</a><a href="/game/5601">Play Superbike Hero online</a><a href="/game/5620">Play Two Punk Racing 2 online</a><a href="/game/6295">Play Grand City Stunts online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/driving.html">More Driving games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

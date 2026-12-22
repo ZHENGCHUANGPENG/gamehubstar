@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Kick The General is a short anti-stress click game: you get to kick a general, again and again, and buy weapons to use against him." />
-    <link rel="canonical" href="https://gamehubstar.com/game/7492" />
+    <meta name="description" content="Kick The General is a clicker in a cartoon army camp: click the general to send him flying, collect the coins he drops." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Kick The General", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/7492", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Kick The General is a short anti-stress click game: you get to kick a general, again and again, and buy weapons to use against him."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Kick The General?", "acceptedAnswer": {"@type": "Answer", "text": "On a computer, use mouse clicks to kick the general, following the simple tap-to-play instructions. With a phone in hand, tap the screen in the same way, starting with the play button on the title screen. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Kick The General free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Kick The General is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Kick The General on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Kick The General works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/7492" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Kick The General", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/7492", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Kick The General is a clicker in a cartoon army camp: click the general to send him flying, collect the coins he drops."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Kick The General?", "acceptedAnswer": {"@type": "Answer", "text": "Click or tap the general to hit him; each blow knocks him back and shakes loose coins that collect automatically. Tap the weapon icons along the top to open the shop. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Kick The General free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Kick The General is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Kick The General on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Kick The General works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Kick The General Online</h1><p>Kick The General does not dress up what it is, and that honesty is the joke. The title screen is an army camp in miniature: green tents, a watchtower, a green helicopter parked on orange ground, a pale sun in the corner, and the title itself in big camouflage letters with a star on each side. A single square play button sits in the middle of the camp, which is exactly where a tap-to-play game should put it. The developer description is two sentences long: a fun anti-stress game where you get to kick a general, and you can buy a multitude of weapons to use against him. No story, no tutorial maze, no upgrade tree to study first. The appeal is the release of tapping something silly for a short while, with a bright cartoon camp behind it. It is the kind of game you open when you want five minutes of nonsense, not a campaign, and the title screen gives you that mood before the first kick.</p><h2>How to Play</h2><p>On a computer, use mouse clicks to kick the general, following the simple tap-to-play instructions. With a phone in hand, tap the screen in the same way, starting with the play button on the title screen.</p><h2>Tips</h2><ul><li>Start from the play button in the centre of the camp, not from the tents or the helicopter at the edges.</li><li>Tap in a steady rhythm instead of hammering the screen, so each kick lands cleanly.</li><li>Save up for a new weapon before spending on small extras, since a weapon changes every kick that follows.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Kick The General?</h3><p>On a computer, use mouse clicks to kick the general, following the simple tap-to-play instructions. With a phone in hand, tap the screen in the same way, starting with the play button on the title screen. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Kick The General free?</h3><p>Yes. Kick The General is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Kick The General on mobile?</h3><p>Yes. Kick The General works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/8512">Play Smash the Ant online</a><a href="/game/11852">Play Kick The Pirate online</a><a href="/game/12921">Play Aqua Pop Up online</a><a href="/game/13565">Play Pop it Fidget Toy online</a><a href="/game/14224">Play Pop Us 3D! online</a><a href="/game/14544">Play Puppet Master online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Kick The General Online</h1><p>Kick The General loads into a desert army camp with tents, a helicopter and wooden crates, a JulGames mark in the corner and a wooden play triangle in the center; the game&#x27;s own title never appears on the menu. Pressing play drops you straight into the joke. A cartoon general in a dark uniform and skull-badged cap stands in the camp, a row of weapon icons, pistol, rifle, grenade, helmet and tank, runs along the top, a coin counter sits above, a yellow health bar stretches along the bottom, and LEVELS 1 marks the corner. There is no timer anywhere.</p><p>The loop is one click deep and proud of it. Clicking the general sent him flying backward in a flip, a coin dropped and collected itself, the counter ticked from 0 to 1, and the health bar dipped slightly. He climbs back up, wanders the camp, and the next click does it again. Tapping the pistol icon opens a side weapon bar and then a shop page pricing the pistol at 200 coins, which at one coin per few clicks sets a long road of general-kicking before the first purchase. Meanwhile the backdrop rotates through desert camp, night jungle and a green jungle base with a truck, jeep, palm trees and a watchtower.</p><p>As an anti-stress clicker it is honest about its single verb, and the ragdoll flips plus rotating camps keep the first minutes amusing. The grind to 200 coins is the obvious wall, and one black-screen ad arrived shortly after entering play, though it skipped cleanly and never returned during our session. Nothing here pretends to be strategy; the general&#x27;s exaggerated grimace is the entire cast.</p><p>This is for players who want a silly, tap-anywhere time waster on phone or desktop, ideally in short bursts. Anyone needing progression faster than a coin at a time will bounce off the shop prices. Click, flip, coin, repeat: that is the whole contract.</p><h2>How to Play</h2><p>Click or tap the general to hit him; each blow knocks him back and shakes loose coins that collect automatically. Tap the weapon icons along the top to open the shop. No keyboard or timer is involved.</p><h2>Tips</h2><ul><li>The pistol costs 200 coins, so expect a lot of clicking first</li><li>Coins collect themselves; just keep landing clean clicks</li><li>The yellow bar at the bottom tracks the general&#x27;s health</li><li>Backgrounds rotate between desert and jungle camps as you play</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Kick The General?</h3><p>Click or tap the general to hit him; each blow knocks him back and shakes loose coins that collect automatically. Tap the weapon icons along the top to open the shop. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Kick The General free?</h3><p>Yes. Kick The General is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Kick The General on mobile?</h3><p>Yes. Kick The General works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/8512">Play Smash the Ant online</a><a href="/game/11852">Play Kick The Pirate online</a><a href="/game/12921">Play Aqua Pop Up online</a><a href="/game/13565">Play Pop it Fidget Toy online</a><a href="/game/14224">Play Pop Us 3D! online</a><a href="/game/14544">Play Puppet Master online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>
