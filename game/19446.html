@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="A highway racing game that begins with a level-select grid over a road at dusk, with level 1 open and the rest locked behind it." />
-    <link rel="canonical" href="https://gamehubstar.com/game/19446" />
+    <meta name="description" content="Highway Racers shows a red sports car on a multi-lane highway, but in our test the car never moved and SCORE stayed at 0." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Highway Racers", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/19446", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A highway racing game that begins with a level-select grid over a road at dusk, with level 1 open and the rest locked behind it."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Highway Racers?", "acceptedAnswer": {"@type": "Answer", "text": "On a desktop steer with the WASD keys or the arrow keys, according to the posted instructions. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Highway Racers free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Highway Racers is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Highway Racers on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Highway Racers needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/19446" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Highway Racers", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/19446", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Highway Racers shows a red sports car on a multi-lane highway, but in our test the car never moved and SCORE stayed at 0."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Highway Racers?", "acceptedAnswer": {"@type": "Answer", "text": "No working driving control was verified. ArrowUp, W, ArrowLeft, and ArrowRight did not move the red car, and dragging the car to the right changed nothing; SCORE stayed at 0. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Highway Racers free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Highway Racers is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Highway Racers on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Highway Racers needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Highway Racers Online</h1><p>At first glance the screen is a level-select grid laid over a road at dusk, with level 1 open at the top left and the rest locked, and a play button waiting at the side. That is Highway Racers, a driving game about racing through traffic, collecting cash and power-ups, and finishing the track, and the listing says exactly that in one short line. The screen stretches wide, the road stretches behind the grid, and the locked levels give the game its shape: finish one to open the next. Steering uses the keyboard, WASD or arrow keys, so the game stays desktop-only. It feels like a simple traffic racer with a clear loop, dodge the cars, take the cash, and open the next level. The dusk light and the road markings keep the speed visible, and the locked levels ahead give every finished track a reason to run again.</p><h2>How to Play</h2><p>On a desktop steer with the WASD keys or the arrow keys, according to the posted instructions.</p><h2>Tips</h2><ul><li>Start on level 1 and learn the traffic pattern</li><li>Collect the cash along the road to open later levels</li><li>Weave early, the traffic bunches up ahead</li><li>Grab the power-ups sitting in the middle lanes</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Highway Racers?</h3><p>On a desktop steer with the WASD keys or the arrow keys, according to the posted instructions. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Highway Racers free?</h3><p>Yes. Highway Racers is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Highway Racers on mobile?</h3><p>No. Highway Racers needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Racing games"><span>More Racing games:</span><a href="/game/19816">Play Car Driving Simulator 3d online</a><a href="/game/22126">Play Night City Racing online</a><a href="/game/23256">Play NoobCraft online</a><a href="/game/24098">Play Asphalt Legend online</a><a href="/game/26225">Play Pocket Drift online</a><a href="/game/26302">Play Darkside Stunt Car Driving 3D online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/racing.html">More Racing games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Highway Racers Online</h1><p>The on-screen name is Highway Racer in the singular, with a play button, left and right arrows for choosing a car, shop and settings icons, and a BEST score of 0 in the menu. Level 1 is open while most later levels are locked. A red sports car sits on a highway in the menu, and inside the level the same style of car waits in the centre of a multi-lane road, seen from behind and above. Grass and guardrails line both sides, so the setting promises speed even before anything moves.</p><p>Unfortunately, movement is exactly what never happened. ArrowUp and W did not accelerate the car, ArrowLeft and ArrowRight did not shift it, and dragging the car toward the right changed nothing either. Its position stayed fixed and SCORE remained 0 throughout. There are no touch pedals, no joystick, and no instructions explaining an alternative input. Without a verified way to drive, describing handling, traffic, or race goals would be invention, so this page stays honest about that gap.</p><p>The presentation is not the problem: the red car, lanes, grass, and guardrails are easy to read, and the menu structure is familiar. The experience around it is the problem. One ad appeared after choosing level 1, a countdown paused at 4 seconds until clicked, and then the game returned to level select, forcing another click. A racer that will not move, wrapped in that much friction, earns a near-stuck verdict. The locked later levels and shop icon cannot make up for a first level that refuses to start.</p><p>Only players curious to see whether their own device responds differently should spend time here. Anyone wanting confirmed driving, touch controls, or a score that can rise should pick another highway game.</p><h2>How to Play</h2><p>No working driving control was verified. ArrowUp, W, ArrowLeft, and ArrowRight did not move the red car, and dragging the car to the right changed nothing; SCORE stayed at 0. There are no pedals, no joystick, and no instructions. Menu arrows switch cars, and level 1 is open while most later levels are locked.</p><h2>Tips</h2><ul><li>Check the menu first: BEST reads 0 and shop and settings icons sit nearby.</li><li>Do not expect pedals or a joystick; none appeared on screen.</li><li>If a countdown pauses at 4 seconds, it may need a click before continuing.</li><li>Be prepared to return to level select and click again after an ad.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Highway Racers?</h3><p>No working driving control was verified. ArrowUp, W, ArrowLeft, and ArrowRight did not move the red car, and dragging the car to the right changed nothing; SCORE stayed at 0. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Highway Racers free?</h3><p>Yes. Highway Racers is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Highway Racers on mobile?</h3><p>No. Highway Racers needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Racing games"><span>More Racing games:</span><a href="/game/19816">Play Car Driving Simulator 3d online</a><a href="/game/22126">Play Night City Racing online</a><a href="/game/23256">Play NoobCraft online</a><a href="/game/24098">Play Asphalt Legend online</a><a href="/game/26225">Play Pocket Drift online</a><a href="/game/26302">Play Darkside Stunt Car Driving 3D online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/racing.html">More Racing games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

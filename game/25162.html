@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="A platform puzzle game where Huggy Wuggy has to rescue Kissy Missy from the dungeons." />
-    <link rel="canonical" href="https://gamehubstar.com/game/25162" />
+    <meta name="description" content="Monster Love and Rescue opens as HUGGY LOVE RESCUE, showing a blue long-armed monster facing a pink monster chained to a wooden post." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Monster Love and Rescue", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/25162", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A platform puzzle game where Huggy Wuggy has to rescue Kissy Missy from the dungeons."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Monster Love and Rescue?", "acceptedAnswer": {"@type": "Answer", "text": "WASD and the arrow keys move and jump on a desktop, the instructions posted with the game say. The screen shows a LEVEL SELECT panel with ten round buttons over a castle background, the first button lit yellow and the rest locked. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Monster Love and Rescue free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Monster Love and Rescue is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Monster Love and Rescue on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Monster Love and Rescue needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/25162" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Monster Love and Rescue", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/25162", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Monster Love and Rescue opens as HUGGY LOVE RESCUE, showing a blue long-armed monster facing a pink monster chained to a wooden post."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Monster Love and Rescue?", "acceptedAnswer": {"@type": "Answer", "text": "Tap anywhere to start from the title screen, then pick level 1 on the LEVEL SELECT screen. Beyond that, no working control was verified: dragging a line from the blue monster to the pink one, clicking the blue monster, and pressing ArrowRight, D, or space produced no movement or progress. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Monster Love and Rescue free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Monster Love and Rescue is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Monster Love and Rescue on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Monster Love and Rescue needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Monster Love and Rescue Online</h1><p>A castle wall fills the background, and a level select panel sits in the middle with ten round buttons. That is Monster Love and Rescue, a platform puzzle where the job is to free Kissy Missy from the dungeons. The first button is lit yellow and the rest are locked, so the path through the game is visible from the start. The listing says each level has its own puzzles to solve and details to notice, and that the goal is to complete the puzzles without wasting time, because dawdling loses the run. The panel is the last screen the trial saw. Its shape is clear: ten levels, one open, and a rescue at the end of each. The castle setting and the round buttons keep the menu tidy, and the locked buttons give the progress a visible shape. Open level one, read the puzzle, and reach the rescue.</p><h2>How to Play</h2><p>WASD and the arrow keys move and jump on a desktop, the instructions posted with the game say. The screen shows a LEVEL SELECT panel with ten round buttons over a castle background, the first button lit yellow and the rest locked.</p><h2>Tips</h2><ul><li>Start on level one, the yellow button is the open one</li><li>Look at the whole puzzle before moving</li><li>The goal is the rescue, not the rush</li><li>Each level is a new puzzle, take it one at a time</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Monster Love and Rescue?</h3><p>WASD and the arrow keys move and jump on a desktop, the instructions posted with the game say. The screen shows a LEVEL SELECT panel with ten round buttons over a castle background, the first button lit yellow and the rest locked. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Monster Love and Rescue free?</h3><p>Yes. Monster Love and Rescue is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Monster Love and Rescue on mobile?</h3><p>No. Monster Love and Rescue needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/29645">Play Among vs Garten of Banban online</a><a href="/game/30185">Play Match Card online</a><a href="/game/35843">Play Brain Test: IQ Challenge online</a><a href="/game/37149">Play Sudoku Master online</a><a href="/game/37734">Play Difference Find Master Game online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Monster Love and Rescue Online</h1><p>The screen title reads HUGGY LOVE RESCUE rather than Monster Love and Rescue, with TAP ANYWHERE TO START underneath and a LEVEL SELECT screen where level 1 is open and most later levels are locked. Stage 1 fills the landscape frame with a pink room and floor. A blue monster with long arms stands on the left, while a pink monster is chained to a wooden post on the right. At the top, a Threshold progress bar and a STRAIGHT label hint at some kind of rescue goal, but the scene never explains itself.</p><p>That missing explanation matters, because nothing we tried moved the game forward. Dragging a line from the blue monster toward the pink one produced no line and no rescue progress. Clicking the blue monster did nothing visible, and ArrowRight, D, and space were equally ineffective. There are no on-screen touch buttons, no score, and no timer to judge an attempt by. In short, the core action is unverified, and we cannot honestly describe a control scheme that works.</p><p>What can be praised is limited to presentation: the two monsters, chain, and wooden post read clearly, and the level select at least opens. Against that, the Threshold bar and STRAIGHT label stayed unchanged through every input, two ads appeared, and a player gets no instructions to fall back on. A rescue game where the rescue never starts is difficult to recommend on evidence, whatever the intended mechanic may be. Even the locked later levels offer no clue, since progress cannot begin without a first success.</p><p>Only curious players willing to experiment with an unresponsive first stage should try this. Anyone wanting a confirmed puzzle, working touch controls, or clear guidance will be better served by a different rescue game.</p><h2>How to Play</h2><p>Tap anywhere to start from the title screen, then pick level 1 on the LEVEL SELECT screen. Beyond that, no working control was verified: dragging a line from the blue monster to the pink one, clicking the blue monster, and pressing ArrowRight, D, or space produced no movement or progress. No instructions or touch buttons are shown.</p><h2>Tips</h2><ul><li>Start with level 1, since the rest of LEVEL SELECT is mostly locked.</li><li>Do not assume dragging works; a drag from blue to pink changed nothing in our test.</li><li>Watch the Stage 1 Threshold bar and STRAIGHT label for any sign of progress.</li><li>Expect ads, and be ready to leave if the rescue action does not respond.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Monster Love and Rescue?</h3><p>Tap anywhere to start from the title screen, then pick level 1 on the LEVEL SELECT screen. Beyond that, no working control was verified: dragging a line from the blue monster to the pink one, clicking the blue monster, and pressing ArrowRight, D, or space produced no movement or progress. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Monster Love and Rescue free?</h3><p>Yes. Monster Love and Rescue is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Monster Love and Rescue on mobile?</h3><p>No. Monster Love and Rescue needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/29645">Play Among vs Garten of Banban online</a><a href="/game/30185">Play Match Card online</a><a href="/game/34564">Play Bubble Shoot Merge Box 2048 online</a><a href="/game/35223">Play Stickman Archer Kick online</a><a href="/game/35800">Play 2048 Shoot Merge Number 3D online</a><a href="/game/35843">Play Brain Test: IQ Challenge online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

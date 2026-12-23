@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="A choice-driven rescue puzzle where you pick the right tool to save a girl from danger — one wrong pick and it&#x27;s over." />
-    <link rel="canonical" href="https://gamehubstar.com/game/save-the-girl-epic" />
+    <meta name="description" content="A portrait choice game where a girl tied to a chair waits while you pick between two tool cards, scissors and a lighter." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Save The Girl Epic", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/save-the-girl-epic", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A choice-driven rescue puzzle where you pick the right tool to save a girl from danger — one wrong pick and it's over."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Save The Girl Epic?", "acceptedAnswer": {"@type": "Answer", "text": "Tap to select one of the two offered items. Touch or mouse click — no keyboard needed. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Save The Girl Epic free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Save The Girl Epic is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Save The Girl Epic on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Save The Girl Epic needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/save-the-girl-epic" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Save The Girl Epic", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/save-the-girl-epic", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A portrait choice game where a girl tied to a chair waits while you pick between two tool cards, scissors and a lighter."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Save The Girl Epic?", "acceptedAnswer": {"@type": "Answer", "text": "Tap or click one of the two tool cards below the scene; clicking the scissors greyed out the card and started the rescue. There is no joystick or movement control. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Save The Girl Epic free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Save The Girl Epic is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Save The Girl Epic on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Save The Girl Epic works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Save The Girl Epic Online</h1><p>The setup is brutally simple: a blonde woman tied to a chair in a dim basement, shelves of boxes behind her, a single hanging lamp. At the bottom, two items — scissors and a lighter. Pick right and she walks out; pick wrong and the level resets. Save The Girl Epic is a pure decision puzzle, and the screenshots capture exactly why the genre hooks people.</p><p>Level 1 into 2 shows the formula working. The basement is rendered with care — pipes along the wall, a vent, a locked door — and the girl&#x27;s worried expression sells the stakes. The two-item choice is the whole game: there&#x27;s no timer, no dexterity test, just you reading the scene and committing. Scissors for the ropes seems obvious, but the lighter&#x27;s presence makes you second-guess — what if cutting isn&#x27;t the answer here?</p><p>For puzzle fans, this is the &quot;one more try&quot; loop at its leanest. The official description promises varied dangers across levels plus decoration and clothing shops for style, but the core is that delicious moment of hesitation before you tap. Wrong picks sting just enough to make the right one satisfying.</p><h2>How to Play</h2><p>Tap to select one of the two offered items. Touch or mouse click — no keyboard needed.</p><h2>Tips</h2><ul><li>Study the scene before choosing; the room details hint at the right tool. Scissors cut bindings but won&#x27;t help against every threat. The lighter can be clever or catastrophic — think about what&#x27;s flammable nearby. Wrong choices fail the level, but retrying is free and fast.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Save The Girl Epic?</h3><p>Tap to select one of the two offered items. Touch or mouse click — no keyboard needed. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Save The Girl Epic free?</h3><p>Yes. Save The Girl Epic is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Save The Girl Epic on mobile?</h3><p>No. Save The Girl Epic needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/pull-him-out-online">Play Pull Him Out Online online</a><a href="/game/thief-puzzle-online">Play Thief Puzzle Online online</a><a href="/game/woody-block-puzzles">Play Woody Block Puzzles online</a><a href="/game/prison-escape-online">Play Prison Escape Online online</a><a href="/game/impostor-rescue-online">Play Impostor Rescue Online online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Save The Girl Epic Online</h1><p>Save The Girl Epic announces itself on the loading screen, then opens on a main screen with Start Game, an LVL-1 marker, and a gear icon. The scene is portrait with black sides, set indoors in what looks like a warehouse space. A girl is tied to a chair in the middle of the frame, and below her sit two tool cards: a pair of scissors and a lighter. The whole decision is right there on screen. There is no map to explore and no character to steer; the tension comes purely from picking the right tool.</p><p>Controls could hardly be simpler. You tap or click one of the two cards, and the game responds immediately. In our test, clicking the scissors greyed out that card, a rescue animation played, and a WIN screen appeared with a Next option. Coins rose from 100 to 130, a gain of 30 for the successful rescue. There is no joystick and no timing element that we saw. What we did not test is the wrong choice, so we cannot say what happens if you pick the lighter or how harshly a mistake is punished.</p><p>As a quick choice game, the format works: the scene reads instantly, the two options are obvious, and the coin reward gives a small sense of progress. The limits are just as clear. Each level appears to hinge on a single tap, so there is little depth beyond guessing or reasoning out the safer tool. Two ads appeared before or at the start, which is heavy for a game whose first level takes seconds. Whether later levels add trickier dilemmas is something our test did not reach, so that remains an open question.</p><p>This suits players who want a very light, tap-and-see rescue game in short bursts. Anyone looking for puzzles with real deduction or longer levels will likely find one choice per stage too thin.</p><h2>How to Play</h2><p>Tap or click one of the two tool cards below the scene; clicking the scissors greyed out the card and started the rescue. There is no joystick or movement control.</p><h2>Tips</h2><ul><li>Compare both tool cards before choosing; only one pick was tested.</li><li>The scissors choice worked in our test and raised coins from 100 to 130.</li><li>Tap Next after the WIN screen to continue past LVL-1.</li><li>Expect two ads before or at the start of play.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Save The Girl Epic?</h3><p>Tap or click one of the two tool cards below the scene; clicking the scissors greyed out the card and started the rescue. There is no joystick or movement control. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Save The Girl Epic free?</h3><p>Yes. Save The Girl Epic is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Save The Girl Epic on mobile?</h3><p>Yes. Save The Girl Epic works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/pull-him-out-online">Play Pull Him Out Online online</a><a href="/game/thief-puzzle-online">Play Thief Puzzle Online online</a><a href="/game/woody-block-puzzles">Play Woody Block Puzzles online</a><a href="/game/prison-escape-online">Play Prison Escape Online online</a><a href="/game/impostor-rescue-online">Play Impostor Rescue Online online</a><a href="/game/brain-test-iq-challenge">Play Brain Test: IQ Challenge online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

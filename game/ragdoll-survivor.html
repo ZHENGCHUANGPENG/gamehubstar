@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Ragdoll Survivor is a physics-based stickman brawler set against a dusty sunset arena." />
-    <link rel="canonical" href="https://gamehubstar.com/game/ragdoll-survivor" />
+    <meta name="description" content="A landscape arena fighter where a blue-clad hero punches and kicks ragdoll enemies in a fenced forest arena." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Ragdoll Survivor", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/ragdoll-survivor", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Ragdoll Survivor is a physics-based stickman brawler set against a dusty sunset arena."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Ragdoll Survivor?", "acceptedAnswer": {"@type": "Answer", "text": "On a computer, move with A and D, jump with W, duck with S, punch with F, smash with G, block with C, dash with Shift, grab with E, and trigger the super with R. The full key list sits at the bottom of the screen. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Ragdoll Survivor free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Ragdoll Survivor is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Ragdoll Survivor on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Ragdoll Survivor needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/ragdoll-survivor" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Ragdoll Survivor", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/ragdoll-survivor", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A landscape arena fighter where a blue-clad hero punches and kicks ragdoll enemies in a fenced forest arena."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Ragdoll Survivor?", "acceptedAnswer": {"@type": "Answer", "text": "A/D move, W jump, S crouch, F punch, and G kick, as labelled on screen; D, F, W, and G all worked in our test. Touch buttons at the bottom were seen but not verified. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Ragdoll Survivor free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Ragdoll Survivor is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Ragdoll Survivor on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Ragdoll Survivor needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Ragdoll Survivor Online</h1><p>Ragdoll Survivor understands that floppy physics and stickman combat are a match made in heaven. The arena opens on a hazy sunset, a watchtower silhouette, and a supply crate floating down on a tiny parachute, and then your red stickman squares up with a helpful PUNCH: press F floating overhead. Every limb is a live physics joint, so fights never look the same twice: punches spin torsos, grabs turn into wild throws, and a well-timed smash can fold an opponent like a lawn chair. The chapter-and-level framing sets a KNOCK DOWN target of 0 out of 6 in the opening level, with a score counter for aggressive play.</p><p>The generous controls are the draw: nine moves in a tidy bar at the bottom of the screen, so you never have to guess. Chaining dash-punch-grab combos to see what ridiculous pose the physics spits out next is where the game earns its time. The flip side is the chaos: with every limb simulated, hits can feel random, and trading blows rarely ends well for you. There is no phone version, so the full key list stays on the computer.</p><p>Pick this up if you enjoy physics toys and stickman brawlers, chaotic fights, and combo experiments where ragdolls fly. Avoid it if you want precise, predictable combat, or if you need phone play.</p><h2>How to Play</h2><p>On a computer, move with A and D, jump with W, duck with S, punch with F, smash with G, block with C, dash with Shift, grab with E, and trigger the super with R. The full key list sits at the bottom of the screen. PUNCH with F is your bread and butter; learn its range first. Dash through enemies to reposition, block before a big swing lands, and grab with E then follow with smash to tick the KNOCK DOWN counter toward the goal.</p><h2>Tips</h2><ul><li>PUNCH (F) is your bread and butter — the tutorial prompt appears for a reason, so get comfortable with its range first.</li><li>Dash (Shift) through enemies to reposition; standing in the middle of a crowd is how health bars disappear.</li><li>Block (C) before a big swing lands — trading hits with ragdoll physics rarely ends well for you.</li><li>Grab (E) an enemy, then follow with smash (G); watch the KNOCK DOWN counter tick toward the level goal.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Ragdoll Survivor?</h3><p>On a computer, move with A and D, jump with W, duck with S, punch with F, smash with G, block with C, dash with Shift, grab with E, and trigger the super with R. The full key list sits at the bottom of the screen. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Ragdoll Survivor free?</h3><p>Yes. Ragdoll Survivor is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Ragdoll Survivor on mobile?</h3><p>No. Ragdoll Survivor needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Action games"><span>More Action games:</span><a href="/game/among-space-escape">Play Among Space Escape online</a><a href="/game/stickman-bow-clash">Play Stickman Bow Clash online</a><a href="/game/noob-vs-zombies-forest-biome">Play Noob vs Zombies - Forest biome online</a><a href="/game/1427">Play Super Stickman Hook online</a><a href="/game/1704">Play StickMan Team Force online</a><a href="/game/2493">Play Stickman Street Fighting online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/action.html">More Action games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Ragdoll Survivor Online</h1><p>Ragdoll Survivor opens on a title screen offering CAMPAIGN, SURVIVAL, and 2 PLAYERS modes, and our test went into LEVEL 1, the Forest Arena. The landscape view fills the width, showing a forest clearing enclosed by a wooden fence with raised platforms. Your hero wears blue and faces several ragdoll enemies who flop and stagger as they take hits. A COMBO label flashes during fighting, the score climbs in the HUD, and a knockout counter tracks progress toward clearing the arena. It is immediately clear what kind of game this is.</p><p>The on-screen key guide lists A and D to move, W to jump, S to crouch, F to punch, and G to kick. In our test, D, F, W, and G all worked as labelled, giving this the most direct feedback of its batch. The score rose from 0 to readings of 119 and 667, knockouts moved from 0/6 to at least 1/6, and HP stayed at 100 throughout. Touch buttons with arrows, a fist, and a foot icon sit along the bottom, but we did not verify them, so keyboard play is the confirmed route.</p><p>The fighting feels responsive, and watching ragdoll enemies crumple is the main pleasure here. No ad interrupted entering the campaign, which kept the start clean. On the downside, enemies and score move fast and the screen gets busy, so it can be hard to track exactly who hit whom. Our test also left SURVIVAL and 2 PLAYERS unverified, so we cannot vouch for those modes or how the game holds up beyond the opening arena. The touch controls being unproven is another caveat for phone players.</p><p>This suits keyboard players who enjoy scrappy arena brawling and watching physics-driven knockouts pile up. If you need verified touch controls or a calmer pace, wait until those parts are confirmed before committing.</p><h2>How to Play</h2><p>A/D move, W jump, S crouch, F punch, and G kick, as labelled on screen; D, F, W, and G all worked in our test. Touch buttons at the bottom were seen but not verified.</p><h2>Tips</h2><ul><li>Use D to close distance, then F for punches and G for kicks.</li><li>Watch the knockout counter; it moved from 0/6 to at least 1/6 in our test.</li><li>W jumps, which helps when enemies crowd the wooden platforms.</li><li>Expect a busy screen, since enemies and score change quickly.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Ragdoll Survivor?</h3><p>A/D move, W jump, S crouch, F punch, and G kick, as labelled on screen; D, F, W, and G all worked in our test. Touch buttons at the bottom were seen but not verified. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Ragdoll Survivor free?</h3><p>Yes. Ragdoll Survivor is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Ragdoll Survivor on mobile?</h3><p>No. Ragdoll Survivor needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Action games"><span>More Action games:</span><a href="/game/among-space-escape">Play Among Space Escape online</a><a href="/game/stickman-bow-clash">Play Stickman Bow Clash online</a><a href="/game/noob-vs-zombies-forest-biome">Play Noob vs Zombies - Forest biome online</a><a href="/game/1427">Play Super Stickman Hook online</a><a href="/game/1704">Play StickMan Team Force online</a><a href="/game/2493">Play Stickman Street Fighting online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/action.html">More Action games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

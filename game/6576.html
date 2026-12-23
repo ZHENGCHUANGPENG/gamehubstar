@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Drifty Master shows its logo on a blue screen: a checkered flag, orange and yellow flames, and Drifty Master in yellow and red letters." />
-    <link rel="canonical" href="https://gamehubstar.com/game/6576" />
+    <meta name="description" content="Drifty Master is a third-person city racer with a garage, Time Trial mode and a white sports car that accelerates on its own." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Drifty Master", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/6576", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Drifty Master shows its logo on a blue screen: a checkered flag, orange and yellow flames, and Drifty Master in yellow and red letters."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Drifty Master?", "acceptedAnswer": {"@type": "Answer", "text": "On desktop, steer and interact with AD or the arrow keys, as the posted instructions note. The title and tags mark this as a driving and racing game, so play it on a desktop keyboard setup. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Drifty Master free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Drifty Master is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Drifty Master on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Drifty Master needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/6576" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Drifty Master", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/6576", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Drifty Master is a third-person city racer with a garage, Time Trial mode and a white sports car that accelerates on its own."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Drifty Master?", "acceptedAnswer": {"@type": "Answer", "text": "The car auto-accelerates. W, A, D and ArrowLeft were pressed in our test, but steering is unverified. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Drifty Master free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Drifty Master is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Drifty Master on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Drifty Master needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Drifty Master Online</h1><p>The loading screen is complete and confident: a dark blue background, a black panel carrying the Drifty Master logo in yellow and red, a checkered flag on the left, flames sweeping across the top, and the words 100% Loading Complete underneath in white italics. It is a proper racing-game title treatment, and it leaves no doubt about the theme before a single car appears. The developer note adds the shape of the game, a three-dimensional roadster racer with different tracks and difficulties, aimed at players who enjoy driving, and the drift tag in the title does the rest of the signalling. No car, track, or drift is visible on the loading screen itself, so the driving remains developer-described, not shown. The keyboard control note, plus the driving and racing tags, is why it is placed on desktop only from the start.</p><h2>How to Play</h2><p>On desktop, steer and interact with AD or the arrow keys, as the posted instructions note. The title and tags mark this as a driving and racing game, so play it on a desktop keyboard setup.</p><h2>Tips</h2><ul><li>Wait for the Loading Complete line before doing anything, since the logo screen marks the ready state.</li><li>Practise steering with the arrow keys first, because the note gives AD and arrows as the control set.</li><li>Treat drifting as a steering skill to learn slowly, rather than forcing slides on the first run.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Drifty Master?</h3><p>On desktop, steer and interact with AD or the arrow keys, as the posted instructions note. The title and tags mark this as a driving and racing game, so play it on a desktop keyboard setup. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Drifty Master free?</h3><p>Yes. Drifty Master is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Drifty Master on mobile?</h3><p>No. Drifty Master needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Racing games"><span>More Racing games:</span><a href="/game/7112">Play City Bike Stunt 2 online</a><a href="/game/7167">Play Ramp Car Stunts Impossible online</a><a href="/game/7396">Play Monster Truck Extreme Racing online</a><a href="/game/9311">Play Crazy City Mercenary Driver online</a><a href="/game/10038">Play Meya City Stunt online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/racing.html">More Racing games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Drifty Master Online</h1><p>No big title screen greeted us here; instead the game opens in a garage with START, UPGRADE, MODE, RACE, COLOR and WHEEL options. The mode page showed Time Trial, LEVEL 1 and a Best time of 01:23. Oddly, the garage platform at first showed no car body at all. On track, though, a white sports car appears in third person on a full-width landscape city circuit with towers, bends, red and white kerbs and blue direction arrows. The HUD counted time from 00:25 to 00:42, speed around 110 km/h and distance from 84/922 m to 292/922 m before a crash dropped speed to 0.</p><p>The car accelerates by itself, so the important question is steering, and that remains unverified. We pressed W, A, D and ArrowLeft during the run, but a crash and a PAUSED screen with CONTINUE arrived before any single input could be isolated. START had to be clicked twice to reach the track, and a LUCKY GIFT popup had to be closed with GIVE UP while the car was already running. There is a brake touch button at the bottom left and a nitro bottle icon on the right, but neither effect was verified. Coins showed 500 and diamonds 0.</p><p>The city track itself looks presentable, with clear kerbs and arrows, and the distance, speed and time readouts give a proper time-trial feel. Auto-acceleration could suit players who only want to steer. However, the empty garage platform, the double START click, an ad after START and a gift popup during a live run all work against it. Most importantly, we cannot confirm that steering, braking or nitro actually respond as expected, because the run ended in a crash before those inputs could be tested cleanly.</p><p>Curious racing fans on desktop may want a quick look at the city circuit. Anyone who needs proven controls, reliable touch driving or an interruption-free start should wait or choose another racer.</p><h2>How to Play</h2><p>The car auto-accelerates. W, A, D and ArrowLeft were pressed in our test, but steering is unverified. A brake touch button sits bottom-left and a nitro bottle icon on the right; both effects are unverified.</p><h2>Tips</h2><ul><li>Be ready to drive as soon as the track loads, because the car accelerates by itself.</li><li>Close popups quickly; a LUCKY GIFT window appeared while our car was already running.</li><li>Watch the distance counter, shown as metres out of 922 m, alongside speed and time.</li><li>Treat steering, brake and nitro as unverified until you confirm them on your own device.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Drifty Master?</h3><p>The car auto-accelerates. W, A, D and ArrowLeft were pressed in our test, but steering is unverified. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Drifty Master free?</h3><p>Yes. Drifty Master is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Drifty Master on mobile?</h3><p>No. Drifty Master needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Racing games"><span>More Racing games:</span><a href="/game/7112">Play City Bike Stunt 2 online</a><a href="/game/7167">Play Ramp Car Stunts Impossible online</a><a href="/game/7396">Play Monster Truck Extreme Racing online</a><a href="/game/9311">Play Crazy City Mercenary Driver online</a><a href="/game/10038">Play Meya City Stunt online</a><a href="/game/10725">Play Advance Car Parking Driver Simulator online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/racing.html">More Racing games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

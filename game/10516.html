@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="2 Player Among Soccer is a two-player football game starring bean-shaped crewmates: play against others or challenge a friend in 2 Player mode." />
-    <link rel="canonical" href="https://gamehubstar.com/game/10516" />
+    <meta name="description" content="2 Player Among Soccer is a space-station football game pitting a red Among-style character against a blue one, with quick match, local two-player." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "2 Player Among Soccer", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/10516", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "2 Player Among Soccer is a two-player football game starring bean-shaped crewmates: play against others or challenge a friend in 2 Player mode."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play 2 Player Among Soccer?", "acceptedAnswer": {"@type": "Answer", "text": "On a computer, Player 1 jumps with the Up arrow, moves with the Left and Right arrows, kicks with P or the Down arrow, and triggers a super bonus with K. Player 2 jumps with W; check the in-game prompts for the second player remaining keys before a versus match. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is 2 Player Among Soccer free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. 2 Player Among Soccer is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play 2 Player Among Soccer on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. 2 Player Among Soccer needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/10516" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "2 Player Among Soccer", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/10516", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "2 Player Among Soccer is a space-station football game pitting a red Among-style character against a blue one, with quick match, local two-player."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play 2 Player Among Soccer?", "acceptedAnswer": {"@type": "Answer", "text": "On-screen labels show W to jump, A and D to move, and Space to shoot. Keys were pressed and the score changed, but single-key effects could not be isolated because the match advanced behind an ad. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is 2 Player Among Soccer free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. 2 Player Among Soccer is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play 2 Player Among Soccer on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. 2 Player Among Soccer needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>2 Player Among Soccer Online</h1><p>2 Player Among Soccer wears its joke on its title screen. Two bean-shaped crewmates float against a starry sky, one black and orange with a glowing yellow visor, one purple with a blue tuft, and between them a soccer ball sits inside the title lettering itself. The words 2 Player run in orange above Among Soccer in blue, which tells you the format before any menu appears: this is a duel, not a solo campaign. The developer description backs that up in one line: get ready for challenging soccer matches with Among Soccer, play against others, or challenge your friends in 2 Player mode. That is the whole pitch, and it is enough, because the crewmate look already makes a simple football duel feel playful. The title screen is clean, bright, and easy to read, with no clutter around the two characters and the ball.</p><h2>How to Play</h2><p>On a computer, Player 1 jumps with the Up arrow, moves with the Left and Right arrows, kicks with P or the Down arrow, and triggers a super bonus with K. Player 2 jumps with W; check the in-game prompts for the second player remaining keys before a versus match.</p><h2>Tips</h2><ul><li>Learn Player 1 controls first in a solo round, since the arrow keys plus P and K take a moment to feel natural.</li><li>Jump to meet high balls instead of waiting under them, because a crewmate who jumps first usually wins the header.</li><li>Save the super bonus for a moment when you are close to goal, since a bonus wasted from far away rarely scores.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play 2 Player Among Soccer?</h3><p>On a computer, Player 1 jumps with the Up arrow, moves with the Left and Right arrows, kicks with P or the Down arrow, and triggers a super bonus with K. Player 2 jumps with W; check the in-game prompts for the second player remaining keys before a versus match. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is 2 Player Among Soccer free?</h3><p>Yes. 2 Player Among Soccer is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play 2 Player Among Soccer on mobile?</h3><p>No. 2 Player Among Soccer needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Sports games"><span>More Sports games:</span><a href="/game/12827">Play Euro 2020 ( 2021 ) online</a><a href="/game/12915">Play FOOTBALL LEGENDS 2021 online</a><a href="/game/13128">Play Penalty EURO 2021 online</a><a href="/game/15030">Play Hoop Stars online</a><a href="/game/15841">Play Cycle Extreme online</a><a href="/game/15843">Play Soccer Random online</a><a href="/game/20339">Play Soccer Rush online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/sports.html">More Sports games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>2 Player Among Soccer Online</h1><p>A red Among-style character faces a blue one on a space-station pitch, goals at both ends and the ball in the centre. The title screen reads 2 PLAYER AMONG SOCCER, with QUICK MATCH, 2 PLAYERS, SHOP and FREE COINS buttons and a coin count of 0. Quick match first showed SEARCHING FOR OPPONENT, then play began in full-width landscape. In our test the score moved fast: after an ad break the board already read YOU 3-0 ALBUMINE with the timer at 44 and a GOOOOL message on screen. Play continued to timer 32 and then 20, by which point the score was 4-0.</p><p>The game labels its own controls on screen: W for Jump, A and D for Move, and Space for Shoot. We pressed those keys and the ball and score changed, but honest testing stops there. The match auto-advanced and, crucially, kept running behind an ad, so the effect of any single key could not be isolated from the automatic opponent and the general flow of play. No touch buttons appeared, which makes this a keyboard game in practice. The local 2 PLAYERS mode was not verified, and quick match is against an automatic opponent rather than a person.</p><p>As a spectacle it works: the station pitch, coloured characters and big goal message are cheerful, and goals clearly happen at a lively pace. A labelled control scheme is also welcome. The serious problem is fairness and feedback. A match that continues and scores behind an ad can hand you goals, or cost you them, while you cannot see or respond. Combined with unverified local multiplayer and unisolated key effects, we cannot promise that your inputs decide the result. One ad appeared, and it covered live play rather than a menu.</p><p>Desktop players who want a silly, fast football novelty may enjoy a quick match. Anyone wanting touch controls, verified two-player action or a fair contest should look elsewhere.</p><h2>How to Play</h2><p>On-screen labels show W to jump, A and D to move, and Space to shoot. Keys were pressed and the score changed, but single-key effects could not be isolated because the match advanced behind an ad. No touch buttons were shown.</p><h2>Tips</h2><ul><li>Use QUICK MATCH for a fast game against an automatic opponent.</li><li>Remember the labels: W jumps, A and D move, Space shoots.</li><li>Do not leave during an ad break; our match kept running and scoring behind one.</li><li>Local 2 PLAYERS mode is unverified, so test it before relying on it with a friend.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play 2 Player Among Soccer?</h3><p>On-screen labels show W to jump, A and D to move, and Space to shoot. Keys were pressed and the score changed, but single-key effects could not be isolated because the match advanced behind an ad. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is 2 Player Among Soccer free?</h3><p>Yes. 2 Player Among Soccer is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play 2 Player Among Soccer on mobile?</h3><p>No. 2 Player Among Soccer needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Sports games"><span>More Sports games:</span><a href="/game/12075">Play Soccer Kick Ball online</a><a href="/game/12301">Play Head Ball Soccer online</a><a href="/game/12625">Play Merge Puppet Soccer: Headball Star Soccer online</a><a href="/game/12827">Play Euro 2020 ( 2021 ) online</a><a href="/game/12915">Play FOOTBALL LEGENDS 2021 online</a><a href="/game/13128">Play Penalty EURO 2021 online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/sports.html">More Sports games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/two-player-games-with-friend.html">Two Player Games to Play with a Friend</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

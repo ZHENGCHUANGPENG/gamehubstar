@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="A city driving game opening on a yellow sports car standing on a city street under a Real City Driving 2 title." />
-    <link rel="canonical" href="https://gamehubstar.com/game/3330" />
+    <meta name="description" content="Real City Driving 2 is a third-person city drive in a yellow sedan, with car selection, colour options, and 500 coins shown in the menu." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Real City Driving 2", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/3330", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A city driving game opening on a yellow sports car standing on a city street under a Real City Driving 2 title."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Real City Driving 2?", "acceptedAnswer": {"@type": "Answer", "text": "On a desktop drive with the WASD keys, brake with Space, and change the camera with C, in the words of the posted instructions. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Real City Driving 2 free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Real City Driving 2 is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Real City Driving 2 on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Real City Driving 2 needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/3330" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Real City Driving 2", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/3330", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Real City Driving 2 is a third-person city drive in a yellow sedan, with car selection, colour options, and 500 coins shown in the menu."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Real City Driving 2?", "acceptedAnswer": {"@type": "Answer", "text": "Keyboard: W drives forward, confirmed in our test; A and D were pressed alongside it. Touch: steering arrows sit at bottom left and brake and accelerator pedals at bottom right, but touch control was not verified. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Real City Driving 2 free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Real City Driving 2 is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Real City Driving 2 on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Real City Driving 2 needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Real City Driving 2 Online</h1><p>What opens is a yellow sports car on a city street, with the words Real City Driving 2 across the top and the road stretching ahead. That is the entire promise, and the listing says it in one line: select different super cars and drive them as fast as possible across the city. The layout runs wide, the car is drawn large in the middle, and the city behind it gives the speed somewhere to go. Driving uses the keyboard, WASD to drive, Space to brake, and C to change the camera, which keeps the game on the desktop. The result is a straightforward city driver with no maze of menus: pick a car, hit the road, and drive. The yellow car against the grey street makes the speed easy to feel. The city blocks and the traffic give the drive its texture, and the camera switch lets the player watch the road from another angle.</p><h2>How to Play</h2><p>On a desktop drive with the WASD keys, brake with Space, and change the camera with C, in the words of the posted instructions.</p><h2>Tips</h2><ul><li>Pick a super car and learn its speed on a straight road first</li><li>Brake with Space before the tight corners</li><li>Switch the camera with C to see the traffic ahead</li><li>Keep to the open lanes when the city gets busy</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Real City Driving 2?</h3><p>On a desktop drive with the WASD keys, brake with Space, and change the camera with C, in the words of the posted instructions. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Real City Driving 2 free?</h3><p>Yes. Real City Driving 2 is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Real City Driving 2 on mobile?</h3><p>No. Real City Driving 2 needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Racing games"><span>More Racing games:</span><a href="/game/3918">Play City Car Stunt 3 online</a><a href="/game/4484">Play City Bike Stunt online</a><a href="/game/4511">Play Fly Car Stunt 5 online</a><a href="/game/4819">Play Stock Car Hero online</a><a href="/game/5169">Play Supercars Zombie Driving online</a><a href="/game/5184">Play Two Bike Stunts online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/racing.html">More Racing games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Real City Driving 2 Online</h1><p>REAL CITY DRIVING 2 opens with a PLAY NOW button and a yellow sedan parked on a city street. The car selection screen offers SELECT, a CLASSIC label, colour options, and a balance of 500 coins, so choosing a look is part of the menu routine. In the level, the camera follows the yellow sedan from behind through streets with towers, street lamps, zebra crossings, and other vehicles. A minimap sits at top left, pause and camera icons are available, and no speed or timer numbers were seen during our drive.</p><p>Driving feedback is the reassuring part. Pressing W clearly moved the sedan forward, and A and D were pressed as part of the same test, so keyboard players have at least a confirmed way to get rolling. Touch controls are drawn on screen, with steering arrows at bottom left and brake and accelerator pedals at bottom right, but they were not verified in our test. That distinction matters: the icons exist, yet only the keyboard route is proven here.</p><p>Visually, the city is rough rather than polished, and nobody should expect fine detail from the towers or traffic. Still, the sedan responds, the streets read clearly enough, and the minimap helps. Two ads appeared around PLAY NOW, although the game stayed in the menu during them instead of starting a timer behind the interruption. No speedometer or countdown was visible, which keeps the drive casual but also removes any sense of measured progress. The 500 coins and colour choices likewise went untested beyond the selection screen itself.</p><p>This suits keyboard players wanting a simple, low-pressure city drive with other vehicles around. Touch-only players should test the pedals cautiously, and anyone wanting races, timers, or polished graphics should look elsewhere.</p><h2>How to Play</h2><p>Keyboard: W drives forward, confirmed in our test; A and D were pressed alongside it. Touch: steering arrows sit at bottom left and brake and accelerator pedals at bottom right, but touch control was not verified. Use PLAY NOW to start, SELECT on the car screen, and the pause and camera icons in level.</p><h2>Tips</h2><ul><li>Press W to get the yellow sedan moving; that input gave clear feedback.</li><li>Use the minimap at top left to read the streets, towers, and zebra crossings.</li><li>Check the CLASSIC label and colour options on the SELECT screen before starting.</li><li>Expect two ads around PLAY NOW, though the game stayed in the menu during them.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Real City Driving 2?</h3><p>Keyboard: W drives forward, confirmed in our test; A and D were pressed alongside it. Touch: steering arrows sit at bottom left and brake and accelerator pedals at bottom right, but touch control was not verified. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Real City Driving 2 free?</h3><p>Yes. Real City Driving 2 is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Real City Driving 2 on mobile?</h3><p>No. Real City Driving 2 needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Racing games"><span>More Racing games:</span><a href="/game/3918">Play City Car Stunt 3 online</a><a href="/game/4484">Play City Bike Stunt online</a><a href="/game/4511">Play Fly Car Stunt 5 online</a><a href="/game/4819">Play Stock Car Hero online</a><a href="/game/5169">Play Supercars Zombie Driving online</a><a href="/game/5184">Play Two Bike Stunts online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/racing.html">More Racing games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

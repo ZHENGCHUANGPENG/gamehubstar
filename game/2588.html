@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="A pixel-art gang shooter with a jungle campaign and multiplayer modes." />
-    <link rel="canonical" href="https://gamehubstar.com/game/2588" />
+    <meta name="description" content="PGA3 Survival is a low-poly third-person survival game set around grey castle platforms and black towers." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PGA3 Survival", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/2588", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A pixel-art gang shooter with a jungle campaign and multiplayer modes."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play PGA3 Survival?", "acceptedAnswer": {"@type": "Answer", "text": "The posted keys are the standard shooter layout: W A S D to move, mouse to aim and shoot, Space to jump, Shift to run, Tab for the menu. Press Enter to open chat in multiplayer, type your message, and press Enter again to send it. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is PGA3 Survival free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. PGA3 Survival is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play PGA3 Survival on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. PGA3 Survival needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/2588" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PGA3 Survival", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/2588", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "PGA3 Survival is a low-poly third-person survival game set around grey castle platforms and black towers."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play PGA3 Survival?", "acceptedAnswer": {"@type": "Answer", "text": "Keyboard and mouse. W moved the character forward in our test; Tab opened and closed the pause menu. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is PGA3 Survival free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. PGA3 Survival is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play PGA3 Survival on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. PGA3 Survival needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>PGA3 Survival Online</h1><p>Survival pixel gang shooting is the pitch in one line, and the official description gives it its shape: a jungle map, a lot of missions in the campaign, each campaign with its own difficulty and a different map, plus game modes to try with friends around the world, with chat by pressing Enter. The pixel art keeps the look light while the Unity engine handles the 3D, and the jungle setting is a welcome change from the usual desert and urban rotation. Only the Unity loader was captured during startup, so the campaign and the chat are the developer&#x27;s promises until a mission loads.</p><p>The best part is the two games in one: a mission-based jungle campaign gives solo players a real progression path, which many browser shooters skip, and the multiplayer chat signals an actual community rather than bot-filled lobbies. The controls are the genre standard, so the learning curve is flat. The gap is population and proof: multiplayer needs real players to work, the jungle cover and the mission variety are claims from the listing, and the pixel look will not suit players who want realistic soldiers and weapons.</p><p>A good fit for pixel-shooter fans who want a jungle campaign on a desktop, solo or with friends over chat, in short sessions, while players after realistic graphics, or anyone looking to play a shooter on a phone, should look elsewhere.</p><h2>How to Play</h2><p>The posted keys are the standard shooter layout: W A S D to move, mouse to aim and shoot, Space to jump, Shift to run, Tab for the menu. Press Enter to open chat in multiplayer, type your message, and press Enter again to send it. This is a desktop game: phones are not supported, so the keyboard layout is the only way in. Pick a mission in the campaign first, since each map has its own difficulty.</p><h2>Tips</h2><ul><li>Finish the early missions first to learn each map&#x27;s layout.</li><li>Use chat with Enter to coordinate, since random teammates play better with callouts.</li><li>Use the jungle foliage as cover instead of fighting in the open.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play PGA3 Survival?</h3><p>The posted keys are the standard shooter layout: W A S D to move, mouse to aim and shoot, Space to jump, Shift to run, Tab for the menu. Press Enter to open chat in multiplayer, type your message, and press Enter again to send it. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is PGA3 Survival free?</h3><p>Yes. PGA3 Survival is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play PGA3 Survival on mobile?</h3><p>No. PGA3 Survival needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Shooting games"><span>More Shooting games:</span><a href="/game/2870">Play Stickman Zombie 3D online</a><a href="/game/4876">Play Zombie Parade Defense online</a><a href="/game/5311">Play Brutal Battle Royale online</a><a href="/game/5360">Play Drunken Duel online</a><a href="/game/5548">Play Brutal Zombies online</a><a href="/game/5924">Play Ninja Clash Heroes online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/shooting.html">More Shooting games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>PGA3 Survival Online</h1><p>The menu puts one word in large letters, SURVIVAL, with SINGLE PLAYER and MULTIPLAYER below it. Choosing single player leads to a level page showing LEVEL 1 beside a star icon and a row of locks, plus TO MENU, CHANGE CHARACTER and MULTIPLAYER options. The level itself is a low-poly scene in landscape with blurred sides: grey castle walls and platforms, black towers, stairs and a spike pit. Your character is shown from behind in third person with an axe on the back. The HUD tracked SCORE rising from 16/90 to 18/90, PK from 45 to 47, HP at 100 and ammo at 100/500.</p><p>Getting started was not obvious. The star for LEVEL 1 needed a double-click, and nothing on screen hinted at that. Once in, W moved the character forward, while a space jump could not be verified in our test. The pause menu offers RESUME, RESTART LEVEL, EXIT TO MENU, CONTROLS and SETTINGS, and the HUD reminds you that TAB opens the menu. Oddly, clicking RESUME did not close that menu for us; pressing Tab did. No on-screen touch buttons appeared at any point, so this is a keyboard and mouse game as far as we could see.</p><p>There is a real scene here rather than an empty arena, and the castle layout with stairs, towers and a spike pit gives the level some shape. The changing SCORE and PK counters also suggest something is being tracked as you move around. Against that, the unclear level entry, the unresponsive RESUME button and the unverified jump make the first minutes rougher than they should be. Multiplayer did not help either: it showed a connecting message for about twenty seconds, then returned to the menu with PeerCreated and no match. One skippable ad appeared during testing.</p><p>This suits patient desktop players who enjoy poking around a low-poly castle and do not mind rough edges. If you want clear instructions, touch controls or a multiplayer match that starts reliably, look elsewhere for now.</p><h2>How to Play</h2><p>Keyboard and mouse. W moved the character forward in our test; Tab opened and closed the pause menu. Space jump is unverified, and no touch buttons were shown.</p><h2>Tips</h2><ul><li>Double-click the star icon for LEVEL 1 if a single click does nothing.</li><li>Use Tab if the pause menu stays open after clicking RESUME.</li><li>Watch the SCORE, HP and ammo counters in the HUD as you move.</li><li>Expect multiplayer matchmaking to take time; our attempt returned to the menu without a match.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play PGA3 Survival?</h3><p>Keyboard and mouse. W moved the character forward in our test; Tab opened and closed the pause menu. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is PGA3 Survival free?</h3><p>Yes. PGA3 Survival is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play PGA3 Survival on mobile?</h3><p>No. PGA3 Survival needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Shooting games"><span>More Shooting games:</span><a href="/game/2870">Play Stickman Zombie 3D online</a><a href="/game/4876">Play Zombie Parade Defense online</a><a href="/game/5311">Play Brutal Battle Royale online</a><a href="/game/5360">Play Drunken Duel online</a><a href="/game/5548">Play Brutal Zombies online</a><a href="/game/5924">Play Ninja Clash Heroes online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/shooting.html">More Shooting games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="A one-tap arcade game where a ball circles a ring track. Tap to send it forward or backward." />
-    <link rel="canonical" href="https://gamehubstar.com/game/15367" />
+    <meta name="description" content="Chaotic Spin shows a multicolour segmented ring and a small ball on a deep blue portrait screen, with a score and best score both stuck at 0 in our test." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Chaotic Spin", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/15367", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A one-tap arcade game where a ball circles a ring track. Tap to send it forward or backward."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Chaotic Spin?", "acceptedAnswer": {"@type": "Answer", "text": "Tap on the screen to play, the posted note says. The screen holds the ball on a maroon ring over a pink background, a score of zero at the top and white dots spaced along the track. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Chaotic Spin free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Chaotic Spin is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Chaotic Spin on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Chaotic Spin works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/15367" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Chaotic Spin", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/15367", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Chaotic Spin shows a multicolour segmented ring and a small ball on a deep blue portrait screen, with a score and best score both stuck at 0 in our test."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Chaotic Spin?", "acceptedAnswer": {"@type": "Answer", "text": "Unverified. Dragging the ring, clicking the centre, Space and the arrow keys produced no clear control or score change in our test. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Chaotic Spin free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Chaotic Spin is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Chaotic Spin on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Chaotic Spin needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Chaotic Spin Online</h1><p>A pink screen, a maroon ring and a single ball circling it. That is the whole of Chaotic Spin at first glance, and the tap is the only control. The ball moves forward and backward around the ring, the white dots sit on the track waiting to be collected, and the score at the top reads zero at the start. The listing says the ball must avoid flying objects and other things on the track, and that some objects rotate, so the timing of each tap matters more than the speed of them. A hit on an object ends the run, which keeps every lap tense even though the screen looks calm. The presentation is flat and bright, the ring is the only shape on screen, and there is nothing to learn beyond the tap. Tap, collect, dodge, and see how long the ring lets you last.</p><h2>How to Play</h2><p>Tap on the screen to play, the posted note says. The screen holds the ball on a maroon ring over a pink background, a score of zero at the top and white dots spaced along the track. The same tap is a mouse click on a desktop.</p><h2>Tips</h2><ul><li>Tap once and watch the ball before tapping again</li><li>The dots sit on the ring, plan the path to the next one</li><li>Some objects on the track rotate, give them room</li><li>A hit ends the run, so slow is better than sorry</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Chaotic Spin?</h3><p>Tap on the screen to play, the posted note says. The screen holds the ball on a maroon ring over a pink background, a score of zero at the top and white dots spaced along the track. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Chaotic Spin free?</h3><p>Yes. Chaotic Spin is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Chaotic Spin on mobile?</h3><p>Yes. Chaotic Spin works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/15747">Play Paper Fold online</a><a href="/game/15951">Play Nonogram - Picture Cross online</a><a href="/game/16053">Play Dalgona Candy Challenge online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Chaotic Spin Online</h1><p>A ring split into pink, yellow, green and blue segments sits in the centre of a deep blue screen, with a small ball moving inside and outside it. That is nearly everything Chaotic Spin shows. The title reads CHAOTIC SPIN, with a play button, a More Games option and counters reading 0 and BEST 0. There are no mode labels and no level labels to explain what comes next. The layout is portrait with dark sides, which suits a phone shape, and the bright segmented ring is easy to see. Beyond watching the ball move, though, the goal was never stated anywhere on screen.</p><p>We tried the obvious inputs and none produced a clear result. Dragging the ring did nothing we could identify, clicking the centre changed nothing visible, and Space and the arrow keys had no obvious effect either. The score stayed at 0 and BEST stayed at 0 throughout, there was no timer, and no instructions or touch buttons appeared to suggest a different approach. Perhaps a precise timing or gesture matters, but the game does not teach it, and we cannot invent a control scheme we did not observe. As tested, this is a screen you watch rather than play.</p><p>The clean portrait presentation and colourful ring are the positives, and the idea of a ball and a segmented ring could support a reaction game. In practice, frequent ads dominated the session: at least two appeared, and one countdown paused at 2 seconds until clicked to resume. With no verified control, no scoring and no guidance, there is little here to recommend on evidence. We are marking it partial rather than playable, because calling it understood would be guessing. A future version with instructions might change that verdict.</p><p>Only the very curious should spend time here, ideally on a phone-shaped screen. Players who want a game that explains itself, responds to input and keeps score should choose something else.</p><h2>How to Play</h2><p>Unverified. Dragging the ring, clicking the centre, Space and the arrow keys produced no clear control or score change in our test. No instructions or touch buttons were shown.</p><h2>Tips</h2><ul><li>Try tapping or dragging the ring first, but note that neither worked clearly for us.</li><li>Watch the 0 and BEST 0 counters to see whether anything you do scores.</li><li>Expect frequent ads, including one countdown that paused and needed a click to resume.</li><li>If nothing responds, move on rather than assuming you missed a hidden rule.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Chaotic Spin?</h3><p>Unverified. Dragging the ring, clicking the centre, Space and the arrow keys produced no clear control or score change in our test. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Chaotic Spin free?</h3><p>Yes. Chaotic Spin is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Chaotic Spin on mobile?</h3><p>No. Chaotic Spin needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/15747">Play Paper Fold online</a><a href="/game/15951">Play Nonogram - Picture Cross online</a><a href="/game/16053">Play Dalgona Candy Challenge online</a><a href="/game/16432">Play Alchemist Lab - Jewel Crush online</a><a href="/game/16503">Play Gravity football online</a><a href="/game/16518">Play Halloween is Coming Episode 10 online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

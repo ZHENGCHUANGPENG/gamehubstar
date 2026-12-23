@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Moto X3M Original is a bike stunt game built around 25 challenging levels on off-road circuits." />
-    <link rel="canonical" href="https://gamehubstar.com/game/17705" />
+    <meta name="description" content="A side-view motorcycle time-trial game on a beach track with sand, a wooden bridge, and palm trees." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Moto X3M Original", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/17705", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Moto X3M Original is a bike stunt game built around 25 challenging levels on off-road circuits."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Moto X3M Original?", "acceptedAnswer": {"@type": "Answer", "text": "【电脑专属，需键盘鼠标，手机无法操作】Use the arrow keys to drive and balance the motorbike through each circuit. The up and down arrows control speed, while the left and right arrows adjust the rider's balance in the air and on the ground. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Moto X3M Original free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Moto X3M Original is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Moto X3M Original on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Moto X3M Original needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/17705" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Moto X3M Original", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/17705", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A side-view motorcycle time-trial game on a beach track with sand, a wooden bridge, and palm trees."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Moto X3M Original?", "acceptedAnswer": {"@type": "Answer", "text": "ArrowRight clearly moved the bike forward over the terrain in our test. ArrowUp was pressed, but its effect was not isolated, so treat throttle, brake, and lean keys as unverified. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Moto X3M Original free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Moto X3M Original is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Moto X3M Original on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Moto X3M Original needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Moto X3M Original Online</h1><p>The original Moto X3M keeps its formula stripped down to speed, balance, and nerve. Across 25 challenging levels, the rider tackles off-road circuits filled with obstacles, grabbing airtime over jumps while racing the clock to the finish. There is no padding around that core: each course asks how fast you dare to approach a jump and how steadily you can hold the bike through the air. The checkpoint system is the safety net that makes the difficulty fair rather than punishing, since a mistimed landing sends you back to the last checkpoint instead of the start of the level. That loop of attempt, crash, adjustment, and retry is where the game earns its replay value, as shaving seconds off a familiar circuit feels genuinely rewarding. The controls stay out of the way, with the arrow keys covering driving and balance and a single key for respawning, so attention stays on the track ahead. For a browser stunt game, the package is remarkably focused, offering a full set of courses without asking players to learn anything beyond riding well. It remains a solid benchmark for the genre.</p><h2>How to Play</h2><p>【电脑专属，需键盘鼠标，手机无法操作】Use the arrow keys to drive and balance the motorbike through each circuit. The up and down arrows control speed, while the left and right arrows adjust the rider&#x27;s balance in the air and on the ground. If a jump or obstacle ends in a crash, press the spacebar to respawn at the last checkpoint and continue the run. Because precise balance and quick respawns are central to play, a keyboard is required and phone touch controls do not work.</p><h2>Tips</h2><ul><li>Ease off the throttle before big jumps so you land balanced instead of nose-first.</li><li>Use the spacebar respawn at the last checkpoint quickly after a crash to keep your rhythm.</li><li>Learn each circuit&#x27;s obstacle order first, then push for speed on later attempts.</li><li>Keep the bike level in the air; wild tilts usually cost more time than a cautious landing.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Moto X3M Original?</h3><p>【电脑专属，需键盘鼠标，手机无法操作】Use the arrow keys to drive and balance the motorbike through each circuit. The up and down arrows control speed, while the left and right arrows adjust the rider&#x27;s balance in the air and on the ground. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Moto X3M Original free?</h3><p>Yes. Moto X3M Original is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Moto X3M Original on mobile?</h3><p>No. Moto X3M Original needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Sports games"><span>More Sports games:</span><a href="/game/17755">Play Soccer Masters online</a><a href="/game/17805">Play Basketball AllStars online</a><a href="/game/18284">Play Moto X3M Winter online</a><a href="/game/18590">Play Squid Soccer Game online</a><a href="/game/18669">Play Skateboard Lighter online</a><a href="/game/19272">Play PanCake Running Game online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/sports.html">More Sports games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/school-chromebook.html">Games for School Chromebook</a></nav></div>
+    <div id="root"><h1>Moto X3M Original Online</h1><p>Moto X3M Original presents its on-screen title simply as MOTO X3M, with PLAY, a gear icon, and a trophy icon on the menu. The level map shows the first level open and the rest locked. In play, the landscape view is roughly 4:3 with black sides, and the opening track is a beach scene: sand under the wheels, a wooden bridge ahead, palm trees, and a blue sky. The red bike and its rider are shown from the side, and the ground rises and dips enough that momentum clearly matters as you cross the terrain.</p><p>ArrowRight clearly moved the bike forward over the sand in our test, which is the one control we can confirm. ArrowUp was also pressed, but its effect was not isolated from the bike&#x27;s existing motion, so we cannot honestly say which keys handle throttle, braking, or leaning. No touch buttons appeared anywhere on screen, making this a keyboard game as far as we could verify. The timer gives useful feedback while you ride, advancing from 00.00 to 03.24 and then 13.47 as the run continued across the beach course.</p><p>The riding itself responded well, and the bright beach setting with its bridge and palms is easy to read at speed. The interruptions are harder to forgive. Two ads appeared, and the second was a black screen sitting over the level map for more than twenty seconds with no skip option before the map finally appeared. That kind of dead wait before riding even begins is frustrating. The locked levels also mean the map promises more than a new player can sample right away, at least until the first course is finished.</p><p>This suits keyboard players who like short motorcycle time trials and learning a track through repeated runs. Touch-only players should skip it, since no on-screen controls were shown and only ArrowRight was verified in our test.</p><h2>How to Play</h2><p>ArrowRight clearly moved the bike forward over the terrain in our test. ArrowUp was pressed, but its effect was not isolated, so treat throttle, brake, and lean keys as unverified. No touch buttons were shown.</p><h2>Tips</h2><ul><li>Use ArrowRight to get the red bike rolling across the sand.</li><li>Watch the timer at the top; it ran from 00.00 past 13.47 in our test.</li><li>Expect only the first level to be open on the map at the start.</li><li>An ad may cover the level map for a while with no skip option.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Moto X3M Original?</h3><p>ArrowRight clearly moved the bike forward over the terrain in our test. ArrowUp was pressed, but its effect was not isolated, so treat throttle, brake, and lean keys as unverified. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Moto X3M Original free?</h3><p>Yes. Moto X3M Original is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Moto X3M Original on mobile?</h3><p>No. Moto X3M Original needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Sports games"><span>More Sports games:</span><a href="/game/17755">Play Soccer Masters online</a><a href="/game/17805">Play Basketball AllStars online</a><a href="/game/18238">Play Stickman Ping Pong Match online</a><a href="/game/18284">Play Moto X3M Winter online</a><a href="/game/18590">Play Squid Soccer Game online</a><a href="/game/18669">Play Skateboard Lighter online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/sports.html">More Sports games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/school-chromebook.html">Games for School Chromebook</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

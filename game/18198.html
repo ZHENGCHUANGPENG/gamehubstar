@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Squid Game Assassin is a stealth action game where you navigate maze-like levels, avoid guards, and complete objectives." />
-    <link rel="canonical" href="https://gamehubstar.com/game/18198" />
+    <meta name="description" content="A portrait top-down stealth maze where a green tracksuit character must avoid pink guards and their vision cones." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Squid Game Assassin", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/18198", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Squid Game Assassin is a stealth action game where you navigate maze-like levels, avoid guards, and complete objectives."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Squid Game Assassin?", "acceptedAnswer": {"@type": "Answer", "text": "This listing is computer-only, so play it with a keyboard and mouse on a desktop. WASD or arrow keys to move, mouse to aim and interact. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Squid Game Assassin free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Squid Game Assassin is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Squid Game Assassin on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Squid Game Assassin needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/18198" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Squid Game Assassin", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/18198", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A portrait top-down stealth maze where a green tracksuit character must avoid pink guards and their vision cones."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Squid Game Assassin?", "acceptedAnswer": {"@type": "Answer", "text": "Unverified: arrow keys, W, and space were tried, as was a slow drag, but no input clearly moved the character before FAILED appeared. No on-screen joystick was shown; a pause icon sits at the top right. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Squid Game Assassin free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Squid Game Assassin is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Squid Game Assassin on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Squid Game Assassin needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Squid Game Assassin Online</h1><p>Squid Game Assassin puts you in maze-like 3D levels where stealth and timing matter more than speed. The top-down view gives a clear picture of guard positions and maze layout, and the early levels teach the movement and objective mechanics quickly. Note that this is a Unity WebGL title: on desktop it runs as expected, but on mobile browsers Unity itself warns about compatibility and GameMonetize ads have been observed to freeze, leaving the game unresponsive after the ad. For that reason this title is listed as computer-only.</p><p>The stealth is the game: maze-like 3D levels, guard patrols to watch, and objectives to complete level by level, with the top-down view keeping every guard and wall readable. The early levels teach the movement and objective mechanics quickly, so the learning curve is gentle. The real drawback is the platform: this is a Unity WebGL title, and on mobile browsers the compatibility warning and the freezing ads make it unresponsive, so it stays on the computer. The maze format also means the variety comes from layout rather than new mechanics.</p><p>Made for stealth-action fans who enjoy maze levels, guard patrols, and timing over speed. Not for phone players, since the mobile build freezes after ads, and not for players who want new mechanics in every level.</p><h2>How to Play</h2><p>This listing is computer-only, so play it with a keyboard and mouse on a desktop. WASD or arrow keys to move, mouse to aim and interact. Note: this is a Unity WebGL game; mobile browsers show a compatibility warning and GameMonetize ads may freeze on mobile, blocking input after the ad. Move carefully through the maze and watch guard patrol patterns, use cover and timing to avoid detection, and complete objectives level by level.</p><h2>Tips</h2><ul><li>Move carefully through the maze and watch guard patrol patterns.</li><li>Use cover and timing to avoid detection.</li><li>Complete objectives level by level.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Squid Game Assassin?</h3><p>This listing is computer-only, so play it with a keyboard and mouse on a desktop. WASD or arrow keys to move, mouse to aim and interact. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Squid Game Assassin free?</h3><p>Yes. Squid Game Assassin is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Squid Game Assassin on mobile?</h3><p>No. Squid Game Assassin needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Adventure games"><span>More Adventure games:</span><a href="/game/18429">Play Monster Wheels Apocalypse online</a><a href="/game/19220">Play Red and Blue Stickman Rope online</a><a href="/game/20027">Play Hagi Waga attack poppy Playtime Game online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/adventure.html">More Adventure games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Squid Game Assassin Online</h1><p>Squid Game Assassin opens with a simple menu showing a green play button and a gear icon, then drops into LEVEL 1. The play area is a portrait canvas with black sides, viewed from above. Your character wears a green tracksuit and stands inside a walled maze patrolled by pink guards. Yellow and red vision cones spread out from the guards, suggesting that staying outside those cones matters. A counter in the HUD read 0/2 and never changed during our test, so whatever two things the level wanted collected or reached were never identified. A pause icon sits at the top right.</p><p>Controls are the weak point, and they stayed unverified in our test. Arrow keys, the W key, and space were all pressed, and a slow drag across the screen was also tried. None of those inputs produced clearly visible movement before the attempt ended. There is no on-screen joystick to fall back on, and no tutorial explains whether you tap a destination, drag a path, or hold a direction. The FAILED screen with its RETRY option arrived quickly after those inputs, without saying whether a guard spotted the character or something else went wrong.</p><p>The idea is readable at a glance: maze walls, patrolling guards, and colored cones communicate stealth without much text. That clarity does not carry into play, though. Three ads appeared in a short session, one on load, one after pressing play, and another after retrying, which is a lot of interruption for attempts that ended almost immediately. Combined with the unexplained 0/2 counter and silent failure reason, the game gave us no fair chance to learn its rules or judge whether later levels improve on this opening.</p><p>This suits patient players who enjoy experimenting with stealth mazes and do not mind trial and error. Anyone wanting clear instructions, verified controls, or quick progress should probably look elsewhere until the movement method becomes obvious.</p><h2>How to Play</h2><p>Unverified: arrow keys, W, and space were tried, as was a slow drag, but no input clearly moved the character before FAILED appeared. No on-screen joystick was shown; a pause icon sits at the top right.</p><h2>Tips</h2><ul><li>Watch the yellow and red vision cones before moving near pink guards.</li><li>Expect the LEVEL 1 goal behind the 0/2 counter to be unexplained at first.</li><li>Try one input at a time so you can tell what actually moves the character.</li><li>Be ready for ads on load, after pressing play, and after retrying.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Squid Game Assassin?</h3><p>Unverified: arrow keys, W, and space were tried, as was a slow drag, but no input clearly moved the character before FAILED appeared. No on-screen joystick was shown; a pause icon sits at the top right. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Squid Game Assassin free?</h3><p>Yes. Squid Game Assassin is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Squid Game Assassin on mobile?</h3><p>No. Squid Game Assassin needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Adventure games"><span>More Adventure games:</span><a href="/game/18429">Play Monster Wheels Apocalypse online</a><a href="/game/19220">Play Red and Blue Stickman Rope online</a><a href="/game/20027">Play Hagi Waga attack poppy Playtime Game online</a><a href="/game/22827">Play ParkourCraft online</a><a href="/game/23347">Play CatRobot Idle TD Battle Cat online</a><a href="/game/25224">Play Minicraft: Steve And Wolf Adventure online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/adventure.html">More Adventure games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

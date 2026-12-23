@@ -12,7 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Casino Cards Memory is a card-matching game on a green casino table: flip two cards and find the matching pair before the money or the time runs out." />
+    <meta name="description" content="Casino Cards Memory is a portrait memory-matching game played on a roughly 4x4 grid of red-backed cards with casino chips and card decorations." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -68,13 +158,13 @@
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
 <link rel="canonical" href="https://gamehubstar.com/game/2147" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Casino Cards Memory", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/2147", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Casino Cards Memory is a card-matching game on a green casino table: flip two cards and find the matching pair before the money or the time runs out."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Casino Cards Memory?", "acceptedAnswer": {"@type": "Answer", "text": "On a computer, click a card with the mouse to flip it, as the instructions say tap or click on the card. On a phone, tap a card with your finger in the same way, then tap a second card to try for a pair. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Casino Cards Memory free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Casino Cards Memory is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Casino Cards Memory on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Casino Cards Memory works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Casino Cards Memory", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/2147", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Casino Cards Memory is a portrait memory-matching game played on a roughly 4x4 grid of red-backed cards with casino chips and card decorations."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Casino Cards Memory?", "acceptedAnswer": {"@type": "Answer", "text": "Click or tap two cards to flip them over and look for a matching pair; matched cards stay face up. No joystick or keyboard control is needed or shown. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Casino Cards Memory free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Casino Cards Memory is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Casino Cards Memory on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Casino Cards Memory works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
 <link rel="stylesheet" href="/assets/player-v2.css?v=20261219h" />
 </head>
   <body>
-    <section class="ghs-pv2" data-ghs-pv2 data-game-id="2147" data-orientation="landscape" data-touch-ready="2" data-ad-exclusion-px="150" aria-label="Play Casino Cards Memory"><div class="ghs-pv2-stage"><img class="ghs-pv2-cover" src="/assets/covers-v2/2147.webp" width="512" height="384" fetchpriority="high" alt="Casino Cards Memory cover" onerror="this.onerror=function(){this.hidden=true;var c=this.parentNode.querySelector('.ghs-pv2-cover-fallback');if(c)c.hidden=false;};this.src='https://img.gamemonetize.com/cc0qw8d125h4zn0kfdnf71uz950ydilp/512x384.jpg'" /><div class="ghs-pv2-cover-fallback" hidden role="img" aria-label="Casino Cards Memory cover"><span class="ghs-pv2-cover-fallback-title">Casino Cards Memory</span><span class="ghs-pv2-cover-fallback-sub">Cover unavailable — tap Play to start</span></div><button class="ghs-pv2-play" type="button" aria-label="Play Casino Cards Memory"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play</button><div class="ghs-pv2-skeleton" hidden role="status"><div class="ghs-pv2-spinner" aria-hidden="true"></div><p>Loading game... a short sponsor ad may play first, usually 3–8s in total</p></div><div class="ghs-pv2-frame-slot"></div><button class="ghs-pv2-close" type="button" hidden aria-label="Close fullscreen">&times;</button></div><div class="ghs-pv2-toolbar" hidden><button class="ghs-pv2-reload" type="button">Reload</button><button class="ghs-pv2-report" type="button">Report Broken</button><button class="ghs-pv2-fs" type="button">Fullscreen</button></div><div class="ghs-pv2-timeout" hidden role="alert"><span>Still loading? A sponsor ad or slow connection can delay the start.</span><button class="ghs-pv2-reload" type="button">Reload</button><button class="ghs-pv2-report" type="button">Report Broken</button><a href="/category/card.html">Play Similar</a></div><p class="ghs-pv2-phoneonly" hidden>This is a portrait game made for phones. Open this page on your phone to play it upright.</p></section><script type="application/json" id="ghs-pv2-config">{"gameId": "2147", "title": "Casino Cards Memory", "srcB64": "aHR0cHM6Ly9odG1sNS5nYW1lbW9uZXRpemUuY28vY2MwcXc4ZDEyNWg0em4wa2ZkbmY3MXV6OTUweWRpbHAv", "source": "gamemonetize", "touchReady": 2, "touchSource": "derived:support-fields", "orientation": "landscape", "category": "card", "adExclusionPx": 150, "pcSupport": "supported", "strongKeyboard": false}</script>
-    <div id="root"><h1>Casino Cards Memory Online</h1><p>Casino Cards Memory puts its whole idea on the table at once. The trial image, caught behind a skippable overlay, still displays the setting underneath: a deep green casino felt with gold trim, and a single card back in the centre, white with a red middle, waiting to be turned. The developer description states the stakes plainly: the game challenges your memory of where two matching cards sit, a correct flip is rewarded with money, a wrong flip is deducted until the money runs out and the game ends, and each round has its own difficulty and time limit. That turns a quiet matching game into something with a little pressure: every flip is a small bet on your own memory. The casino dressing is simple and clean, with no clutter around the table, so the cards themselves stay the focus. It is a calm, short-session puzzle, made for players who like remembering positions rather than chasing fast action.</p><h2>How to Play</h2><p>On a computer, click a card with the mouse to flip it, as the instructions say tap or click on the card. On a phone, tap a card with your finger in the same way, then tap a second card to try for a pair.</p><h2>Tips</h2><ul><li>Flip one card and study it before flipping the second, instead of turning two cards at random.</li><li>Remember where the card you just saw sits, because the next pair often uses it.</li><li>Slow down when the table looks unfamiliar: a careful first pass beats a fast, forgetful one.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Casino Cards Memory?</h3><p>On a computer, click a card with the mouse to flip it, as the instructions say tap or click on the card. On a phone, tap a card with your finger in the same way, then tap a second card to try for a pair. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Casino Cards Memory free?</h3><p>Yes. Casino Cards Memory is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Casino Cards Memory on mobile?</h3><p>Yes. Casino Cards Memory works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Card games"><span>More Card games:</span><a href="/game/7231">Play UNO Card Game online</a><a href="/game/17737">Play Solitaire Grand Harvest online</a><a href="/game/26819">Play Solitaire 2048 online</a><a href="/game/31376">Play Magic Solitaire online</a><a href="/game/31396">Play Emerland Solitaire online</a><a href="/game/35032">Play Solitaire Freecell Frenzy online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/card.html">More Card games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/slow-internet.html">Games for Slow Internet</a></nav></div>
+    <section class="ghs-pv2" data-ghs-pv2 data-game-id="2147" data-orientation="portrait" data-touch-ready="2" data-ad-exclusion-px="150" aria-label="Play Casino Cards Memory"><div class="ghs-pv2-stage"><img class="ghs-pv2-cover" src="/assets/covers-v2/2147.webp" width="512" height="384" fetchpriority="high" alt="Casino Cards Memory cover" onerror="this.onerror=function(){this.hidden=true;var c=this.parentNode.querySelector('.ghs-pv2-cover-fallback');if(c)c.hidden=false;};this.src='https://img.gamemonetize.com/cc0qw8d125h4zn0kfdnf71uz950ydilp/512x384.jpg'" /><div class="ghs-pv2-cover-fallback" hidden role="img" aria-label="Casino Cards Memory cover"><span class="ghs-pv2-cover-fallback-title">Casino Cards Memory</span><span class="ghs-pv2-cover-fallback-sub">Cover unavailable &mdash; tap Play to start</span></div><button class="ghs-pv2-play" type="button" aria-label="Play Casino Cards Memory"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play</button><div class="ghs-pv2-skeleton" hidden role="status"><div class="ghs-pv2-spinner" aria-hidden="true"></div><p>Loading game... a short sponsor ad may play first, usually 3–8s in total</p></div><div class="ghs-pv2-frame-slot"></div><button class="ghs-pv2-close" type="button" hidden aria-label="Close fullscreen">&times;</button></div><div class="ghs-pv2-toolbar" hidden><button class="ghs-pv2-reload" type="button">Reload</button><button class="ghs-pv2-report" type="button">Report Broken</button><button class="ghs-pv2-fs" type="button">Fullscreen</button></div><div class="ghs-pv2-timeout" hidden role="alert"><span>Still loading? A sponsor ad or slow connection can delay the start.</span><button class="ghs-pv2-reload" type="button">Reload</button><button class="ghs-pv2-report" type="button">Report Broken</button><a href="/category/card.html">Play Similar</a></div><p class="ghs-pv2-phoneonly" hidden>This is a portrait game made for phones. Open this page on your phone to play it upright.</p><div class="ghs-pv2-desktop-alts" hidden><p class="ghs-pv2-touch-alts-title">Play these card games on desktop instead</p><div class="ghs-pv2-alt-grid"><a class="ghs-pv2-alt-card" href="/game/17737"><span>Solitaire Grand Harvest</span></a><a class="ghs-pv2-alt-card" href="/game/7231"><span>UNO Card Game</span></a></div></div></section><script type="application/json" id="ghs-pv2-config">{"gameId": "2147", "title": "Casino Cards Memory", "srcB64": "aHR0cHM6Ly9odG1sNS5nYW1lbW9uZXRpemUuY28vY2MwcXc4ZDEyNWg0em4wa2ZkbmY3MXV6OTUweWRpbHAv", "source": "gamemonetize", "touchReady": 2, "touchSource": "top150-touch", "orientation": "portrait", "pcSupport": "phone_only", "strongKeyboard": false, "category": "card", "adExclusionPx": 150}</script>
+    <div id="root"><h1>Casino Cards Memory Online</h1><p>CASINO CARDS MEMORY announces itself clearly on the title screen, above a START button, before moving to a CASINO screen showing BALANCE $0 with a play button, and then an in-level TAP TO PLAY prompt. That layered entry is a little cumbersome, but the game behind it is familiar and readable. The portrait frame has black sides, casino chips and playing-card decorations around the edges, and a grid of roughly four by four red card backs waiting to be flipped. The casino styling is mostly decoration; underneath, this is a classic memory-matching board where pairs hide among the face-down cards.</p><p>Controls could hardly be simpler. Clicking or tapping a card flips it, and selecting a second card reveals whether the two match. In our test, two clicked cards both turned out to be the 3 of hearts and stayed face up, confirming that a correct pair locks in place. There is no joystick and no keyboard involvement, just direct selection of cards on the grid. The challenge therefore comes from remembering positions across turns rather than from any dexterity, and the large red card backs are easy targets for a fingertip or mouse pointer alike.</p><p>The HUD raises questions that testing could not resolve. At the start it showed TIME 55, TURNS 0, MATCHES 0 and BALANCE $100, yet after the successful match the balance had dropped to $80 and time was around 52, while TURNS and MATCHES still read 0. A balance deduction alongside counters that refuse to move is inconsistent, and players cannot tell exactly how scoring or penalties work. Two ads also interrupted the session. None of this stops the matching itself from functioning, but it does make the casino balance feel arbitrary rather than like a trustworthy reward system.</p><p>Memory-game fans who enjoy a casino theme and a quick portrait board will find the core loop intact and easy to learn. Players who care about clear scoring, fair counters or getting straight into a game without layered menus and ads may find the presentation harder to forgive.</p><h2>How to Play</h2><p>Click or tap two cards to flip them over and look for a matching pair; matched cards stay face up. No joystick or keyboard control is needed or shown.</p><h2>Tips</h2><ul><li>Remember the position of every card you flip, especially unmatched ones.</li><li>Work through the grid systematically instead of tapping at random.</li><li>Watch TIME and BALANCE closely, because they changed even when other counters did not.</li><li>Expect a layered entry: START, then a play button, then TAP TO PLAY before the cards.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Casino Cards Memory?</h3><p>Click or tap two cards to flip them over and look for a matching pair; matched cards stay face up. No joystick or keyboard control is needed or shown. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Casino Cards Memory free?</h3><p>Yes. Casino Cards Memory is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Casino Cards Memory on mobile?</h3><p>Yes. Casino Cards Memory works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Card games"><span>More Card games:</span><a href="/game/5948">Play Classic Spider Solitaire online</a><a href="/game/7231">Play UNO Card Game online</a><a href="/game/17737">Play Solitaire Grand Harvest online</a><a href="/game/26819">Play Solitaire 2048 online</a><a href="/game/31376">Play Magic Solitaire online</a><a href="/game/31396">Play Emerland Solitaire online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/card.html">More Card games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/slow-internet.html">Games for Slow Internet</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
