@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Halloween is Coming Episode 10 opens on a night scene: a huge pale moon, bare black trees, grinning pumpkins, bats." />
-    <link rel="canonical" href="https://gamehubstar.com/game/16518" />
+    <meta name="description" content="Halloween is Coming Episode 10 is a snowy point-and-click escape with a dead tree, pale moon, and grinning pumpkin." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Halloween is Coming Episode 10", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/16518", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Halloween is Coming Episode 10 opens on a night scene: a huge pale moon, bare black trees, grinning pumpkins, bats."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Halloween is Coming Episode 10?", "acceptedAnswer": {"@type": "Answer", "text": "On a computer, click to interact with the scene, as the posted note says Mouse Interact. On a phone held sideways, tap the objects instead, using the big round play button to enter. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Halloween is Coming Episode 10 free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Halloween is Coming Episode 10 is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Halloween is Coming Episode 10 on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Halloween is Coming Episode 10 works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/16518" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Halloween is Coming Episode 10", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/16518", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Halloween is Coming Episode 10 is a snowy point-and-click escape with a dead tree, pale moon, and grinning pumpkin."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Halloween is Coming Episode 10?", "acceptedAnswer": {"@type": "Answer", "text": "Tap or click objects in the scene to collect them into the inventory bar, and use the orange arrows at the sides to move between scenes. The music and hint icons sit within reach when you are stuck. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Halloween is Coming Episode 10 free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Halloween is Coming Episode 10 is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Halloween is Coming Episode 10 on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Halloween is Coming Episode 10 works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Halloween is Coming Episode 10 Online</h1><p>The night scene is the whole attraction: a huge pale moon filling the middle of the frame, bare black trees at the sides, grinning pumpkins along the bottom, bats crossing the sky, a haunted house on a hill at the left and gravestone crosses poking out of the dark grass. A bearded wizard in a blue hat and pink coat stands at the right, HALLOWEEN IS COMING EPISODE 10 runs across the moon in fat white letters, and a round red play button with a white triangle hangs below the number 10. A G2L logo sits near the lower left, with Facebook and Subscribe badges at the right and three small round buttons for gamepad, fullscreen and info. The listing casts John as trapped and in need of help, with puzzles to solve and hidden objects to find before he can escape, which fits the point-and-click label in the tags. No puzzle or hidden object is visible in the opening frame, so the escape itself belongs to the posted description alone, while the moon, the pumpkins and the wizard prove the mood. Halloween atmosphere with a thinking game behind it is the promise here, and the title screen delivers both at once.</p><h2>How to Play</h2><p>On a computer, click to interact with the scene, as the posted note says Mouse Interact. On a phone held sideways, tap the objects instead, using the big round play button to enter. The gamepad, fullscreen and info buttons under the play button open extra options. Keep the phone sideways, since the moonlit scene fills a wide frame.</p><h2>Tips</h2><ul><li>Scan the whole night scene before clicking, since hidden objects reward a slow first look.</li><li>Try the wizard, the pumpkins and the house first, because the title art puts them front and centre.</li><li>Use the info button when stuck, rather than clicking every corner at random.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Halloween is Coming Episode 10?</h3><p>On a computer, click to interact with the scene, as the posted note says Mouse Interact. On a phone held sideways, tap the objects instead, using the big round play button to enter. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Halloween is Coming Episode 10 free?</h3><p>Yes. Halloween is Coming Episode 10 is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Halloween is Coming Episode 10 on mobile?</h3><p>Yes. Halloween is Coming Episode 10 works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/16519">Play Halloween Mania online</a><a href="/game/16521">Play Bentley Supersports Convertible Puzzle online</a><a href="/game/16724">Play Woody Block Puzzles online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Halloween is Coming Episode 10 Online</h1><p>Snow, a dead tree, a pale moon, and a grinning pumpkin set the scene, with a red play button waiting below. The instruction screen states the deal plainly: a point-and-click escape built on hidden objects, navigated with arrows. Inside, the first scene holds an ice-covered pumpkin head and an inventory bar, with orange arrows on both sides and music and hint icons nearby. Clicking a red ball on the tree sent it into the inventory, while clicking the pumpkin changed nothing. The right arrow led to a second snowy scene with icicles, a red chair, and a sign.</p><p>Everything is tap or click. There is no character to steer and no timing to master; you examine a still scene, collect what responds, and move sideways through the orange arrows to search the next one. Landscape orientation suits the wide painted scenes, and the inventory bar keeps collected items visible so you can think about where they might belong. The hint icon offers a lifeline, which matters because the game gives no sparkle or highlight to mark interactive spots.</p><p>Atmosphere is the strength: the snowy Halloween art is moody and distinct, and finding the red ball gives a small, genuine detective satisfaction. The weakness is the trial-and-error that follows. Without highlights, progress can mean clicking scenery hopefully, and testing could not confirm how far the episode goes or how logical its item puzzles become. An ad also played before the first scene. Players who dislike pixel-hunting should take that seriously, because patience is the main mechanic on display.</p><p>This suits point-and-click fans who enjoy slow, spooky scene-searching and do not mind methodical clicking. Action players will be bored, but escape-room traditionalists will recognize the ritual and settle in happily enough.</p><h2>How to Play</h2><p>Tap or click objects in the scene to collect them into the inventory bar, and use the orange arrows at the sides to move between scenes. The music and hint icons sit within reach when you are stuck.</p><h2>Tips</h2><ul><li>Sweep each scene slowly and click anything that looks slightly out of place, like the red ball on the tree.</li><li>Check the inventory after every click so you know what you are now carrying.</li><li>Use the side arrows to revisit earlier scenes; new items often belong in old places.</li><li>Save the hint for when a full sweep of every scene finds nothing new.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Halloween is Coming Episode 10?</h3><p>Tap or click objects in the scene to collect them into the inventory bar, and use the orange arrows at the sides to move between scenes. The music and hint icons sit within reach when you are stuck. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Halloween is Coming Episode 10 free?</h3><p>Yes. Halloween is Coming Episode 10 is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Halloween is Coming Episode 10 on mobile?</h3><p>Yes. Halloween is Coming Episode 10 works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/16519">Play Halloween Mania online</a><a href="/game/16521">Play Bentley Supersports Convertible Puzzle online</a><a href="/game/16724">Play Woody Block Puzzles online</a><a href="/game/16792">Play Impostor Rescue Online online</a><a href="/game/17111">Play Baby Repeater online</a><a href="/game/17430">Play Peppa Pig Love Egg online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

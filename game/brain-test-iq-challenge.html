@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Brain Test: IQ Challenge is a trick-question puzzle game where the obvious answer is usually the trap." />
-    <link rel="canonical" href="https://gamehubstar.com/game/brain-test-iq-challenge" />
+    <meta name="description" content="No menu, no warm-up: Brain Test drops you straight into a beige cartoon scene asking you to find the longest object among a belt, a snake, a truck." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Brain Test: IQ Challenge", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/brain-test-iq-challenge", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Brain Test: IQ Challenge is a trick-question puzzle game where the obvious answer is usually the trap."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Brain Test: IQ Challenge?", "acceptedAnswer": {"@type": "Answer", "text": "Tap the objects on each level directly, or click and drag with a mouse on desktop — every level is touch-driven and asks you to poke at the artwork rather than press buttons. A gear icon in the top-left opens settings, a curved arrow restarts the level, and the key icon with 35 in the top-right holds the hint bank. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Brain Test: IQ Challenge free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Brain Test: IQ Challenge is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Brain Test: IQ Challenge on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Brain Test: IQ Challenge needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/brain-test-iq-challenge" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Brain Test: IQ Challenge", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/brain-test-iq-challenge", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "No menu, no warm-up: Brain Test drops you straight into a beige cartoon scene asking you to find the longest object among a belt, a snake, a truck."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Brain Test: IQ Challenge?", "acceptedAnswer": {"@type": "Answer", "text": "Tap the object you think answers the question; dragging objects around is possible but did nothing useful in Level 1. A Hint button sits at the bottom of the screen if you get stuck. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Brain Test: IQ Challenge free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Brain Test: IQ Challenge is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Brain Test: IQ Challenge on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Brain Test: IQ Challenge works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Brain Test: IQ Challenge Online</h1><p>Level 1 asks you to find the longest one, and the screen offers four candidates that all look equally long: an orange coiled belt, a green snake, a little truck, and a suspension bridge. That is Brain Test: IQ Challenge in a single frame — a cartoon picture, a deceptively plain question, and an answer hiding in how the drawing cheats your eye. Level 3 follows the same playbook with a different disguise: five near-identical orange cars and the prompt &#x27;find the slowest car,&#x27; with a white glove cursor floating over the scene like a mischievous hint. The presentation is bright and hand-drawn, the level text set in chunky black type against a textured paper background. A settings gear, a restart arrow, and a hint bank showing 35 keys frame every puzzle, so the scaffolding is honest about what the game wants: tap, drag, experiment, and don&#x27;t trust the literal reading. Solving a level triggers a confetti burst and a &#x27;Congratulation — Good Works!&#x27; card with a Next Level button, which keeps the loop breezy rather than punishing. No timers pressured the observed levels, and nothing in the screenshots suggests a fail state harsher than a retry. It is the rare puzzle game where getting the answer wrong is the actual entertainment, because the trick — once seen — is impossible to unsee.</p><h2>How to Play</h2><p>Tap the objects on each level directly, or click and drag with a mouse on desktop — every level is touch-driven and asks you to poke at the artwork rather than press buttons. A gear icon in the top-left opens settings, a curved arrow restarts the level, and the key icon with 35 in the top-right holds the hint bank. After a solved level, the blue Next Level button moves the run forward.</p><h2>Tips</h2><ul><li>- Read the level text literally but think sideways — &#x27;find the longest&#x27; is a perception trap, not a measuring task.</li><li>- Tap, drag, and pull objects around; many answers hide inside the artwork itself.</li><li>- The key icon shows 35 hints banked — spending one is cheaper than a long stuck session.</li><li>- The restart arrow resets the level instantly, so experiment freely before asking for help.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Brain Test: IQ Challenge?</h3><p>Tap the objects on each level directly, or click and drag with a mouse on desktop — every level is touch-driven and asks you to poke at the artwork rather than press buttons. A gear icon in the top-left opens settings, a curved arrow restarts the level, and the key icon with 35 in the top-right holds the hint bank. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Brain Test: IQ Challenge free?</h3><p>Yes. Brain Test: IQ Challenge is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Brain Test: IQ Challenge on mobile?</h3><p>No. Brain Test: IQ Challenge needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/stickman-prison-warriors">Play Stickman Prison Warriors online</a><a href="/game/bubble-shooter-pet-match-3">Play Bubble Shooter Pet Match 3 online</a><a href="/game/1910">Play Jewel Christmas online</a><a href="/game/2122">Play Ancient Aztec Coloring online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Brain Test: IQ Challenge Online</h1><p>Brain Test: IQ Challenge skips the menu entirely and drops you into Level 1: a beige cartoon scene, a boy character, and the instruction to find the longest one. The candidates are an orange belt, a green snake, a red truck, and an orange bridge, with a Hint button waiting at the bottom. Dragging the belt accomplished nothing, but tapping the bridge triggered a congratulations screen and a Next Level button. It is the classic trick-question format, where the drawing, not the wording, holds the joke, and the first puzzle teaches that in about ten seconds.</p><p>Interaction is as light as it gets: tap the object you believe answers the prompt, and use the Hint button when pride stops being fun. Portrait orientation fits the single-scene layout, and taps register cleanly. The one wrinkle is that dragging feels like it should matter in games like this, yet in the opening level it did nothing at all, which may mislead players into hauling objects around before trying a simple tap. Once you learn that tapping is the main verb, the rhythm settles quickly.</p><p>The rough edges show in the details. An advert follows the Unity loading screen, and the success message reads Congratulation and Good Works, grammar that does not inspire confidence in a game with IQ in the title. Level 1 is also arguably too easy, since the bridge is plainly the longest object on screen. Still, the instant start is refreshing, the cartoon art is friendly, and the format&#x27;s appeal, that small aha when a trick reveals itself, is intact even if the opener barely tricks anyone.</p><p>This suits casual players and families who enjoy lateral-thinking jokes in one-minute bursts. Anyone expecting a genuine IQ measure, or polished writing, should treat the title as marketing and the game as light entertainment.</p><h2>How to Play</h2><p>Tap the object you think answers the question; dragging objects around is possible but did nothing useful in Level 1. A Hint button sits at the bottom of the screen if you get stuck. Portrait touch play works, and mouse clicks mirror taps on desktop.</p><h2>Tips</h2><ul><li>Read the question literally, then look for the visual trick hiding in the drawing.</li><li>Try tapping the most obviously correct object before assuming every answer is a trick.</li><li>Dragging does not always help; in Level 1 it changed nothing.</li><li>Save the Hint button for later levels rather than spending it on the opener.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Brain Test: IQ Challenge?</h3><p>Tap the object you think answers the question; dragging objects around is possible but did nothing useful in Level 1. A Hint button sits at the bottom of the screen if you get stuck. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Brain Test: IQ Challenge free?</h3><p>Yes. Brain Test: IQ Challenge is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Brain Test: IQ Challenge on mobile?</h3><p>Yes. Brain Test: IQ Challenge works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/stickman-prison-warriors">Play Stickman Prison Warriors online</a><a href="/game/bubble-shooter-pet-match-3">Play Bubble Shooter Pet Match 3 online</a><a href="/game/1910">Play Jewel Christmas online</a><a href="/game/2122">Play Ancient Aztec Coloring online</a><a href="/game/2124">Play Create Your Robot online</a><a href="/game/2130">Play Season Wiping Window online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

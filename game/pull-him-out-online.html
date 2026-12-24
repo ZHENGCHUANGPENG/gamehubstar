@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Pull Him Out Online is a pin-pulling puzzle game starring a treasure hunter trapped with gold, lava, and lurking monsters behind a series of pins." />
-    <link rel="canonical" href="https://gamehubstar.com/game/pull-him-out-online" />
+    <meta name="description" content="Pull Him Out Online is a pull-the-pin puzzle in a desert scene: coins wait above a yellow pin, an explorer stands below." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Pull Him Out Online", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/pull-him-out-online", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Pull Him Out Online is a pin-pulling puzzle game starring a treasure hunter trapped with gold, lava, and lurking monsters behind a series of pins."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Pull Him Out Online?", "acceptedAnswer": {"@type": "Answer", "text": "Click or tap a pin to pull it out, pins slide out in the order you touch them. On desktop the mouse works, on mobile a simple tap pulls each pin. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Pull Him Out Online free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pull Him Out Online is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Pull Him Out Online on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pull Him Out Online works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/pull-him-out-online" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Pull Him Out Online", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/pull-him-out-online", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Pull Him Out Online is a pull-the-pin puzzle in a desert scene: coins wait above a yellow pin, an explorer stands below."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Pull Him Out Online?", "acceptedAnswer": {"@type": "Answer", "text": "Drag the ring on the yellow pin to pull it out and release whatever it holds back; in the opening level the coins fell onto the explorer and the win screen appeared. Tap to start from the title, and use the Next button after a win to move on. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Pull Him Out Online free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pull Him Out Online is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Pull Him Out Online on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pull Him Out Online works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Pull Him Out Online</h1><p>Pull Him Out Online is a pull-the-pin puzzle game starring a treasure hunter on a quest for gold. The core mechanic is instantly recognizable if you&#x27;ve seen this genre: the hunter is trapped in an underground chamber with pins separating him from treasure, hazards, and sometimes both. Your job is to pull the pins in the right order so the gold falls to the hunter — and not the lava, spiders, or boulders.</p><p>Level 1, shown in the screenshots, lays out the basics clearly. The hunter stands at the bottom of a chamber, a horizontal pin holds back a pile of gold coins and gems above him, and a spider lurks in a side alcove. The pyramids in the background set the treasure-hunting theme. You can see the puzzle logic immediately: pull the right pin first and the treasure drops safely; pull the wrong one and something bad happens.</p><p>What makes pull-the-pin games so addictive is that each level is a small logic puzzle with high stakes. There&#x27;s no time pressure — you can study the layout as long as you want — but the solution isn&#x27;t always obvious. Later levels add more pins, multiple chambers, and trickier hazard placement.</p><p>The controls are simple tap-to-pull, making it perfect for both mobile and desktop. If you enjoy puzzle games where the satisfaction comes from that &quot;aha!&quot; moment when you spot the correct sequence, Pull Him Out delivers exactly that, one treasure chamber at a time.</p><h2>How to Play</h2><p>Click or tap a pin to pull it out, pins slide out in the order you touch them. On desktop the mouse works, on mobile a simple tap pulls each pin. There is no undo button, so think before you pull, though restarting the level is instant. Some pins are levers that rotate sections, and those are pulled the same way with a tap.</p><h2>Tips</h2><ul><li>Always pull the pin separating treasure from the hunter last, because lava and monsters move the instant their barrier opens.</li><li>If a monster and lava share a chamber, drop the monster into the lava first by pulling the floor pin beneath them.</li><li>Watch for the pin that looks optional, in later levels the decoy pin floods the treasure chamber if pulled early.</li><li>Restart freely, since the levels are designed around trial and error and the reset is instant.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Pull Him Out Online?</h3><p>Click or tap a pin to pull it out, pins slide out in the order you touch them. On desktop the mouse works, on mobile a simple tap pulls each pin. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Pull Him Out Online free?</h3><p>Yes. Pull Him Out Online is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Pull Him Out Online on mobile?</h3><p>Yes. Pull Him Out Online works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/thief-puzzle-online">Play Thief Puzzle Online online</a><a href="/game/woody-block-puzzles">Play Woody Block Puzzles online</a><a href="/game/prison-escape-online">Play Prison Escape Online online</a><a href="/game/impostor-rescue-online">Play Impostor Rescue Online online</a><a href="/game/brain-test-iq-challenge">Play Brain Test: IQ Challenge online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/no-wifi.html">No WiFi Games</a></nav></div>
+    <div id="root"><h1>Pull Him Out Online</h1><p>The opening level is a single, readable scene: desert sand, a cactus, a pile of coins held at the top behind a yellow pin, and a small explorer standing underneath waiting for gravity to do something generous. A level marker reads 1/2, the coin total starts at 0, and the title screen&#x27;s TAP TO START gives way to that arrangement with no further explanation. Pull-the-pin games live on this clarity — one barrier, one treasure, one character — and this one presents its first puzzle without clutter or a tutorial getting in the way.</p><p>The single gesture is dragging the ring on the pin. Pull it, and the coins drop straight onto the explorer, triggering a YOU WIN screen — spelled CONGRATULATION, singular — with 29 coins added and a Next button to continue. The drag registers cleanly in portrait, the pin ring is large enough for a thumb, and the payoff lands immediately, which is exactly the rhythm this genre needs. Later levels presumably complicate the order of pulls, but the first one proves the core loop honestly: look, pull, collect.</p><p>Friction arrives between levels rather than inside them. An ad appeared after entering the level, and getting back meant returning through the title screen, which breaks the quick-fire flow these puzzles depend on. The win screen&#x27;s spelling is a small thing, but it signals how lightly the presentation was proofread. Against that, the desert art is bright, the explorer and coin pile read at a glance, and a 29-coin first payout makes the reward loop tangible from the start rather than theoretical.</p><p>This suits players who enjoy one-gesture pin puzzles in short portrait bursts, provided an occasional ad detour does not spoil the rhythm for them, especially when each level asks for one good decision rather than fast fingers.</p><h2>How to Play</h2><p>Drag the ring on the yellow pin to pull it out and release whatever it holds back; in the opening level the coins fell onto the explorer and the win screen appeared. Tap to start from the title, and use the Next button after a win to move on.</p><h2>Tips</h2><ul><li>Study what sits above and below each pin before pulling, since the drop is the whole puzzle.</li><li>Drag the pin ring fully rather than tapping it, because the pull gesture is what releases the load.</li><li>If an ad interrupts after entering a level, return through the title screen instead of restarting the game.</li><li>Watch the coin total after a win — the first level paid out 29 coins — to judge what later levels offer.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Pull Him Out Online?</h3><p>Drag the ring on the yellow pin to pull it out and release whatever it holds back; in the opening level the coins fell onto the explorer and the win screen appeared. Tap to start from the title, and use the Next button after a win to move on. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Pull Him Out Online free?</h3><p>Yes. Pull Him Out Online is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Pull Him Out Online on mobile?</h3><p>Yes. Pull Him Out Online works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/thief-puzzle-online">Play Thief Puzzle Online online</a><a href="/game/woody-block-puzzles">Play Woody Block Puzzles online</a><a href="/game/prison-escape-online">Play Prison Escape Online online</a><a href="/game/impostor-rescue-online">Play Impostor Rescue Online online</a><a href="/game/brain-test-iq-challenge">Play Brain Test: IQ Challenge online</a><a href="/game/stickman-prison-warriors">Play Stickman Prison Warriors online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/no-wifi.html">No WiFi Games</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

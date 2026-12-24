@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Seven balls, one cannon, and a room full of block towers that need to come down." />
-    <link rel="canonical" href="https://gamehubstar.com/game/cannon-shooter" />
+    <meta name="description" content="A red cannon faces orange crates and purple cans on a green kitchen table, with a balls counter, a coin total and two special ammo icons." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Cannon Shooter Game", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/cannon-shooter", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Seven balls, one cannon, and a room full of block towers that need to come down."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Cannon Shooter Game?", "acceptedAnswer": {"@type": "Answer", "text": "Drag on the cannon to set your angle, then release to fire — the drag distance sets power, so a short pull lobs softly and a long pull launches hard. On desktop the same works with mouse press-and-drag; touch play mirrors it exactly. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Cannon Shooter Game free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Cannon Shooter Game is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Cannon Shooter Game on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Cannon Shooter Game needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/cannon-shooter" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Cannon Shooter Game", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/cannon-shooter", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A red cannon faces orange crates and purple cans on a green kitchen table, with a balls counter, a coin total and two special ammo icons."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Cannon Shooter Game?", "acceptedAnswer": {"@type": "Answer", "text": "Tap or click a target, or drag toward it, to fire the red cannon at the bottom of the screen. Each shot lowers the BALLS counter — testing saw it fall from 18 to 17, then to 15. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Cannon Shooter Game free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Cannon Shooter Game is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Cannon Shooter Game on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Cannon Shooter Game works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Cannon Shooter Game Online</h1><p>Knocking things down with a cannon never gets old, and Cannon Shooter Game knows exactly why: scarcity. Level 1 hands you seven balls and a tidy fortress of orange and purple blocks, and the first drag-and-release teaches the trade-off. A flat fast shot smashes the front wall but leaves the back row standing; a high lob drops behind cover but risks sailing clean over. The chunky red cannon sits at the bottom of a cozy room, and aiming is pure touch — pull back, judge the angle, let go.</p><p>What lifts it above average physics puzzlers is how honestly it treats failure. Burn your rack and OUT OF BALLS pops up, offering five more balls for a video or a graceful No thanks. Miss everything and LEVEL FAILED lands with a cracked heart, plus a free RETRY. No punishment loop, just another attempt with a better-calibrated eye. The bomb and fireball power-ups add a real decision: three of each in my run, best spent on the single most stubborn cluster.</p><p>For fans of cannon games online free, the limitation is the fun here. Every stage becomes a small economics problem — probe the arc or commit early to a demolition line? And that moment when a grazed tower slowly topples on its own never gets old. Play Cannon Shooter Game online free when you want a puzzler that respects physics and your time.</p><h2>How to Play</h2><p>Drag on the cannon to set your angle, then release to fire — the drag distance sets power, so a short pull lobs softly and a long pull launches hard. On desktop the same works with mouse press-and-drag; touch play mirrors it exactly. Two power-ups sit in the bottom corners: a bomb and a fireball, each with a visible count, and tapping one arms it for your next shot. There is no keyboard input; everything runs through aim-and-release.</p><h2>Tips</h2><ul><li>Fire your first ball at medium power as a ranging shot — where it lands calibrates every shot after it.</li><li>Aim for the base of towers, not the top; one good undermining hit lets gravity do the demolition for free.</li><li>Save the bomb power-up for the single toughest block cluster instead of spending it early on easy targets.</li><li>When the OUT OF BALLS popup appears, take the free retry first — a fresh rack with a learned arc beats forcing a miracle shot.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Cannon Shooter Game?</h3><p>Drag on the cannon to set your angle, then release to fire — the drag distance sets power, so a short pull lobs softly and a long pull launches hard. On desktop the same works with mouse press-and-drag; touch play mirrors it exactly. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Cannon Shooter Game free?</h3><p>Yes. Cannon Shooter Game is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Cannon Shooter Game on mobile?</h3><p>No. Cannon Shooter Game needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/save-the-kitten">Play Save the Kitten online</a><a href="/game/screw-nuts-snap">Play Screw Nuts Snap Puzzle online</a><a href="/game/save-the-girl-epic">Play Save The Girl Epic online</a><a href="/game/pull-him-out-online">Play Pull Him Out Online online</a><a href="/game/thief-puzzle-online">Play Thief Puzzle Online online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Cannon Shooter Game Online</h1><p>There is no title screen to admire and no tutorial to skip: the game opens directly on Level 1, a kitchen scene with a green table, orange crates and purple cans stacked as targets, and a chunky red cannon waiting at the bottom. A LEVEL 1 label, a BALLS counter, a coin total starting at 0 and two special ammo icons marked x3 complete the display. That bare setup is the whole pitch — point the cannon at the pile, knock things around, and watch the counter decide how many attempts you get.</p><p>Shooting takes one gesture. Clicking a target fired a ball that shoved an orange crate and ticked the BALLS counter from 18 down to 17; dragging toward a purple can fired again and left the counter at 15. Both taps and drags register, so on a phone the portrait frame works one-handed, thumb on the pile you want to hit. What a shot must achieve is less clear than how to take it, because nothing on screen states whether crates, cans or both are the objective, or what score ends the level.</p><p>That missing explanation is the main flaw, and it is a real one: a first-time player can fire happily without knowing what winning looks like. Against that, the physics respond satisfyingly — crates shift when hit rather than sitting like painted scenery — and testing ran without a fullscreen ad interrupting the level, which is rarer than it should be. The kitchen dressing is simple but readable, with orange and purple targets standing out against the green table, and the special ammo icons promise variety even though their effect went unconfirmed.</p><p>Try it if you enjoy quick physics target practice and can tolerate figuring out the goal by shooting; skip it if unexplained objectives annoy you and would rather experiment with a pile of crates than read instructions first.</p><h2>How to Play</h2><p>Tap or click a target, or drag toward it, to fire the red cannon at the bottom of the screen. Each shot lowers the BALLS counter — testing saw it fall from 18 to 17, then to 15. Two special ammo icons marked x3 sit with the counter; their exact effect was not confirmed.</p><h2>Tips</h2><ul><li>Spend the first shot as a ranging test on an orange crate, then adjust from where it lands.</li><li>Aim low at crate stacks so falling pieces do extra work instead of bouncing away.</li><li>Watch the BALLS counter after every shot, since it is the clearest limit the game shows you.</li><li>Save the two x3 special ammo icons until a target survives ordinary shots.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Cannon Shooter Game?</h3><p>Tap or click a target, or drag toward it, to fire the red cannon at the bottom of the screen. Each shot lowers the BALLS counter — testing saw it fall from 18 to 17, then to 15. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Cannon Shooter Game free?</h3><p>Yes. Cannon Shooter Game is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Cannon Shooter Game on mobile?</h3><p>Yes. Cannon Shooter Game works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/save-the-kitten">Play Save the Kitten online</a><a href="/game/screw-nuts-snap">Play Screw Nuts Snap Puzzle online</a><a href="/game/save-the-girl-epic">Play Save The Girl Epic online</a><a href="/game/pull-him-out-online">Play Pull Him Out Online online</a><a href="/game/thief-puzzle-online">Play Thief Puzzle Online online</a><a href="/game/woody-block-puzzles">Play Woody Block Puzzles online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

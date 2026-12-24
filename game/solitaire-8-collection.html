@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Eight solitaire variants in one polished tab, each with its own tutorial — the Golf walkthrough teaches its &#x27;only the bottom card plays&#x27; rule with a..." />
-    <link rel="canonical" href="https://gamehubstar.com/game/solitaire-8-collection" />
+    <meta name="description" content="Solitaire 8 Collection packs Klondike, Spider, FreeCell, TriPeaks, Pyramid, Golf, Yukon, and Scorpion onto one green card table." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Solitaire 8 Collection", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/solitaire-8-collection", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Eight solitaire variants in one polished tab, each with its own tutorial — the Golf walkthrough teaches its 'only the bottom card plays' rule with a..."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Solitaire 8 Collection?", "acceptedAnswer": {"@type": "Answer", "text": "Tap the gold PLAY button on the title screen to enter. A Golf tutorial walks you through the rules with Back and Next buttons — read it, since each variant plays differently. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Solitaire 8 Collection free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Solitaire 8 Collection is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Solitaire 8 Collection on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Solitaire 8 Collection needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/solitaire-8-collection" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Solitaire 8 Collection", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/solitaire-8-collection", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Solitaire 8 Collection packs Klondike, Spider, FreeCell, TriPeaks, Pyramid, Golf, Yukon, and Scorpion onto one green card table."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Solitaire 8 Collection?", "acceptedAnswer": {"@type": "Answer", "text": "Open the Games menu to pick Klondike, Spider, FreeCell, TriPeaks, Pyramid, Golf, Yukon, or Scorpion. Drag cards between columns and onto foundations, and tap the stock pile to flip the next card. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Solitaire 8 Collection free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Solitaire 8 Collection is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Solitaire 8 Collection on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Solitaire 8 Collection works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Solitaire 8 Collection Online</h1><p>Most free solitaire dumps you at a menu and wishes you luck; this one sits you down and teaches. Tapping the gold PLAY button on the fanned-card title screen led me into a Golf tutorial — &#x27;GOLF - HOW TO PLAY&#x27; with a live column diagram, a green checkmark on the playable card, and the rule spelled out: only the bottom card of each column plays, take it and the next becomes available. That patience is the collection&#x27;s signature. Eight variants live under one roof, and the framing suggests each gets the same tutorial treatment rather than being a reskin. Cards are big and readable, taps register cleanly on the exposed cards, and the whole thing carries a quiet casino-gold aesthetic that feels a cut above the usual free card table. To play solitaire online free with this little friction — one tab, eight games, rules taught in-app — is genuinely rare. The tradeoff is a skippable ad on the way in, a small toll for the package. If your taste runs to Klondike purism or Spider masochism, the collection framing means you&#x27;re never stuck with one variant&#x27;s mood; switch tables when the cards turn cold.</p><h2>How to Play</h2><p>Tap the gold PLAY button on the title screen to enter. A Golf tutorial walks you through the rules with Back and Next buttons — read it, since each variant plays differently. In Golf, tap the exposed bottom card of a column to play it onto the pile; only the last card in each column is playable. Cards are large and finger-friendly throughout.</p><h2>Tips</h2><ul><li>Read each variant&#x27;s tutorial — Golf&#x27;s &#x27;only the bottom card plays&#x27; rule changes everything.</li><li>In Golf, plan which column to clear first: taking a card exposes the one beneath it.</li><li>Don&#x27;t burn the stock pile early; the tableau usually hides the card you need.</li><li>Tilted on one variant? Switch — eight games means there&#x27;s always a better mood available.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Solitaire 8 Collection?</h3><p>Tap the gold PLAY button on the title screen to enter. A Golf tutorial walks you through the rules with Back and Next buttons — read it, since each variant plays differently. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Solitaire 8 Collection free?</h3><p>Yes. Solitaire 8 Collection is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Solitaire 8 Collection on mobile?</h3><p>No. Solitaire 8 Collection needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Card games"><span>More Card games:</span><a href="/game/2147">Play Casino Cards Memory online</a><a href="/game/7231">Play UNO Card Game online</a><a href="/game/17737">Play Solitaire Grand Harvest online</a><a href="/game/31376">Play Magic Solitaire online</a><a href="/game/31396">Play Emerland Solitaire online</a><a href="/game/38471">Play Card Sort Solitaire online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/card.html">More Card games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Solitaire 8 Collection Online</h1><p>Eight card games share one green table here, and the Games menu names them plainly: Klondike, Spider, FreeCell, TriPeaks, Pyramid, Golf, Yukon, and Scorpion. That range is the whole pitch. In testing, Klondike dealt the familiar seven columns, dragging the ace of clubs onto a foundation scored 10 points, the move counter showed 2, and tapping the stock flipped a fresh card as expected. Nothing about the layout tries to reinvent solitaire; instead, the collection bets that having several classic variants one menu away beats committing to a single version.</p><p>Dragging is the main verb, and it works the way card players expect. Pull a card or stack onto another column, send aces and suited runs up to the foundations, and tap the stock when the tableau offers nothing better. Landscape orientation gives the seven Klondike columns room to breathe, which matters on a phone where cramped cards cause misdrops. Switching variants through the Games menu is equally direct, so a frustrating Spider deal does not trap you in that mood for the whole session.</p><p>The collection itself is generous and readable, but the advertising deserves a blunt warning. A delayed full-screen ad arrived during play, and its timer kept running from 00:12 to 00:32 behind the ad, which directly contradicts any no-ads impression the listing may give. That interruption is especially annoying in a thinking game where you are holding a plan in your head. The cards themselves behaved well in testing, yet players who hate mid-game ads should know exactly what they are walking into.</p><p>Patient card players who like variety will get the most from this, particularly anyone who rotates between Klondike and FreeCell moods. It is a calm, familiar package, provided the ad breaks do not spoil the calm for you.</p><h2>How to Play</h2><p>Open the Games menu to pick Klondike, Spider, FreeCell, TriPeaks, Pyramid, Golf, Yukon, or Scorpion. Drag cards between columns and onto foundations, and tap the stock pile to flip the next card.</p><h2>Tips</h2><ul><li>Start with Klondike if the other seven variants are unfamiliar; its moves are the easiest to read.</li><li>Move aces to the foundations early to free space, but watch what each move uncovers underneath.</li><li>Tap the stock only after scanning every column, since a buried card may already be playable.</li><li>When one variant turns cold, switch through the Games menu instead of forcing a dead layout.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Solitaire 8 Collection?</h3><p>Open the Games menu to pick Klondike, Spider, FreeCell, TriPeaks, Pyramid, Golf, Yukon, or Scorpion. Drag cards between columns and onto foundations, and tap the stock pile to flip the next card. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Solitaire 8 Collection free?</h3><p>Yes. Solitaire 8 Collection is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Solitaire 8 Collection on mobile?</h3><p>Yes. Solitaire 8 Collection works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Card games"><span>More Card games:</span><a href="/game/2147">Play Casino Cards Memory online</a><a href="/game/5948">Play Classic Spider Solitaire online</a><a href="/game/7231">Play UNO Card Game online</a><a href="/game/17737">Play Solitaire Grand Harvest online</a><a href="/game/26819">Play Solitaire 2048 online</a><a href="/game/31376">Play Magic Solitaire online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/card.html">More Card games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/brain-games-for-seniors.html">Brain Games for Seniors</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>
