@@ -12,7 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Parkour Run 3D.IO is a forward-running game: keep moving, get past the barriers in your way, and try to finish first." />
+    <meta name="description" content="Parkour Run 3D.IO, whose page title spells it Parkaour Run 3D, is a portrait endless runner." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -68,13 +158,13 @@
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
 <link rel="canonical" href="https://gamehubstar.com/game/3209" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Parkour Run 3D.IO", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/3209", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Parkour Run 3D.IO is a forward-running game: keep moving, get past the barriers in your way, and try to finish first."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Parkour Run 3D.IO?", "acceptedAnswer": {"@type": "Answer", "text": "The left mouse button drives the run on desktop; a tap steers it on a phone, keeping barrier dodging down to a single action on either device. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Parkour Run 3D.IO free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Parkour Run 3D.IO is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Parkour Run 3D.IO on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Parkour Run 3D.IO works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Parkour Run 3D.IO", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/3209", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Parkour Run 3D.IO, whose page title spells it Parkaour Run 3D, is a portrait endless runner."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Parkour Run 3D.IO?", "acceptedAnswer": {"@type": "Answer", "text": "Drag with the mouse or finger to steer the runner, who moves forward automatically; the up arrow and space also registered during testing without stopping the run. PLAY and menu items are taps or clicks. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Parkour Run 3D.IO free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Parkour Run 3D.IO is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Parkour Run 3D.IO on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Parkour Run 3D.IO works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
 <link rel="stylesheet" href="/assets/player-v2.css?v=20261219h" />
 </head>
   <body>
-    <section class="ghs-pv2" data-ghs-pv2 data-game-id="3209" data-orientation="portrait" data-touch-ready="2" data-ad-exclusion-px="150" aria-label="Play Parkour Run 3D.IO"><div class="ghs-pv2-stage"><img class="ghs-pv2-cover" src="/assets/covers-v2/3209.webp" width="512" height="384" fetchpriority="high" alt="Parkour Run 3D.IO cover" onerror="this.onerror=function(){this.hidden=true;var c=this.parentNode.querySelector('.ghs-pv2-cover-fallback');if(c)c.hidden=false;};this.src='https://img.gamemonetize.com/6n0aso8ie1sus3r4dq23dqrecj4iueb1/512x384.jpg'" /><div class="ghs-pv2-cover-fallback" hidden role="img" aria-label="Parkour Run 3D.IO cover"><span class="ghs-pv2-cover-fallback-title">Parkour Run 3D.IO</span><span class="ghs-pv2-cover-fallback-sub">Cover unavailable — tap Play to start</span></div><button class="ghs-pv2-play" type="button" aria-label="Play Parkour Run 3D.IO"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play</button><div class="ghs-pv2-skeleton" hidden role="status"><div class="ghs-pv2-spinner" aria-hidden="true"></div><p>Loading game... a short sponsor ad may play first, usually 3–8s in total</p></div><div class="ghs-pv2-frame-slot"></div><button class="ghs-pv2-close" type="button" hidden aria-label="Close fullscreen">&times;</button></div><div class="ghs-pv2-toolbar" hidden><button class="ghs-pv2-reload" type="button">Reload</button><button class="ghs-pv2-report" type="button">Report Broken</button><button class="ghs-pv2-fs" type="button">Fullscreen</button></div><div class="ghs-pv2-timeout" hidden role="alert"><span>Still loading? A sponsor ad or slow connection can delay the start.</span><button class="ghs-pv2-reload" type="button">Reload</button><button class="ghs-pv2-report" type="button">Report Broken</button><a href="/category/io.html">Play Similar</a></div><p class="ghs-pv2-phoneonly" hidden>This is a portrait game made for phones. Open this page on your phone to play it upright.</p><div class="ghs-pv2-desktop-alts" hidden><p class="ghs-pv2-touch-alts-title">Play these io games on desktop instead</p><div class="ghs-pv2-alt-grid"><a class="ghs-pv2-alt-card" href="/game/78"><img src="https://img.gamemonetize.com/1i9ar314046uj5v6p91kcl8em378zm60/512x384.jpg" width="512" height="384" loading="lazy" alt="Airplane IO" /><span>Airplane IO</span></a><a class="ghs-pv2-alt-card" href="/game/29881"><img src="https://img.gamemonetize.com/w7w5gwfb43usxnt3v70zhmtynywxfsam/512x384.jpg" width="512" height="384" loading="lazy" alt="BINGO Real" /><span>BINGO Real</span></a><a class="ghs-pv2-alt-card" href="/game/12823"><img src="https://img.gamemonetize.com/c0j7e7kzlqzc5jiw4gb9wqeskjj61m3e/512x384.jpg" width="512" height="384" loading="lazy" alt="Dogod.io" /><span>Dogod.io</span></a><a class="ghs-pv2-alt-card" href="/game/dogod-io"><img src="https://img.gamemonetize.com/c0j7e7kzlqzc5jiw4gb9wqeskjj61m3e/512x384.jpg" width="512" height="384" loading="lazy" alt="Dogod.io" /><span>Dogod.io</span></a></div></div></section><script type="application/json" id="ghs-pv2-config">{"gameId": "3209", "title": "Parkour Run 3D.IO", "srcB64": "aHR0cHM6Ly9odG1sNS5nYW1lbW9uZXRpemUuY28vNm4wYXNvOGllMXN1czNyNGRxMjNkcXJlY2o0aXVlYjEv", "source": "gamemonetize", "touchReady": 2, "touchSource": "derived:support-fields", "orientation": "portrait", "category": "io", "adExclusionPx": 150, "pcSupport": "phone_only", "strongKeyboard": false}</script>
-    <div id="root"><h1>Parkour Run 3D.IO Online</h1><p>This is running distilled to its essentials. You move forward, barriers appear, and the only question is how cleanly you get past them. The portrait presentation fits the idea, because the path stretches ahead of you and the next obstacle is always the focus. There is no clutter to manage and no system to learn, which makes it easy to pick up for one run and hard to put down after a good one. The race element adds a reason to keep improving: finishing first is the goal the description sets, and every run is a chance to read the course a little better. The 3D view gives the barriers real presence, so judging distance matters, and the simple input means a missed barrier feels like your read, not the controls. It is a small, fast game that respects your time and rewards attention.</p><h2>How to Play</h2><p>The left mouse button drives the run on desktop; a tap steers it on a phone, keeping barrier dodging down to a single action on either device.</p><h2>Tips</h2><ul><li>Look past the nearest barrier to the one after it, so you are never surprised by a second obstacle.</li><li>Stay in the middle of the path when you can, so you have room to move either way.</li><li>Slow your reactions down: a calm, early move beats a late, panicked one.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Parkour Run 3D.IO?</h3><p>The left mouse button drives the run on desktop; a tap steers it on a phone, keeping barrier dodging down to a single action on either device. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Parkour Run 3D.IO free?</h3><p>Yes. Parkour Run 3D.IO is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Parkour Run 3D.IO on mobile?</h3><p>Yes. Parkour Run 3D.IO works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Io games"><span>More Io games:</span><a href="/game/7929">Play Slither Dragon.io online</a><a href="/game/8665">Play Fidget Spinner.io online</a><a href="/game/11344">Play Drop Balls online</a><a href="/game/12823">Play Dogod.io online</a><a href="/game/13426">Play Dash &amp; Boat online</a><a href="/game/13802">Play Knife Vs Sword.io online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/io.html">More Io games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <section class="ghs-pv2" data-ghs-pv2 data-game-id="3209" data-orientation="portrait" data-touch-ready="2" data-ad-exclusion-px="150" aria-label="Play Parkour Run 3D.IO"><div class="ghs-pv2-stage"><img class="ghs-pv2-cover" src="/assets/covers-v2/3209.webp" width="512" height="384" fetchpriority="high" alt="Parkour Run 3D.IO cover" onerror="this.onerror=function(){this.hidden=true;var c=this.parentNode.querySelector('.ghs-pv2-cover-fallback');if(c)c.hidden=false;};this.src='https://img.gamemonetize.com/6n0aso8ie1sus3r4dq23dqrecj4iueb1/512x384.jpg'" /><div class="ghs-pv2-cover-fallback" hidden role="img" aria-label="Parkour Run 3D.IO cover"><span class="ghs-pv2-cover-fallback-title">Parkour Run 3D.IO</span><span class="ghs-pv2-cover-fallback-sub">Cover unavailable &mdash; tap Play to start</span></div><button class="ghs-pv2-play" type="button" aria-label="Play Parkour Run 3D.IO"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play</button><div class="ghs-pv2-skeleton" hidden role="status"><div class="ghs-pv2-spinner" aria-hidden="true"></div><p>Loading game... a short sponsor ad may play first, usually 3–8s in total</p></div><div class="ghs-pv2-frame-slot"></div><button class="ghs-pv2-close" type="button" hidden aria-label="Close fullscreen">&times;</button></div><div class="ghs-pv2-toolbar" hidden><button class="ghs-pv2-reload" type="button">Reload</button><button class="ghs-pv2-report" type="button">Report Broken</button><button class="ghs-pv2-fs" type="button">Fullscreen</button></div><div class="ghs-pv2-timeout" hidden role="alert"><span>Still loading? A sponsor ad or slow connection can delay the start.</span><button class="ghs-pv2-reload" type="button">Reload</button><button class="ghs-pv2-report" type="button">Report Broken</button><a href="/category/io.html">Play Similar</a></div><p class="ghs-pv2-phoneonly" hidden>This is a portrait game made for phones. Open this page on your phone to play it upright.</p><div class="ghs-pv2-desktop-alts" hidden><p class="ghs-pv2-touch-alts-title">Play these io games on desktop instead</p><div class="ghs-pv2-alt-grid"><a class="ghs-pv2-alt-card" href="/game/78"><span>Airplane IO</span></a><a class="ghs-pv2-alt-card" href="/game/12823"><span>Dogod.io</span></a><a class="ghs-pv2-alt-card" href="/game/278"><span>Shark Attack</span></a><a class="ghs-pv2-alt-card" href="/game/89"><span>Snaker.io</span></a></div></div></section><script type="application/json" id="ghs-pv2-config">{"gameId": "3209", "title": "Parkour Run 3D.IO", "srcB64": "aHR0cHM6Ly9odG1sNS5nYW1lbW9uZXRpemUuY28vNm4wYXNvOGllMXN1czNyNGRxMjNkcXJlY2o0aXVlYjEv", "source": "gamemonetize", "touchReady": 2, "touchSource": "top150-touch", "orientation": "portrait", "pcSupport": "phone_only", "strongKeyboard": false, "category": "io", "adExclusionPx": 150}</script>
+    <div id="root"><h1>Parkour Run 3D.IO Online</h1><p>Parkour Run 3D.IO is built in the shape of a phone game and plays like one. The portrait menu shows PLAY, the runner, and a coin count, an ad interrupts, and then the camera settles behind a red-capped character sprinting down a track. Orange arches mark the route, yellow boost pads promise speed, and a city skyline fills the background. The page title even misspells it as Parkaour Run 3D, which sets expectations for polish honestly enough.</p><p>Running is automatic, which keeps the focus on steering. Dragging moved the character along the track in testing, and the up arrow and space registered without breaking the run. No instructions are printed, but the arches and pads teach the goal visually: stay on the path, pass through the gates, hit the boosts. There are no virtual buttons cluttering the portrait frame, and the drag control suits both mouse and finger.</p><p>The strengths are pace and readability. The runner never stops, the track furniture is big and colourful, and a session can start within seconds of the ad ending. The weaknesses are familiarity and depth: this is a well-worn endless-runner formula, the test showed no finish line or rival racers despite the .IO name, and the menu ad arrives before any running happens.</p><p>It suits players who like portrait runners for short breaks and want a game that works with one finger or a mouse drag. Anyone expecting multiplayer racing from the .IO suffix, or parkour tricks beyond steering through arches, should adjust expectations. As a bright, simple forward rush, it does the job without fuss.</p><h2>How to Play</h2><p>Drag with the mouse or finger to steer the runner, who moves forward automatically; the up arrow and space also registered during testing without stopping the run. PLAY and menu items are taps or clicks. The portrait layout suits a phone, and no virtual buttons are needed.</p><h2>Tips</h2><ul><li>Steer early for the orange arches instead of swerving at the last moment.</li><li>Aim for the yellow boost pads when the track ahead is clear.</li><li>Use short drags to change position without overcorrecting into obstacles.</li><li>Keep your eyes past the nearest arch so the next one does not surprise you.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Parkour Run 3D.IO?</h3><p>Drag with the mouse or finger to steer the runner, who moves forward automatically; the up arrow and space also registered during testing without stopping the run. PLAY and menu items are taps or clicks. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Parkour Run 3D.IO free?</h3><p>Yes. Parkour Run 3D.IO is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Parkour Run 3D.IO on mobile?</h3><p>Yes. Parkour Run 3D.IO works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Io games"><span>More Io games:</span><a href="/game/7929">Play Slither Dragon.io online</a><a href="/game/8665">Play Fidget Spinner.io online</a><a href="/game/11344">Play Drop Balls online</a><a href="/game/12823">Play Dogod.io online</a><a href="/game/13426">Play Dash &amp; Boat online</a><a href="/game/13802">Play Knife Vs Sword.io online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/io.html">More Io games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>

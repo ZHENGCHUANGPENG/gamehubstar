@@ -12,7 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Soccer Random is football played the funny, random way: score goals using only one key, while the field." />
+    <meta name="description" content="Soccer Random is a one-button physics football game for 1P or 2P, played on a side-view pitch with two exaggerated players per team in red and blue." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -63,15 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
 <link rel="canonical" href="https://gamehubstar.com/game/15843" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Soccer Random", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/15843", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Soccer Random is football played the funny, random way: score goals using only one key, while the field."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Soccer Random?", "acceptedAnswer": {"@type": "Answer", "text": "Computer play: Player 1 uses W and Player 2 uses the up arrow key, with one key driving the whole player. On a phone or tablet, use the touch controls shown in the game, per the instructions the game can be played by touch controls on mobile devices or tablets. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Soccer Random free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Soccer Random is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Soccer Random on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Soccer Random works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Soccer Random", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/15843", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Soccer Random is a one-button physics football game for 1P or 2P, played on a side-view pitch with two exaggerated players per team in red and blue."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Soccer Random?", "acceptedAnswer": {"@type": "Answer", "text": "On a desktop, tapping W, the up arrow, or space made the players jump and kick in testing, matching the one-key idea behind the game. Menus and the 1P or 2P choice are clicks. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Soccer Random free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Soccer Random is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Soccer Random on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Soccer Random needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Soccer Random Online</h1><p>Soccer Random leans into the joke in its own description: this is not a serious football simulation, it is a one-key game where the fun comes from everything changing around you. The developer description explains the field can be icy or a beach, and that the balls, players and goal posts change, and the target is five goals to win. That randomness is the point, because a normal football game would never ask you to win with a single key. The test run opened on the game splash screen with a big PLAY button, which fits a quick pick-up game: you start, you play a round, and the next round looks different. It works as a short two-player game, since both players use one key each, and it works against the computer when you are on your own.</p><h2>How to Play</h2><p>Computer play: Player 1 uses W and Player 2 uses the up arrow key, with one key driving the whole player. On a phone or tablet, use the touch controls shown in the game, per the instructions the game can be played by touch controls on mobile devices or tablets.</p><h2>Tips</h2><ul><li>Wait for the right moment before pressing your key, because one mistimed press can hand the ball away.</li><li>Watch how the field changes each round, since an icy or beach surface changes how the ball moves.</li><li>In two-player mode, keep an eye on your own player only, because the random changes can be distracting.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Soccer Random?</h3><p>Computer play: Player 1 uses W and Player 2 uses the up arrow key, with one key driving the whole player. On a phone or tablet, use the touch controls shown in the game, per the instructions the game can be played by touch controls on mobile devices or tablets. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Soccer Random free?</h3><p>Yes. Soccer Random is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Soccer Random on mobile?</h3><p>Yes. Soccer Random works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Sports games"><span>More Sports games:</span><a href="/game/15891">Play Basket Random online</a><a href="/game/16052">Play Moto Maniac 3 online</a><a href="/game/16205">Play Slap champ online</a><a href="/game/16424">Play Skateboard city online</a><a href="/game/16425">Play Home Run Master online</a><a href="/game/16985">Play Darts 501 and more online</a><a href="/game/20339">Play Soccer Rush online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/sports.html">More Sports games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/under-5-minutes.html">Quick Games Under 5 Minutes</a><a href="/vs/soccer-random-vs-basket-random.html">Soccer Random vs Basket Random: Which is Better?</a><a href="/topic/mobile-soccer-games/">Mobile Soccer Games</a></nav></div>
+    <div id="root"><h1>Soccer Random Online</h1><p>Soccer Random strips football down to a joke that works. After two layers of ads, the menu offers PLAY with 1P and 2P options and a couple of player figures, and the match itself is a side-view pitch with two red and two blue players built like inflatable toys, a goal at each end, and a 0-0 score. Everything about the proportions tells you not to expect a simulation.</p><p>Control is a single idea: press your key and your players jump. Tapping W, the up arrow, and space all set the figures hopping and kicking in testing, and the ball soon ended up in a net to make it 0-1. The exact key assignment per player is never printed, which is a small but real annoyance in 2P, and there are no on-screen buttons for touch players. What you are really controlling is timing, and even that is at the mercy of the physics.</p><p>That randomness is the entertainment. Goals feel accidental, saves look heroic by luck, and a match can turn on one badly timed hop. It also means skill has a low ceiling: if you want passing, positioning, or any sense that the better player wins, this game will frustrate you within a minute. The ads before the menu do not help a game whose whole charm is instant silliness.</p><p>It is best as a two-player party toy on one keyboard, or a solo distraction where losing to physics is funny rather than annoying. Football purists and phone players without keys should look elsewhere. For a quick, stupid, surprisingly tense 0-0 that becomes 0-1 before you blink, it delivers exactly what the name promises.</p><h2>How to Play</h2><p>On a desktop, tapping W, the up arrow, or space made the players jump and kick in testing, matching the one-key idea behind the game. Menus and the 1P or 2P choice are clicks. No on-screen buttons or printed instructions appeared, so a keyboard is the reliable way to play.</p><h2>Tips</h2><ul><li>Time your single press for when the ball is actually near your players.</li><li>Expect deflections; the exaggerated physics can send the ball anywhere.</li><li>In 2P mode, agree on keys first so neither player mashes blindly.</li><li>Watch the score rather than the scramble, since goals arrive suddenly.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Soccer Random?</h3><p>On a desktop, tapping W, the up arrow, or space made the players jump and kick in testing, matching the one-key idea behind the game. Menus and the 1P or 2P choice are clicks. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Soccer Random free?</h3><p>Yes. Soccer Random is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Soccer Random on mobile?</h3><p>No. Soccer Random needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Sports games"><span>More Sports games:</span><a href="/game/15891">Play Basket Random online</a><a href="/game/16052">Play Moto Maniac 3 online</a><a href="/game/16205">Play Slap champ online</a><a href="/game/16424">Play Skateboard city online</a><a href="/game/16425">Play Home Run Master online</a><a href="/game/16985">Play Darts 501 and more online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/sports.html">More Sports games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/under-5-minutes.html">Quick Games Under 5 Minutes</a><a href="/special/two-player-games-with-friend.html">Two Player Games to Play with a Friend</a><a href="/topic/mobile-soccer-games/">Mobile Soccer Games</a><a href="/vs/soccer-random-vs-basket-random.html">Soccer Random vs Basket Random: Which is Better?</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

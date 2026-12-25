@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Grand City Stunts opens on a blue sports car parked by a yellow-and-blue house, with a swimming pool." />
-    <link rel="canonical" href="https://gamehubstar.com/game/6295" />
+    <meta name="description" content="Grand City Stunts is a city driving game whose menu offers Race, Quests, Free Drive, and Garage beside a red car, a 5000 coin counter, and a Daily Bonus." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Grand City Stunts", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/6295", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Grand City Stunts opens on a blue sports car parked by a yellow-and-blue house, with a swimming pool."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Grand City Stunts?", "acceptedAnswer": {"@type": "Answer", "text": "【电脑专属，需键盘鼠标，手机无法操作】On a computer, Player 1 drives with WASD, boosts with F, looks back with T, respawns with R and pulls the handbrake with SPACE. Player 2 uses the arrow keys, boosts with K, looks back with L, respawns with O and brakes with Right-Shift. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Grand City Stunts free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Grand City Stunts is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Grand City Stunts on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Grand City Stunts needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/6295" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Grand City Stunts", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/6295", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Grand City Stunts is a city driving game whose menu offers Race, Quests, Free Drive, and Garage beside a red car, a 5000 coin counter, and a Daily Bonus."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Grand City Stunts?", "acceptedAnswer": {"@type": "Answer", "text": "Menus are mouse clicks. In Free Drive, tapping W moved the car and raised the speedometer from 0 through 5 and 8, and pressing G triggered a Welcome reward popup. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Grand City Stunts free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Grand City Stunts is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Grand City Stunts on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Grand City Stunts needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Grand City Stunts Online</h1><p>The menu is a sunny driveway scene: a blue sports car with black wheels and red brake discs parked on pale paving, a yellow-and-blue house behind it, a swimming pool at the right with red and blue umbrellas and wooden loungers, and green hedges closing off the background. Grand City Stunts fills the top left in red, white and yellow, a 5000$ counter sits near the upper right, and a dark menu bar runs along the bottom with Race, Quests, Free Drive, Garage and More Car Games, each with its own icon. A small TWO PLAYER GAMES.ORG mark rides on the house wall, and Made by RHM Interactive sits near the lower left. The listing promises a long stunt and racing adventure with races as well as stunts, single-player or two-player, with CPU rivals joining every race and a reward for finishing first. No race is running in the captured frame, so the driving is described only in the listing, while the car, the house and the menu prove the setting and the choices. A race, a quest, a free drive or a garage visit, the menu alone offers all four, which is plenty for a car-game fan.</p><h2>How to Play</h2><p>【电脑专属，需键盘鼠标，手机无法操作】On a computer, Player 1 drives with WASD, boosts with F, looks back with T, respawns with R and pulls the handbrake with SPACE. Player 2 uses the arrow keys, boosts with K, looks back with L, respawns with O and brakes with Right-Shift. Pick Race for a contest, Free Drive to explore, or Garage to change cars.</p><h2>Tips</h2><ul><li>Learn WASD steering on Free Drive first, since the note lists it as Player 1 core set.</li><li>Save the F nitro for straight stretches, because a boost mid-corner pushes the car wide.</li><li>Tap SPACE for the handbrake on tight turns, rather than braking late and sliding off.</li><li>Finish first to earn the reward, since the note ties prizes to first place, not to finishing.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Grand City Stunts?</h3><p>【电脑专属，需键盘鼠标，手机无法操作】On a computer, Player 1 drives with WASD, boosts with F, looks back with T, respawns with R and pulls the handbrake with SPACE. Player 2 uses the arrow keys, boosts with K, looks back with L, respawns with O and brakes with Right-Shift. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Grand City Stunts free?</h3><p>Yes. Grand City Stunts is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Grand City Stunts on mobile?</h3><p>No. Grand City Stunts needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Driving games"><span>More Driving games:</span><a href="/game/7593">Play MX OffRoad Mountain Bike online</a><a href="/game/7659">Play impossible car stunt mega ramp 3d online</a><a href="/game/14110">Play Real Car Pro Racing online</a><a href="/game/15849">Play Supercars Zombie Driving 2 online</a><a href="/game/16168">Play Sky Stunt Driver 2 online</a><a href="/game/16472">Play Truck Parking 2 - Truck Driver online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/driving.html">More Driving games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Grand City Stunts Online</h1><p>Grand City Stunts tries to be a small open-city package rather than a single race. The menu parks a red car beside Race, Quests, Free Drive, and Garage, with 5000 coins in the counter and a Daily Bonus waiting. Choosing Free Drive asks Single Player or Online, then car selection, then Play, and the city itself delivers the basics: a blue car on real streets, a minimap, a speedometer, and prompts telling you to press G or any key to start.</p><p>Driving responded better here than in several rivals. Tapping W moved the car and the speedometer climbed from 0 to 5 to 8, and pressing G opened a Welcome reward popup while the speed reached 15 and the cash figure rose. That little loop, drive and get rewarded, gives free roaming a point beyond sightseeing. The full driving scheme is never printed, though, and the page was laggy enough that click positioning occasionally failed.</p><p>The strengths are scope and feedback. Four modes, a minimap, visible speed, and cash that actually changes make the city feel like a place with systems rather than a backdrop. The weaknesses are interruption and polish: ads before driving, a reward popup that breaks concentration mid-street, no game title on the menu screen itself, and performance that stutters. Quests and Race may add structure, but the tested session only verified Free Drive.</p><p>It suits players who like poking around a city map, collecting bonuses, and only later bothering with races. Desktop players with a keyboard will get the intended experience; phone players have no on-screen controls to fall back on. If the lag stays manageable on your machine, there is more game here than the menu first suggests.</p><h2>How to Play</h2><p>Menus are mouse clicks. In Free Drive, tapping W moved the car and raised the speedometer from 0 through 5 and 8, and pressing G triggered a Welcome reward popup. No on-screen driving buttons appeared, so a desktop keyboard is the way to play.</p><h2>Tips</h2><ul><li>Start in Free Drive to learn the streets before entering Race or Quests.</li><li>Press G when prompted, since it produced a Welcome reward and extra cash in testing.</li><li>Watch the minimap while exploring so the city does not turn into a maze.</li><li>Expect popups during driving and be ready to dismiss them before the next corner.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Grand City Stunts?</h3><p>Menus are mouse clicks. In Free Drive, tapping W moved the car and raised the speedometer from 0 through 5 and 8, and pressing G triggered a Welcome reward popup. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Grand City Stunts free?</h3><p>Yes. Grand City Stunts is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Grand City Stunts on mobile?</h3><p>No. Grand City Stunts needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Driving games"><span>More Driving games:</span><a href="/game/7593">Play MX OffRoad Mountain Bike online</a><a href="/game/7659">Play impossible car stunt mega ramp 3d online</a><a href="/game/14110">Play Real Car Pro Racing online</a><a href="/game/15849">Play Supercars Zombie Driving 2 online</a><a href="/game/16168">Play Sky Stunt Driver 2 online</a><a href="/game/16472">Play Truck Parking 2 - Truck Driver online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/driving.html">More Driving games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

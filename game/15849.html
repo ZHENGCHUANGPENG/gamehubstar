@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Supercars Zombie Driving 2 puts the fastest supercars in a zombie-crowded city, where you must find and smash all the zombies at high speed to win." />
-    <link rel="canonical" href="https://gamehubstar.com/game/15849" />
+    <meta name="description" content="Supercars Zombie Driving 2 drops a supercar into a city street full of zombies with one counter on screen: Kill Zombies: 100." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Supercars Zombie Driving 2", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/15849", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Supercars Zombie Driving 2 puts the fastest supercars in a zombie-crowded city, where you must find and smash all the zombies at high speed to win."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Supercars Zombie Driving 2?", "acceptedAnswer": {"@type": "Answer", "text": "【电脑专属，需键盘鼠标，手机无法操作】W, A, S and D steer, Space brakes and C swaps the camera: full keyboard driving, desktop only. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Supercars Zombie Driving 2 free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Supercars Zombie Driving 2 is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Supercars Zombie Driving 2 on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Supercars Zombie Driving 2 needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/15849" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Supercars Zombie Driving 2", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/15849", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Supercars Zombie Driving 2 drops a supercar into a city street full of zombies with one counter on screen: Kill Zombies: 100."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Supercars Zombie Driving 2?", "acceptedAnswer": {"@type": "Answer", "text": "Desktop keyboard: W or the up arrow drives forward, A and D steer, and the car select screen uses the side arrows plus Select. A Change Car button stays on screen while driving. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Supercars Zombie Driving 2 free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Supercars Zombie Driving 2 is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Supercars Zombie Driving 2 on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Supercars Zombie Driving 2 needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Supercars Zombie Driving 2 Online</h1><p>The fantasy here is gloriously simple: a supercar, a city full of zombies, and permission to drive through them. The description sets the goal plainly, to find and smash all the zombies at high speed, and the car handles like the star it is supposed to be, with speed as the main tool and braking as the main discipline. The Unity loading recorded in the playtest images promises a proper 3D city, and the keyboard controls give you everything a driving game needs: steer, brake and a camera to keep track of the chaos. There is a particular pleasure in lining up a straight street, building speed, and clearing a group of zombies in one run, and the game understands that pleasure completely. It is loud, fast and direct, and it does not ask you to be careful when being fast is the whole point.</p><h2>How to Play</h2><p>【电脑专属，需键盘鼠标，手机无法操作】W, A, S and D steer, Space brakes and C swaps the camera: full keyboard driving, desktop only.</p><h2>Tips</h2><ul><li>Use speed on the long streets and brake early for corners, instead of carrying full speed into every turn.</li><li>Aim the car at zombies on a straight line when you can, so you do not lose speed to sharp swerves.</li><li>Change camera when you lose track of the zombies, since a different view can reveal a group you missed.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Supercars Zombie Driving 2?</h3><p>【电脑专属，需键盘鼠标，手机无法操作】W, A, S and D steer, Space brakes and C swaps the camera: full keyboard driving, desktop only. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Supercars Zombie Driving 2 free?</h3><p>Yes. Supercars Zombie Driving 2 is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Supercars Zombie Driving 2 on mobile?</h3><p>No. Supercars Zombie Driving 2 needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Driving games"><span>More Driving games:</span><a href="/game/16168">Play Sky Stunt Driver 2 online</a><a href="/game/16472">Play Truck Parking 2 - Truck Driver online</a><a href="/game/16971">Play Nitro Rally online</a><a href="/game/17663">Play Moto X3M Pool Party online</a><a href="/game/21376">Play Fish Parking - Parking Master online</a><a href="/game/21575">Play Puzzle Parking 3D Game online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/driving.html">More Driving games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Supercars Zombie Driving 2 Online</h1><p>The whole pitch fits on one screen. After PLAY NOW and a skippable ad, the selection view parks a silver supercar on a city street with arrows on either side, a Select button, and the target written plainly above: Kill Zombies: 100. Tapping the right arrow swapped in a red supercar, and the drive that followed was third-person through ordinary roads into an open plaza, with zombies standing along the roadside and buildings closing in the edges. There is no lap timer, no position readout, and no speedometer competing for attention.</p><p>Driving is plain keyboard work. Repeated taps of W and the up arrow moved the car forward clearly enough that the street and the zombie positions changed between screenshots, and A and D turned it toward the plaza. Space produced no obvious effect in the test, and the game never prints its own control list, so the first minute is partly guesswork. The Change Car button remains visible while driving, which is a mercy if the selected car does not suit the street layout.</p><p>What works is the clarity of the goal. A hundred zombies is a big enough number to make route choice matter: wide streets and the plaza give room to build speed, while tighter corners waste momentum. What does not work is feedback. Without a speed readout or a visible kill tally beyond that opening target, it is hard to judge progress moment to moment, and the opening ad sets a slightly cheap tone before the city even appears.</p><p>This suits players who like simple car-versus-crowd games and do not need missions, upgrades, or a story to justify driving. It is a desktop-only session, best in short bursts: pick a car, clear the streets you can see, and use the plaza to reset your line. Anyone wanting tight racing physics or mobile touch controls should look elsewhere.</p><h2>How to Play</h2><p>Desktop keyboard: W or the up arrow drives forward, A and D steer, and the car select screen uses the side arrows plus Select. A Change Car button stays on screen while driving. No touch driving buttons appeared in testing, so phones are not supported.</p><h2>Tips</h2><ul><li>Line up long straight streets before accelerating, since speed is what carries you through a group.</li><li>Use the plaza as a turning space instead of forcing sharp corners between buildings.</li><li>Switch cars from the selection arrows if the first supercar feels too twitchy.</li><li>Expect an ad before the first drive; skip it and the city loads behind it.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Supercars Zombie Driving 2?</h3><p>Desktop keyboard: W or the up arrow drives forward, A and D steer, and the car select screen uses the side arrows plus Select. A Change Car button stays on screen while driving. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Supercars Zombie Driving 2 free?</h3><p>Yes. Supercars Zombie Driving 2 is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Supercars Zombie Driving 2 on mobile?</h3><p>No. Supercars Zombie Driving 2 needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Driving games"><span>More Driving games:</span><a href="/game/16168">Play Sky Stunt Driver 2 online</a><a href="/game/16472">Play Truck Parking 2 - Truck Driver online</a><a href="/game/16971">Play Nitro Rally online</a><a href="/game/17663">Play Moto X3M Pool Party online</a><a href="/game/21376">Play Fish Parking - Parking Master online</a><a href="/game/21575">Play Puzzle Parking 3D Game online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/driving.html">More Driving games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

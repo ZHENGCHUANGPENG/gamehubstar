@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Nitro Rally is a classic 2D arcade racing game in the style of 1980s racers: race circuits in a car that runs automatically." />
-    <link rel="canonical" href="https://gamehubstar.com/game/16971" />
+    <meta name="description" content="NitroRally is a retro top-down rally game whose menu offers Start, Best Time, How2Play, Garage, and Credits." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Nitro Rally", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/16971", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Nitro Rally is a classic 2D arcade racing game in the style of 1980s racers: race circuits in a car that runs automatically."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Nitro Rally?", "acceptedAnswer": {"@type": "Answer", "text": "Using a desktop computer, turn left and right with the left and right keys, brake with the down key, and play with the mouse to select in the menu, as the game instructions put it. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Nitro Rally free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Nitro Rally is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Nitro Rally on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Nitro Rally needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/16971" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Nitro Rally", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/16971", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "NitroRally is a retro top-down rally game whose menu offers Start, Best Time, How2Play, Garage, and Credits."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Nitro Rally?", "acceptedAnswer": {"@type": "Answer", "text": "The How2Play page lists Left or A and Right or D to steer, Down or S to brake, automatic acceleration, and the mouse for menus. On-screen left and right arrows plus a red round button also appear during the race, though steering response was hard to verify with short key taps. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Nitro Rally free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Nitro Rally is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Nitro Rally on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Nitro Rally needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Nitro Rally Online</h1><p>Nitro Rally looks like a poster for old arcade racing. The menu fills the screen with a red-bordered sign, a sketch of a rally car sliding through dust, and five plain entries: Start, Best Time, How2Play, Garage and Credits. A small Mapi mark sits in the corner and a version note in red at the bottom. The developer description matches that retro frame: a fun classic 2D arcade racing game similar to the racers of the 1980s, with ten different circuits, a car that runs automatically, hidden powerful cards to unlock, and a turbo for extra speed. Because the car runs on its own, the skill sits in steering, braking and turbo timing rather than in gear changes. The menu alone tells you what kind of session this is: pick Start, race a circuit, chase a better lap time, and come back for the next one.</p><h2>How to Play</h2><p>Using a desktop computer, turn left and right with the left and right keys, brake with the down key, and play with the mouse to select in the menu, as the game instructions put it.</p><h2>Tips</h2><ul><li>Read the How2Play entry on the menu before your first race, since it explains the automatic car.</li><li>Save the turbo for a straight where the extra speed is safe, not for a tight bend.</li><li>Check Best Time after a race to see whether a cleaner lap beat your previous one.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Nitro Rally?</h3><p>Using a desktop computer, turn left and right with the left and right keys, brake with the down key, and play with the mouse to select in the menu, as the game instructions put it. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Nitro Rally free?</h3><p>Yes. Nitro Rally is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Nitro Rally on mobile?</h3><p>No. Nitro Rally needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Driving games"><span>More Driving games:</span><a href="/game/17663">Play Moto X3M Pool Party online</a><a href="/game/21376">Play Fish Parking - Parking Master online</a><a href="/game/21575">Play Puzzle Parking 3D Game online</a><a href="/game/23254">Play Twisty Roads online</a><a href="/game/moto-bike-extra">Play Moto Bike Extra online</a><a href="/game/formula-rush-online">Play Formula Rush Online online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/driving.html">More Driving games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Nitro Rally Online</h1><p>NitroRally announces its age proudly. The on-screen title reads NitroRally with VERS 2.0 underneath, and the menu is five plain entries: Start, Best Time, How2Play, Garage, and Credits. Choosing Start opens a Circuits world map dotted with red markers and one green number 1, which makes the structure clear before any driving happens. The race itself is top-down on dirt: a yellow car, a speedometer, laps shown as L/3, a timer starting at 00:00.0, and a target time of 01:35.00 waiting at the top.</p><p>The unusual part is that the car accelerates automatically once you click to start. In testing the timer ran past 00:07 and 00:24 while the car kept moving and the camera followed, at one point letting the car push toward the edge of the frame. How2Play says Left or A and Right or D steer and Down or S brakes, and there are on-screen arrows and a red round button, but short key taps were not enough to measure steering precisely. Treat the brake as the real control and steering as gentle correction.</p><p>That auto-acceleration gives the game a distinct rhythm. You are managing momentum rather than building it, and the target time turns each circuit into a small time trial instead of a race against rivals. The flaws are age and polish: a black screen for roughly twenty seconds, an ad that arrived late over the menu, and a camera that does not always keep the car comfortably framed. None of that hides the game, but it does slow every session down.</p><p>Retro racing fans and anyone who likes short lap-time challenges will get the most from it. It also suits players who find full driving controls fiddly, since throttle is handled for you. If you want modern graphics, opponents on track, or instant loading, this old rally will feel too plain and too slow to start.</p><h2>How to Play</h2><p>The How2Play page lists Left or A and Right or D to steer, Down or S to brake, automatic acceleration, and the mouse for menus. On-screen left and right arrows plus a red round button also appear during the race, though steering response was hard to verify with short key taps.</p><h2>Tips</h2><ul><li>Read How2Play first, because the car accelerates by itself and braking is your main speed control.</li><li>Brake before the car drifts toward the edge of the screen; the camera can leave it behind.</li><li>Use the Circuits map dots to see what is unlocked before chasing the target time.</li><li>Check Best Time after a run to judge whether a cleaner line actually helped.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Nitro Rally?</h3><p>The How2Play page lists Left or A and Right or D to steer, Down or S to brake, automatic acceleration, and the mouse for menus. On-screen left and right arrows plus a red round button also appear during the race, though steering response was hard to verify with short key taps. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Nitro Rally free?</h3><p>Yes. Nitro Rally is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Nitro Rally on mobile?</h3><p>No. Nitro Rally needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Driving games"><span>More Driving games:</span><a href="/game/17663">Play Moto X3M Pool Party online</a><a href="/game/21376">Play Fish Parking - Parking Master online</a><a href="/game/21575">Play Puzzle Parking 3D Game online</a><a href="/game/23254">Play Twisty Roads online</a><a href="/game/37832">Play Drive and Park Master online</a><a href="/game/moto-bike-extra">Play Moto Bike Extra online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/driving.html">More Driving games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Grand Zombie Swarm is an open-world zombie shooting game: you are a special forces soldier." />
-    <link rel="canonical" href="https://gamehubstar.com/game/12124" />
+    <meta name="description" content="Grand Zombie Swarm is a top-down zombie survival shooter set on a ruined city street." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Grand Zombie Swarm", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/12124", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Grand Zombie Swarm is an open-world zombie shooting game: you are a special forces soldier."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Grand Zombie Swarm?", "acceptedAnswer": {"@type": "Answer", "text": "On a PC, move with WASD, shoot with the left mouse button, aim with the right mouse button, change weapon with the mouse wheel, reload with R, jump with SPACE, and pause with P, according to the instructions. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Grand Zombie Swarm free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Grand Zombie Swarm is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Grand Zombie Swarm on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Grand Zombie Swarm needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/12124" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Grand Zombie Swarm", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/12124", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Grand Zombie Swarm is a top-down zombie survival shooter set on a ruined city street."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Grand Zombie Swarm?", "acceptedAnswer": {"@type": "Answer", "text": "Menus are clicks or taps. A virtual joystick area sits bottom-left for movement, and tapping W on a keyboard moved the character only slightly in testing; attacking was not verified. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Grand Zombie Swarm free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Grand Zombie Swarm is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Grand Zombie Swarm on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Grand Zombie Swarm needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Grand Zombie Swarm Online</h1><p>Checking Grand Zombie Swarm shows the game at its most direct: the title over a ruined city street, with a crowd of zombies filling the road and broken buildings behind them. The game description explains you play a special forces soldier in an open-world zombie shooting game, using different weapons to survive each level, and the screenshot matches that job exactly. The controls are the full first-person set, WASD to move, mouse to shoot and aim, wheel to change weapon, R to reload, SPACE to jump, which tells you this is a computer game through and through. It is not a subtle game, and it does not try to be: the street is full of zombies, the weapons are in your hands, and survival is the whole point. For players who like zombie shooters, the title screen alone sets the scene.</p><h2>How to Play</h2><p>On a PC, move with WASD, shoot with the left mouse button, aim with the right mouse button, change weapon with the mouse wheel, reload with R, jump with SPACE, and pause with P, according to the instructions.</p><h2>Tips</h2><ul><li>Keep moving while you shoot, because standing still lets the horde surround you.</li><li>Reload during a gap in the attack, not when zombies are already close.</li><li>Switch weapons with the mouse wheel when the current weapon runs low, instead of waiting for it to empty.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Grand Zombie Swarm?</h3><p>On a PC, move with WASD, shoot with the left mouse button, aim with the right mouse button, change weapon with the mouse wheel, reload with R, jump with SPACE, and pause with P, according to the instructions. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Grand Zombie Swarm free?</h3><p>Yes. Grand Zombie Swarm is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Grand Zombie Swarm on mobile?</h3><p>No. Grand Zombie Swarm needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Shooting games"><span>More Shooting games:</span><a href="/game/13597">Play Blocky Siege online</a><a href="/game/14190">Play Mr Stickman online</a><a href="/game/14960">Play Call of Ops 3 online</a><a href="/game/15257">Play Biozombie Outbreak online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/shooting.html">More Shooting games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Grand Zombie Swarm Online</h1><p>Grand Zombie Swarm promises the horde fantasy in its title, and the first playable screen delivers the crowd. After a PLAY NOW cover, an ad, and a CONTINUE button, the view opens top-down on a city street with your character, a mass of zombies, health and number readouts, and a virtual joystick area in the bottom-left. There is no on-screen title during play, but there is no doubt about what kind of game this is meant to be.</p><p>Verification was the hard part. Tapping W moved the character only slightly, attacking could not be confirmed, and no control list is printed to explain weapons, aiming, or survival rules. The page also took roughly forty-five seconds to load and stuttered once running, with ads adding to the wait. A held joystick drag or proper keyboard session may reveal a functional shooter, but the tested minutes showed a swarm and a HUD more than a game loop.</p><p>The raw materials are fine. A top-down street, a visible horde, health tracking, and a joystick suggest a twin-stick survival game that could work well in short bursts, especially on touch screens if the joystick behaves. Against that stand the loading time, the lag, and the absence of any guidance. When the zombies are the most responsive thing on screen, the player is entitled to scepticism.</p><p>Zombie-survival fans with patience for heavy pages may want to test whether movement and shooting come alive with sustained input. Anyone wanting instant action or clear instructions should choose a lighter shooter. Consider this a conditional pick: the horde is real, the game around it still has to prove itself on your machine.</p><h2>How to Play</h2><p>Menus are clicks or taps. A virtual joystick area sits bottom-left for movement, and tapping W on a keyboard moved the character only slightly in testing; attacking was not verified. No full control list is printed, so expect to experiment with joystick, keys, and clicks.</p><h2>Tips</h2><ul><li>Give the game a long load; the test session waited about 45 seconds before playing.</li><li>Keep moving away from the densest part of the swarm rather than standing in the street centre.</li><li>Try the virtual joystick first if keyboard taps barely move your character.</li><li>Watch the health readout, since zombies reach you quickly in a crowd this size.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Grand Zombie Swarm?</h3><p>Menus are clicks or taps. A virtual joystick area sits bottom-left for movement, and tapping W on a keyboard moved the character only slightly in testing; attacking was not verified. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Grand Zombie Swarm free?</h3><p>Yes. Grand Zombie Swarm is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Grand Zombie Swarm on mobile?</h3><p>No. Grand Zombie Swarm needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Shooting games"><span>More Shooting games:</span><a href="/game/13597">Play Blocky Siege online</a><a href="/game/14065">Play Stickman Archer 4 online</a><a href="/game/14190">Play Mr Stickman online</a><a href="/game/14960">Play Call of Ops 3 online</a><a href="/game/15257">Play Biozombie Outbreak online</a><a href="/game/15280">Play Noob vs Pro - Armageddon online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/shooting.html">More Shooting games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

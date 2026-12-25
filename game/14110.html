@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Real Car Pro Racing is a 3D car racing game set in a modern city, with super-sport cars, great vehicle physics." />
-    <link rel="canonical" href="https://gamehubstar.com/game/14110" />
+    <meta name="description" content="Real Car Pro Racing is a 3D racer built around a yellow supercar, a CUSTOMIZE button, and stat bars for Speed, Brake, Handling, and Drifting." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Real Car Pro Racing", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/14110", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Real Car Pro Racing is a 3D car racing game set in a modern city, with super-sport cars, great vehicle physics."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Real Car Pro Racing?", "acceptedAnswer": {"@type": "Answer", "text": "For computer play, move with the arrow keys or WASD, use N for nitro, C for camera, and SPACE for the handbrake, as the control list says. Avoid obstacles on the roads, and use nitro when you are in a difficult situation in a race. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Real Car Pro Racing free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Real Car Pro Racing is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Real Car Pro Racing on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Real Car Pro Racing needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/14110" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Real Car Pro Racing", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/14110", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Real Car Pro Racing is a 3D racer built around a yellow supercar, a CUSTOMIZE button, and stat bars for Speed, Brake, Handling, and Drifting."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Real Car Pro Racing?", "acceptedAnswer": {"@type": "Answer", "text": "Menus and level select are mouse-driven. No control instructions appeared on screen during the race, and in testing W, A, S, the arrow keys, and space did not free the car once it was against the wall at 0 km/h, so drive carefully from the first seconds and use a desktop keyboard. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Real Car Pro Racing free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Real Car Pro Racing is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Real Car Pro Racing on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Real Car Pro Racing needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Real Car Pro Racing Online</h1><p>The run-through of Real Car Pro Racing shows a proper city race, not a menu: a yellow sports car fills the foreground, blue, green, purple and red rivals sit on the road ahead, and city buildings and trees line the street. The official description calls it a 3D car riding game with great graphics and vehicle physics, and the screenshot backs that up, with the cars looking solid and the road reading clearly. The racing goal is also clear from the description, finish in the top three to reach the next level, with races getting harder as you go. Nitro is the tool for difficult moments, and the controls give you a camera key and a handbrake key as well, so there is more to learn than just steering. It is a straightforward arcade racer if you enjoy city streets, rival cars and a clear finish target.</p><h2>How to Play</h2><p>For computer play, move with the arrow keys or WASD, use N for nitro, C for camera, and SPACE for the handbrake, as the control list says. Avoid obstacles on the roads, and use nitro when you are in a difficult situation in a race.</p><h2>Tips</h2><ul><li>Save nitro for a straight stretch or a difficult moment, instead of using it the moment the race starts.</li><li>Watch the rival cars ahead, not just your own car, because the top-three finish is what moves you on.</li><li>Steer around road obstacles early, since a late swerve costs more speed than an early one.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Real Car Pro Racing?</h3><p>For computer play, move with the arrow keys or WASD, use N for nitro, C for camera, and SPACE for the handbrake, as the control list says. Avoid obstacles on the roads, and use nitro when you are in a difficult situation in a race. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Real Car Pro Racing free?</h3><p>Yes. Real Car Pro Racing is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Real Car Pro Racing on mobile?</h3><p>No. Real Car Pro Racing needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Driving games"><span>More Driving games:</span><a href="/game/15849">Play Supercars Zombie Driving 2 online</a><a href="/game/16168">Play Sky Stunt Driver 2 online</a><a href="/game/16472">Play Truck Parking 2 - Truck Driver online</a><a href="/game/16971">Play Nitro Rally online</a><a href="/game/17663">Play Moto X3M Pool Party online</a><a href="/game/21376">Play Fish Parking - Parking Master online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/driving.html">More Driving games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Real Car Pro Racing Online</h1><p>The presentation promises a proper arcade racer. A daily reward popup with DAY1 to DAY5 comes first, then the main menu shows the title over a yellow supercar, with CUSTOMIZE and PLAY buttons, side arrows for changing cars, and four stat bars labelled Speed, Brake, Handling, and Drifting. Coins and stars both sat at zero. Level select is more generous than many browser racers: SKY CITY runs from 1 to 18 and RALLY from 19 to 36, although only the first level was unlocked.</p><p>The first race is where honesty matters. The sky track itself looks the part, with the yellow car, a ranking of 8/8, a rival name list, a timer, and a speed readout that reached 40 km/h. But the race appears to have started while an ad was still covering the screen, and by the time control was possible the car had already hit a wall and taken Damage +33. After that it sat at 0 km/h while the timer climbed toward two minutes, and W, A, S, arrows, and space never pulled it free.</p><p>That single failure colours the whole game. The structure around the racing is genuinely appealing: two themed level ladders, visible car stats, and a clear position to improve from last place. Yet a racer that can begin without you and then refuse to recover from its first crash is hard to recommend without a warning. A clean start on a faster connection may behave better, but the test session never got one.</p><p>Try it if you like sky-track arcade racing and are patient with ads and restarts. The level count gives it more staying power than a one-track demo, provided the opening seconds cooperate. Players who want reliable handling from the first press, or any on-screen touch driving, should choose a different racer.</p><h2>How to Play</h2><p>Menus and level select are mouse-driven. No control instructions appeared on screen during the race, and in testing W, A, S, the arrow keys, and space did not free the car once it was against the wall at 0 km/h, so drive carefully from the first seconds and use a desktop keyboard.</p><h2>Tips</h2><ul><li>Be ready the moment the level loads, because the race can already be running behind an ad.</li><li>Watch the position readout, which started at 8/8, rather than only the speedometer.</li><li>Avoid the walls early; a single hit registered Damage +33 in testing.</li><li>Check CUSTOMIZE before racing to see the Speed, Brake, Handling, and Drifting bars.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Real Car Pro Racing?</h3><p>Menus and level select are mouse-driven. No control instructions appeared on screen during the race, and in testing W, A, S, the arrow keys, and space did not free the car once it was against the wall at 0 km/h, so drive carefully from the first seconds and use a desktop keyboard. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Real Car Pro Racing free?</h3><p>Yes. Real Car Pro Racing is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Real Car Pro Racing on mobile?</h3><p>No. Real Car Pro Racing needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Driving games"><span>More Driving games:</span><a href="/game/15849">Play Supercars Zombie Driving 2 online</a><a href="/game/16168">Play Sky Stunt Driver 2 online</a><a href="/game/16472">Play Truck Parking 2 - Truck Driver online</a><a href="/game/16971">Play Nitro Rally online</a><a href="/game/17663">Play Moto X3M Pool Party online</a><a href="/game/21376">Play Fish Parking - Parking Master online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/driving.html">More Driving games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

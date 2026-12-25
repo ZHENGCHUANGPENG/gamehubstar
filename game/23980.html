@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Mr Noobs vs Stickman is an action game about an epic battle between an army of noobs and stickmen." />
-    <link rel="canonical" href="https://gamehubstar.com/game/23980" />
+    <meta name="description" content="Mr Noobs vs Stickman is a lane battler where noob and stickman armies fight between two bases." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Mr Noobs vs Stickman", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/23980", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Mr Noobs vs Stickman is an action game about an epic battle between an army of noobs and stickmen."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Mr Noobs vs Stickman?", "acceptedAnswer": {"@type": "Answer", "text": "Desktop players: select the soldiers with the mouse, or the keys from 1 to 5, and press SPACEBAR to advance, as the PC controls in the control notes. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Mr Noobs vs Stickman free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Mr Noobs vs Stickman is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Mr Noobs vs Stickman on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Mr Noobs vs Stickman needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/23980" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Mr Noobs vs Stickman", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/23980", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Mr Noobs vs Stickman is a lane battler where noob and stickman armies fight between two bases."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Mr Noobs vs Stickman?", "acceptedAnswer": {"@type": "Answer", "text": "Click or tap through the menu and level select, then use the unit cards along the bottom of the battle screen; the tutorial shows dragging units into position. In testing, tapping a unit card triggered an ad and the battle had already been lost when it ended, so deploying units could not be verified. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Mr Noobs vs Stickman free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Mr Noobs vs Stickman is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Mr Noobs vs Stickman on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Mr Noobs vs Stickman works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Mr Noobs vs Stickman Online</h1><p>The test capture for Mr Noobs vs Stickman leaves the theme in no doubt: big pixel letters spell out the title, a wooden house sits on the left, a blocky character waves from the right, and a play button waits in the middle. The official description frames it as a war between an army of noobs and stickmen, where the objective is to capture the enemy flag, collect coins, unlock stronger soldiers and improve their skills. That is a strategy-flavoured action game, not a single-character platformer: you move an army, you pick soldiers, and you advance them with a key press. The pixel art is chunky and colourful, with grass, dirt and a house that all read clearly, which fits the blocky army theme. It is a strong pick for anyone who likes army battles with a clear flag-capture goal.</p><h2>How to Play</h2><p>Desktop players: select the soldiers with the mouse, or the keys from 1 to 5, and press SPACEBAR to advance, as the PC controls in the control notes.</p><h2>Tips</h2><ul><li>Select the right soldier for the job before advancing, instead of sending the whole army at once.</li><li>Capture the enemy flag to earn coins, then spend them on stronger soldiers.</li><li>Advance with SPACEBAR only when your selected soldiers are in position.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Mr Noobs vs Stickman?</h3><p>Desktop players: select the soldiers with the mouse, or the keys from 1 to 5, and press SPACEBAR to advance, as the PC controls in the control notes. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Mr Noobs vs Stickman free?</h3><p>Yes. Mr Noobs vs Stickman is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Mr Noobs vs Stickman on mobile?</h3><p>No. Mr Noobs vs Stickman needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/24223">Play Fish &amp; trip online</a><a href="/game/26323">Play Melon Playground online</a><a href="/game/26553">Play FireLine: Merge Defense online</a><a href="/game/28525">Play Thief Puzzle Online online</a><a href="/game/28724">Play Rescue from Rainbow Monster Online online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Mr Noobs vs Stickman Online</h1><p>The concept is a cheerful internet mashup: an army of blocky noobs against stickmen, fought lane-style between two bases. The menu&#x27;s play button leads to levels 1 through 20 and a tutorial told in pictures about dragging units into place. The battle screen itself has the right furniture: bases at either end, health numbers, coins, and a row of unit cards along the bottom with costs like 20, waiting to be deployed.</p><p>Then the ads take over, and honesty requires centring them. Tapping a unit card in testing immediately produced an advertisement, and when it was skipped the battle had already ended in defeat. Whether units deploy by tap or drag, how the coin economy flows, and whether the noobs can actually win a lane all remained unverified, because the game would not stay on screen long enough to show it. The tutorial pictures suggest a sensible system; the session never proved it.</p><p>Underneath, the structure is appealing. Twenty levels, unit costs, base health, and a drag-to-deploy tutorial are the bones of a decent casual battler, and the noob-versus-stickman theme is exactly the kind of silliness that works in short sessions. But a battler whose fights resolve behind advertisements is failing at the one thing it exists to do, and that failure was total in the test.</p><p>Patient players who enjoy lane battlers and can tolerate heavy advertising might still extract fun once deployment is understood. Everyone else should treat it as a warning example: a good menu and tutorial wrapped around battles you may not get to watch. Try one level, and let the ad behaviour on your machine decide.</p><h2>How to Play</h2><p>Click or tap through the menu and level select, then use the unit cards along the bottom of the battle screen; the tutorial shows dragging units into position. In testing, tapping a unit card triggered an ad and the battle had already been lost when it ended, so deploying units could not be verified.</p><h2>Tips</h2><ul><li>Study the picture tutorial before your first battle, since unit placement is the whole game.</li><li>Check each unit card&#x27;s cost, such as the 20 shown in testing, against your coin count.</li><li>Watch both base health numbers to judge whether you are winning the lane.</li><li>Be ready for ads mid-battle and do not assume the fight pauses for them.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Mr Noobs vs Stickman?</h3><p>Click or tap through the menu and level select, then use the unit cards along the bottom of the battle screen; the tutorial shows dragging units into position. In testing, tapping a unit card triggered an ad and the battle had already been lost when it ended, so deploying units could not be verified. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Mr Noobs vs Stickman free?</h3><p>Yes. Mr Noobs vs Stickman is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Mr Noobs vs Stickman on mobile?</h3><p>Yes. Mr Noobs vs Stickman works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/24223">Play Fish &amp; trip online</a><a href="/game/26104">Play Stickman Idle Clicker Miner: Impostor Crew online</a><a href="/game/26323">Play Melon Playground online</a><a href="/game/26553">Play FireLine: Merge Defense online</a><a href="/game/27099">Play Idle Miner online</a><a href="/game/28525">Play Thief Puzzle Online online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>
