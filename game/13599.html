@@ -13,6 +13,96 @@
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
     <meta name="description" content="Paper Fold Origami is a calm tap-to-fold puzzle where a flat sheet of paper gradually becomes a picture." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -63,15 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
 <link rel="canonical" href="https://gamehubstar.com/game/13599" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Paper Fold Origami", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/13599", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Paper Fold Origami is a calm tap-to-fold puzzle where a flat sheet of paper gradually becomes a picture."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Paper Fold Origami?", "acceptedAnswer": {"@type": "Answer", "text": "On desktop, click the orange PLAY button, choose a numbered level from the grid, then click the paper flaps to fold them along the dashed lines. The restart arrow sits in the top corner and the pause button opposite it. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Paper Fold Origami free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Paper Fold Origami is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Paper Fold Origami on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Paper Fold Origami needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Paper Fold Origami?", "acceptedAnswer": {"@type": "Answer", "text": "Paper Fold Origami is a quiet tap-to-fold puzzle that runs in a tall portrait column, so on a computer it sits in the middle of the screen with dark space on either side. A publisher splash with a yellow PLAY button comes first; click it and the title screen follows, chunky orange lettering over a sky-blue background, a blue cat silhouette in the middle, a sound button in the top corner, and big y Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Paper Fold Origami free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Paper Fold Origami is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Paper Fold Origami on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Paper Fold Origami needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Paper Fold Origami Online</h1><p>Paper Fold Origami turns a sheet of paper into a slow, satisfying reveal. The title screen sets the tone immediately: chunky orange lettering over a sky-blue background, a dark cat silhouette in the middle, and big friendly PLAY and MORE GAMES buttons underneath. Choosing PLAY opens a level grid numbered from 1 to 20 on the first screen, with the first tile highlighted in orange and a down arrow promising more below. Level 1 places an unfolded white sheet on a warm wooden desk, its flaps spread left, right and below a dashed square, and inside that square sits the black silhouette of an airplane — the picture your folds are meant to create.</p><p>The developer describes the mechanics as simply tap and fold, and that is genuinely all there is to learn. Clicking a flap folds the paper along its dashed guide line, gradually covering the sheet and building the picture piece by piece. There are no timers, no scores ticking down and no fail state visible on the level screen, just a restart arrow, a pause button and the paper itself. That restraint is the point: each fold is a small, deliberate action, and watching the airplane emerge from a flat sheet has the same quiet pleasure as real origami without the torn corners.</p><p>Visually the game is clean and cheerful, with soft shadows under the paper and a tidy, uncluttered desk. The trade-off is pace and depth. Loading takes a while before the first PLAY button appears, and once inside, the folding is so guided by the dashed lines that experienced puzzle players may find little challenge beyond following instructions. It is a relaxation toy more than a brain teaser, and the level grid is the only sense of progression on show.</p><p>Paper Fold Origami suits players who want a few calm minutes rather than a test, and younger players who enjoy pictures appearing as if by magic. If folding paper animals sounds like your kind of break, this gentle puzzler delivers exactly that.</p><h2>How to Play</h2><p>On desktop, click the orange PLAY button, choose a numbered level from the grid, then click the paper flaps to fold them along the dashed lines. The restart arrow sits in the top corner and the pause button opposite it. A down-arrow button under the level grid scrolls to more levels.</p><h2>Tips</h2><ul><li>[&#x27;Start with the side flaps: the dashed lines show exactly where each fold belongs, so follow them instead of guessing.&#x27;, &#x27;The black silhouette in the centre is your target picture — check which parts of it are still uncovered before folding.&#x27;, &#x27;Level 1 is an airplane, a gentle warm-up; use it to learn how the paper responds before tackling later pictures.&#x27;, &#x27;If a fold looks wrong, the restart arrow in the corner resets the sheet without sending you back to the menu.&#x27;]</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Paper Fold Origami?</h3><p>On desktop, click the orange PLAY button, choose a numbered level from the grid, then click the paper flaps to fold them along the dashed lines. The restart arrow sits in the top corner and the pause button opposite it. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Paper Fold Origami free?</h3><p>Yes. Paper Fold Origami is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Paper Fold Origami on mobile?</h3><p>No. Paper Fold Origami needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/14392">Play The panda brother online</a><a href="/game/14610">Play Erase One Part online</a><a href="/game/14872">Play Pop It Pig Jigsaw online</a><a href="/game/15367">Play Chaotic Spin online</a><a href="/game/15747">Play Paper Fold online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Paper Fold Origami Online</h1><p>Paper Fold Origami turns a sheet of paper into a slow, satisfying reveal. The title screen sets the tone immediately: chunky orange lettering over a sky-blue background, a dark cat silhouette in the middle, and big friendly PLAY and MORE GAMES buttons underneath. Choosing PLAY opens a level grid numbered from 1 to 20 on the first screen, with the first tile highlighted in orange and a down arrow promising more below. Level 1 places an unfolded white sheet on a warm wooden desk, its flaps spread left, right and below a dashed square, and inside that square sits the black silhouette of an airplane — the picture your folds are meant to create.</p><p>The developer describes the mechanics as simply tap and fold, and that is genuinely all there is to learn. Clicking a flap folds the paper along its dashed guide line, gradually covering the sheet and building the picture piece by piece. There are no timers, no scores ticking down and no fail state visible on the level screen, just a restart arrow, a pause button and the paper itself. That restraint is the point: each fold is a small, deliberate action, and watching the airplane emerge from a flat sheet has the same quiet pleasure as real origami without the torn corners.</p><p>Visually the game is clean and cheerful, with soft shadows under the paper and a tidy, uncluttered desk. The trade-off is pace and depth. Loading takes a while before the first PLAY button appears, and once inside, the folding is so guided by the dashed lines that experienced puzzle players may find little challenge beyond following instructions. It is a relaxation toy more than a brain teaser, and the level grid is the only sense of progression on show.</p><p>Paper Fold Origami suits players who want a few calm minutes rather than a test, and younger players who enjoy pictures appearing as if by magic. If folding paper animals sounds like your kind of break, this gentle puzzler delivers exactly that.</p><h2>How to Play</h2><p>Paper Fold Origami is a quiet tap-to-fold puzzle that runs in a tall portrait column, so on a computer it sits in the middle of the screen with dark space on either side. A publisher splash with a yellow PLAY button comes first; click it and the title screen follows, chunky orange lettering over a sky-blue background, a blue cat silhouette in the middle, a sound button in the top corner, and big yellow PLAY and MORE GAMES buttons underneath. PLAY opens a level grid numbered from 1 to 20 on the first screen, the first tile highlighted in orange and a down-arrow button below the grid scrolling to more levels. Pick a numbered tile and the level opens on a warm wooden desk: an unfolded white sheet of paper, its flaps spread to the left, right and below a dashed square, and inside that square the black silhouette of the picture you are making, an airplane on level 1. The developer describes the mechanics as simply tap and fold, and that is genuinely all there is to learn. Click a flap with the mouse and the paper folds along its dashed guide line, covering part of the sheet and building the picture piece by piece; keep clicking the flaps the dashed lines point to, working inward from the edges, and check the black silhouette as you go, because the parts still uncovered tell you which flap still needs to move. There is no timer, no score ticking down and no fail state on the level screen, just a restart arrow in one top corner and a pause button in the other, so a fold that looks wrong costs one click on the restart arrow and the sheet resets without sending you back to the menu. Loading can take a while before the first PLAY button appears, so give it a moment rather than clicking at a blank column. It is listed for computers, where the mouse does the tapping the developer describes, and a level takes a few calm minutes from flat sheet to finished picture.</p><h2>Tips</h2><ul><li>Click through the publisher splash PLAY first, then the orange PLAY on the title screen; the level grid is behind the second button.</li><li>Start on level 1, the airplane, to learn how the paper responds before trying later pictures in the grid.</li><li>Follow the dashed lines exactly: each one shows where its flap belongs, so there is no need to guess a fold.</li><li>Fold the wide side flaps first, since they cover the most area and reveal how much of the silhouette is left.</li><li>Check the black silhouette after every fold; uncovered parts of the picture point at the flap you still need.</li><li>Use the restart arrow in the corner to reset a sheet that looks wrong, instead of leaving the level and starting over.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Paper Fold Origami?</h3><p>Paper Fold Origami is a quiet tap-to-fold puzzle that runs in a tall portrait column, so on a computer it sits in the middle of the screen with dark space on either side. A publisher splash with a yellow PLAY button comes first; click it and the title screen follows, chunky orange lettering over a sky-blue background, a blue cat silhouette in the middle, a sound button in the top corner, and big y Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Paper Fold Origami free?</h3><p>Yes. Paper Fold Origami is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Paper Fold Origami on mobile?</h3><p>No. Paper Fold Origami needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/14392">Play The panda brother online</a><a href="/game/14610">Play Erase One Part online</a><a href="/game/14872">Play Pop It Pig Jigsaw online</a><a href="/game/15367">Play Chaotic Spin online</a><a href="/game/15747">Play Paper Fold online</a><a href="/game/15951">Play Nonogram - Picture Cross online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

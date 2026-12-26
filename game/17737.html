@@ -13,7 +13,96 @@
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
     <meta name="description" content="Solitaire Grand Harvest is a TriPeaks solitaire card game with a farm on the side: clear the card peaks, earn up to three stars per level." />
-    <link rel="canonical" href="https://gamehubstar.com/game/17737" />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
+<link rel="canonical" href="https://gamehubstar.com/game/17737" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Solitaire Grand Harvest", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/17737", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Solitaire Grand Harvest is a TriPeaks solitaire card game with a farm on the side: clear the card peaks, earn up to three stars per level."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Solitaire Grand Harvest?", "acceptedAnswer": {"@type": "Answer", "text": "On a computer, click the face-up cards to clear them from the board, working through the peaks one card at a time. The welcome dialog and the cat mascot sit at the top of the table, and the card columns stay in view while you play. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Solitaire Grand Harvest free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Solitaire Grand Harvest is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Solitaire Grand Harvest on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Solitaire Grand Harvest needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Solitaire Grand Harvest?", "acceptedAnswer": {"@type": "Answer", "text": "Solitaire Grand Harvest is TriPeaks solitaire on a farm table, and the game teaches its one rule on the first board: a banner beside the cat mascot tells you to tap any card that is one higher or one lower than the card on the pile. The pile sits at the bottom of the screen next to the face-down stock, and the board above it is built from card columns, with blue-backed cards still covered and face Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Solitaire Grand Harvest free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Solitaire Grand Harvest is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Solitaire Grand Harvest on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Solitaire Grand Harvest needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Solitaire Grand Harvest Online</h1><p>Solitaire Grand Harvest is a TriPeaks solitaire game with a farm attached. The description calls it the go-to TriPeaks game for solitaire fans, and the table shows why: columns of cards stand in peaks, with blue backs on the covered cards and face cards turned over in the open. The board seen in testing shows K, J, Q and low cards among the face-up cards, a cat mascot at the top of the table, and a green farm field behind everything. A welcome dialog with the cat sits over the board at the start. Each level earns up to three stars, and the stars grow the farm as the levels are cleared.</p><p>The controls are mouse clicks on a computer. Click a face-up card to clear it from the board and work through the peaks, with the covered cards turning over as the cards above them disappear. The welcome dialog explains the level before the first move, and the card columns stay in view the whole time. The board did not load on a phone in testing, so this one is listed for computers only, where the wide table fits the screen.</p><p>The table itself is the best thing here. The blue card backs make the covered cards easy to tell apart from the face cards, the farm-green background keeps the table calm, and the cat mascot gives the game a friendly face. It stumbles at the start, where a welcome dialog and an ad overlay blur the board until they are skipped, so the first look at the table is messy rather than clean. The board also keeps a single fixed layout per level, so the variety comes from the card order rather than new table shapes.</p><p>Play this if you like solitaire and calm card games on a computer. It suits relaxed sessions, anyone who enjoys TriPeaks and three-star level goals, and players who like a farm theme wrapped around a card game.</p><h2>How to Play</h2><p>On a computer, click the face-up cards to clear them from the board, working through the peaks one card at a time. The welcome dialog and the cat mascot sit at the top of the table, and the card columns stay in view while you play. This game plays on a computer; the board did not load on a phone, so it is listed as computer-only.</p><h2>Tips</h2><ul><li>[&#x27;Clear the face-up cards first, since the blue-backed cards underneath only turn over once the cards above them are gone&#x27;, &#x27;Look for the longest run of matching cards before playing a single card, so the board opens up faster&#x27;, &#x27;Save the visible high cards like K and Q for the moment they actually match, instead of playing them at once&#x27;, &#x27;Read the welcome dialog at the start, since it explains the level before the first move&#x27;]</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Solitaire Grand Harvest?</h3><p>On a computer, click the face-up cards to clear them from the board, working through the peaks one card at a time. The welcome dialog and the cat mascot sit at the top of the table, and the card columns stay in view while you play. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Solitaire Grand Harvest free?</h3><p>Yes. Solitaire Grand Harvest is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Solitaire Grand Harvest on mobile?</h3><p>No. Solitaire Grand Harvest needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Card games"><span>More Card games:</span><a href="/game/31376">Play Magic Solitaire online</a><a href="/game/31396">Play Emerland Solitaire online</a><a href="/game/38471">Play Card Sort Solitaire online</a><a href="/game/solitaire-8-collection">Play Solitaire 8 Collection online</a><a href="/game/2147">Play Casino Cards Memory online</a><a href="/game/7231">Play UNO Card Game online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/card.html">More Card games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Solitaire Grand Harvest Online</h1><p>Solitaire Grand Harvest is a TriPeaks solitaire game with a farm attached. The description calls it the go-to TriPeaks game for solitaire fans, and the table shows why: columns of cards stand in peaks, with blue backs on the covered cards and face cards turned over in the open. The board seen in testing shows K, J, Q and low cards among the face-up cards, a cat mascot at the top of the table, and a green farm field behind everything. A welcome dialog with the cat sits over the board at the start. Each level earns up to three stars, and the stars grow the farm as the levels are cleared.</p><p>The controls are mouse clicks on a computer. Click a face-up card to clear it from the board and work through the peaks, with the covered cards turning over as the cards above them disappear. The welcome dialog explains the level before the first move, and the card columns stay in view the whole time. The board did not load on a phone in testing, so this one is listed for computers only, where the wide table fits the screen.</p><p>The table itself is the best thing here. The blue card backs make the covered cards easy to tell apart from the face cards, the farm-green background keeps the table calm, and the cat mascot gives the game a friendly face. It stumbles at the start, where a welcome dialog and an ad overlay blur the board until they are skipped, so the first look at the table is messy rather than clean. The board also keeps a single fixed layout per level, so the variety comes from the card order rather than new table shapes.</p><p>Play this if you like solitaire and calm card games on a computer. It suits relaxed sessions, anyone who enjoys TriPeaks and three-star level goals, and players who like a farm theme wrapped around a card game.</p><h2>How to Play</h2><p>Solitaire Grand Harvest is TriPeaks solitaire on a farm table, and the game teaches its one rule on the first board: a banner beside the cat mascot tells you to tap any card that is one higher or one lower than the card on the pile. The pile sits at the bottom of the screen next to the face-down stock, and the board above it is built from card columns, with blue-backed cards still covered and face-up cards at the front of each column. Cards you are allowed to play are outlined in gold, which makes the first move easy to spot. In testing the pile showed an ace and the 2 in the left-hand columns was lit up; clicking it moved it onto the pile, turned over the card that had been hiding behind it, and lit up the 3 as the next playable card. That loop is the whole game: read the pile card, find a face-up card one step up or down, click it, and watch the columns open as covered cards flip over. Suit does not matter, only the number, so a red 3 can follow a black 2, and a king can follow a queen just as happily as a 4 follows a 3. When no face-up card fits the pile, draw from the stock at the bottom to put a fresh card on top and look again, but spend those draws carefully, because a long run of board cards cleared in a row is what fills the progress bar across the top of the table toward its star. Each level can earn up to three stars, and the stars are what grow the farm between levels, while a coin counter keeps score in the top corner. An ad overlay can blur the board before the first move, so skip it and wait for the table to clear before clicking anything. Play on a computer with a mouse: the board did not load on a phone in testing, so the game is listed as computer-only, and the wide table needs the bigger screen anyway.</p><h2>Tips</h2><ul><li>Follow the gold outline: cards one higher or one lower than the pile card are lit up, so scan for gold before anything else.</li><li>Suit never matters, only the number, so chain red on black and black on red without hesitation.</li><li>Before clicking, check what a card is covering; clearing a card flips the blue-backed card behind it, and that new card may extend your run.</li><li>Save stock draws for when no face-up card fits, since long runs without drawing fill the star progress bar faster.</li><li>Keep kings and queens in mind as run-enders or run-starters: a queen on the pile wants a jack or a king next.</li><li>Skip the opening ad overlay and let the board unblur before your first click, so you do not waste a move on a hidden table.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Solitaire Grand Harvest?</h3><p>Solitaire Grand Harvest is TriPeaks solitaire on a farm table, and the game teaches its one rule on the first board: a banner beside the cat mascot tells you to tap any card that is one higher or one lower than the card on the pile. The pile sits at the bottom of the screen next to the face-down stock, and the board above it is built from card columns, with blue-backed cards still covered and face Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Solitaire Grand Harvest free?</h3><p>Yes. Solitaire Grand Harvest is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Solitaire Grand Harvest on mobile?</h3><p>No. Solitaire Grand Harvest needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Card games"><span>More Card games:</span><a href="/game/26819">Play Solitaire 2048 online</a><a href="/game/31376">Play Magic Solitaire online</a><a href="/game/31396">Play Emerland Solitaire online</a><a href="/game/35032">Play Solitaire Freecell Frenzy online</a><a href="/game/37463">Play Merge Royal 2048 online</a><a href="/game/38471">Play Card Sort Solitaire online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/card.html">More Card games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>
