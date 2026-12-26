@@ -13,7 +13,96 @@
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
     <meta name="description" content="Merge Car Idle Tycoon is a merge-and-idle game about becoming a car mogul." />
-    <link rel="canonical" href="https://gamehubstar.com/game/6911" />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
+<link rel="canonical" href="https://gamehubstar.com/game/6911" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Merge Car Idle Tycoon", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/6911", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Merge Car Idle Tycoon is a merge-and-idle game about becoming a car mogul."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Merge Car Idle Tycoon?", "acceptedAnswer": {"@type": "Answer", "text": "On a computer, click Play on the title screen, then tap to play — the game is built around taps and clicks. The orange Play button answers a finger tap on a phone; wait for the short ad to finish, then tap the screen to manage the depot. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Merge Car Idle Tycoon free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Merge Car Idle Tycoon is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Merge Car Idle Tycoon on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Merge Car Idle Tycoon works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Merge Car Idle Tycoon Online</h1><p>Merge Car Idle Tycoon opens on a bright green title screen with its name in big orange letters and a single orange Play button below it, the bestgames.com mark sitting at the bottom left and a More Games button at the bottom right. The description states the fantasy plainly: become a car mogul, own luxury and limited-edition cars, and grow a depot from little to little. The way there is merging — accumulate coins, upgrade vehicles, and merge idle vehicles into better ones. Tapping Play answers at once on both devices, starting a short ad before the game, the same ad on a phone and a computer.</p><p>The controls are taps, nothing else. The instructions say tap to play, and the title screen agrees: one Play button, one screen to manage, no keyboard and no drag. On a phone, the orange Play button is the whole front door; on a computer, a mouse click does the same job. The More Games button at the bottom right opens other titles from the same maker, but it is a side door — the game itself is the depot behind Play.</p><p>The clearest strength is the goal. A depot that grows, vehicles that merge into better ones, and luxury cars at the end of the road give the idle loop a target, and the title screen states it in one look. The depot itself stayed behind the ad: the run reached the title screen and the pre-roll, not the merging, so the depot work is the developer&#x27;s description rather than something seen in play. The ad before play is also a tax on every session — it fires on the first tap, every time.</p><p>Good for idle-game fans who like cars and for players who want a game to check in on rather than sit with. It fits a slow-burn tycoon on a phone, and a short visit aimed at a better car in the depot, not a long sitting.</p><h2>How to Play</h2><p>On a computer, click Play on the title screen, then tap to play — the game is built around taps and clicks. The orange Play button answers a finger tap on a phone; wait for the short ad to finish, then tap the screen to manage the depot. The More Games button at the bottom right opens other titles from the same maker.</p><h2>Tips</h2><ul><li>[&#x27;Tap Play and wait for the short ad — the game starts after it&#x27;, &#x27;Merge idle vehicles into better ones instead of letting them sit in the depot&#x27;, &#x27;Spend the coins you accumulate on upgrading the depot and the vehicles&#x27;, &#x27;Aim for luxury and limited-edition cars — that is what the depot is building toward&#x27;]</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Merge Car Idle Tycoon?</h3><p>On a computer, click Play on the title screen, then tap to play — the game is built around taps and clicks. The orange Play button answers a finger tap on a phone; wait for the short ad to finish, then tap the screen to manage the depot. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Merge Car Idle Tycoon free?</h3><p>Yes. Merge Car Idle Tycoon is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Merge Car Idle Tycoon on mobile?</h3><p>Yes. Merge Car Idle Tycoon works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/7492">Play Kick The General online</a><a href="/game/8512">Play Smash the Ant online</a><a href="/game/11852">Play Kick The Pirate online</a><a href="/game/12921">Play Aqua Pop Up online</a><a href="/game/13565">Play Pop it Fidget Toy online</a><a href="/game/14224">Play Pop Us 3D! online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Merge Car Idle Tycoon Online</h1><p>Merge Car Idle Tycoon opens on a bright green title screen with its name in big orange letters and a single orange Play button below it, the bestgames.com mark sitting at the bottom left and a More Games button at the bottom right. The description states the fantasy plainly: become a car mogul, own luxury and limited-edition cars, and grow a depot from little to little. The way there is merging — accumulate coins, upgrade vehicles, and merge idle vehicles into better ones. Tapping Play answers at once on both devices, starting a short ad before the game, the same ad on a phone and a computer.</p><p>The controls are taps, nothing else. The instructions say tap to play, and the title screen agrees: one Play button, one screen to manage, no keyboard and no drag. On a phone, the orange Play button is the whole front door; on a computer, a mouse click does the same job. The More Games button at the bottom right opens other titles from the same maker, but it is a side door — the game itself is the depot behind Play.</p><p>The clearest strength is the goal. A depot that grows, vehicles that merge into better ones, and luxury cars at the end of the road give the idle loop a target, and the title screen states it in one look. The depot itself stayed behind the ad: the run reached the title screen and the pre-roll, not the merging, so the depot work is the developer&#x27;s description rather than something seen in play. The ad before play is also a tax on every session — it fires on the first tap, every time.</p><p>Good for idle-game fans who like cars and for players who want a game to check in on rather than sit with. It fits a slow-burn tycoon on a phone, and a short visit aimed at a better car in the depot, not a long sitting.</p><h2>How to Play</h2><p>On a computer, click Play on the title screen, then tap to play — the game is built around taps and clicks. The orange Play button answers a finger tap on a phone; wait for the short ad to finish, then tap the screen to manage the depot. The More Games button at the bottom right opens other titles from the same maker.</p><h2>Tips</h2><ul><li>Tap Play and wait for the short ad — the game starts after it</li><li>Merge idle vehicles into better ones instead of letting them sit in the depot</li><li>Spend the coins you accumulate on upgrading the depot and the vehicles</li><li>Aim for luxury and limited-edition cars — that is what the depot is building toward</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Merge Car Idle Tycoon?</h3><p>On a computer, click Play on the title screen, then tap to play — the game is built around taps and clicks. The orange Play button answers a finger tap on a phone; wait for the short ad to finish, then tap the screen to manage the depot. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Merge Car Idle Tycoon free?</h3><p>Yes. Merge Car Idle Tycoon is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Merge Car Idle Tycoon on mobile?</h3><p>Yes. Merge Car Idle Tycoon works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/7492">Play Kick The General online</a><a href="/game/8512">Play Smash the Ant online</a><a href="/game/11852">Play Kick The Pirate online</a><a href="/game/12921">Play Aqua Pop Up online</a><a href="/game/13565">Play Pop it Fidget Toy online</a><a href="/game/14224">Play Pop Us 3D! online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/topic/idle-clicker-browser-games/">Idle Clicker Browser Games</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>
