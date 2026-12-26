@@ -13,6 +13,96 @@
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
     <meta name="description" content="Solitaire Freecell Frenzy opens on a Halloween title screen with a skeleton witch holding a pumpkin and a green PLAY button." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -75,7 +165,7 @@
 <link rel="alternate" hreflang="x-default" href="https://gamehubstar.com/game/35032" />
 </head>
   <body>
-    <div id="root"><h1>Solitaire Freecell Frenzy Online</h1><p>Solitaire Freecell Frenzy wraps a card deal in Halloween art. The title screen shows a skeleton witch in a pointed hat holding a glowing pumpkin, surrounded by jack-o-lanterns, lamps and a crescent moon, with FREECELL FRENZY in icy blue and orange letters and a green PLAY button in the centre. Clicking play deals a board on dark green felt: seven tableau columns with blue-backed cards and one face-up card at the end of each, a stock pile in the top left, four empty foundation slots beside it, and Time 00:00 and Moves 00 counters across the top. One deal showed a 2 of hearts, 7 of clubs, ace of diamonds, jack of spades, queen of spades, 5 of diamonds and 9 of hearts face up. The developer description talks about moving cards to four foundations from ace to king and building tableau piles in alternating colours, which matches the layout, although the seven-column deal looks closer to classic solitaire than the eight open columns freecell players expect.</p><p>Controls are clicks or taps. On desktop the PLAY button dealt the board cleanly, and clicking on the board brought up an advert with a skip countdown. On a phone in landscape, tapping PLAY dealt the same seven columns full-screen, with Undo, Play and Settings in the bottom bar. The developer instructions confirm mouse click or tap, so both setups work, with landscape giving the columns room to breathe.</p><p>The Halloween title art is charming and the cards are large and readable. The downsides are the name mismatch with the deal layout, the plain green felt once the art disappears, and adverts interrupting clicks. The timer and move counters also sit partly over the top cards.</p><p>This suits solitaire players who enjoy a seasonal skin, casual card players, and anyone who wants a quick deal with undo. Strict freecell players who expect eight face-up columns should check the layout before settling in.</p><p class="lang-switch"><a href="/es/game/35032" hreflang="es">Español: jugar gratis online</a></p><h2>How to Play</h2><p>On desktop, click the green PLAY button to deal the board, then click cards to move them, matching the developer instruction of mouse click or tap. On mobile, rotate to landscape and tap PLAY, which dealt the same board in testing. Undo, Play and Settings buttons sit in a bar along the bottom.</p><h2>Tips</h2><ul><li>[&#x27;Read the face-up cards first: one deal showed a 10 of spades, 9 of clubs, king of diamonds and king of hearts across the columns.&#x27;, &#x27;Watch the Time and Moves counters at the top, which both start at zero and track the deal.&#x27;, &#x27;Use the Undo button in the bottom bar when a move blocks a column, instead of restarting the whole deal.&#x27;, &#x27;Expect an advert after some clicks, and let its skip countdown finish rather than tapping the black screen.&#x27;]</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Solitaire Freecell Frenzy?</h3><p>On desktop, click the green PLAY button to deal the board, then click cards to move them, matching the developer instruction of mouse click or tap. On mobile, rotate to landscape and tap PLAY, which dealt the same board in testing. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Solitaire Freecell Frenzy free?</h3><p>Yes. Solitaire Freecell Frenzy is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Solitaire Freecell Frenzy on mobile?</h3><p>Yes. Solitaire Freecell Frenzy works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Card games"><span>More Card games:</span><a href="/game/37463">Play Merge Royal 2048 online</a><a href="/game/38471">Play Card Sort Solitaire online</a><a href="/game/solitaire-8-collection">Play Solitaire 8 Collection online</a><a href="/game/2147">Play Casino Cards Memory online</a><a href="/game/7231">Play UNO Card Game online</a><a href="/game/17737">Play Solitaire Grand Harvest online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/card.html">More Card games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Solitaire Freecell Frenzy Online</h1><p>Solitaire Freecell Frenzy wraps a card deal in Halloween art. The title screen shows a skeleton witch in a pointed hat holding a glowing pumpkin, surrounded by jack-o-lanterns, lamps and a crescent moon, with FREECELL FRENZY in icy blue and orange letters and a green PLAY button in the centre. Clicking play deals a board on dark green felt: seven tableau columns with blue-backed cards and one face-up card at the end of each, a stock pile in the top left, four empty foundation slots beside it, and Time 00:00 and Moves 00 counters across the top. One deal showed a 2 of hearts, 7 of clubs, ace of diamonds, jack of spades, queen of spades, 5 of diamonds and 9 of hearts face up. The developer description talks about moving cards to four foundations from ace to king and building tableau piles in alternating colours, which matches the layout, although the seven-column deal looks closer to classic solitaire than the eight open columns freecell players expect.</p><p>Controls are clicks or taps. On desktop the PLAY button dealt the board cleanly, and clicking on the board brought up an advert with a skip countdown. On a phone in landscape, tapping PLAY dealt the same seven columns full-screen, with Undo, Play and Settings in the bottom bar. The developer instructions confirm mouse click or tap, so both setups work, with landscape giving the columns room to breathe.</p><p>The Halloween title art is charming and the cards are large and readable. The downsides are the name mismatch with the deal layout, the plain green felt once the art disappears, and adverts interrupting clicks. The timer and move counters also sit partly over the top cards.</p><p>This suits solitaire players who enjoy a seasonal skin, casual card players, and anyone who wants a quick deal with undo. Strict freecell players who expect eight face-up columns should check the layout before settling in.</p><p class="lang-switch"><a href="/es/game/35032" hreflang="es">Español: jugar gratis online</a></p><h2>How to Play</h2><p>On desktop, click the green PLAY button to deal the board, then click cards to move them, matching the developer instruction of mouse click or tap. On mobile, rotate to landscape and tap PLAY, which dealt the same board in testing. Undo, Play and Settings buttons sit in a bar along the bottom.</p><h2>Tips</h2><ul><li>Read the face-up cards first: one deal showed a 10 of spades, 9 of clubs, king of diamonds and king of hearts across the columns.</li><li>Watch the Time and Moves counters at the top, which both start at zero and track the deal.</li><li>Use the Undo button in the bottom bar when a move blocks a column, instead of restarting the whole deal.</li><li>Expect an advert after some clicks, and let its skip countdown finish rather than tapping the black screen.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Solitaire Freecell Frenzy?</h3><p>On desktop, click the green PLAY button to deal the board, then click cards to move them, matching the developer instruction of mouse click or tap. On mobile, rotate to landscape and tap PLAY, which dealt the same board in testing. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Solitaire Freecell Frenzy free?</h3><p>Yes. Solitaire Freecell Frenzy is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Solitaire Freecell Frenzy on mobile?</h3><p>Yes. Solitaire Freecell Frenzy works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Card games"><span>More Card games:</span><a href="/game/37463">Play Merge Royal 2048 online</a><a href="/game/38471">Play Card Sort Solitaire online</a><a href="/game/solitaire-8-collection">Play Solitaire 8 Collection online</a><a href="/game/1559">Play Christmas Klondike Solitaire online</a><a href="/game/2147">Play Casino Cards Memory online</a><a href="/game/5948">Play Classic Spider Solitaire online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/card.html">More Card games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/brain-games-for-seniors.html">Brain Games for Seniors</a><a href="/vs/classic-spider-solitaire-vs-solitaire-freecell-frenzy.html">Classic Spider Solitaire vs Solitaire Freecell Frenzy: Which is Better?</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
