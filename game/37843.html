@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="A microscopic arena game where you steer a green cell, eat the small food pellets and climb the leaderboard." />
-    <link rel="canonical" href="https://gamehubstar.com/game/37843" />
+    <meta name="description" content="Boom Cell drops your green cell into a blue-purple petri dish full of coloured dots and rival bacteria." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Boom Cell", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/37843", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A microscopic arena game where you steer a green cell, eat the small food pellets and climb the leaderboard."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Boom Cell?", "acceptedAnswer": {"@type": "Answer", "text": "Steer with the virtual joystick at the bottom left, or use the mouse or WASD keys on a computer, as the listed controls read. The phone screen shows a green cell marked one, a leaderboard with Barbara on eleven, James on seven and You on one, a KILLS readout of zero and a settings gear at the top. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Boom Cell free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Boom Cell is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Boom Cell on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Boom Cell works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/37843" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Boom Cell", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/37843", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Boom Cell drops your green cell into a blue-purple petri dish full of coloured dots and rival bacteria."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Boom Cell?", "acceptedAnswer": {"@type": "Answer", "text": "Desktop: W, A, S and D keys to move your cell. Touch: virtual joystick at bottom-left (drag not verified in testing). Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Boom Cell free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Boom Cell is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Boom Cell on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Boom Cell needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Boom Cell Online</h1><p>The arena is a pale field dotted with small orange pellets, and the green cell in the middle is marked with a one, which is exactly how small it starts. A virtual joystick sits at the bottom left, a leaderboard runs down the right side with Barbara on eleven, James on seven and You on one, and the KILLS readout at the top reads zero. Steering the cell toward the pellets grows it, and the posted description warns that larger cell groups will overpower a smaller one, which the leaderboard makes plain at a glance. The settings gear at the top is the only extra on screen, and the dotted floor gives the arena a clean microscopic look. It is a slow-build io game where the first minutes are about eating safely and the later minutes are about holding ground. A session that rewards patience needs only the cell, the joystick and the leaderboard.</p><h2>How to Play</h2><p>Steer with the virtual joystick at the bottom left, or use the mouse or WASD keys on a computer, as the listed controls read. The phone screen shows a green cell marked one, a leaderboard with Barbara on eleven, James on seven and You on one, a KILLS readout of zero and a settings gear at the top. The cell follows the joystick, and the orange food pellets scattered across the arena are there to eat.</p><h2>Tips</h2><ul><li>Eat the small orange pellets first, they are the safe food</li><li>Keep away from cells bigger than yours on the leaderboard</li><li>Use the joystick to drift around the edge of the arena</li><li>Watch the leaderboard, the top names are the ones to avoid</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Boom Cell?</h3><p>Steer with the virtual joystick at the bottom left, or use the mouse or WASD keys on a computer, as the listed controls read. The phone screen shows a green cell marked one, a leaderboard with Barbara on eleven, James on seven and You on one, a KILLS readout of zero and a settings gear at the top. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Boom Cell free?</h3><p>Yes. Boom Cell is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Boom Cell on mobile?</h3><p>Yes. Boom Cell works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Io games"><span>More Io games:</span><a href="/game/dogod-io">Play Dogod.io online</a><a href="/game/penguin-io">Play Penguin.io online</a><a href="/game/trafficcontrol-io">Play TrafficControl.io online</a><a href="/game/78">Play Airplane IO online</a><a href="/game/89">Play Snaker.io online</a><a href="/game/278">Play Shark Attack online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/io.html">More Io games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Boom Cell Online</h1><p>Purple cell artwork and a Tap to play prompt fill the loading screen, with no on-screen title once the dish appears. Inside a blue-purple petri dish, your green cell drifts among coloured dots while a prompt tells you to use W, A, S and D to move. KILLS: 0 sits at the top-left, and a leaderboard at the top-right lists names such as Mary and Thomas above You, with ranks changing as play continues. A pink bacterium marked with the number 4 shows how clearly size is signalled.</p><p>Keyboard movement responded plainly in testing: D, W and A each moved the green cell in the expected direction, and the leaderboard refreshed while roaming. A virtual joystick sits at the bottom-left for touch players, although dragging it was not verified, so desktop keys are the confirmed option. Steering is continuous rather than turn-based, which means small corrections matter when a larger rival approaches. There is no separate attack button; eating and avoiding are handled purely by position.</p><p>The appeal is immediate: grow by eating, flee anything bigger, and watch your name climb or fall. That simplicity also means rounds end quickly, and in testing the cell was soon eaten by a bigger cell or bacterium, bringing up YOU LOSE and a leaderboard settlement screen. A dim advert or loading layer at the start slows entry, and sudden death may frustrate players expecting a longer run. Still, the changing ranks give each brief attempt a clear stake.</p><p>This suits players who enjoy agar-style survival, quick restarts and leaderboard pressure in landscape. If you prefer slow progression or a forgiving learning curve, the speed with which a bigger rival can finish you will probably feel harsh.</p><h2>How to Play</h2><p>Desktop: W, A, S and D keys to move your cell. Touch: virtual joystick at bottom-left (drag not verified in testing). Landscape layout.</p><h2>Tips</h2><ul><li>Eat coloured dots first and steer well clear of larger bacteria until you have grown.</li><li>Keep an eye on the leaderboard at top-right to judge how the dish is shifting around you.</li><li>Do not chase a dot into a crowded corner where a bigger cell can cut off your escape.</li><li>Treat every round as short practice, because one bad encounter can end it immediately.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Boom Cell?</h3><p>Desktop: W, A, S and D keys to move your cell. Touch: virtual joystick at bottom-left (drag not verified in testing). Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Boom Cell free?</h3><p>Yes. Boom Cell is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Boom Cell on mobile?</h3><p>No. Boom Cell needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Io games"><span>More Io games:</span><a href="/game/dogod-io">Play Dogod.io online</a><a href="/game/penguin-io">Play Penguin.io online</a><a href="/game/trafficcontrol-io">Play TrafficControl.io online</a><a href="/game/78">Play Airplane IO online</a><a href="/game/89">Play Snaker.io online</a><a href="/game/278">Play Shark Attack online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/io.html">More Io games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

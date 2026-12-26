@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Color Shot throw the ball is a one-tap casual game about colour shooting: throw the ball, match the colours, and chase the highest score you can." />
-    <link rel="canonical" href="https://gamehubstar.com/game/28561" />
+    <meta name="description" content="Color Shot throw the ball is a portrait drag-and-shoot game about tossing a yellow ball upward into a numbered ring." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Color Shot throw the ball", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/28561", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Color Shot throw the ball is a one-tap casual game about colour shooting: throw the ball, match the colours, and chase the highest score you can."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Color Shot throw the ball?", "acceptedAnswer": {"@type": "Answer", "text": "【电脑专属，需键盘鼠标，手机无法操作】A single mouse click throws the ball on desktop; timing that click well is the entire skill. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Color Shot throw the ball free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Color Shot throw the ball is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Color Shot throw the ball on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Color Shot throw the ball needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/28561" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Color Shot throw the ball", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/28561", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Color Shot throw the ball is a portrait drag-and-shoot game about tossing a yellow ball upward into a numbered ring."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Color Shot throw the ball?", "acceptedAnswer": {"@type": "Answer", "text": "Drag the yellow ball upward with a finger or mouse and release it toward the ring. Tap the pause, home or restart icons at the top when needed; no keyboard controls are required, and touch dragging was verified in testing. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Color Shot throw the ball free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Color Shot throw the ball is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Color Shot throw the ball on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Color Shot throw the ball works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Color Shot throw the ball Online</h1><p>Color Shot is built on the simplest possible promise: one tap, one ball, one colour match, and a score to beat. The description calls it a one-tap addictive casual game, and that framing fits, because there is nothing between you and the throw except timing. The game does not ask you to learn systems or remember combinations; it asks you to watch, wait and throw at the right moment, and then to do it again a little better. That loop is easy to return to every day, which is exactly how the description pitches it, and the highest-score chase gives a short session a reason to stretch a little longer. The computer loading recorded in the playtest images, with its skip-able ad, is a reminder that this is a quick, everyday game: open it, throw a few balls, and see if today beats yesterday.</p><h2>How to Play</h2><p>【电脑专属，需键盘鼠标，手机无法操作】A single mouse click throws the ball on desktop; timing that click well is the entire skill.</p><h2>Tips</h2><ul><li>Wait for the colour you need to line up before you throw, instead of throwing on every opportunity.</li><li>Keep a steady rhythm rather than rushing, since patience is what the description calls out as the key skill.</li><li>Treat early throws as practice for the timing, and save your best focus for the shots that clear the most.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Color Shot throw the ball?</h3><p>【电脑专属，需键盘鼠标，手机无法操作】A single mouse click throws the ball on desktop; timing that click well is the entire skill. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Color Shot throw the ball free?</h3><p>Yes. Color Shot throw the ball is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Color Shot throw the ball on mobile?</h3><p>No. Color Shot throw the ball needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Arcade games"><span>More Arcade games:</span><a href="/game/29713">Play Toilet Monster Evolution online</a><a href="/game/31925">Play Rabbit Punch Rabbit online</a><a href="/game/32836">Play Bottle Avenger Royale online</a><a href="/game/34886">Play Jumper jam online</a><a href="/game/37145">Play Flaggy Reveal online</a><a href="/game/38385">Play Kick the Zombie: Ragdoll Sandbox online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/arcade.html">More Arcade games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Color Shot throw the ball Online</h1><p>A clean portrait play area sits in the middle of the screen under the COLOR SHOT title, with a trophy counter at zero, a white ring marked with the number 2, and a yellow ball waiting below it. Tapping to start begins immediately, with no complicated setup. In testing, dragging the ball up into the ring lifted the score from 0 to 1 and dropped the ring number from 2 to 1. A second successful drag pushed the trophy count to 1 and brought up a settlement and ad layer, showing how quickly a round can turn over.</p><p>Everything runs through one gesture. You press on the ball, drag upward and let go, and that direct movement suits both touch screens and a mouse. Pause, home and restart icons stay visible, which proved useful when the display once darkened and seemed stuck; tapping restart recovered the game. There is no timing bar, power meter or keyboard shortcut to learn, so the only skill is judging the drag itself. That simplicity makes the first throw understandable within seconds, even without instructions beyond Tap to Start.</p><p>The appeal is its immediacy: bright colours, a clear target and instant feedback when the ring number falls. Short rounds also make it easy to dip in for a minute. The drawback is hard to ignore, though. Ads appeared before starting, after starting and again after just two throws in testing, which breaks the rhythm of a game built on quick repetition. The occasional darkened, stuck screen adds another rough edge, even if restart solves it.</p><p>This suits players who want a light aim-and-throw diversion on a phone, with no rules to memorise. If frequent advertising quickly irritates you, the charm may wear thin just as fast as the rounds themselves.</p><h2>How to Play</h2><p>Drag the yellow ball upward with a finger or mouse and release it toward the ring. Tap the pause, home or restart icons at the top when needed; no keyboard controls are required, and touch dragging was verified in testing.</p><h2>Tips</h2><ul><li>Drag smoothly upward rather than flicking wildly, so the ball&#x27;s path stays predictable.</li><li>Aim for the centre of the ring; the number inside shows how many hits remain.</li><li>Use restart if the screen darkens or stalls instead of waiting for it to recover.</li><li>Play in short sessions, because ads interrupt after only a few throws.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Color Shot throw the ball?</h3><p>Drag the yellow ball upward with a finger or mouse and release it toward the ring. Tap the pause, home or restart icons at the top when needed; no keyboard controls are required, and touch dragging was verified in testing. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Color Shot throw the ball free?</h3><p>Yes. Color Shot throw the ball is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Color Shot throw the ball on mobile?</h3><p>Yes. Color Shot throw the ball works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Arcade games"><span>More Arcade games:</span><a href="/game/29713">Play Toilet Monster Evolution online</a><a href="/game/31925">Play Rabbit Punch Rabbit online</a><a href="/game/32668">Play Santa Dash online</a><a href="/game/32836">Play Bottle Avenger Royale online</a><a href="/game/33185">Play Combo Snake online</a><a href="/game/34886">Play Jumper jam online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/arcade.html">More Arcade games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

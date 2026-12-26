@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Zombie Parade Defense is a tower defence game that can be played by one player or two players: protect the building from the zombies that come in waves." />
-    <link rel="canonical" href="https://gamehubstar.com/game/4876" />
+    <meta name="description" content="Zombie Parade Defense is a landscape defence game where rooftop soldiers automatically shoot green zombies advancing from the right." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Zombie Parade Defense", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/4876", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Zombie Parade Defense is a tower defence game that can be played by one player or two players: protect the building from the zombies that come in waves."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Zombie Parade Defense?", "acceptedAnswer": {"@type": "Answer", "text": "On a PC, Player 1 moves with WASD, switches gun with Q, and goes in and out of the base with F. Player 2 moves with the arrow keys, switches gun with P, and goes in and out of the base with L. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Zombie Parade Defense free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Zombie Parade Defense is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Zombie Parade Defense on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Zombie Parade Defense needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/4876" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Zombie Parade Defense", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/4876", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Zombie Parade Defense is a landscape defence game where rooftop soldiers automatically shoot green zombies advancing from the right."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Zombie Parade Defense?", "acceptedAnswer": {"@type": "Answer", "text": "Choose 1 Player or 2 Players from the soldier cards, then tap skill buttons such as Slow, Supply, Shield, Bomber and Fortify during battle. Soldiers shoot automatically. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Zombie Parade Defense free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Zombie Parade Defense is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Zombie Parade Defense on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Zombie Parade Defense works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Zombie Parade Defense Online</h1><p>Zombie Parade Defense is a building-defence game with a clear job: keep the zombies away from the building, wave after wave, with each wave stronger than the last. The official write-up notes the game can be played by one player or two players, with power-ups and improved weapons to help, and the controls list backs that up, with separate keys for two players and mouse activation for weapons and power-ups. The test capture shows the game loading screen, and the touch test recorded that the game canvas responded, which confirms the game itself loaded even though the loading screen was the frame caught on camera. Because the instructions require WASD and arrow keys for two players, this game is listed as computer-only, where the full key set is available. It is a straightforward defence game suited to those who enjoy holding a position against waves.</p><h2>How to Play</h2><p>On a PC, Player 1 moves with WASD, switches gun with Q, and goes in and out of the base with F. Player 2 moves with the arrow keys, switches gun with P, and goes in and out of the base with L. Activate weapons and power-ups with the mouse, per the control notes.</p><h2>Tips</h2><ul><li>Stay near the base when a wave builds up, so you can step inside it when the pressure gets too high.</li><li>Switch guns for the situation, instead of using one gun for every kind of zombie.</li><li>Activate power-ups with the mouse at the start of a strong wave, not after it has already reached the building.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Zombie Parade Defense?</h3><p>On a PC, Player 1 moves with WASD, switches gun with Q, and goes in and out of the base with F. Player 2 moves with the arrow keys, switches gun with P, and goes in and out of the base with L. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Zombie Parade Defense free?</h3><p>Yes. Zombie Parade Defense is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Zombie Parade Defense on mobile?</h3><p>No. Zombie Parade Defense needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Shooting games"><span>More Shooting games:</span><a href="/game/5311">Play Brutal Battle Royale online</a><a href="/game/5360">Play Drunken Duel online</a><a href="/game/5548">Play Brutal Zombies online</a><a href="/game/5924">Play Ninja Clash Heroes online</a><a href="/game/7290">Play Zombie Bears Night Shooting online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/shooting.html">More Shooting games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Zombie Parade Defense Online</h1><p>Zombie Parade Defense opens with soldier cards for 1 Player and 2 Players, then drops into a muddy battlefield of oil drums and barricades. Soldiers hold the rooftops on the left while green zombies shuffle in from the right. The display tracks coins, 50 hearts, lightning energy, a Normal setting, Stage 1 and progress starting at 1/10. Gold, Mana, Power and Mines sit along the left edge, and Slow, Supply, Shield, Bomber and Fortify skills line the bottom, giving the scene a busy strategy feel.</p><p>Your soldiers do the shooting themselves, muzzle flashes marking their fire, so your role is deciding when to spend on skills. In testing, tapping Slow produced a pink overlay effect and visibly worked, while progress climbed from 1/10 to 4/10 and coins rose from 0 to 240. Hearts fell from 50 to 30 over the same stretch, a reminder that the line leaks. WASD, space and clicking directly on zombies were not verified, but the touch buttons alone were enough to influence the fight.</p><p>The strength here is clarity of purpose: zombies advance, soldiers fire, resources tick up, and skill buttons offer timely ways to help. The rooftop-versus-street layout reads well, and the two-player option promises shared defence. Drawbacks include a long pre-game ad with countdowns of 31 and 17 seconds in testing, plus hearts draining quickly enough to raise pressure early. With several resource labels unexplained in the opening, new players may also need time to learn what each one actually does.</p><p>Defence fans who enjoy watching a line hold, then stepping in with skills at the right moment, should feel at home. Players wanting direct shooting control may find the automatic fire too hands-off.</p><h2>How to Play</h2><p>Choose 1 Player or 2 Players from the soldier cards, then tap skill buttons such as Slow, Supply, Shield, Bomber and Fortify during battle. Soldiers shoot automatically. Touch buttons were verified; WASD, space and clicking zombies were not verified in testing.</p><h2>Tips</h2><ul><li>Save the Slow skill for moments when zombies bunch up near your barricades.</li><li>Watch hearts as well as coins; losing hearts shows the defence is leaking.</li><li>Track the stage progress bar to judge how much of the wave remains.</li><li>Expect a long ad before the first battle and plan a longer session around it.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Zombie Parade Defense?</h3><p>Choose 1 Player or 2 Players from the soldier cards, then tap skill buttons such as Slow, Supply, Shield, Bomber and Fortify during battle. Soldiers shoot automatically. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Zombie Parade Defense free?</h3><p>Yes. Zombie Parade Defense is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Zombie Parade Defense on mobile?</h3><p>Yes. Zombie Parade Defense works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Shooting games"><span>More Shooting games:</span><a href="/game/5311">Play Brutal Battle Royale online</a><a href="/game/5360">Play Drunken Duel online</a><a href="/game/5548">Play Brutal Zombies online</a><a href="/game/5924">Play Ninja Clash Heroes online</a><a href="/game/7290">Play Zombie Bears Night Shooting online</a><a href="/game/9436">Play Free Fire 2 online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/shooting.html">More Shooting games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

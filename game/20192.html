@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="MineWarFire Land Defense is a blocky war and shooting game: defend your territory from an invasion of minezombies who want to conquer your lands." />
-    <link rel="canonical" href="https://gamehubstar.com/game/20192" />
+    <meta name="description" content="MineWarFire Land Defense is a landscape lane defense shooter where a blocky pixel soldier holds the left side against zombies and skeletons advancing..." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "MineWarFire Land Defense", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/20192", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "MineWarFire Land Defense is a blocky war and shooting game: defend your territory from an invasion of minezombies who want to conquer your lands."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play MineWarFire Land Defense?", "acceptedAnswer": {"@type": "Answer", "text": "On a computer, use the mouse, right-clicking to play, per the instructions given, and move the main character so he can shoot the enemies that come into his line of combat. Keep the character facing the incoming line, since the description frames defence as shooting enemies that reach that line. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is MineWarFire Land Defense free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. MineWarFire Land Defense is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play MineWarFire Land Defense on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. MineWarFire Land Defense needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/20192" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "MineWarFire Land Defense", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/20192", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "MineWarFire Land Defense is a landscape lane defense shooter where a blocky pixel soldier holds the left side against zombies and skeletons advancing..."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play MineWarFire Land Defense?", "acceptedAnswer": {"@type": "Answer", "text": "Press W to move up and S to move down, click with the mouse to shoot toward the enemies, and use keys 1, 2, and 3 for skills. No on screen movement buttons appeared in testing, so a keyboard and mouse are the practical setup. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is MineWarFire Land Defense free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. MineWarFire Land Defense is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play MineWarFire Land Defense on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. MineWarFire Land Defense needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>MineWarFire Land Defense Online</h1><p>MineWarFire Land Defense announces itself with a poster-style title screen. A blocky character in a green shirt stands in the centre holding a rifle in each hand, with other blocky figures at the edges, all on a bright green field under a sunburst. The title runs across the top in green and blue block letters. The official write-up describes the job in plain terms: a game of war, action and shooting, where you defend your territory from the invasion of creepy minezombies who want to conquer your lands, controlling the main character, moving him, and shooting the enemies that come to his line of combat. The blocky look is the point here: chunky characters, bright colours, and a simple defence idea that needs no long tutorial. The title screen alone tells you what kind of session this is: stand your ground, aim at the line, and hold the land.</p><h2>How to Play</h2><p>On a computer, use the mouse, right-clicking to play, per the instructions given, and move the main character so he can shoot the enemies that come into his line of combat. Keep the character facing the incoming line, since the description frames defence as shooting enemies that reach that line.</p><h2>Tips</h2><ul><li>Face the direction the enemies come from before they arrive, instead of turning after they appear.</li><li>Shoot the nearest enemy first, since a close enemy reaches your territory sooner than a distant one.</li><li>Keep moving along your line instead of standing in one corner, because the invasion spreads across the field.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play MineWarFire Land Defense?</h3><p>On a computer, use the mouse, right-clicking to play, per the instructions given, and move the main character so he can shoot the enemies that come into his line of combat. Keep the character facing the incoming line, since the description frames defence as shooting enemies that reach that line. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is MineWarFire Land Defense free?</h3><p>Yes. MineWarFire Land Defense is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play MineWarFire Land Defense on mobile?</h3><p>No. MineWarFire Land Defense needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Shooting games"><span>More Shooting games:</span><a href="/game/20264">Play Urban Sniper Multiplayer 2 online</a><a href="/game/20387">Play KillMaster Secret Agent online</a><a href="/game/20426">Play Impostor Rush Rocket Launcher online</a><a href="/game/20726">Play Mad City Matrix online</a><a href="/game/20803">Play Poppy Strike online</a><a href="/game/20918">Play Brutal Battle Royale 2 online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/shooting.html">More Shooting games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>MineWarFire Land Defense Online</h1><p>A single soldier defends the left edge of a green tiled field while blocky enemies march in from the right. In testing, the title screen matched the listing name and showed pixel soldiers and zombies around a blue hexagon play button. Before the fight, an UPGRADE screen displayed WAVE 01, zero coins, a Magazine value of 200, and slots for weapon and skill upgrades. Once play began, zombie and skeleton types advanced with red health bars overhead, while WAVE 01 and a blue progress bar sat at the top of the screen.</p><p>Movement is deliberately narrow: W shifts the soldier up and S shifts him down, keeping the fight on vertical positioning rather than free roaming. Mouse clicks fire, and in testing clicking toward the right side launched a blue orb bullet that struck an approaching enemy. Skill icons labelled 1, 2, and 3 sit at the bottom right, matching the tutorial prompts shown before the wave. Because no on screen movement buttons appeared, touch play looks incomplete despite the simple layout, and a keyboard plus mouse remains the dependable option.</p><p>Readable sprites, visible health bars, and the wave progress bar make the state of the fight easy to follow. Positioning and target choice matter even with only up and down movement, which gives the defense loop some bite. Less welcome was a pre game ad lasting about fourteen seconds in testing, delaying the first wave. The upgrade screen also starts with zero coins, so its value could not be judged from the opening moments, and players expecting full touch controls may be disappointed.</p><p>Fans of compact lane defense and pixel shooters who play on desktop should feel at home here. Mobile only players, or anyone wanting free movement, may find the keyboard centred controls too restrictive.</p><h2>How to Play</h2><p>Press W to move up and S to move down, click with the mouse to shoot toward the enemies, and use keys 1, 2, and 3 for skills. No on screen movement buttons appeared in testing, so a keyboard and mouse are the practical setup.</p><h2>Tips</h2><ul><li>Line up with the nearest enemy before clicking, rather than firing blindly.</li><li>Keep moving between W and S so advancing enemies do not bunch past you.</li><li>Watch the red health bars to finish weakened targets first.</li><li>Save numbered skills for crowded moments instead of spending them early.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play MineWarFire Land Defense?</h3><p>Press W to move up and S to move down, click with the mouse to shoot toward the enemies, and use keys 1, 2, and 3 for skills. No on screen movement buttons appeared in testing, so a keyboard and mouse are the practical setup. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is MineWarFire Land Defense free?</h3><p>Yes. MineWarFire Land Defense is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play MineWarFire Land Defense on mobile?</h3><p>No. MineWarFire Land Defense needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Shooting games"><span>More Shooting games:</span><a href="/game/20264">Play Urban Sniper Multiplayer 2 online</a><a href="/game/20387">Play KillMaster Secret Agent online</a><a href="/game/20426">Play Impostor Rush Rocket Launcher online</a><a href="/game/20726">Play Mad City Matrix online</a><a href="/game/20803">Play Poppy Strike online</a><a href="/game/20918">Play Brutal Battle Royale 2 online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/shooting.html">More Shooting games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

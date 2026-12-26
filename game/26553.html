@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="FireLine: Merge Defense is a merge-and-defend game built around cannons: drag matching cannons together to build a stronger line, then hold your position." />
-    <link rel="canonical" href="https://gamehubstar.com/game/26553" />
+    <meta name="description" content="FireLine: Merge Defense drops you straight into a portrait tutorial where blue cannons are dragged together to merge into stronger ones." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "FireLine: Merge Defense", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/26553", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "FireLine: Merge Defense is a merge-and-defend game built around cannons: drag matching cannons together to build a stronger line, then hold your position."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play FireLine: Merge Defense?", "acceptedAnswer": {"@type": "Answer", "text": "On desktop, drag a cannon with the mouse onto a matching cannon to merge them, as the on-screen prompt reads \"Drag to merge advanced cannon\". On a phone, drag with a finger in the same way, and tap the on-screen Auto Merge button or the Upgrade panel when you want to use them. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is FireLine: Merge Defense free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. FireLine: Merge Defense is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play FireLine: Merge Defense on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. FireLine: Merge Defense works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/26553" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "FireLine: Merge Defense", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/26553", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "FireLine: Merge Defense drops you straight into a portrait tutorial where blue cannons are dragged together to merge into stronger ones."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play FireLine: Merge Defense?", "acceptedAnswer": {"@type": "Answer", "text": "Drag cannons together to merge them, drag a merged cannon onto the battlefield, and tap the buy button or side icons for tech, hobby, upgrade, auto merge and trash options. Touch dragging and tapping were verified; no keyboard is needed. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is FireLine: Merge Defense free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. FireLine: Merge Defense is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play FireLine: Merge Defense on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. FireLine: Merge Defense works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>FireLine: Merge Defense Online</h1><p>The first thing the test run shows is a working merge board, not a menu: numbered cannons sit in slots, a hand prompt points at a pair, and the words &quot;Drag to merge advanced cannon&quot; sit in the middle of the screen. That is the whole loop in one glance, and it is easy to understand without any tutorial text. The board also shows the extras around the edges, a Power readout at the top, a coin-style counter, an Auto Merge button and an Upgrade control, so the game is clearly about building a cannon line rather than just tapping one gun. The look is dark and compact, with the bright numbered cannons standing out against the background, which makes it easy to spot a matching pair at a glance. It is a short-session game: merge, watch the line get stronger, and keep the board tidy.</p><h2>How to Play</h2><p>On desktop, drag a cannon with the mouse onto a matching cannon to merge them, as the on-screen prompt reads &quot;Drag to merge advanced cannon&quot;. On a phone, drag with a finger in the same way, and tap the on-screen Auto Merge button or the Upgrade panel when you want to use them.</p><h2>Tips</h2><ul><li>Merge the lowest-numbered cannons first so the board stays open for new cannons.</li><li>Use the Auto Merge button when the board fills up instead of dragging every pair by hand.</li><li>Check the Upgrade panel before a new wave of cubes arrives, so your strongest cannon is ready.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play FireLine: Merge Defense?</h3><p>On desktop, drag a cannon with the mouse onto a matching cannon to merge them, as the on-screen prompt reads &quot;Drag to merge advanced cannon&quot;. On a phone, drag with a finger in the same way, and tap the on-screen Auto Merge button or the Upgrade panel when you want to use them. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is FireLine: Merge Defense free?</h3><p>Yes. FireLine: Merge Defense is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play FireLine: Merge Defense on mobile?</h3><p>Yes. FireLine: Merge Defense works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/28525">Play Thief Puzzle Online online</a><a href="/game/28724">Play Rescue from Rainbow Monster Online online</a><a href="/game/31155">Play Prison Escape Online online</a><a href="/game/32687">Play Cookie Tap Clicker online</a><a href="/game/32705">Play Sprunki Clicker Game online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>FireLine: Merge Defense Online</h1><p>There is no menu and no on-screen title here; FireLine: Merge Defense opens directly inside its tutorial. The screen shows 1k coins, Level 1, a Power readout, a $200 buy button, and a row of icons for Tech, Hobby, Upgrade, Auto Merge and trash. A prompt tells you to drag to merge an advanced cannon, and combining two blue level-1 cannons earned an approving Good! Dragging the result onto the pale-blue battlefield raised power by 488, small red enemies appeared, the cannons began firing on their own, and play reached Level 2.</p><p>Dragging is the whole language of the game. You pull one cannon onto another to merge, pull the upgraded piece into position, and tap buttons when you want more hardware. In testing, the $200 buy button added cannons one at a time, taking the count from none to two and then three, although the coin total stayed at 1k during the tutorial, so early charging could not be verified. Touch input felt natural for this layout, and a mouse drag should translate the same gestures comfortably on desktop.</p><p>Merging gives a satisfying sense of building something stronger from spare parts, and watching the battlefield wake up once a cannon is placed makes the loop easy to grasp. The auto-battle also keeps attention on arrangement rather than aiming. On the downside, being thrown straight into a tutorial without a title screen feels abrupt, a full-screen ad appeared before play began, and the unchanging coin balance left the economy unclear. How deep the tech and upgrade systems go remains unproven from this opening stretch.</p><p>Fans of merge puzzles and light tower defence should find the opening approachable, especially on a phone. Players who prefer direct aiming or clear menus before battle may find the hands-off combat too passive.</p><h2>How to Play</h2><p>Drag cannons together to merge them, drag a merged cannon onto the battlefield, and tap the buy button or side icons for tech, hobby, upgrade, auto merge and trash options. Touch dragging and tapping were verified; no keyboard is needed.</p><h2>Tips</h2><ul><li>Merge two matching blue cannons before placing them, as the tutorial prompts.</li><li>Drag merged cannons onto the battlefield promptly so their power joins the fight.</li><li>Watch the Power readout after placement to confirm a cannon is active.</li><li>Use the $200 buy button to add cannons when the field looks thin.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play FireLine: Merge Defense?</h3><p>Drag cannons together to merge them, drag a merged cannon onto the battlefield, and tap the buy button or side icons for tech, hobby, upgrade, auto merge and trash options. Touch dragging and tapping were verified; no keyboard is needed. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is FireLine: Merge Defense free?</h3><p>Yes. FireLine: Merge Defense is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play FireLine: Merge Defense on mobile?</h3><p>Yes. FireLine: Merge Defense works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/27099">Play Idle Miner online</a><a href="/game/28525">Play Thief Puzzle Online online</a><a href="/game/28724">Play Rescue from Rainbow Monster Online online</a><a href="/game/29837">Play Capybara Beaver Evolution: Idle Clicker online</a><a href="/game/31155">Play Prison Escape Online online</a><a href="/game/32687">Play Cookie Tap Clicker online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

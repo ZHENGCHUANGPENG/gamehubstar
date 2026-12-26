@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="A cut-the-rope puzzle where a small impostor is tied up in a room and the rope has to be cut to set him free." />
-    <link rel="canonical" href="https://gamehubstar.com/game/28724" />
+    <meta name="description" content="Rescue from Rainbow Monster Online is a portrait rope-cutting puzzle." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Rescue from Rainbow Monster Online", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/28724", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A cut-the-rope puzzle where a small impostor is tied up in a room and the rope has to be cut to set him free."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Rescue from Rainbow Monster Online?", "acceptedAnswer": {"@type": "Answer", "text": "Use the mouse to cut the rope and free the character on a desktop, per the posted note. On a phone tap and slide to cut the rope. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Rescue from Rainbow Monster Online free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Rescue from Rainbow Monster Online is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Rescue from Rainbow Monster Online on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Rescue from Rainbow Monster Online works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/28724" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Rescue from Rainbow Monster Online", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/28724", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Rescue from Rainbow Monster Online is a portrait rope-cutting puzzle."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Rescue from Rainbow Monster Online?", "acceptedAnswer": {"@type": "Answer", "text": "Touch or mouse: touch and drag across the rope to cut it. Portrait layout for phone play; level select shows levels 1-35 with only level 1 unlocked at first. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Rescue from Rainbow Monster Online free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Rescue from Rainbow Monster Online is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Rescue from Rainbow Monster Online on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Rescue from Rainbow Monster Online works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Rescue from Rainbow Monster Online</h1><p>A brown bear sits tied up on a rope, a blue crowned monster and a green monster wait nearby, and a portal door stands behind them. That is Rescue from Rainbow Monster Online, a casual puzzle game built on the cut-the-rope idea. One tap on the orange PLAY button opens a SELECT LEVEL grid with 35 levels, the first one open with a checkmark and the rest locked behind padlocks, plus a MORE RAINBOW GAMES button and an UPGRADE button below. The listing says a small impostor is tied up and confined to the room, and cutting the rope rescues him and collects unique skins, and the screen fits that picture: the rope, the tied-up character and the monsters are all drawn in bright cartoon colors. One tap and slide does it on a phone, a mouse drag on a desktop. Playing it is simply this: look at the rope, cut it, free the character.</p><h2>How to Play</h2><p>Use the mouse to cut the rope and free the character on a desktop, per the posted note. On a phone tap and slide to cut the rope. The screens show the title art with the tied-up brown bear and the monsters, then a SELECT LEVEL grid with level 1 open and the rest locked.</p><h2>Tips</h2><ul><li>Cut the rope in the right order, the bear drops where you cut</li><li>Level 1 is open first, the rest unlock as you finish</li><li>Watch where the monsters stand before you cut</li><li>A slide across the rope is the whole move</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Rescue from Rainbow Monster Online?</h3><p>Use the mouse to cut the rope and free the character on a desktop, per the posted note. On a phone tap and slide to cut the rope. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Rescue from Rainbow Monster Online free?</h3><p>Yes. Rescue from Rainbow Monster Online is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Rescue from Rainbow Monster Online on mobile?</h3><p>Yes. Rescue from Rainbow Monster Online works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/31155">Play Prison Escape Online online</a><a href="/game/32687">Play Cookie Tap Clicker online</a><a href="/game/32705">Play Sprunki Clicker Game online</a><a href="/game/32865">Play Sprunki baby PHASE 3 online</a><a href="/game/34484">Play Flap Hero online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Rescue from Rainbow Monster Online</h1><p>The title screen reads RESCUE FROM RAINBOW MONSTER above an orange PLAY button, leading to a level select showing levels 1 to 35 with only level 1 unlocked. That first stage is a grey-walled scene where a character hangs from a rope, coins wait below and a wooden door stands to the right. A timer near twenty-three seconds and the prompt TOUCH AND DRAG TO CUT THE ROPE explain the task without any further tutorial. The portrait framing keeps rope, coins and door visible together.</p><p>Cutting is done by dragging across the rope. In testing, a drag through it severed the rope and the character fell, with the timer by then near eight seconds. Whether he reached the wooden door was not seen, so the exact success condition beyond the drop itself remains unverified. The gesture is simple and suits touch play, and a mouse drag should work the same way. Because the timer runs throughout, hesitation before cutting is part of the challenge.</p><p>A single clear gesture, visible coins and an obvious door make the puzzle readable in seconds, which is right for a casual rescue game. Entry is less smooth: a double advert layer at the start meant skipping one advert only revealed a second. The countdown also turns a gentle physics idea into a hurried one, and the grey scene is plainer than the rainbow title suggests. With only the first level open initially, variety across the thirty-five listed levels cannot be judged from the opening stage.</p><p>Try this if you enjoy quick rope-cutting puzzles and short portrait sessions on your phone. Players who want relaxed physics play without timers or advert layers before each attempt may find the presentation gets in the way.</p><h2>How to Play</h2><p>Touch or mouse: touch and drag across the rope to cut it. Portrait layout for phone play; level select shows levels 1-35 with only level 1 unlocked at first.</p><h2>Tips</h2><ul><li>Look at where the coins and the wooden door sit before you cut, not after.</li><li>Drag cleanly across the rope itself, following the on-screen prompt, so the cut registers first time.</li><li>Act promptly once the level loads, because the timer is already counting down.</li><li>If a drop misses its mark, replay the level and change the timing of your cut.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Rescue from Rainbow Monster Online?</h3><p>Touch or mouse: touch and drag across the rope to cut it. Portrait layout for phone play; level select shows levels 1-35 with only level 1 unlocked at first. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Rescue from Rainbow Monster Online free?</h3><p>Yes. Rescue from Rainbow Monster Online is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Rescue from Rainbow Monster Online on mobile?</h3><p>Yes. Rescue from Rainbow Monster Online works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/29837">Play Capybara Beaver Evolution: Idle Clicker online</a><a href="/game/31155">Play Prison Escape Online online</a><a href="/game/32687">Play Cookie Tap Clicker online</a><a href="/game/32705">Play Sprunki Clicker Game online</a><a href="/game/32865">Play Sprunki baby PHASE 3 online</a><a href="/game/33977">Play Merge Master: Weapons Craft online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

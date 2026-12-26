@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Basketball AllStars is a two-player basketball game: choose your team, enter a challenging tournament." />
-    <link rel="canonical" href="https://gamehubstar.com/game/17805" />
+    <meta name="description" content="Basketball AllStars is a big-head cartoon basketball game built around quick matches against the computer or a second player on the same screen." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Basketball AllStars", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/17805", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Basketball AllStars is a two-player basketball game: choose your team, enter a challenging tournament."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Basketball AllStars?", "acceptedAnswer": {"@type": "Answer", "text": "Computer play: use the arrows to move and jump, arrow down to block and pump, X to steal and shoot, and Z for the supershot, per the instructions. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Basketball AllStars free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Basketball AllStars is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Basketball AllStars on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Basketball AllStars needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/17805" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Basketball AllStars", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/17805", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Basketball AllStars is a big-head cartoon basketball game built around quick matches against the computer or a second player on the same screen."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Basketball AllStars?", "acceptedAnswer": {"@type": "Answer", "text": "Menus respond to taps or clicks. No on-screen play buttons appeared during the match in testing, and keyboard movement or shooting with WASD, arrow keys or space could not be verified, so desktop keyboard play is the safer assumption to check first. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Basketball AllStars free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Basketball AllStars is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Basketball AllStars on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Basketball AllStars needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Basketball AllStars Online</h1><p>Basketball AllStars is built for two-player basketball with a silly edge, and the official description is upfront about it: choose a team, enter a tournament, dunk, shoot three-pointers, and block or slap your opponent to get the ball back. The supershot bar is the special ingredient, because a fully loaded bar gives you a special dunk that never fails, no matter where you stand. The captured screenshot shows the game loading screen with a big basketball theme and a 33 percent loading readout, which fits a game that wants to get you onto the court quickly. The controls are simple on paper, arrows for movement, X for steal and shoot, Z for the supershot, but the mix of blocking, pumping and stealing gives each match more than just shooting. It is a loud, competitive basketball game suited to those who enjoy head-to-head matches.</p><h2>How to Play</h2><p>Computer play: use the arrows to move and jump, arrow down to block and pump, X to steal and shoot, and Z for the supershot, per the instructions.</p><h2>Tips</h2><ul><li>Watch the supershot bar at the top, and save the special dunk for a moment when it cannot miss.</li><li>Use block and pump to stop an opponent drive instead of chasing the ball every time.</li><li>Steal with X when the opponent is close, because a steal turns defence into a scoring chance.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Basketball AllStars?</h3><p>Computer play: use the arrows to move and jump, arrow down to block and pump, X to steal and shoot, and Z for the supershot, per the instructions. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Basketball AllStars free?</h3><p>Yes. Basketball AllStars is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Basketball AllStars on mobile?</h3><p>No. Basketball AllStars needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Sports games"><span>More Sports games:</span><a href="/game/18284">Play Moto X3M Winter online</a><a href="/game/18590">Play Squid Soccer Game online</a><a href="/game/18669">Play Skateboard Lighter online</a><a href="/game/19272">Play PanCake Running Game online</a><a href="/game/19343">Play Run Of Life 3D Game online</a><a href="/game/20003">Play Mini Football online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/sports.html">More Sports games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Basketball AllStars Online</h1><p>Basketball AllStars presents itself with a small identity shuffle: the page title reads Basketball Legends, while the game screen shows BASKETBALL Stars above a row of oversized cartoon heads. From the main menu you can choose 1 Player, 2 Players, Quick Match, Tournament or Training, which gives the package more structure than a single throwaway match. In testing, a one-player game opened at 0-0 with a timer set to 100, counted down from three, then flashed GO. The opponent quickly built a 6-0 lead as the clock fell toward eleven, and the match ended with a YOU LOST screen at 0:10.</p><p>Control is where certainty runs out. Menus are easy enough to tap, and pausing brings up clear Menu and Resume choices, but no on-screen buttons for running, jumping or shooting appeared once play began. Keyboard input with WASD, the arrow keys or space was not verified in testing, so touch players should treat this as menu-friendly rather than fully touch-ready. Worse, the players sat cropped at the bottom of the frame, with mostly heads and the ball visible, and scrolling did not fix the view.</p><p>The charm is obvious: big heads, bright colours and a proper menu make it feel like a complete arcade package, and the choice between solo play, a shared-screen rival, training and tournament gives repeat visits a purpose. Against that, an ad arrived in the middle of the match, the cropped framing made positioning hard to judge, and the unverified controls leave a real question over how comfortably a full game plays. Short matches soften those frustrations, but they do not remove them entirely.</p><p>Try it if you like cartoon sports, quick head-to-head sessions and games you can understand from the menu alone. Basketball fans who need precise control or a clean full-court view may want to test carefully before settling into the tournament.</p><h2>How to Play</h2><p>Menus respond to taps or clicks. No on-screen play buttons appeared during the match in testing, and keyboard movement or shooting with WASD, arrow keys or space could not be verified, so desktop keyboard play is the safer assumption to check first. Pause offers menu and resume options.</p><h2>Tips</h2><ul><li>Start in Training or Quick Match to learn the view before entering a tournament.</li><li>Watch the match timer closely; a short game can slip away in a few possessions.</li><li>Use pause to return to the menu or resume if an ad interrupts play.</li><li>Expect ads between and during matches, and allow extra time for them to finish.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Basketball AllStars?</h3><p>Menus respond to taps or clicks. No on-screen play buttons appeared during the match in testing, and keyboard movement or shooting with WASD, arrow keys or space could not be verified, so desktop keyboard play is the safer assumption to check first. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Basketball AllStars free?</h3><p>Yes. Basketball AllStars is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Basketball AllStars on mobile?</h3><p>No. Basketball AllStars needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Sports games"><span>More Sports games:</span><a href="/game/18238">Play Stickman Ping Pong Match online</a><a href="/game/18284">Play Moto X3M Winter online</a><a href="/game/18590">Play Squid Soccer Game online</a><a href="/game/18669">Play Skateboard Lighter online</a><a href="/game/19272">Play PanCake Running Game online</a><a href="/game/19343">Play Run Of Life 3D Game online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/sports.html">More Sports games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

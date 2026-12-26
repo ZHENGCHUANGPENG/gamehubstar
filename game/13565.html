@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="A calm bubble-popping toy with a four-by-four board of coloured bubbles, a score counter and a progress bar." />
-    <link rel="canonical" href="https://gamehubstar.com/game/13565" />
+    <meta name="description" content="Pop it Fidget Toy turns the familiar rainbow silicone board into a simple portrait tapping game for phones and tablets." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Pop it Fidget Toy", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/13565", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A calm bubble-popping toy with a four-by-four board of coloured bubbles, a score counter and a progress bar."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Pop it Fidget Toy?", "acceptedAnswer": {"@type": "Answer", "text": "Tap a bubble to pop it, and the board answers at once. The screen shows a four-by-four grid of bubbles in red, yellow, green and blue rows, a SCORE readout of zero, a Your progress bar below it and a level label of one of one with arrows on either side. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Pop it Fidget Toy free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pop it Fidget Toy is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Pop it Fidget Toy on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pop it Fidget Toy works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/13565" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Pop it Fidget Toy", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/13565", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Pop it Fidget Toy turns the familiar rainbow silicone board into a simple portrait tapping game for phones and tablets."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Pop it Fidget Toy?", "acceptedAnswer": {"@type": "Answer", "text": "Tap the screen when TAP TO CONTINUE appears, then tap individual bubbles to press them in. Use the left and right arrows beside the board to switch between boards. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Pop it Fidget Toy free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pop it Fidget Toy is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Pop it Fidget Toy on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pop it Fidget Toy works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Pop it Fidget Toy Online</h1><p>Four rows of glossy bubbles fill the screen, red on top, then yellow, green and blue, with a small pointing hand as the only instruction. Tapping a bubble pops it with a soft visual snap, and the score counter and the Your progress bar move with every pop. The level label reads one of one with arrows on either side, and the board itself is the whole game, nothing hidden behind menus or locked behind a timer. The posted description presents the game as a collection of fidget toys for stress relief, and the screen proves the calm part at once, since the colours are soft, the layout is tidy and there is no pressure to hurry. It is the kind of game that fills a spare minute without asking for attention, and the progress bar gives each session a quiet goal. Players after a gentle toy rather than a challenge will find the bubble board does exactly what it promises.</p><h2>How to Play</h2><p>Tap a bubble to pop it, and the board answers at once. The screen shows a four-by-four grid of bubbles in red, yellow, green and blue rows, a SCORE readout of zero, a Your progress bar below it and a level label of one of one with arrows on either side. A fingertip does the same tap on a phone, and a pointing-hand hint marks the first bubble to try.</p><h2>Tips</h2><ul><li>Tap the bubbles in any order, there is no wrong first tap</li><li>Watch the progress bar fill as the board empties</li><li>The pointing hand shows the first bubble to pop</li><li>Pop a full row to clear the board fastest</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Pop it Fidget Toy?</h3><p>Tap a bubble to pop it, and the board answers at once. The screen shows a four-by-four grid of bubbles in red, yellow, green and blue rows, a SCORE readout of zero, a Your progress bar below it and a level label of one of one with arrows on either side. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Pop it Fidget Toy free?</h3><p>Yes. Pop it Fidget Toy is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Pop it Fidget Toy on mobile?</h3><p>Yes. Pop it Fidget Toy works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/14224">Play Pop Us 3D! online</a><a href="/game/14544">Play Puppet Master online</a><a href="/game/15209">Play DungeonCraft online</a><a href="/game/15635">Play Merge Plane online</a><a href="/game/17544">Play Fieldrunners TD online</a><a href="/game/18016">Play Kids Games Collection online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/no-wifi.html">No WiFi Games</a></nav></div>
+    <div id="root"><h1>Pop it Fidget Toy Online</h1><p>A green planet fills the loading screen, with TAP TO CONTINUE prompting the first interaction after roughly twenty-eight seconds in testing. Once inside, the portrait layout is refreshingly plain: SCORE 0 sits at the top, a rainbow pop-it board occupies the center, and 1/1 appears at the bottom between left and right switching arrows. Bubbles are arranged in a roughly four-by-four grid, each row carrying a different bright color. There are no menus to learn, characters to manage, or timers pressuring you, so the first tap already explains the entire game.</p><p>Tapping is the only verb that matters, and it feels direct on a touchscreen. In testing, pressing bubbles in the red, yellow, and green rows pushed them inward and raised the score from 0 to 60, giving immediate visual and numerical feedback for every pop. Mouse clicks can substitute on a computer, although the portrait board clearly favors a phone held in one hand. The side arrows suggest more boards to flip through, keeping navigation to a single obvious gesture rather than burying options in settings screens.</p><p>Simplicity works in its favor when you want a thirty-second distraction rather than a challenge with failure states. Bright rows, a clear score, and responsive bubble presses make the loop satisfying without instructions. On the downside, loading took a while for such a small toy, and a full-screen advertisement arrived soon after tapping began, taking about twenty-two seconds before play could resume. That interruption undercuts the calming purpose, especially if you opened it for a quick fidget break between other tasks during a busy day.</p><p>Anyone who enjoys physical pop-it toys, ASMR-style tapping, or giving restless hands something harmless to do will understand the appeal immediately. It is best for very short portrait sessions, younger players, and adults who want zero learning curve rather than levels, competition, or long-term progression goals.</p><h2>How to Play</h2><p>Tap the screen when TAP TO CONTINUE appears, then tap individual bubbles to press them in. Use the left and right arrows beside the board to switch between boards. Touch works best, and mouse clicks also register on desktop.</p><h2>Tips</h2><ul><li>Wait for the loading planet screen to finish before tapping repeatedly</li><li>Press bubbles one row at a time to watch the score climb steadily</li><li>Use the side arrows when you want a different board</li><li>Expect a full-screen ad shortly after you start popping</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Pop it Fidget Toy?</h3><p>Tap the screen when TAP TO CONTINUE appears, then tap individual bubbles to press them in. Use the left and right arrows beside the board to switch between boards. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Pop it Fidget Toy free?</h3><p>Yes. Pop it Fidget Toy is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Pop it Fidget Toy on mobile?</h3><p>Yes. Pop it Fidget Toy works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/14224">Play Pop Us 3D! online</a><a href="/game/14544">Play Puppet Master online</a><a href="/game/15209">Play DungeonCraft online</a><a href="/game/15635">Play Merge Plane online</a><a href="/game/17544">Play Fieldrunners TD online</a><a href="/game/18016">Play Kids Games Collection online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/no-wifi.html">No WiFi Games</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

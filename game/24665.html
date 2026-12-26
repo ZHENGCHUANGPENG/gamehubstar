@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Kick Off is a physics football game played on a top-down pitch: bounce the ball into the goal at the top of the screen." />
-    <link rel="canonical" href="https://gamehubstar.com/game/24665" />
+    <meta name="description" content="Kick Off is a portrait football game built around one drag shot at a time." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Kick Off", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/24665", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Kick Off is a physics football game played on a top-down pitch: bounce the ball into the goal at the top of the screen."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Kick Off?", "acceptedAnswer": {"@type": "Answer", "text": "On a computer, drag to move the player character, using the mouse, and move the character into the ball to make it bounce toward the goal. Do not let the ball fall below the edge of the screen, since the instructions say a dropped ball loses a chance. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Kick Off free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Kick Off is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Kick Off on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Kick Off needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/24665" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Kick Off", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/24665", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Kick Off is a portrait football game built around one drag shot at a time."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Kick Off?", "acceptedAnswer": {"@type": "Answer", "text": "Drag the ball with a finger or mouse from the centre circle toward the goal, following the hand drag hint on screen. Release to send the shot on its way. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Kick Off free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Kick Off is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Kick Off on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Kick Off works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Kick Off Online</h1><p>Kick Off strips football down to one action. A top-down green pitch fills the frame, with a white goal at the top, a centre circle, and a small ball at the bottom marked with a German flag, next to a white hand pointer. A dark score panel with a zero sits in the bottom left, and pause and sound buttons wait in the top right. The feed description sums up the game in two sentences: a dynamic sport game based on physics, where you bounce the ball and try to make it into the goal, and you lose a chance when the ball drops below the edge of the screen. That is the whole contest: keep the ball alive, steer its bounce, and put it in the top goal. The pitch is clean and readable, with no clutter around the ball, which matters in a game where one bounce decides the round.</p><h2>How to Play</h2><p>On a computer, drag to move the player character, using the mouse, and move the character into the ball to make it bounce toward the goal. Do not let the ball fall below the edge of the screen, since the instructions say a dropped ball loses a chance.</p><h2>Tips</h2><ul><li>Keep the player character under the ball, since the bounce only helps when you meet it squarely.</li><li>Move gently rather than dragging wildly, because a small adjustment steers the bounce better than a big swipe.</li><li>Wait for the ball to fall toward you instead of chasing it upward, since patience keeps you in position.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Kick Off?</h3><p>On a computer, drag to move the player character, using the mouse, and move the character into the ball to make it bounce toward the goal. Do not let the ball fall below the edge of the screen, since the instructions say a dropped ball loses a chance. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Kick Off free?</h3><p>Yes. Kick Off is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Kick Off on mobile?</h3><p>No. Kick Off needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Sports games"><span>More Sports games:</span><a href="/game/24887">Play Moto X3M Halloween online</a><a href="/game/24937">Play Board Soccer online</a><a href="/game/27245">Play Tap Goal online</a><a href="/game/27730">Play El Clasico online</a><a href="/game/28418">Play Endless Car Football Game online</a><a href="/game/28609">Play Legendary Soccer online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/sports.html">More Sports games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Kick Off Online</h1><p>A green splash screen with the KICK OFF title, a trophy counter at zero, and a football and boot illustration leads into a top down pitch. The goal sits at the top, the score shows at the bottom left, and three football icons mark the available chances. A red opponent figure stands between the ball and the target, while a hand hint explains the drag gesture without words. In testing, dragging the ball from the centre circle up into the goal raised the score from zero to one and triggered confetti with a green tick settlement screen.</p><p>Everything depends on one continuous drag, so direction and release point decide whether the shot goes around trouble or runs straight into it. Portrait orientation keeps the goal, ball, and opponent in a single vertical view that fits a phone naturally. A mouse drag performs the same motion on desktop, making this one of the more device friendly control schemes among quick sports games. The gesture registered cleanly in testing, and the score update plus celebration made the result of a successful shot unmistakable.</p><p>Clean presentation, an obvious objective, and satisfying feedback after scoring are the main strengths. The three chance limit gives each attempt some tension without long matches or complicated rules. Against that, an ad of roughly eighteen seconds followed play in testing, which is long compared with a single shot. The pitch also briefly cropped to a corner with the ball cut off before recovering, a display hiccup worth noting even though play continued normally afterward.</p><p>This suits players wanting a thirty second football diversion on a phone, especially younger or casual audiences. Those expecting full matches, teams, or tactics will find the single shot format far too slight.</p><h2>How to Play</h2><p>Drag the ball with a finger or mouse from the centre circle toward the goal, following the hand drag hint on screen. Release to send the shot on its way. Portrait touch play worked in testing, and the same drag gesture suits a desktop mouse.</p><h2>Tips</h2><ul><li>Start the drag on the ball itself so the shot registers cleanly.</li><li>Aim for a corner of the goal rather than straight at the middle.</li><li>Steer around the red opponent figure instead of shooting through it.</li><li>Use each of the three chances calmly; a rushed drag wastes one.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Kick Off?</h3><p>Drag the ball with a finger or mouse from the centre circle toward the goal, following the hand drag hint on screen. Release to send the shot on its way. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Kick Off free?</h3><p>Yes. Kick Off is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Kick Off on mobile?</h3><p>Yes. Kick Off works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Sports games"><span>More Sports games:</span><a href="/game/24887">Play Moto X3M Halloween online</a><a href="/game/24937">Play Board Soccer online</a><a href="/game/25751">Play Stickman Soccer online</a><a href="/game/27245">Play Tap Goal online</a><a href="/game/27730">Play El Clasico online</a><a href="/game/28418">Play Endless Car Football Game online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/sports.html">More Sports games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

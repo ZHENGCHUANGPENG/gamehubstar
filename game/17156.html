@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Golden Boot 2022 is a football scoring game: win the golden boot as the top scorer and earn other trophies along the way." />
-    <link rel="canonical" href="https://gamehubstar.com/game/17156" />
+    <meta name="description" content="Golden Boot 2022 is a mouse-led free-kick game where you pick a star player, including a yellow number 10, and chase streaks of goals for bonus points." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Golden Boot 2022", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/17156", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Golden Boot 2022 is a football scoring game: win the golden boot as the top scorer and earn other trophies along the way."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Golden Boot 2022?", "acceptedAnswer": {"@type": "Answer", "text": "Using a desktop computer, move with the mouse, then click or lift the finger equivalent on desktop to shoot, with no need to swipe, in the instructions given. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Golden Boot 2022 free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Golden Boot 2022 is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Golden Boot 2022 on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Golden Boot 2022 needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/17156" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Golden Boot 2022", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/17156", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Golden Boot 2022 is a mouse-led free-kick game where you pick a star player, including a yellow number 10, and chase streaks of goals for bonus points."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Golden Boot 2022?", "acceptedAnswer": {"@type": "Answer", "text": "Move the player with the mouse and left-click to shoot, as the tutorial states. Touch dragging was not verified in testing, so a mouse is the safer choice. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Golden Boot 2022 free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Golden Boot 2022 is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Golden Boot 2022 on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Golden Boot 2022 needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Golden Boot 2022 Online</h1><p>Golden Boot 2022 sets a clear sporting ambition in its title. The developer description asks whether you can pull off a hat trick, get past the defence and the keeper, and earn the golden boot trophy as the top scorer, with other trophies along the way. The test image, taken during a skippable break, still shows the shape of the game: a golden boot emblem at the top, the title below it, and two footballers, one in yellow and blue, one in red, contesting a ball in the middle. That is a scoring game, not a management game: the drama is in the shot itself, against defenders and a keeper who stand between you and the trophy. The instructions describe a simple shooting action, move with the mouse, click or lift to shoot, with no swipe needed, which keeps the focus on aiming rather than on complicated inputs. It is a short-form football contest built around one question: can you score more than anyone else?</p><h2>How to Play</h2><p>Using a desktop computer, move with the mouse, then click or lift the finger equivalent on desktop to shoot, with no need to swipe, in the instructions given.</p><h2>Tips</h2><ul><li>Aim past the keeper rather than straight at him, since the goal is to get the ball past the defence.</li><li>Take a moment to line up a shot instead of shooting at the first chance.</li><li>Play for the top scorer title across rounds, not just for one goal at a time.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Golden Boot 2022?</h3><p>Using a desktop computer, move with the mouse, then click or lift the finger equivalent on desktop to shoot, with no need to swipe, in the instructions given. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Golden Boot 2022 free?</h3><p>Yes. Golden Boot 2022 is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Golden Boot 2022 on mobile?</h3><p>No. Golden Boot 2022 needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Sports games"><span>More Sports games:</span><a href="/game/17623">Play Battle Soccer Arena online</a><a href="/game/17705">Play Moto X3M Original online</a><a href="/game/17755">Play Soccer Masters online</a><a href="/game/17805">Play Basketball AllStars online</a><a href="/game/18284">Play Moto X3M Winter online</a><a href="/game/18590">Play Squid Soccer Game online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/sports.html">More Sports games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Golden Boot 2022 Online</h1><p>A golden boot chase gives this version its angle, even if the naming is slightly muddled: the page title says Golden Boot2020 while the screen itself reads Golden Boot 2022 above a Continue button. Player selection offers several star figures, and in testing the yellow number 10 was the pick. The free-kick scene tracks four numbers at once, showing In a row at 00, a Time reading near 27:44, Goals at 00 and a Score of 0. Clicking the top-right sent the kick on its way, player and ball moving, timer dropping fast. Like its siblings, the core is the shared free-kick format, framed around scoring streaks.</p><p>Control is where this one separates itself. The tutorial instructs you to move the player with the mouse and left-click to shoot, rather than tapping the goal twice. That feels closer to a desktop arcade game, one click deciding the attempt. Touch dragging could not be verified, so phone players should treat support as uncertain. Three goals in a row earn a 50-point bonus, encouraging brave corner placement over safe finishes.</p><p>There are rough edges. Ads appeared at both the Continue step and player selection, delaying the first kick, and the timer falling quickly can make the scene feel rushed before you have settled. The mismatched year between page and screen suggests a hurried reskin, and mechanically it remains the same free-kick loop found elsewhere. In its favour, the streak bonus gives attempts meaning, readouts are easy to follow, and choosing a star adds personality.</p><p>Desktop players who like chasing streaks and bonus points will feel at home here. If you mainly play on a phone, the unverified touch control makes the tap-based free-kick games a safer first choice.</p><h2>How to Play</h2><p>Move the player with the mouse and left-click to shoot, as the tutorial states. Touch dragging was not verified in testing, so a mouse is the safer choice. Landscape layout.</p><h2>Tips</h2><ul><li>Aim for a corner with each click, because streaks matter more than safe central shots.</li><li>Chase three goals in a row to trigger the 50-point bonus mentioned in the tutorial.</li><li>Keep an eye on the timer, which dropped quickly once the first kick was taken.</li><li>Settle on one star player and learn the click timing before switching around.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Golden Boot 2022?</h3><p>Move the player with the mouse and left-click to shoot, as the tutorial states. Touch dragging was not verified in testing, so a mouse is the safer choice. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Golden Boot 2022 free?</h3><p>Yes. Golden Boot 2022 is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Golden Boot 2022 on mobile?</h3><p>No. Golden Boot 2022 needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Sports games"><span>More Sports games:</span><a href="/game/17623">Play Battle Soccer Arena online</a><a href="/game/17705">Play Moto X3M Original online</a><a href="/game/17755">Play Soccer Masters online</a><a href="/game/17805">Play Basketball AllStars online</a><a href="/game/18238">Play Stickman Ping Pong Match online</a><a href="/game/18284">Play Moto X3M Winter online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/sports.html">More Sports games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

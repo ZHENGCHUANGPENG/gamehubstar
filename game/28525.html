@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Thief Puzzle Online is a stickman puzzle game about helping a thief grab precious objects." />
-    <link rel="canonical" href="https://gamehubstar.com/game/28525" />
+    <meta name="description" content="Thief Puzzle Online is a portrait puzzle about helping a stickman thief grab what he wants before the clock runs out." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Thief Puzzle Online", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/28525", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Thief Puzzle Online is a stickman puzzle game about helping a thief grab precious objects."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Thief Puzzle Online?", "acceptedAnswer": {"@type": "Answer", "text": "Drag the thief's hand with a mouse on desktop, or drag it with a fingertip on a phone. The puzzle input is identical on both devices: point, drag, think. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Thief Puzzle Online free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Thief Puzzle Online is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Thief Puzzle Online on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Thief Puzzle Online works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/28525" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Thief Puzzle Online", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/28525", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Thief Puzzle Online is a portrait puzzle about helping a stickman thief grab what he wants before the clock runs out."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Thief Puzzle Online?", "acceptedAnswer": {"@type": "Answer", "text": "Tap the thief when prompted, then drag the hand toward the target object. Touch or mouse input handles the tapping and dragging; no keyboard controls are shown. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Thief Puzzle Online free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Thief Puzzle Online is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Thief Puzzle Online on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Thief Puzzle Online needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Thief Puzzle Online</h1><p>The charm here is in the premise: a stickman thief, a room full of objects, and a hand you control directly. The title screen is unmistakable, with the puzzle name in big letters and a play button waiting below it, and that directness carries into the game itself. You are not learning systems; you are looking at a scene, working out what stands between the thief and the prize, and dragging a hand to solve it. The stickman art keeps things light, so a failed grab feels funny rather than punishing, and the next attempt starts immediately. Touch play suits the idea well, because dragging a hand with a finger feels like the puzzle itself. It is a title for short sessions and quick thinking, where each scene is a small riddle and the satisfaction comes from the moment the plan clicks and the hand comes away with the loot.</p><h2>How to Play</h2><p>Drag the thief&#x27;s hand with a mouse on desktop, or drag it with a fingertip on a phone. The puzzle input is identical on both devices: point, drag, think.</p><h2>Tips</h2><ul><li>Look at the whole scene before dragging, and spot what is guarding the object first.</li><li>Drag slowly when the hand is near something fragile, and plan the path before you commit.</li><li>If a grab fails, try a different angle of approach rather than repeating the same drag.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Thief Puzzle Online?</h3><p>Drag the thief&#x27;s hand with a mouse on desktop, or drag it with a fingertip on a phone. The puzzle input is identical on both devices: point, drag, think. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Thief Puzzle Online free?</h3><p>Yes. Thief Puzzle Online is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Thief Puzzle Online on mobile?</h3><p>Yes. Thief Puzzle Online works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/28724">Play Rescue from Rainbow Monster Online online</a><a href="/game/31155">Play Prison Escape Online online</a><a href="/game/32687">Play Cookie Tap Clicker online</a><a href="/game/32705">Play Sprunki Clicker Game online</a><a href="/game/32865">Play Sprunki baby PHASE 3 online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/no-wifi.html">No WiFi Games</a></nav></div>
+    <div id="root"><h1>Thief Puzzle Online</h1><p>Each stage presents a small scene and a short countdown, then asks for one sneaky action before time expires. In testing, the level select showed stages numbered 1 to 28, with only the first one unlocked at the start. Level 1 opens with the prompt TOUCH THE THIEF and roughly twenty six seconds on the clock. The stickman thief stands thinking about a gold key, while the key itself lies on the floor beside a vent and a trash can. Near the door, a policeman and a police dog make the theft feel risky even though the scene stays simple and readable at a glance.</p><p>Tapping the thief changes the instruction to DRAG THE HAND TO THE OBJECT, so the intended move is a tap followed by a drag toward the key. That two step gesture suits a portrait phone screen, and a mouse can perform the same actions on desktop. Speed matters more than precision in the opening moments, because the countdown is already moving while the prompt is read. In testing, hesitation after the first tap left only one second remaining, and the attempt ended with LEVEL FAILED before the drag could be completed.</p><p>The clear scene, readable prompts, and short timer give the puzzle an immediate hook, and the policeman and dog add comic pressure without clutter. On the downside, the on screen title is misspelled as THIEF PUZZL ONLINE, which looks careless. More seriously, restarting in testing triggered a full screen ad while the timer kept running, leaving seven seconds afterward and causing another failure. Because of that loop, the central drag the hand action could not be verified, so the core idea remains promising but unproven here.</p><p>Players who enjoy quick visual puzzles and do not mind retrying timed scenes may like the concept. Anyone easily frustrated by ads interrupting a countdown, or by unclear failure states, should approach with patience and low expectations for polish.</p><h2>How to Play</h2><p>Tap the thief when prompted, then drag the hand toward the target object. Touch or mouse input handles the tapping and dragging; no keyboard controls are shown. Watch the timer, because it keeps running during the level and, in testing, also during a restart ad.</p><h2>Tips</h2><ul><li>Read the prompt immediately, because the countdown starts with the scene.</li><li>Tap the thief first, then drag toward the object without pausing.</li><li>Scan the whole room for vents, bins, and guards before acting.</li><li>Expect ads on restart and be ready to move the instant play resumes.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Thief Puzzle Online?</h3><p>Tap the thief when prompted, then drag the hand toward the target object. Touch or mouse input handles the tapping and dragging; no keyboard controls are shown. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Thief Puzzle Online free?</h3><p>Yes. Thief Puzzle Online is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Thief Puzzle Online on mobile?</h3><p>No. Thief Puzzle Online needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/28724">Play Rescue from Rainbow Monster Online online</a><a href="/game/29837">Play Capybara Beaver Evolution: Idle Clicker online</a><a href="/game/31155">Play Prison Escape Online online</a><a href="/game/32687">Play Cookie Tap Clicker online</a><a href="/game/32705">Play Sprunki Clicker Game online</a><a href="/game/32865">Play Sprunki baby PHASE 3 online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/no-wifi.html">No WiFi Games</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

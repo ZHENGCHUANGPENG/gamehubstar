@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Bubble Shooter Pet Match 3 is a bubble shooter played on a portrait arena board, where bubbles stack at the top and you shoot to clear them." />
-    <link rel="canonical" href="https://gamehubstar.com/game/24624" />
+    <meta name="description" content="Bubble Shooter Pet Match 3 puts a squirrel launcher under a cluster of pet-face bubbles in a forest setting, with Endless and Puzzle modes on wooden signs." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Bubble Shooter Pet Match 3", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/24624", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Bubble Shooter Pet Match 3 is a bubble shooter played on a portrait arena board, where bubbles stack at the top and you shoot to clear them."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Bubble Shooter Pet Match 3?", "acceptedAnswer": {"@type": "Answer", "text": "For PC play, the mouse aims the launcher and shoots bubbles at the cluster. Matching colours clears bubbles, and the board shifts as the stack comes down. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Bubble Shooter Pet Match 3 free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Bubble Shooter Pet Match 3 is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Bubble Shooter Pet Match 3 on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Bubble Shooter Pet Match 3 needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/24624" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Bubble Shooter Pet Match 3", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/24624", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Bubble Shooter Pet Match 3 puts a squirrel launcher under a cluster of pet-face bubbles in a forest setting, with Endless and Puzzle modes on wooden signs."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Bubble Shooter Pet Match 3?", "acceptedAnswer": {"@type": "Answer", "text": "Tap or click where you want the bubble to go; the squirrel at the bottom fires toward that point. Portrait layout, works with mouse or touchscreen. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Bubble Shooter Pet Match 3 free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Bubble Shooter Pet Match 3 is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Bubble Shooter Pet Match 3 on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Bubble Shooter Pet Match 3 works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Bubble Shooter Pet Match 3 Online</h1><p>The board is the whole story here. A portrait arena fills the screen, a cluster of coloured bubbles hangs at the top, and the launcher waits below, and the task is the one bubble shooters have always offered: aim, shoot, match, clear. The portrait layout suits the format, since the stack hangs above the launcher exactly where your eyes expect it, and the colourful board reads clearly even at a glance. It is a calm, familiar puzzle, and the arena framing gives each round a tidy beginning and end. The arena framing gives each round a tidy shape: a stack to clear, a launcher to work with, and a board that visibly shrinks as matches land. The portrait layout is a genuine advantage here, because the stack hangs above the launcher exactly where the eye expects it, and the colours stay distinct even on a small screen. It is a familiar formula executed cleanly, and familiarity is a virtue in a puzzle you play in short bursts.</p><h2>How to Play</h2><p>For PC play, the mouse aims the launcher and shoots bubbles at the cluster. Matching colours clears bubbles, and the board shifts as the stack comes down. The arena board is portrait-shaped, so the stack and launcher stack vertically in view.</p><h2>Tips</h2><ul><li>Aim for groups of the same colour rather than single bubbles.</li><li>Use the walls to bounce shots into tight spots the direct line cannot reach.</li><li>Clear the bubbles holding up big clusters first, since the rest may drop with them.</li><li>Plan each shot around the colour coming next, not just the one loaded now.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Bubble Shooter Pet Match 3?</h3><p>For PC play, the mouse aims the launcher and shoots bubbles at the cluster. Matching colours clears bubbles, and the board shifts as the stack comes down. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Bubble Shooter Pet Match 3 free?</h3><p>Yes. Bubble Shooter Pet Match 3 is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Bubble Shooter Pet Match 3 on mobile?</h3><p>No. Bubble Shooter Pet Match 3 needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Shooting games"><span>More Shooting games:</span><a href="/game/26405">Play Rainbow Friends Survival online</a><a href="/game/noob-vs-pro-armageddon">Play Noob vs Pro - Armageddon online</a><a href="/game/killmaster-secret-agent">Play KillMaster Secret Agent online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/shooting.html">More Shooting games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Bubble Shooter Pet Match 3 Online</h1><p>A forest clearing sets the scene, with Endless and Puzzle written on wooden signs and, curiously, no title on screen at all. Choosing Puzzle opens a level map with Start and node 1 available, later nodes locked; node 1 brings up a Level 01 popup with a target icon and Play button. Inside, the display reads Score 0, 0/3, with 20 bubbles in reserve. The cluster itself is made of pet faces rather than plain coloured spheres, and a squirrel at the bottom acts as the launcher. In testing, clicking the bottom of the cluster fired a bubble that triggered an explosion and cleared part of the group, dropping the reserve from 20 to 19.</p><p>Shooting could hardly be simpler. You tap or click the spot you want to hit and the squirrel fires that way, suiting the portrait layout on phone or desktop. The limited reserve makes every shot count, and the 0/3 counter keeps the goal visible. Pet faces make matching readable, since you group identical animals rather than similar colours. Shots fired into the lower edge of the cluster are especially rewarding, because clearing there can bring down everything hanging above it in one satisfying collapse.</p><p>The presentation around the game is weaker than the game itself. An opening ad countdown appeared stuck at 30 seconds, another ad followed mode selection, and a black screen lingered for several seconds after pressing Play before the level appeared. None of that ruins the core loop, but it does test patience before the first bubble is fired. Once playing, the explosion clearing bubbles gives satisfying feedback, and the limited reserve adds gentle pressure.</p><p>This suits anyone who enjoys bubble shooters and prefers cute animal faces to abstract colours. Patient players will shrug off the ad delays; if waiting screens frustrate you quickly, that friction is worth knowing about before you start.</p><h2>How to Play</h2><p>Tap or click where you want the bubble to go; the squirrel at the bottom fires toward that point. Portrait layout, works with mouse or touchscreen.</p><h2>Tips</h2><ul><li>Aim at the bottom edge of a matching cluster so bubbles drop together.</li><li>Count your remaining bubbles before firing, since Level 01 starts with only 20.</li><li>Work toward the target shown on the level popup instead of clearing at random.</li><li>If a black screen appears after pressing Play, give it a few seconds before tapping again.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Bubble Shooter Pet Match 3?</h3><p>Tap or click where you want the bubble to go; the squirrel at the bottom fires toward that point. Portrait layout, works with mouse or touchscreen. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Bubble Shooter Pet Match 3 free?</h3><p>Yes. Bubble Shooter Pet Match 3 is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Bubble Shooter Pet Match 3 on mobile?</h3><p>Yes. Bubble Shooter Pet Match 3 works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Shooting games"><span>More Shooting games:</span><a href="/game/26405">Play Rainbow Friends Survival online</a><a href="/game/26447">Play Stickman Archer 5 online</a><a href="/game/32949">Play Stickman Sniper Western Gun online</a><a href="/game/35728">Play Zombie Shooter Sniper Game online</a><a href="/game/36575">Play Stickman Archer Bow Fight online</a><a href="/game/noob-vs-pro-armageddon">Play Noob vs Pro - Armageddon online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/shooting.html">More Shooting games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>
