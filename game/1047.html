@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Super Onion Boy opens on a pixel platform scene: a blue sky with white clouds, green hills, a small onion hero in red on the left side." />
-    <link rel="canonical" href="https://gamehubstar.com/game/1047" />
+    <meta name="description" content="Super Onion Boy is a pixel platformer with a level-select grid and a first stage called Green Forest." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Super Onion Boy", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/1047", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Super Onion Boy opens on a pixel platform scene: a blue sky with white clouds, green hills, a small onion hero in red on the left side."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Super Onion Boy?", "acceptedAnswer": {"@type": "Answer", "text": "On a computer, move with the arrow keys, jump with Z and fire with X, and press P for the pause menu, exactly as the posted keys list them. Touch does the same job on a phone, since the note gives Mobile Touch to Play beside the keyboard list. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Super Onion Boy free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Super Onion Boy is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Super Onion Boy on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Super Onion Boy works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/1047" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Super Onion Boy", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/1047", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Super Onion Boy is a pixel platformer with a level-select grid and a first stage called Green Forest."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Super Onion Boy?", "acceptedAnswer": {"@type": "Answer", "text": "Use the keyboard on desktop: arrow keys, D, and space were verified for movement and jumping in Level 1. Tapping the ground did nothing and no on-screen buttons were shown, so this is not a touch-controlled game in testing. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Super Onion Boy free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Super Onion Boy is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Super Onion Boy on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Super Onion Boy needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Super Onion Boy Online</h1><p>A cheerful pixel landscape fills the title screen: a bright blue sky with round white clouds, rolling green hills at the back, a dirt platform with a green grassy top at the right, and a small onion hero in a red shirt standing on the grass at the left. SUPER ONION BOY stretches across the top in big blue and green pixel letters, and a white play button with a green triangle sits at the centre, with three round icons below it for sound, info and music. A phone pass goes further and shows the LEVEL SELECT grid, fifteen numbered squares in three rows over the same green hills, proving the game is organised into stages. The listing gives the quest behind the picture: save the princess from the terrible monster that imprisoned her in a magic bubble, defeat all the monsters along the way and dodge the obstacles until the final boss, then free her. No monster or princess appears on the opening screen. The rescue is told only in the RSS description, while the hills, the onion hero and the level grid are captured on camera.</p><h2>How to Play</h2><p>On a computer, move with the arrow keys, jump with Z and fire with X, and press P for the pause menu, exactly as the posted keys list them. Touch does the same job on a phone, since the note gives Mobile Touch to Play beside the keyboard list. Tap the white play button to enter, then pick a numbered square on the level grid.</p><h2>Tips</h2><ul><li>Pick level 1 first, since the grid opens at the start and the early squares teach the jumps.</li><li>Jump with Z over gaps before worrying about firing, because the note lists the jump beside the move keys.</li><li>Fire with X only when a monster blocks the path, rather than shooting at empty air.</li><li>Dodge the obstacles the listing mentions, since the road to the princess is lined with them.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Super Onion Boy?</h3><p>On a computer, move with the arrow keys, jump with Z and fire with X, and press P for the pause menu, exactly as the posted keys list them. Touch does the same job on a phone, since the note gives Mobile Touch to Play beside the keyboard list. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Super Onion Boy free?</h3><p>Yes. Super Onion Boy is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Super Onion Boy on mobile?</h3><p>Yes. Super Onion Boy works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Arcade games"><span>More Arcade games:</span><a href="/game/1194">Play Temple Quest online</a><a href="/game/1373">Play Cube Shift online</a><a href="/game/2121">Play Hard Flap online</a><a href="/game/2129">Play Bloom online</a><a href="/game/2185">Play Dodge online</a><a href="/game/2902">Play Hunter Assassin online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/arcade.html">More Arcade games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/school-chromebook.html">Games for School Chromebook</a></nav></div>
+    <div id="root"><h1>Super Onion Boy Online</h1><p>Super Onion Boy is a pixel platformer with an onion hero, a menu play button, and a level-select grid. Level 1, Green Forest, contains grass block platforms, question blocks, mushroom enemies, and pipes. The HUD shows SCORE, TIME, coins, and life icons, with time at 295 during testing. The on-screen title matches, although the page title reads Onion Boy. Movement and jumping were verified; stomping enemies and collecting coins were not. An ad overlay appeared at level select. Green Forest is presented as the opening stage rather than a tutorial room, with the full HUD visible from the start.</p><p>This is a desktop keyboard game. Arrow keys, D, and space moved and jumped the character, while tapping the ground did nothing and no on-screen buttons appeared. That makes it effectively unplayable on touch-only devices without external keys. The confirmed foundation is running and jumping across platforms, but enemy stomps, coin pickup, damage, and time-out behaviour remain unverified and should not be assumed. Keyboard players should settle their hands before starting, because the timer is already part of the display.</p><p>Readability is the strength: grass platforms, pipes, mushroom enemies, question blocks, and a detailed HUD explain the genre instantly, and the level grid implies more stages. The onion hero adds character to a familiar formula. Against that, the level-select ad interrupts the start and the lack of touch controls limits where it works. Without verified stomping or coins, the most satisfying platformer actions are still unproven. That makes the first level a useful test of basic movement, even though its rewards and hazards need further confirmation.</p><p>This suits desktop players who like classic pixel platformers and keyboard controls. Mobile players without a keyboard should skip it, and others should note the unverified enemy and coin mechanics.</p><h2>How to Play</h2><p>Use the keyboard on desktop: arrow keys, D, and space were verified for movement and jumping in Level 1. Tapping the ground did nothing and no on-screen buttons were shown, so this is not a touch-controlled game in testing. Expect an ad overlay at the level-select screen before entering a level.</p><h2>Tips</h2><ul><li>Play with a keyboard; tapping the ground does not move the character.</li><li>Use arrow keys or D to move and space to jump.</li><li>Watch the TIME and coin counters in the HUD.</li><li>Expect an ad overlay when choosing a level.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Super Onion Boy?</h3><p>Use the keyboard on desktop: arrow keys, D, and space were verified for movement and jumping in Level 1. Tapping the ground did nothing and no on-screen buttons were shown, so this is not a touch-controlled game in testing. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Super Onion Boy free?</h3><p>Yes. Super Onion Boy is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Super Onion Boy on mobile?</h3><p>No. Super Onion Boy needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Arcade games"><span>More Arcade games:</span><a href="/game/1194">Play Temple Quest online</a><a href="/game/1373">Play Cube Shift online</a><a href="/game/2121">Play Hard Flap online</a><a href="/game/2129">Play Bloom online</a><a href="/game/2185">Play Dodge online</a><a href="/game/2902">Play Hunter Assassin online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/arcade.html">More Arcade games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/school-chromebook.html">Games for School Chromebook</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

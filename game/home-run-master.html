@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Home Run Master is a baseball timing game. Our session verified only the title screen: a stadium crowd, a batter silhouette." />
-    <link rel="canonical" href="https://gamehubstar.com/game/home-run-master" />
+    <meta name="description" content="A cartoon home-run derby setup with a stadium, a one-minute timer, and a choice of two batters." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Home Run Master", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/home-run-master", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Home Run Master is a baseball timing game. Our session verified only the title screen: a stadium crowd, a batter silhouette."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Home Run Master?", "acceptedAnswer": {"@type": "Answer", "text": "Our session verified only the title screen, so controls are limited to what is shown there: a speaker icon in the top-right corner toggles sound. The title art centers on a glowing target circle over the incoming ball, which suggests the swing mechanic aims through that circle — but no gameplay rendered in our test, so treat any swing instructions as unverified until you see the live game. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Home Run Master free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Home Run Master is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Home Run Master on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Home Run Master needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/home-run-master" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Home Run Master", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/home-run-master", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A cartoon home-run derby setup with a stadium, a one-minute timer, and a choice of two batters."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Home Run Master?", "acceptedAnswer": {"@type": "Answer", "text": "Touch input is the stated method: the instruction screen says to touch the screen to swing, and the PLAY BALL button starts the stadium scene after choosing one of two cartoon players. In testing, tapping the batter or pitcher and pressing space produced no pitch or swing, so the timing input could not be verified. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Home Run Master free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Home Run Master is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Home Run Master on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Home Run Master needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Home Run Master Online</h1><p>Home Run Master presents itself as a baseball timing game: the title screen shows HOME RUN MASTER over a packed stadium, a batter silhouette, and — the key detail — a glowing target circle with an arrow sitting on the incoming ball, plus a speaker icon and a row of baseball icons along the bottom. The official description is one line: become the home run master by hitting balls out of the park. That is the whole verified picture. Our session never got past this screen on mobile (the same title image ten times) or desktop (white screen), so every gameplay specific — timers, distances, batter selection, scoreboards — is unverified and has been removed from this listing. What remains is an honest stub: a real baseball-themed game with a target-circle mechanic that looks like a timing-based swing system. If it loads for you, expect the genre-standard loop of watching the pitch and meeting it in the circle; if it does not load past the title, you are seeing the same thing we did. This entry will be updated once a full gameplay session is captured.</p><h2>How to Play</h2><p>Our session verified only the title screen, so controls are limited to what is shown there: a speaker icon in the top-right corner toggles sound. The title art centers on a glowing target circle over the incoming ball, which suggests the swing mechanic aims through that circle — but no gameplay rendered in our test, so treat any swing instructions as unverified until you see the live game.</p><h2>Tips</h2><ul><li>- Our session never got past the title screen — if the game loads for you, the target circle is the mechanic to watch.</li><li>- The speaker icon in the top-right toggles sound from the title screen.</li><li>- Treat the first pitches as timing practice; the circle-on-ball art suggests meeting the pitch inside the circle.</li><li>- If you see only the title on mobile, try a desktop session.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Home Run Master?</h3><p>Our session verified only the title screen, so controls are limited to what is shown there: a speaker icon in the top-right corner toggles sound. The title art centers on a glowing target circle over the incoming ball, which suggests the swing mechanic aims through that circle — but no gameplay rendered in our test, so treat any swing instructions as unverified until you see the live game. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Home Run Master free?</h3><p>Yes. Home Run Master is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Home Run Master on mobile?</h3><p>No. Home Run Master needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Sports games"><span>More Sports games:</span><a href="/game/stickman-race-3d">Play Stickman Race 3D online</a><a href="/game/891">Play Backflip Parkour online</a><a href="/game/957">Play Archery Training online</a><a href="/game/1042">Play Soccer Physics Online online</a><a href="/game/1245">Play Basketball Master online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/sports.html">More Sports games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Home Run Master Online</h1><p>Home Run Master is set up as a quick home run derby, not a full baseball match. Loading reaches 100%, an arrow tap leads through an ad, and the instruction screen says to touch the screen to swing. Players choose one of two cartoon players, then press PLAY BALL to enter a stadium with a batter, pitcher, stands, billboards, a timer at 01:00, and a score of 0. That suggests a one-minute batting contest, but home-run judgement and scoring were completely unverified because play stalled before the first pitch. The on-screen wording reads HOME RUN DERBY, while the page title is HomeRunDerby, so the mode is clear even before the batter steps in.</p><p>The intended control is simple touch timing. In this session the pitcher made one leg lift, then froze. Tapping the batter or pitcher did nothing, pressing space triggered neither pitch nor swing, and the timer stayed at 01:00 through a wait over ten seconds. That looks like a stalled start rather than a missed input. Swing timing, contact quality, and any difference between the two players therefore remain unconfirmed.</p><p>The bright stadium, billboards, and clear timer and score display have charm, and a one-minute derby suits a browser game. The major problem is that the core action never arrived. An early ad followed by a frozen pitcher makes this session feel unfinished, even if the fault is temporary. The menu and scene are promising, but no hit, out, or home run was observed, so the batting itself cannot be praised yet. A short retry is reasonable, but repeated frozen starts would quickly outweigh the tidy presentation.</p><p>This suits baseball fans wanting a short arcade challenge who are willing to retry if the pitcher stalls. Anyone wanting proven swing mechanics should wait for a session where the first pitch actually comes.</p><h2>How to Play</h2><p>Touch input is the stated method: the instruction screen says to touch the screen to swing, and the PLAY BALL button starts the stadium scene after choosing one of two cartoon players. In testing, tapping the batter or pitcher and pressing space produced no pitch or swing, so the timing input could not be verified. Treat the controls as touch-first but currently unreliable in this session.</p><h2>Tips</h2><ul><li>Expect an ad after tapping through the loading screen.</li><li>Pick a player, then use PLAY BALL to enter the stadium.</li><li>Watch the 01:00 timer and score display at the top.</li><li>If the pitcher freezes after the leg lift, reload rather than tapping repeatedly.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Home Run Master?</h3><p>Touch input is the stated method: the instruction screen says to touch the screen to swing, and the PLAY BALL button starts the stadium scene after choosing one of two cartoon players. In testing, tapping the batter or pitcher and pressing space produced no pitch or swing, so the timing input could not be verified. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Home Run Master free?</h3><p>Yes. Home Run Master is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Home Run Master on mobile?</h3><p>No. Home Run Master needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Sports games"><span>More Sports games:</span><a href="/game/stickman-race-3d">Play Stickman Race 3D online</a><a href="/game/891">Play Backflip Parkour online</a><a href="/game/957">Play Archery Training online</a><a href="/game/1042">Play Soccer Physics Online online</a><a href="/game/1245">Play Basketball Master online</a><a href="/game/1386">Play Basketball Run Shots online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/sports.html">More Sports games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

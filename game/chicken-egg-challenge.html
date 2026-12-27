@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Chicken Egg Challenge is a barnyard tapper: a cartoon chicken perches over a wooden bowl while you hammer two big pink buttons." />
-    <link rel="canonical" href="https://gamehubstar.com/game/chicken-egg-challenge" />
+    <meta name="description" content="Drop chicks from a squashing chicken into a bowl against a 30, 45, or 60 second clock, solo or with up to three players." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Chicken Egg Challenge", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/chicken-egg-challenge", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Chicken Egg Challenge is a barnyard tapper: a cartoon chicken perches over a wooden bowl while you hammer two big pink buttons."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Chicken Egg Challenge?", "acceptedAnswer": {"@type": "Answer", "text": "Tap the two pink buttons — the big J button and the circle beside it — to work the chicken. The score ticks up top-right, and home/sound icons handle the rest. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Chicken Egg Challenge free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Chicken Egg Challenge is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Chicken Egg Challenge on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Chicken Egg Challenge works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/chicken-egg-challenge" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Chicken Egg Challenge", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/chicken-egg-challenge", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Drop chicks from a squashing chicken into a bowl against a 30, 45, or 60 second clock, solo or with up to three players."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Chicken Egg Challenge?", "acceptedAnswer": {"@type": "Answer", "text": "Tap the large pink round J button on touch screens, or press J on a keyboard, to make the chicken drop a chick toward the bowl. Choose 1P, 2P, or 3P and a 30, 45, or 60 second round from the menu, then press START. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Chicken Egg Challenge free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Chicken Egg Challenge is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Chicken Egg Challenge on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Chicken Egg Challenge works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Chicken Egg Challenge Online</h1><p>The chicken stares at you with deadpan cartoon eyes while a giant pink J button begs to be pressed. Chicken Egg Challenge has the confidence of a game that knows exactly one joke and tells it well: tap the buttons, the chicken lays, the score climbs. The barnyard staging sells it — wooden fence, green hills, a windmill on the horizon, the egg bowl waiting below the perch like a catcher&#x27;s mitt. In the test the counter hit 29 without much effort, which tells you the pacing: this is a speed tapper, not a strategy game. The two-button layout is the only real question the screenshots leave open — whether the J and the circle do different things or just double your tapping surface. Either way, the loop is legible in seconds and the art is cheerful enough to carry the repetition. It&#x27;s the kind of game that exists for one specific mood: five idle minutes and a finger that wants exercise. On those terms, the chicken delivers.</p><h2>How to Play</h2><p>Tap the two pink buttons — the big J button and the circle beside it — to work the chicken. The score ticks up top-right, and home/sound icons handle the rest.</p><h2>Tips</h2><ul><li>- Two pink buttons are visible — try each to find which one drops the egg fastest.</li><li>- The bowl sits directly under the chicken; time your taps so eggs land in it.</li><li>- The test reached score 29 quickly, so steady rapid tapping beats hesitant single taps.</li><li>- Mute with the top-left sound toggle if the barnyard audio wears thin.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Chicken Egg Challenge?</h3><p>Tap the two pink buttons — the big J button and the circle beside it — to work the chicken. The score ticks up top-right, and home/sound icons handle the rest. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Chicken Egg Challenge free?</h3><p>Yes. Chicken Egg Challenge is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Chicken Egg Challenge on mobile?</h3><p>Yes. Chicken Egg Challenge works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/803">Play Zip Me Up Halloween online</a><a href="/game/1544">Play Gold Miner Jack 2 online</a><a href="/game/1706">Play 5 Fruit online</a><a href="/game/2164">Play Kick The Buddy online</a><a href="/game/2361">Play Crush the Zombies online</a><a href="/game/2427">Play Bubble Shooter Infinite online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Chicken Egg Challenge Online</h1><p>Chicken Egg Challenge is a one-minute timing game built around a very simple loop: a white chicken sits on a wooden rack above a bowl, and each successful press sends a small chick dropping toward that bowl. The menu offers one, two, or three players and rounds lasting 30, 45, or 60 seconds, so the challenge is less about exploring a world and more about repeating one action cleanly against the clock. In the tested 60-second single-player round, a three-second countdown led straight into play, with the timer visibly ticking down and the chicken squashing each time it released a chick.</p><p>Controls could hardly be simpler. On touch screens, tapping the large pink round J button triggers the drop; on a keyboard, pressing J does the same thing. That single input makes the game easy to understand within seconds, and it suits landscape play on a phone or tablet. The trade-off is that there is no movement, aiming, or second mechanic to learn. Timing the press is the whole skill, and because the chicken stays fixed above the bowl, success depends on rhythm and reaction rather than positioning.</p><p>The appeal is its instant clarity: anyone can start, understand the goal, and finish a round in under a minute. Short duration options also make it handy for quick rematches with friends on the same device. The weaknesses are equally obvious. Frequent ads interrupt the flow, large black bars waste much of the screen, and the visuals are plain even by casual browser-game standards. No score number was visible during testing, so how scoring is calculated remains unverified, which weakens the sense of chasing a better result.</p><p>This suits players who want a tiny, silly reflex challenge for a spare minute, especially with friends nearby for two- or three-player rounds. Anyone expecting depth, progression, or polished presentation will probably move on quickly.</p><h2>How to Play</h2><p>Tap the large pink round J button on touch screens, or press J on a keyboard, to make the chicken drop a chick toward the bowl. Choose 1P, 2P, or 3P and a 30, 45, or 60 second round from the menu, then press START. Play is in landscape orientation.</p><h2>Tips</h2><ul><li>Pick the 30-second round first to learn the drop rhythm without a long commitment.</li><li>Tap the pink J button in a steady rhythm rather than mashing, since timing is the only skill involved.</li><li>Use 2P or 3P mode with friends nearby, where short rematches suit the simple loop best.</li><li>Expect ad breaks between rounds, so finish each timed round before tapping through menus.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Chicken Egg Challenge?</h3><p>Tap the large pink round J button on touch screens, or press J on a keyboard, to make the chicken drop a chick toward the bowl. Choose 1P, 2P, or 3P and a 30, 45, or 60 second round from the menu, then press START. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Chicken Egg Challenge free?</h3><p>Yes. Chicken Egg Challenge is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Chicken Egg Challenge on mobile?</h3><p>Yes. Chicken Egg Challenge works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/803">Play Zip Me Up Halloween online</a><a href="/game/1544">Play Gold Miner Jack 2 online</a><a href="/game/1706">Play 5 Fruit online</a><a href="/game/2164">Play Kick The Buddy online</a><a href="/game/2361">Play Crush the Zombies online</a><a href="/game/2427">Play Bubble Shooter Infinite online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

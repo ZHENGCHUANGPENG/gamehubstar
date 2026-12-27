@@ -12,7 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Impostor Warline 456 Survival flips the usual contest setup: you side with the creators of the games and control a soldier defending the red line..." />
+    <meta name="description" content="Blue crewmates hold a defense line against enemies advancing from the right in wave-based shooting." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -68,13 +158,13 @@
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
 <link rel="canonical" href="https://gamehubstar.com/game/19345" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Impostor Warline 456 Survival", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/19345", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Impostor Warline 456 Survival flips the usual contest setup: you side with the creators of the games and control a soldier defending the red line..."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Impostor Warline 456 Survival?", "acceptedAnswer": {"@type": "Answer", "text": "On PC, control the character with the mouse to shoot and use items, and use the keyboard arrows, with W to move up and S to move down, as stated in the official instructions. On mobile and tablet, control the character by touching the screen, as the instructions specify, and the game responded to touch in testing. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Impostor Warline 456 Survival free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Impostor Warline 456 Survival is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Impostor Warline 456 Survival on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Impostor Warline 456 Survival works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Impostor Warline 456 Survival", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/19345", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Blue crewmates hold a defense line against enemies advancing from the right in wave-based shooting."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Impostor Warline 456 Survival?", "acceptedAnswer": {"@type": "Answer", "text": "Move with the W and S keys and aim and shoot with the mouse, as shown in the tutorial. Clicking fired a blue projectile in testing and both keys responded. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Impostor Warline 456 Survival free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Impostor Warline 456 Survival is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Impostor Warline 456 Survival on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Impostor Warline 456 Survival needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 <link rel="stylesheet" href="/assets/player-v2.css?v=20261219h" />
 </head>
   <body>
-    <section class="ghs-pv2" data-ghs-pv2 data-game-id="19345" data-orientation="landscape" data-touch-ready="2" data-ad-exclusion-px="150" aria-label="Play Impostor Warline 456 Survival"><div class="ghs-pv2-stage"><img class="ghs-pv2-cover" src="/assets/covers-v2/19345.webp" width="512" height="384" fetchpriority="high" alt="Impostor Warline 456 Survival cover" onerror="this.onerror=function(){this.hidden=true;var c=this.parentNode.querySelector('.ghs-pv2-cover-fallback');if(c)c.hidden=false;};this.src='https://img.gamemonetize.com/3b06d2se3twk6fohx32p8mjm54cwotud/512x384.jpg'" /><div class="ghs-pv2-cover-fallback" hidden role="img" aria-label="Impostor Warline 456 Survival cover"><span class="ghs-pv2-cover-fallback-title">Impostor Warline 456 Survival</span><span class="ghs-pv2-cover-fallback-sub">Cover unavailable — tap Play to start</span></div><button class="ghs-pv2-play" type="button" aria-label="Play Impostor Warline 456 Survival"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play</button><div class="ghs-pv2-skeleton" hidden role="status"><div class="ghs-pv2-spinner" aria-hidden="true"></div><p>Loading game... a short sponsor ad may play first, usually 3–8s in total</p></div><div class="ghs-pv2-frame-slot"></div><button class="ghs-pv2-close" type="button" hidden aria-label="Close fullscreen">&times;</button></div><div class="ghs-pv2-toolbar" hidden><button class="ghs-pv2-reload" type="button">Reload</button><button class="ghs-pv2-report" type="button">Report Broken</button><button class="ghs-pv2-fs" type="button">Fullscreen</button></div><div class="ghs-pv2-timeout" hidden role="alert"><span>Still loading? A sponsor ad or slow connection can delay the start.</span><button class="ghs-pv2-reload" type="button">Reload</button><button class="ghs-pv2-report" type="button">Report Broken</button><a href="/category/clicker.html">Play Similar</a></div><p class="ghs-pv2-phoneonly" hidden>This is a portrait game made for phones. Open this page on your phone to play it upright.</p></section><script type="application/json" id="ghs-pv2-config">{"gameId": "19345", "title": "Impostor Warline 456 Survival", "srcB64": "aHR0cHM6Ly9odG1sNS5nYW1lbW9uZXRpemUuY28vM2IwNmQyc2UzdHdrNmZvaHgzMnA4bWptNTRjd290dWQv", "source": "gamemonetize", "touchReady": 2, "touchSource": "derived:support-fields", "orientation": "landscape", "category": "clicker", "adExclusionPx": 150, "pcSupport": "supported", "strongKeyboard": false}</script>
-    <div id="root"><h1>Impostor Warline 456 Survival Online</h1><p>Impostor Warline 456 Survival takes a familiar contest setting and turns it around. Instead of playing a contestant, you side with the creators of the games and control a soldier defending the red line in a green light, red light style confrontation. The rebels are the little crewmates who have taken up arms, and their goal is to eliminate you and bring the games to an end. Your goal is the opposite: control the rebellion and eliminate the armed participants before they overrun your position. Gold collected during the fight feeds into improving your characteristics and your score, giving the survival action a sense of forward motion beyond each individual encounter. The premise is what carries the game, since the idea of defending the games rather than competing in them reframes every firefight. Shooting, movement, and item use are the tools of that defence, and the landscape layout keeps the advancing rebels and the red line in view at once. That sense of defending something, rather than simply surviving for yourself, gives the action a purpose that sets it apart from a plain shooting gallery.</p><h2>How to Play</h2><p>On PC, control the character with the mouse to shoot and use items, and use the keyboard arrows, with W to move up and S to move down, as stated in the official instructions. On mobile and tablet, control the character by touching the screen, as the instructions specify, and the game responded to touch in testing. The landscape layout suits the defence setup, keeping the red line and the advancing rebels visible together. No further control inputs are described in the official instructions.</p><h2>Tips</h2><ul><li>Hold your position near the red line rather than chasing rebels far from it, since defending the line is the objective.</li><li>Collect gold as you fight so you can keep improving your characteristics and score.</li><li>Use items when the rebels press forward in numbers, rather than saving them for a moment that may not come.</li><li>Keep an eye on the whole advancing group, not just the nearest rebel, so you are not caught off guard from another direction.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Impostor Warline 456 Survival?</h3><p>On PC, control the character with the mouse to shoot and use items, and use the keyboard arrows, with W to move up and S to move down, as stated in the official instructions. On mobile and tablet, control the character by touching the screen, as the instructions specify, and the game responded to touch in testing. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Impostor Warline 456 Survival free?</h3><p>Yes. Impostor Warline 456 Survival is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Impostor Warline 456 Survival on mobile?</h3><p>Yes. Impostor Warline 456 Survival works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/19831">Play Sugar Cookie Battle online</a><a href="/game/20388">Play Noob Ninja Guardian online</a><a href="/game/20992">Play Jump Impostor Hurry Up online</a><a href="/game/22036">Play Crush These Ants online</a><a href="/game/22111">Play Rocky Rampage Online online</a><a href="/game/22938">Play Food Gang Run online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <section class="ghs-pv2" data-ghs-pv2 data-game-id="19345" data-orientation="landscape" data-touch-ready="1" data-ad-exclusion-px="150" aria-label="Play Impostor Warline 456 Survival"><p class="ghs-pv2-touch-hint" hidden role="note">Best played on PC keyboard (WASD). Touch controls may not work well on this one &mdash; you can still try, or pick a touch-friendly game below.</p><div class="ghs-pv2-stage"><img class="ghs-pv2-cover" src="/assets/covers-v2/19345.webp" width="512" height="384" fetchpriority="high" alt="Impostor Warline 456 Survival cover" onerror="this.onerror=function(){this.hidden=true;var c=this.parentNode.querySelector('.ghs-pv2-cover-fallback');if(c)c.hidden=false;};this.src='https://img.gamemonetize.com/3b06d2se3twk6fohx32p8mjm54cwotud/512x384.jpg'" /><div class="ghs-pv2-cover-fallback" hidden role="img" aria-label="Impostor Warline 456 Survival cover"><span class="ghs-pv2-cover-fallback-title">Impostor Warline 456 Survival</span><span class="ghs-pv2-cover-fallback-sub">Cover unavailable &mdash; tap Play to start</span></div><button class="ghs-pv2-play" type="button" aria-label="Play Impostor Warline 456 Survival"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play</button><div class="ghs-pv2-skeleton" hidden role="status"><div class="ghs-pv2-spinner" aria-hidden="true"></div><p>Loading game... a short sponsor ad may play first, usually 3–8s in total</p></div><div class="ghs-pv2-frame-slot"></div><button class="ghs-pv2-close" type="button" hidden aria-label="Close fullscreen">&times;</button></div><div class="ghs-pv2-toolbar" hidden><button class="ghs-pv2-reload" type="button">Reload</button><button class="ghs-pv2-report" type="button">Report Broken</button><button class="ghs-pv2-fs" type="button">Fullscreen</button></div><div class="ghs-pv2-timeout" hidden role="alert"><span>Still loading? A sponsor ad or slow connection can delay the start.</span><button class="ghs-pv2-reload" type="button">Reload</button><button class="ghs-pv2-report" type="button">Report Broken</button><a href="/category/clicker.html">Play Similar</a></div><p class="ghs-pv2-phoneonly" hidden>This is a portrait game made for phones. Open this page on your phone to play it upright.</p></section><script type="application/json" id="ghs-pv2-config">{"gameId": "19345", "title": "Impostor Warline 456 Survival", "srcB64": "aHR0cHM6Ly9odG1sNS5nYW1lbW9uZXRpemUuY28vM2IwNmQyc2UzdHdrNmZvaHgzMnA4bWptNTRjd290dWQv", "source": "gamemonetize", "touchReady": 1, "touchSource": "top150-touch", "orientation": "landscape", "pcSupport": "supported", "strongKeyboard": false, "category": "clicker", "adExclusionPx": 150}</script>
+    <div id="root"><h1>Impostor Warline 456 Survival Online</h1><p>Impostor Warline 456 Survival presents itself on screen as IMPOSTOR WARLINE 456 SURVIVORS, with blue and orange crewmates on the menu and a gear icon for settings. Before the fighting, an upgrade screen shows Wave 01, a magazine count of 200, and items labelled Damage, Income, and Health, suggesting that earnings between waves feed into stronger defenses. A tutorial explains movement and aiming. In Wave 01 itself, a blue defense line holds the left side while armed enemies advance from the right, with coins, diamonds, and a progress bar across the top and skill icons along the bottom.</p><p>The control scheme mixes keyboard movement with mouse aiming. The tutorial specifies W and S to move and the mouse to aim and shoot; in testing, clicking fired a blue projectile and both keys responded. That makes this a desktop-leaning game despite its mobile-style menus, and touch support is therefore partial rather than complete. Reaching the action took patience, with about forty-five seconds of black screen plus advertisements. Wave completion and actually purchasing upgrades were not verified, so the balance of the Damage, Income, and Health choices remains untested.</p><p>There is a readable tower-defense rhythm here: hold the line on the left, watch enemies approach from the right, and spend what you earn. The magazine counter and progress bar give useful information at a glance, and the crewmate art keeps the battlefield friendly rather than grim. The drawbacks are the slow, ad-interrupted start and the awkward fit for touch devices, since movement still demands keys. Until a full wave and an upgrade purchase are verified, it is hard to judge whether later waves escalate fairly or simply demand grinding.</p><p>Desktop players who enjoy light wave defense with upgrade menus are the natural audience. Touch-only players should expect a compromised experience, while patient strategists may find the line-holding setup worth a longer look once past the loading.</p><h2>How to Play</h2><p>Move with the W and S keys and aim and shoot with the mouse, as shown in the tutorial. Clicking fired a blue projectile in testing and both keys responded. Because movement is keyboard-based, touch play is only partial despite the on-screen skill icons.</p><h2>Tips</h2><ul><li>Use W and S to reposition along the defense line and click to fire at approaching enemies.</li><li>Check the magazine count and progress bar at the top during Wave 01.</li><li>Expect about forty-five seconds of black screen and ads before playing.</li><li>Play with a keyboard available; touch alone cannot handle movement properly.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Impostor Warline 456 Survival?</h3><p>Move with the W and S keys and aim and shoot with the mouse, as shown in the tutorial. Clicking fired a blue projectile in testing and both keys responded. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Impostor Warline 456 Survival free?</h3><p>Yes. Impostor Warline 456 Survival is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Impostor Warline 456 Survival on mobile?</h3><p>No. Impostor Warline 456 Survival needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/19831">Play Sugar Cookie Battle online</a><a href="/game/20388">Play Noob Ninja Guardian online</a><a href="/game/20992">Play Jump Impostor Hurry Up online</a><a href="/game/22036">Play Crush These Ants online</a><a href="/game/22111">Play Rocky Rampage Online online</a><a href="/game/22938">Play Food Gang Run online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>

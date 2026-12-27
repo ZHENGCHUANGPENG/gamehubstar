@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Bubble Shooter Candies is a classic bubble shooter built around candies: aim the shooter, fire a candy." />
-    <link rel="canonical" href="https://gamehubstar.com/game/3931" />
+    <meta name="description" content="A candy-coloured bubble shooter with a 15-stage level grid, a two-minute timer, and a partly cropped launcher." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Bubble Shooter Candies", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/3931", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Bubble Shooter Candies is a classic bubble shooter built around candies: aim the shooter, fire a candy."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Bubble Shooter Candies?", "acceptedAnswer": {"@type": "Answer", "text": "Desktop players aim with the mouse and fire candies at the board; a finger does the same pointing and firing on a phone, with no keys involved at all. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Bubble Shooter Candies free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Bubble Shooter Candies is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Bubble Shooter Candies on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Bubble Shooter Candies works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/3931" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Bubble Shooter Candies", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/3931", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A candy-coloured bubble shooter with a 15-stage level grid, a two-minute timer, and a partly cropped launcher."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Bubble Shooter Candies?", "acceptedAnswer": {"@type": "Answer", "text": "Tap or click START on the menu, then choose an unlocked level from the grid. During a level, click or tap toward the bubble cluster to fire from the launcher at the bottom. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Bubble Shooter Candies free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Bubble Shooter Candies is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Bubble Shooter Candies on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Bubble Shooter Candies works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Bubble Shooter Candies Online</h1><p>This is the familiar bubble shooter shape, dressed in candy colours. The idea is easy to read from the start screen alone: a bright, friendly opening panel, one clear START button, and then the matching game the description promises. You aim, you shoot, and candies disappear when three or more of the same colour meet, which keeps every round focused on one decision at a time. The candy theme makes the board easy to scan, because colour is the only thing you need to track, and that simplicity is the point. It is the kind of game that fits a short break: one more shot, one more cluster, one more cleared patch. The touch version plays the same way as the mouse version, with the same point-and-shoot rhythm, so switching devices does not mean relearning anything. Nothing here tries to be clever, and that restraint works in its favour. The pleasure comes from a clean shot that takes out a whole group at once, and from watching a board that looked crowded suddenly open up.</p><h2>How to Play</h2><p>Desktop players aim with the mouse and fire candies at the board; a finger does the same pointing and firing on a phone, with no keys involved at all.</p><h2>Tips</h2><ul><li>Line up the shot with a group of the same colour instead of firing at the nearest candy.</li><li>Use the sides of the board to bounce a candy into a gap the direct shot cannot reach.</li><li>Clear the candies hanging lowest first when you can, so the clusters above them drop away.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Bubble Shooter Candies?</h3><p>Desktop players aim with the mouse and fire candies at the board; a finger does the same pointing and firing on a phone, with no keys involved at all. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Bubble Shooter Candies free?</h3><p>Yes. Bubble Shooter Candies is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Bubble Shooter Candies on mobile?</h3><p>Yes. Bubble Shooter Candies works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/4047">Play Bunny Punch online</a><a href="/game/4186">Play Monster Clicker online</a><a href="/game/4187">Play Knock Balls online</a><a href="/game/5081">Play Kick The Teddy Bear online</a><a href="/game/5877">Play Pumpkin Monster online</a><a href="/game/6384">Play Tiny Cars online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Bubble Shooter Candies Online</h1><p>Bubble Shooter Candies opens with the LOFGAMES logo and a bright START screen featuring a cartoon dog, glossy candy bubbles, and trophy and gear icons in the corners. Behind that menu sits a level grid showing stages 1 through 15, with the rest locked, so progress clearly unlocks one board at a time. Level 1 places a cluster of pink, orange, green, and yellow bubbles at the top of the playfield, with SCORE 0 and a TIME counter starting at 2:00 beside a pause button. The launcher at the bottom is partly cropped by the frame, which makes judging its exact position harder than it should be.</p><p>Controls are simple taps or clicks. In testing, clicking toward the target bubbles fired several balls in succession, and each one stuck underneath the main cluster instead of clearing anything. The clock kept running throughout, dropping from 2:00 to 1:51 while the score stayed at 0 because no colour match was made. That short session confirms the firing and sticking behaviour, but match scoring remains unverified, since no matching group was completed and no points were ever awarded on screen.</p><p>The presentation is cheerful and readable, with saturated candy colours that separate cleanly against the background, and the level grid gives a clear sense of structure. Against that, the cropped launcher is a real annoyance, the long black wait before play begins tries your patience, and ads appeared both after pressing START and again around actual play. A two-minute timer also adds pressure that may not suit players expecting a relaxed bubble shooter. The locked stages promise more boards, although their layouts and difficulty are unverified here.</p><p>This suits casual players who like colourful bubble matching in short timed rounds and do not mind ad breaks. Anyone wanting a calm, interruption-free session, or precise aiming from a fully visible launcher, should try a level first and see whether the presentation quirks bother them.</p><h2>How to Play</h2><p>Tap or click START on the menu, then choose an unlocked level from the grid. During a level, click or tap toward the bubble cluster to fire from the launcher at the bottom. The pause button sits beside the score and timer display.</p><h2>Tips</h2><ul><li>Aim for bubbles matching the colour you are firing, since stray shots simply stick under the cluster.</li><li>Watch the 2:00 timer from the first shot; it runs even while you line up an angle.</li><li>Expect a long black loading wait and ads after START, so do not tap repeatedly thinking it froze.</li><li>Account for the cropped launcher at the bottom when judging where a shot will travel.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Bubble Shooter Candies?</h3><p>Tap or click START on the menu, then choose an unlocked level from the grid. During a level, click or tap toward the bubble cluster to fire from the launcher at the bottom. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Bubble Shooter Candies free?</h3><p>Yes. Bubble Shooter Candies is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Bubble Shooter Candies on mobile?</h3><p>Yes. Bubble Shooter Candies works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/4047">Play Bunny Punch online</a><a href="/game/4186">Play Monster Clicker online</a><a href="/game/4187">Play Knock Balls online</a><a href="/game/5081">Play Kick The Teddy Bear online</a><a href="/game/5877">Play Pumpkin Monster online</a><a href="/game/6384">Play Tiny Cars online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

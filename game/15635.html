@@ -12,7 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Merge Plane puts you in charge of a small airline apron where you buy planes, merge identical ones into bigger aircraft." />
+    <meta name="description" content="A portrait merge tycoon where you buy planes for a ring runway and drag matching pairs together to unlock new models." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -68,13 +158,13 @@
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
 <link rel="canonical" href="https://gamehubstar.com/game/15635" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Merge Plane", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/15635", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Merge Plane puts you in charge of a small airline apron where you buy planes, merge identical ones into bigger aircraft."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Merge Plane?", "acceptedAnswer": {"@type": "Answer", "text": "The desktop version is played with the left mouse button. On mobile, tap the plane cards on the board to buy and merge them, which is how the touch test interacted with the board. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Merge Plane free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Merge Plane is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Merge Plane on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Merge Plane works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Merge Plane", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/15635", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A portrait merge tycoon where you buy planes for a ring runway and drag matching pairs together to unlock new models."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Merge Plane?", "acceptedAnswer": {"@type": "Answer", "text": "Tap the blue plane buy button to purchase a plane at the price shown, starting at 50 coins. Drag one plane onto another of the same kind on the runway grid to merge them into a new plane. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Merge Plane free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Merge Plane is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Merge Plane on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Merge Plane works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
 <link rel="stylesheet" href="/assets/player-v2.css?v=20261219h" />
 </head>
   <body>
-    <section class="ghs-pv2" data-ghs-pv2 data-game-id="15635" data-orientation="portrait" data-touch-ready="2" data-ad-exclusion-px="150" aria-label="Play Merge Plane"><div class="ghs-pv2-stage"><img class="ghs-pv2-cover" src="/assets/covers-v2/15635.webp" width="512" height="384" fetchpriority="high" alt="Merge Plane cover" onerror="this.onerror=function(){this.hidden=true;var c=this.parentNode.querySelector('.ghs-pv2-cover-fallback');if(c)c.hidden=false;};this.src='https://img.gamemonetize.com/39tiur8kmla28tiaiq8uymej1gm58cgc/512x384.jpg'" /><div class="ghs-pv2-cover-fallback" hidden role="img" aria-label="Merge Plane cover"><span class="ghs-pv2-cover-fallback-title">Merge Plane</span><span class="ghs-pv2-cover-fallback-sub">Cover unavailable — tap Play to start</span></div><button class="ghs-pv2-play" type="button" aria-label="Play Merge Plane"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play</button><div class="ghs-pv2-skeleton" hidden role="status"><div class="ghs-pv2-spinner" aria-hidden="true"></div><p>Loading game... a short sponsor ad may play first, usually 3–8s in total</p></div><div class="ghs-pv2-frame-slot"></div><button class="ghs-pv2-close" type="button" hidden aria-label="Close fullscreen">&times;</button></div><div class="ghs-pv2-toolbar" hidden><button class="ghs-pv2-reload" type="button">Reload</button><button class="ghs-pv2-report" type="button">Report Broken</button><button class="ghs-pv2-fs" type="button">Fullscreen</button></div><div class="ghs-pv2-timeout" hidden role="alert"><span>Still loading? A sponsor ad or slow connection can delay the start.</span><button class="ghs-pv2-reload" type="button">Reload</button><button class="ghs-pv2-report" type="button">Report Broken</button><a href="/category/clicker.html">Play Similar</a></div><p class="ghs-pv2-phoneonly" hidden>This is a portrait game made for phones. Open this page on your phone to play it upright.</p><div class="ghs-pv2-desktop-alts" hidden><p class="ghs-pv2-touch-alts-title">Play these clicker games on desktop instead</p><div class="ghs-pv2-alt-grid"><a class="ghs-pv2-alt-card" href="/game/2969"><img src="https://img.gamemonetize.com/ehhj1tdoa2gxwkaq4kjstm7ce4cs8lln/512x384.jpg" width="512" height="384" loading="lazy" alt="Blacksmith Clicker" /><span>Blacksmith Clicker</span></a><a class="ghs-pv2-alt-card" href="/game/3931"><img src="https://img.gamemonetize.com/y3roy6krania1gm0lezahh36rm51wk1u/512x384.jpg" width="512" height="384" loading="lazy" alt="Bubble Shooter Candies" /><span>Bubble Shooter Candies</span></a><a class="ghs-pv2-alt-card" href="/game/3213"><img src="https://img.gamemonetize.com/i7iete2kjjxhpbj3e0dq4uwmly6lpkd8/512x384.jpg" width="512" height="384" loading="lazy" alt="Bubble Shooter Fruits Wheel" /><span>Bubble Shooter Fruits Wheel</span></a><a class="ghs-pv2-alt-card" href="/game/2427"><img src="https://img.gamemonetize.com/hzj473dg5qtuqiew0dwbwtpyfy7mrg78/512x384.jpg" width="512" height="384" loading="lazy" alt="Bubble Shooter Infinite" /><span>Bubble Shooter Infinite</span></a></div></div></section><script type="application/json" id="ghs-pv2-config">{"gameId": "15635", "title": "Merge Plane", "srcB64": "aHR0cHM6Ly9odG1sNS5nYW1lbW9uZXRpemUuY28vMzl0aXVyOGttbGEyOHRpYWlxOHV5bWVqMWdtNThjZ2Mv", "source": "gamemonetize", "touchReady": 2, "touchSource": "derived:support-fields", "orientation": "portrait", "category": "clicker", "adExclusionPx": 150, "pcSupport": "phone_only", "strongKeyboard": false}</script>
-    <div id="root"><h1>Merge Plane Online</h1><p>Running an airline from a single board sounds busy, but Merge Plane keeps it calm. What greets you first is a green field, a row of plane cards along the bottom, and a coin counter keeping score at the top, and that is basically the whole job: buy a plane, merge two matching ones into something bigger, and send the result off to earn. The merge step is satisfying because the board visibly changes with every combination, and the coin counter gives you a reason to keep the loop going. It is the kind of game that fits short sessions, since one more merge is always one tap away. The airline fantasy works because the board never hides the maths: planes go in, bigger planes come out, and the coin counter at the top tells you exactly how the business is doing. Starting your own airline empire sounds grand, but the game wisely keeps the fantasy at board level, where one more merge is always the next decision. That restraint is why it fits short sessions so well.</p><h2>How to Play</h2><p>The desktop version is played with the left mouse button. On mobile, tap the plane cards on the board to buy and merge them, which is how the touch test interacted with the board. Merging happens by bringing matching planes together, and the board layout keeps every plane visible while you decide.</p><h2>Tips</h2><ul><li>Keep the board tidy by merging matching planes as soon as you can, so new purchases always have room.</li><li>Watch the coin counter at the top before buying, so spending never stalls your next merge.</li><li>Send planes flying regularly, since that is what turns the board into income.</li><li>Play in portrait on your phone, which is how the merge board is laid out.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Merge Plane?</h3><p>The desktop version is played with the left mouse button. On mobile, tap the plane cards on the board to buy and merge them, which is how the touch test interacted with the board. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Merge Plane free?</h3><p>Yes. Merge Plane is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Merge Plane on mobile?</h3><p>Yes. Merge Plane works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/17544">Play Fieldrunners TD online</a><a href="/game/18016">Play Kids Games Collection online</a><a href="/game/18251">Play Hit Masters Rush online</a><a href="/game/18426">Play PixelArt online</a><a href="/game/18627">Play Pop it Superstars online</a><a href="/game/19345">Play Impostor Warline 456 Survival online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/commute.html">Games to Play on Your Commute</a><a href="/vs/cookie-clicker-vs-merge-plane.html">Cookie Tap Clicker vs Merge Plane: Which is Better?</a></nav></div>
+    <section class="ghs-pv2" data-ghs-pv2 data-game-id="15635" data-orientation="portrait" data-touch-ready="2" data-ad-exclusion-px="150" aria-label="Play Merge Plane"><div class="ghs-pv2-stage"><img class="ghs-pv2-cover" src="/assets/covers-v2/15635.webp" width="512" height="384" fetchpriority="high" alt="Merge Plane cover" onerror="this.onerror=function(){this.hidden=true;var c=this.parentNode.querySelector('.ghs-pv2-cover-fallback');if(c)c.hidden=false;};this.src='https://img.gamemonetize.com/39tiur8kmla28tiaiq8uymej1gm58cgc/512x384.jpg'" /><div class="ghs-pv2-cover-fallback" hidden role="img" aria-label="Merge Plane cover"><span class="ghs-pv2-cover-fallback-title">Merge Plane</span><span class="ghs-pv2-cover-fallback-sub">Cover unavailable &mdash; tap Play to start</span></div><button class="ghs-pv2-play" type="button" aria-label="Play Merge Plane"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play</button><div class="ghs-pv2-skeleton" hidden role="status"><div class="ghs-pv2-spinner" aria-hidden="true"></div><p>Loading game... a short sponsor ad may play first, usually 3–8s in total</p></div><div class="ghs-pv2-frame-slot"></div><button class="ghs-pv2-close" type="button" hidden aria-label="Close fullscreen">&times;</button></div><div class="ghs-pv2-toolbar" hidden><button class="ghs-pv2-reload" type="button">Reload</button><button class="ghs-pv2-report" type="button">Report Broken</button><button class="ghs-pv2-fs" type="button">Fullscreen</button></div><div class="ghs-pv2-timeout" hidden role="alert"><span>Still loading? A sponsor ad or slow connection can delay the start.</span><button class="ghs-pv2-reload" type="button">Reload</button><button class="ghs-pv2-report" type="button">Report Broken</button><a href="/category/clicker.html">Play Similar</a></div><p class="ghs-pv2-phoneonly" hidden>This is a portrait game made for phones. Open this page on your phone to play it upright.</p><div class="ghs-pv2-desktop-alts" hidden><p class="ghs-pv2-touch-alts-title">Play these clicker games on desktop instead</p><div class="ghs-pv2-alt-grid"><a class="ghs-pv2-alt-card" href="/game/2969"><span>Blacksmith Clicker</span></a><a class="ghs-pv2-alt-card" href="/game/5081"><span>Kick The Teddy Bear</span></a><a class="ghs-pv2-alt-card" href="/game/23153"><span>Kill The King</span></a><a class="ghs-pv2-alt-card" href="/game/4187"><span>Knock Balls</span></a></div></div></section><script type="application/json" id="ghs-pv2-config">{"gameId": "15635", "title": "Merge Plane", "srcB64": "aHR0cHM6Ly9odG1sNS5nYW1lbW9uZXRpemUuY28vMzl0aXVyOGttbGEyOHRpYWlxOHV5bWVqMWdtNThjZ2Mv", "source": "gamemonetize", "touchReady": 2, "touchSource": "top150-touch", "orientation": "portrait", "pcSupport": "phone_only", "strongKeyboard": false, "category": "clicker", "adExclusionPx": 150}</script>
+    <div id="root"><h1>Merge Plane Online</h1><p>Merge Plane presents itself as a click and idle tycoon, though no big title appears on screen once play begins. Instead you get a ring-shaped runway wrapped around a parking grid, a coin balance of 5.0K across the top, and a prominent blue plane buy button priced at 50 with an animated finger hint pointing at it. The whole scene is built around a simple cycle: buy cheap planes, park them on the grid, merge matching pairs into better models, and presumably earn coins from whatever fleet you assemble on the runway.</p><p>Buying and merging both responded cleanly in testing. The first purchase pushed the buy price from 50 up to 60, and a second purchase put two red planes onto the runway area. Dragging one of those planes onto the other merged them and triggered a NEW PLANE unlock popup, confirming the core mechanic works exactly as the genre promises. Ads appeared right at the start and needed SKIP pressed twice before play settled down. Income rate over time and the later plane types beyond that first unlock remain unverified.</p><p>As merge games go, the runway-and-parking-grid presentation is a nice change from the usual fruit or number tiles, and the rising buy price creates a mild decision about when to merge versus when to keep purchasing. The double ad interruption before you have done anything meaningful is a poor first impression, though, and with income unverified it is hard to judge whether the idle economy keeps pace with those escalating prices. The unlock popup at least makes each merge feel like genuine progress rather than a silent swap.</p><p>This fits players who enjoy low-effort merge and idle loops in portrait mode, checking in to combine planes and unlock new models. Anyone irritated by ads before gameplay even starts, or wanting verified earnings numbers before committing, should treat the first session as a trial run.</p><h2>How to Play</h2><p>Tap the blue plane buy button to purchase a plane at the price shown, starting at 50 coins. Drag one plane onto another of the same kind on the runway grid to merge them into a new plane. Follow the finger hint on the buy button if you are unsure where to start.</p><h2>Tips</h2><ul><li>Buy two planes early so you have a matching pair ready to merge on the grid.</li><li>Drag one plane directly onto its twin; the NEW PLANE popup confirms a successful merge.</li><li>Expect the buy price to rise after each purchase, from 50 to 60 and beyond.</li><li>Be ready to press SKIP twice on the opening ads before the runway becomes playable.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Merge Plane?</h3><p>Tap the blue plane buy button to purchase a plane at the price shown, starting at 50 coins. Drag one plane onto another of the same kind on the runway grid to merge them into a new plane. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Merge Plane free?</h3><p>Yes. Merge Plane is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Merge Plane on mobile?</h3><p>Yes. Merge Plane works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/17544">Play Fieldrunners TD online</a><a href="/game/18016">Play Kids Games Collection online</a><a href="/game/18251">Play Hit Masters Rush online</a><a href="/game/18426">Play PixelArt online</a><a href="/game/18627">Play Pop it Superstars online</a><a href="/game/19345">Play Impostor Warline 456 Survival online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/commute.html">Games to Play on Your Commute</a><a href="/vs/cookie-clicker-vs-merge-plane.html">Cookie Clicker vs Merge Plane: Which is Better?</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>

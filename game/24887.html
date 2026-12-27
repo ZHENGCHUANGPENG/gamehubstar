@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Moto X3M Halloween is the Spooky Land edition of the bike stunt series, where a skeleton rider races through deadly obstacle tracks under a full moon." />
-    <link rel="canonical" href="https://gamehubstar.com/game/24887" />
+    <meta name="description" content="A Halloween Moto X3M entry with a skeleton rider, moonlit graveyard track, and a running timer." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Moto X3M Halloween", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/24887", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Moto X3M Halloween is the Spooky Land edition of the bike stunt series, where a skeleton rider races through deadly obstacle tracks under a full moon."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Moto X3M Halloween?", "acceptedAnswer": {"@type": "Answer", "text": "Desktop play uses the arrow keys to drive the bike. Speed, balance and stunt timing are all handled through the keys, and the Halloween tracks add traps and explosive crashes to the usual stunt racing. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Moto X3M Halloween free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Moto X3M Halloween is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Moto X3M Halloween on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Moto X3M Halloween needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/24887" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Moto X3M Halloween", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/24887", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A Halloween Moto X3M entry with a skeleton rider, moonlit graveyard track, and a running timer."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Moto X3M Halloween?", "acceptedAnswer": {"@type": "Answer", "text": "Use the keyboard arrow keys, as the on-screen prompt says: Right Arrow or D moves the rider forward, and Up Arrow also responds during the ride. There are no on-screen touch buttons, and tapping the right side of the screen gave no acceleration in testing, so a desktop keyboard is required. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Moto X3M Halloween free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Moto X3M Halloween is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Moto X3M Halloween on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Moto X3M Halloween needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Moto X3M Halloween Online</h1><p>Few title screens are as confident as this one. Moto X3M Spooky Land spells itself out in chunky letters while a skeleton rider pulls a stunt in front of a huge full moon, and the play button is impossible to miss. The game behind it is the series&#x27; familiar formula: a bike, a track full of deadly obstacles, and the constant trade between going fast and staying alive. The Halloween dressing is more than a skin, since the spooky tracks lean into traps and explosive crashes that punish careless speed. It is stunt racing with a grin. The Spooky Land dressing is not just a colour swap: the Halloween tracks lean into traps and explosive crashes, so the danger feels specific to this edition rather than generic. The skeleton rider against the full moon is a strong image, and it sets the tone before a single race starts, promising stunts with a grin rather than a grim simulation. That tone is why the series endures, because it never pretends to be anything but a fast, funny stunt game.</p><h2>How to Play</h2><p>Desktop play uses the arrow keys to drive the bike. Speed, balance and stunt timing are all handled through the keys, and the Halloween tracks add traps and explosive crashes to the usual stunt racing. On desktop the track ahead stays in sight even at full speed.</p><h2>Tips</h2><ul><li>Slow down before big obstacles instead of hitting them at full speed.</li><li>Use the rider&#x27;s balance to land cleanly after jumps, since a bad landing costs more than a slow approach.</li><li>Learn each track&#x27;s traps by riding it once carefully before pushing for speed.</li><li>Treat explosive sections as timing challenges and wait for the right moment to pass.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Moto X3M Halloween?</h3><p>Desktop play uses the arrow keys to drive the bike. Speed, balance and stunt timing are all handled through the keys, and the Halloween tracks add traps and explosive crashes to the usual stunt racing. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Moto X3M Halloween free?</h3><p>Yes. Moto X3M Halloween is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Moto X3M Halloween on mobile?</h3><p>No. Moto X3M Halloween needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Sports games"><span>More Sports games:</span><a href="/game/24937">Play Board Soccer online</a><a href="/game/27245">Play Tap Goal online</a><a href="/game/27730">Play El Clasico online</a><a href="/game/28418">Play Endless Car Football Game online</a><a href="/game/28609">Play Legendary Soccer online</a><a href="/game/28674">Play Messi vs Ronaldo KTT online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/sports.html">More Sports games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Moto X3M Halloween Online</h1><p>Moto X3M Halloween announces itself on screen as MOTO X3M SPOOKY LAND, with a skeleton rider posed under a full moon beside a carved pumpkin and a large PLAY button. The level map that follows shows stage 01 unlocked while the remaining stages stay locked, suggesting a straightforward progression through spooky courses. Level 1 itself is a moonlit graveyard track lined with dead trees, complete with an on-screen timer that ran from 2.97 up to 12.74 seconds during testing, plus pause and reset buttons for when a run goes wrong.</p><p>This is a keyboard game through and through. The screen explicitly says to use the arrows, and in testing the Right Arrow and D key both moved the rider along the track, while the Up Arrow also produced a response. There are no on-screen touch buttons at all, and tapping the right side of the display gave no acceleration, which rules out casual phone play despite the landscape layout. An ad appeared after pressing PLAY. Flip behaviour, what the reset button does mid-run, and any star ratings for finishing times remain unverified.</p><p>The Halloween dressing is effective: moonlight, graveyard scenery, and a skeleton rider give the familiar Moto X3M formula a seasonal flavour without obscuring the track. The timer encourages chasing faster runs, and pause and reset options suggest retries are expected rather than punished. The main drawback is accessibility, since touch players are simply locked out, and the locked level map means the variety of later courses cannot be judged from the opener. Whether later stages add new obstacles or merely reskin the same jumps is unverified.</p><p>Desktop players with a keyboard who enjoy physics bike trials and spooky theming are the natural audience here. Anyone hoping to play on a phone touchscreen should look elsewhere, because without arrow keys the skeleton rider is not going anywhere at all.</p><h2>How to Play</h2><p>Use the keyboard arrow keys, as the on-screen prompt says: Right Arrow or D moves the rider forward, and Up Arrow also responds during the ride. There are no on-screen touch buttons, and tapping the right side of the screen gave no acceleration in testing, so a desktop keyboard is required.</p><h2>Tips</h2><ul><li>Play on a desktop keyboard; Right Arrow or D drives forward and Up Arrow also responds.</li><li>Do not rely on tapping the screen, since there are no touch buttons and taps give no acceleration.</li><li>Watch the timer if you care about fast finishes, and use pause or reset when a run falls apart.</li><li>Expect an ad after pressing PLAY before the graveyard track loads.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Moto X3M Halloween?</h3><p>Use the keyboard arrow keys, as the on-screen prompt says: Right Arrow or D moves the rider forward, and Up Arrow also responds during the ride. There are no on-screen touch buttons, and tapping the right side of the screen gave no acceleration in testing, so a desktop keyboard is required. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Moto X3M Halloween free?</h3><p>Yes. Moto X3M Halloween is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Moto X3M Halloween on mobile?</h3><p>No. Moto X3M Halloween needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Sports games"><span>More Sports games:</span><a href="/game/24937">Play Board Soccer online</a><a href="/game/25751">Play Stickman Soccer online</a><a href="/game/27245">Play Tap Goal online</a><a href="/game/27730">Play El Clasico online</a><a href="/game/28418">Play Endless Car Football Game online</a><a href="/game/28609">Play Legendary Soccer online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/sports.html">More Sports games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Stomp bugs across a picnic blanket with your sneaker cursor — tap or keep dragging for continuous stomps against the clock." />
-    <link rel="canonical" href="https://gamehubstar.com/game/bug-crunch" />
+    <meta name="description" content="Ants crawl across a picnic blanket while a big shoe stomps wherever you tap." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Bug Crunch", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/bug-crunch", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Stomp bugs across a picnic blanket with your sneaker cursor — tap or keep dragging for continuous stomps against the clock."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Bug Crunch?", "acceptedAnswer": {"@type": "Answer", "text": "This is a tap-and-drag game: tap bugs to smack them, or keep your finger down and drag — the LOCKER screen's 'STOMP AND KEEP DRAGGING' hint and the yellow drag line under the shoe confirm continuous stomping works. The shoe follows your finger as the cursor. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Bug Crunch free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Bug Crunch is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Bug Crunch on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Bug Crunch works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/bug-crunch" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Bug Crunch", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/bug-crunch", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Ants crawl across a picnic blanket while a big shoe stomps wherever you tap."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Bug Crunch?", "acceptedAnswer": {"@type": "Answer", "text": "Tap where you want the big shoe to stomp on the picnic blanket. Two taps in testing moved the shoe to the targeted ants, though the landing point felt offset from the tap. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Bug Crunch free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Bug Crunch is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Bug Crunch on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Bug Crunch works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Bug Crunch Online</h1><p>The picnic blanket is the battlefield, your sneaker is the weapon, and the bugs never stood a chance. Bug Crunch plays the bug-stomping fantasy completely straight: a top-down checkered blanket, beetles scattering across it, and a white sneaker cursor that follows your finger with a little yellow drag guide underneath. The core loop clicks immediately — tap to smack, or better, keep dragging, because the LOCKER screen&#x27;s &#x27;STOMP AND KEEP DRAGGING&#x27; hint confirms the sweep is the real technique. Rounds run against a visible timer with a score ticking up top, and the HUD keeps it readable: level badge, bug count, a star meter slowly filling. Between rounds the game shows its other half — a LOCKER full of footwear, from the worn Classic Sneaker you&#x27;ve got equipped to the Steel-Toed Boot, Bunny Slipper and a 550-coin Roller Skate, each with coin and star prices. That progression layer is what lifts this above one-note tappers. To play bug games online free with this much mechanical honesty — drag stomping that actually works, gear that actually changes things — is a small arcade pleasure done right.</p><h2>How to Play</h2><p>This is a tap-and-drag game: tap bugs to smack them, or keep your finger down and drag — the LOCKER screen&#x27;s &#x27;STOMP AND KEEP DRAGGING&#x27; hint and the yellow drag line under the shoe confirm continuous stomping works. The shoe follows your finger as the cursor. Between rounds, the LOCKER lets you pick footwear, and CLOSE returns you to the action.</p><h2>Tips</h2><ul><li>Keep your finger down and sweep — drag-stomping clears clusters far faster than individual taps.</li><li>Clear dense bug patches first; chasing lone stragglers at the edges wastes the timer.</li><li>Watch the top-bar timer and spend the last seconds mopping up easy targets.</li><li>Check the LOCKER between rounds — better shoes change your stomp width, so match footwear to your style.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Bug Crunch?</h3><p>This is a tap-and-drag game: tap bugs to smack them, or keep your finger down and drag — the LOCKER screen&#x27;s &#x27;STOMP AND KEEP DRAGGING&#x27; hint and the yellow drag line under the shoe confirm continuous stomping works. The shoe follows your finger as the cursor. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Bug Crunch free?</h3><p>Yes. Bug Crunch is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Bug Crunch on mobile?</h3><p>Yes. Bug Crunch works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Arcade games"><span>More Arcade games:</span><a href="/game/storm-dash">Play Storm Dash online</a><a href="/game/knock-balls">Play Knock Balls online</a><a href="/game/dash-amp-boat">Play Dash &amp; Boat online</a><a href="/game/garfield-rush">Play Garfield Rush online</a><a href="/game/super-ball-blast">Play Super Ball Blast online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/arcade.html">More Arcade games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/school-chromebook.html">Games for School Chromebook</a></nav></div>
+    <div id="root"><h1>Bug Crunch Online</h1><p>Bug Crunch skips menus entirely: loading reached one hundred percent and the game went straight into a level, with no on-screen title text. An advertisement then covered the screen while the level timer was already running, showing Time 0:44 by the time the scene was visible, which is a frustrating way to start a timed game. Beneath the ad sat a picnic blanket scattered with crawling ants and a big shoe ready to stomp wherever the player taps. The HUD shows the time, a score starting at zero, level 1-1, and a pause button.</p><p>The single input could hardly be simpler: tap an ant and the shoe stomps at that spot. In testing, two taps moved the shoe to the targeted ants, so the basic response works. However, the score stayed at zero after both stomps, meaning hit registration could not be verified; either the timing missed, the offset mattered, or scoring works differently than expected. The shoe landing also felt offset from the tap point, which is a serious issue in a game about precision tapping on small moving insects. The pause button at least offers relief from the clock.</p><p>The picnic setting is charming in principle, and ants on a blanket give the stomping a clear, readable theme. A one-tap loop suits very short sessions, and the level label suggests a progression of stages. But the verified session undermines confidence: losing seconds to an ad while the timer runs feels unfair, and stomps that move the shoe without scoring leave the player guessing. Until a tap demonstrably registers a hit and raises the score, the core satisfaction of crunching bugs remains unproven rather than merely difficult.</p><p>This may suit players who want a mindless tapping diversion and do not mind rough edges. Anyone sensitive to fairness in timed games, or who needs clear hit feedback, should approach cautiously until scoring is shown to work reliably.</p><h2>How to Play</h2><p>Tap where you want the big shoe to stomp on the picnic blanket. Two taps in testing moved the shoe to the targeted ants, though the landing point felt offset from the tap. A pause button is available in the HUD next to the timer and score.</p><h2>Tips</h2><ul><li>Tap directly on an ant and allow for the shoe landing slightly offset from your tap.</li><li>Watch the score after each stomp to check whether hits are registering.</li><li>Use the pause button if an ad interrupts, since the timer may already be running.</li><li>Prioritize ants near the center of the blanket where the shoe is easier to judge.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Bug Crunch?</h3><p>Tap where you want the big shoe to stomp on the picnic blanket. Two taps in testing moved the shoe to the targeted ants, though the landing point felt offset from the tap. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Bug Crunch free?</h3><p>Yes. Bug Crunch is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Bug Crunch on mobile?</h3><p>Yes. Bug Crunch works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Arcade games"><span>More Arcade games:</span><a href="/game/storm-dash">Play Storm Dash online</a><a href="/game/knock-balls">Play Knock Balls online</a><a href="/game/dash-amp-boat">Play Dash &amp; Boat online</a><a href="/game/garfield-rush">Play Garfield Rush online</a><a href="/game/super-ball-blast">Play Super Ball Blast online</a><a href="/game/run-of-life-3d-game">Play Run Of Life 3D Game online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/arcade.html">More Arcade games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/school-chromebook.html">Games for School Chromebook</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

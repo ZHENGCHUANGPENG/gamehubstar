@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Drunken Duel opens on a plain dark blue screen with PLAY in fat yellow letters dead centre and nothing else on it." />
-    <link rel="canonical" href="https://gamehubstar.com/game/5360" />
+    <meta name="description" content="Blue and orange stickmen sway through a rooftop gunfight where one button and drunk physics decide who earns the stars." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Drunken Duel", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/5360", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Drunken Duel opens on a plain dark blue screen with PLAY in fat yellow letters dead centre and nothing else on it."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Drunken Duel?", "acceptedAnswer": {"@type": "Answer", "text": "On a computer, the orange ragdoll fires with the up arrow and the blue ragdoll with W, as the posted note lists them. A phone tap does the same job, since the note gives Touch as the alternative for both ragdolls. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Drunken Duel free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Drunken Duel is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Drunken Duel on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Drunken Duel works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/5360" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Drunken Duel", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/5360", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Blue and orange stickmen sway through a rooftop gunfight where one button and drunk physics decide who earns the stars."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Drunken Duel?", "acceptedAnswer": {"@type": "Answer", "text": "Tap the orange up-arrow button at the bottom right, or press W on a keyboard, to make your stickman act; wobbly drunk physics handles the rest. Choose 1P or 2P from the menu, though two-player controls were not verified. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Drunken Duel free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Drunken Duel is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Drunken Duel on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Drunken Duel works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Drunken Duel Online</h1><p>The opening frame is almost nothing: a flat dark blue field with PLAY in fat yellow letters at the centre, no characters, no scenery, no buttons besides that one word. The game hides behind that plain door, and the listing supplies what the frame does not: a western duel between two drunk ragdolls, fought with physics-based one-button control, where the gun arm sways and the shot goes where the sway points. A random shot can hit the target by chance, the listing admits, but it can also lose the duel, and the professional shots only come from mastering the physics after a few games, with sounds and visual effects adding to the fun. No ragdoll appears in the captured frame. The duel lives only in the listing&#x27;s description; the dark blue field with its single yellow word shows nothing more than a simple entry. The charm is in the premise rather than the picture: two wobbling fighters, one button each, and a shot that needs timing more than aim.</p><h2>How to Play</h2><p>On a computer, the orange ragdoll fires with the up arrow and the blue ragdoll with W, as the posted note lists them. A phone tap does the same job, since the note gives Touch as the alternative for both ragdolls. Tap PLAY to enter, then wait for the sway to settle before firing, because the physics is the whole game.</p><h2>Tips</h2><ul><li>Wait for the sway to slow before firing, since the note says mastering the physics takes a few games.</li><li>Take one careful shot rather than firing at random, because the note warns random fire can lose the duel.</li><li>Watch the ragdoll arms between shots, since the physics decides where the bullet goes.</li><li>Play a few rounds first, because the note frames the first games as practice.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Drunken Duel?</h3><p>On a computer, the orange ragdoll fires with the up arrow and the blue ragdoll with W, as the posted note lists them. A phone tap does the same job, since the note gives Touch as the alternative for both ragdolls. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Drunken Duel free?</h3><p>Yes. Drunken Duel is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Drunken Duel on mobile?</h3><p>Yes. Drunken Duel works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Shooting games"><span>More Shooting games:</span><a href="/game/5548">Play Brutal Zombies online</a><a href="/game/5924">Play Ninja Clash Heroes online</a><a href="/game/7290">Play Zombie Bears Night Shooting online</a><a href="/game/9436">Play Free Fire 2 online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/shooting.html">More Shooting games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Drunken Duel Online</h1><p>Drunken Duel, spelled DRUNKEN DUELL on its title screen, pits a blue stickman against an orange rival in a wobbly rooftop gunfight. Bottles and dice decorate the menu, which offers one-player and two-player modes. Single-player testing moved through a VS screen to a rooftop READY prompt, with star scores shown at the top. The blue fighter earned one star while the orange opponent was down, then reached two stars, showing that rounds are decided by knocking the rival out rather than by health bars. Drunk physics makes aiming and shooting deliberately unsteady.</p><p>Control is intentionally minimal. Tapping the orange up-arrow button at the bottom right, or pressing W on a keyboard, makes the stickman act, and the wobble does the rest. That one-button scheme suits touch play in landscape and can be learned instantly, but it also means precision is limited by design. Two-player mode was not verified during testing, so how a second player controls the orange fighter on the same device remains unconfirmed. Expect timing and luck to matter as much as aim.</p><p>The comedy comes from watching both fighters sway and flop while trying to shoot straight, and the star score makes each short round easy to follow. Bright stick figures keep the action readable even when bodies tumble. The drawbacks are depth and interruptions: one button can only sustain so much variety, an advertisement appeared after pressing PLAY, and a long HiHoy logo delayed getting into the duel. With two-player play unverified, the strongest potential use, laughing at a friend beside you, cannot be confirmed here.</p><p>This fits players who want a silly, physics-based duel for a few quick rounds on phone or desktop. Anyone seeking precise shooting, varied weapons, or a confirmed local multiplayer mode should keep looking.</p><h2>How to Play</h2><p>Tap the orange up-arrow button at the bottom right, or press W on a keyboard, to make your stickman act; wobbly drunk physics handles the rest. Choose 1P or 2P from the menu, though two-player controls were not verified. Play is in landscape orientation.</p><h2>Tips</h2><ul><li>Time taps of the orange arrow button to the sway instead of pressing constantly.</li><li>Watch the star score at the top to know how close the duel is to ending.</li><li>Expect an ad and a long HiHoy logo after pressing PLAY, so do not tap impatiently.</li><li>Try W on a keyboard if tapping feels imprecise, since both trigger the same action.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Drunken Duel?</h3><p>Tap the orange up-arrow button at the bottom right, or press W on a keyboard, to make your stickman act; wobbly drunk physics handles the rest. Choose 1P or 2P from the menu, though two-player controls were not verified. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Drunken Duel free?</h3><p>Yes. Drunken Duel is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Drunken Duel on mobile?</h3><p>Yes. Drunken Duel works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Shooting games"><span>More Shooting games:</span><a href="/game/5548">Play Brutal Zombies online</a><a href="/game/5924">Play Ninja Clash Heroes online</a><a href="/game/7290">Play Zombie Bears Night Shooting online</a><a href="/game/9436">Play Free Fire 2 online</a><a href="/game/9705">Play Zombie Parade Defense 3 online</a><a href="/game/10056">Play Among Shooter Online online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/shooting.html">More Shooting games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

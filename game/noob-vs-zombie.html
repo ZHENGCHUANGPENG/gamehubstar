@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="A blocky adventure where Noob — sword in hand — takes on zombie-filled mazes across multiple biomes." />
-    <link rel="canonical" href="https://gamehubstar.com/game/noob-vs-zombie" />
+    <meta name="description" content="A blocky hero crosses grass platforms toward a group of zombies, with hearts tracking damage from contact." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Noob vs Zombie", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/noob-vs-zombie", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A blocky adventure where Noob — sword in hand — takes on zombie-filled mazes across multiple biomes."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Noob vs Zombie?", "acceptedAnswer": {"@type": "Answer", "text": "The developer lists a compact keyboard setup: arrow keys to move, Z to jump, X to fire, and Space to throw TNT. Mobile test frames showed no on-screen buttons or touch hints, so on desktop this plays as a straight arrow-key game. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Noob vs Zombie free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Noob vs Zombie is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Noob vs Zombie on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Noob vs Zombie needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/noob-vs-zombie" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Noob vs Zombie", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/noob-vs-zombie", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A blocky hero crosses grass platforms toward a group of zombies, with hearts tracking damage from contact."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Noob vs Zombie?", "acceptedAnswer": {"@type": "Answer", "text": "Use the on-screen left and right arrows to move, the up-arrow to jump, and the orange X and TNT or sword icons for actions as they become relevant. Tapping the right arrow moved the character in testing. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Noob vs Zombie free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Noob vs Zombie is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Noob vs Zombie on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Noob vs Zombie works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Noob vs Zombie Online</h1><p>A blocky little hero stands on a grassy ledge, sword in hand, blue mountains stretching behind him. That is the first thing Noob vs Zombie shows you, and it sets the tone fast: a pixel-art Minecraft-flavored adventure about one very determined noob taking on the undead. Per the developer, the quest runs through maze biomes, villages, caves, deserts, even the North Pole, earning coins for weapon upgrades and cracking open chests. The playtest frames show a clean, bright voxel look: grass-topped dirt blocks, hanging vines, and a chunky hero.</p><p>The pitch is simple: sword, TNT, and plenty of zombies between you and the exit, with a charming voxel look that carries the game. The honest check is the evidence: the test never got past the title scene, so the biomes, the bosses, and the chest items are the developer&#x27;s promise, not something seen firsthand.</p><p>Best for young fans of blocky exploration games and Minecraft-style adventures who want a charming, easy-to-read quest. Less suited to depth seekers, since the loop is sword, TNT, and zombies.</p><h2>How to Play</h2><p>The developer lists a compact keyboard setup: arrow keys to move, Z to jump, X to fire, and Space to throw TNT. Mobile test frames showed no on-screen buttons or touch hints, so on desktop this plays as a straight arrow-key game. The jump matters most: learn Z&#x27;s arc on flat ground before you chase anything, lead with the sword, and save TNT for packed moments rather than single targets.</p><h2>Tips</h2><ul><li>Learn the jump before anything else: the screenshots show Noob on a grassy block platform next to a drop, so practice Z&#x27;s arc on safe ground before heading toward any edge.</li><li>Lead with the sword — X is your attack, and the noob in the title scene holds his blade in hand, so face unknown areas with the weapon ready instead of walking in unarmed.</li><li>Treat TNT as a crowd tool: Space throws explosives and the developer lists bombs among your gear, so save them for packed moments rather than spending them on single targets.</li><li>Check the edges: hanging vines appear right where the platform drops off, so scan around ledges and gaps before moving on — blocky games love hiding paths there.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Noob vs Zombie?</h3><p>The developer lists a compact keyboard setup: arrow keys to move, Z to jump, X to fire, and Space to throw TNT. Mobile test frames showed no on-screen buttons or touch hints, so on desktop this plays as a straight arrow-key game. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Noob vs Zombie free?</h3><p>Yes. Noob vs Zombie is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Noob vs Zombie on mobile?</h3><p>No. Noob vs Zombie needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Adventure games"><span>More Adventure games:</span><a href="/game/huggy-wuggy-sewer-escape">Play Huggy Wuggy Sewer Escape online</a><a href="/game/deep-space-horror-outpost">Play Deep Space Horror: Outpost online</a><a href="/game/talking-tom-gold-run-online">Play Talking Tom Gold Run Online online</a><a href="/game/2156">Play Red boy and Blue Girl Forest Adventure online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/adventure.html">More Adventure games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Noob vs Zombie Online</h1><p>Noob vs Zombie opens with a blocky pixel menu showing the hero facing a zombie beside a large PLAY button; the title reads NOOB VS ZOMBI, with the final letter cropped at the edge. Level 1 drops the character onto grass-block platforms under clouds and trees, with several zombies waiting on the right side of the stage. The HUD shows five hearts, a coin count starting at zero, and a pause control. During testing the hearts fell from five to four, apparently after contact with a zombie, which gives the danger a visible cost even before any combat system is explained.</p><p>Movement uses touch buttons rather than a virtual joystick. Left and right arrows sit on screen, a separate up-arrow handles jumping, and an orange X appears alongside TNT and sword icons. Tapping right moved the character as expected, so the basic platforming input is responsive enough to read. An advertisement appeared after pressing PLAY, delaying the first stage. Zombie kills and coin collection were not verified in testing, so how the weapon icons behave in a successful attack, and whether coins reward exploration or combat, remains unconfirmed.</p><p>The presentation will feel familiar to anyone who has seen Noob vs Pro games, and that similarity is both a strength and a weakness. The chunky blocks, bright grass, and simple hearts make the goal instantly legible, while the zombie group on the right creates a clear threat. However, the cropped title and pre-level ad make the package feel rough, and the verified action does not yet show what separates this from similar blocky platformers. Without confirmed kills or pickups, the combat loop is still a promise rather than a proven pleasure.</p><p>Casual platformer fans who like blocky characters and short stages may enjoy trying the first level. Players who need tight combat feedback or originality should wait for evidence beyond the opening platforms before investing much time.</p><h2>How to Play</h2><p>Use the on-screen left and right arrows to move, the up-arrow to jump, and the orange X and TNT or sword icons for actions as they become relevant. Tapping the right arrow moved the character in testing. A pause button sits in the HUD alongside hearts and coins.</p><h2>Tips</h2><ul><li>Tap the right arrow to advance and use the up-arrow for jumps between grass blocks.</li><li>Watch the heart count; contact with zombies appeared to cost one heart in testing.</li><li>Expect an ad after pressing PLAY before the level begins.</li><li>Keep distance from the zombie group on the right until weapon behavior is clear.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Noob vs Zombie?</h3><p>Use the on-screen left and right arrows to move, the up-arrow to jump, and the orange X and TNT or sword icons for actions as they become relevant. Tapping the right arrow moved the character in testing. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Noob vs Zombie free?</h3><p>Yes. Noob vs Zombie is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Noob vs Zombie on mobile?</h3><p>Yes. Noob vs Zombie works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Adventure games"><span>More Adventure games:</span><a href="/game/huggy-wuggy-sewer-escape">Play Huggy Wuggy Sewer Escape online</a><a href="/game/deep-space-horror-outpost">Play Deep Space Horror: Outpost online</a><a href="/game/talking-tom-gold-run-online">Play Talking Tom Gold Run Online online</a><a href="/game/2156">Play Red boy and Blue Girl Forest Adventure online</a><a href="/game/3645">Play Real MTB Downhill 3D online</a><a href="/game/3667">Play Alien Catcher online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/adventure.html">More Adventure games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>
