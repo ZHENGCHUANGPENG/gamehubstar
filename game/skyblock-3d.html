@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="You wake on a chunk of dirt floating over nothing, with one tree, a chest, and the void in every direction." />
-    <link rel="canonical" href="https://gamehubstar.com/game/skyblock-3d" />
+    <meta name="description" content="Skyblock 3D drops you onto a floating island with a tree and a chest, offering a choice between Steve the Adventurer and Alex the Explorer." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Skyblock 3D", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/skyblock-3d", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "You wake on a chunk of dirt floating over nothing, with one tree, a chest, and the void in every direction."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Skyblock 3D?", "acceptedAnswer": {"@type": "Answer", "text": "On desktop, move with WASD, jump with Space, break blocks with the left mouse button and place them with the right. Number keys or the scroll wheel select hotbar slots, and E opens inventory. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Skyblock 3D free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Skyblock 3D is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Skyblock 3D on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Skyblock 3D needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/skyblock-3d" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Skyblock 3D", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/skyblock-3d", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Skyblock 3D drops you onto a floating island with a tree and a chest, offering a choice between Steve the Adventurer and Alex the Explorer."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Skyblock 3D?", "acceptedAnswer": {"@type": "Answer", "text": "The menus respond to clicks, with PLAY, Change, SHOP, PETS, SETTINGS and HOW options on the title screen, but the in-game Click to play prompt never cleared in testing because pointer lock failed. Keyboard keys swung the view unpredictably rather than giving controlled movement, and dragging to look around did nothing. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Skyblock 3D free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Skyblock 3D is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Skyblock 3D on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Skyblock 3D needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Skyblock 3D Online</h1><p>Skyblock 3D is a Minecraft-style survival game set on a floating island in the sky. You start by choosing your hero, Steve the Adventurer or Alex the Explorer, then spawn on a small blocky island with a tree, some grass, and a whole lot of empty sky around you. The goal is the classic skyblock challenge: expand your island, gather resources, and survive with limited space. The blocky 3D visuals feel immediately familiar to Minecraft players, and the bright blue sky keeps the mood cheerful despite the survival constraints.</p><p>The constraint is the game: you cannot wander off to find more resources, since everything you need has to come from your tiny starting island. That forces creative thinking about how to expand efficiently and not waste a single block. One wrong move and precious resources tumble into the void. The drawback is scope: the loop is expand, gather, survive, with no story and no endgame described, so the appeal rests on the survival-crafting loop itself.</p><p>Best for survival-crafting fans who enjoy the skyblock constraint, expanding an island block by block, and a quick browser game with no big download. Less suited to players who want a story, an endgame, or room to wander.</p><h2>How to Play</h2><p>On desktop, move with WASD, jump with Space, break blocks with the left mouse button and place them with the right. Number keys or the scroll wheel select hotbar slots, and E opens inventory. Touch players use a virtual joystick, tap-and-hold to mine, and tap to place. Desktop controls mirror classic sandbox games, so returning players settle in fast.</p><h2>Tips</h2><ul><li>Never mine the block you stand on, and bridge outward with cheap cobblestone from a cobblestone generator before spending real dirt.</li><li>Expand the island edge with a lip or wall early: one knocked-off stack of resources hurts more than the wall costs.</li><li>Automate food before exploring side islands, since hunger pressure, not enemies, ends most early runs.</li><li>Keep a spare bucket of water placed as a safety elevator — falling with a water column nearby is survivable, falling without one is not.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Skyblock 3D?</h3><p>On desktop, move with WASD, jump with Space, break blocks with the left mouse button and place them with the right. Number keys or the scroll wheel select hotbar slots, and E opens inventory. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Skyblock 3D free?</h3><p>Yes. Skyblock 3D is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Skyblock 3D on mobile?</h3><p>No. Skyblock 3D needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Adventure games"><span>More Adventure games:</span><a href="/game/noob-vs-zombie">Play Noob vs Zombie online</a><a href="/game/huggy-wuggy-sewer-escape">Play Huggy Wuggy Sewer Escape online</a><a href="/game/deep-space-horror-outpost">Play Deep Space Horror: Outpost online</a><a href="/game/talking-tom-gold-run-online">Play Talking Tom Gold Run Online online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/adventure.html">More Adventure games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Skyblock 3D Online</h1><p>The title screen makes a good first impression: SKYBLOCK 3D lettering, a choice between STEVE the Adventurer and ALEX the Explorer with flag icons, and buttons for PLAY, Change, SHOP, PETS, SETTINGS and HOW, all set against a floating island with a tree and a chest. Starting the game places you on that island in first person, with a HUD showing Island level 0, progress of 0 of 45, a SAFE MODE countdown starting at five minutes, plus health and hunger indicators and a hotbar. Swinging the view revealed a neighbouring stone island with gold ore and another chest, hinting at the usual skyblock expansion goals.</p><p>The honest problem is control. The Click to play prompt never cleared during testing because pointer lock failed, dragging to look around did nothing, and pressing W, the arrow keys and space only swung the view around without controlled movement. Mining and placing blocks could not be performed deliberately, so the core survival loop of gathering, crafting and expanding the island remains completely unverified here. This may be a browser or embedding issue rather than the game&#x27;s fault, but a player hitting the same wall will experience a showcase, not a game.</p><p>What can be judged is presentation: the blocky island, hero selection and survival HUD all look the part, and the safe-mode timer suggests newcomers get breathing room. What cannot be judged is whether the game plays well, how crafting works, or whether the shop and pets add anything worthwhile. Until movement works, even the island level progress of zero of forty-five is just a number on screen.</p><p>Skyblock fans with patience for troubleshooting may want to test whether pointer lock works in their browser. Anyone wanting a guaranteed playable session right now should approach with caution.</p><h2>How to Play</h2><p>The menus respond to clicks, with PLAY, Change, SHOP, PETS, SETTINGS and HOW options on the title screen, but the in-game Click to play prompt never cleared in testing because pointer lock failed. Keyboard keys swung the view unpredictably rather than giving controlled movement, and dragging to look around did nothing. Play in landscape on a desktop, and expect to troubleshoot controls before anything else.</p><h2>Tips</h2><ul><li>Click the game window first and check whether pointer lock engages before judging the island itself.</li><li>Try a different browser or fullscreen mode if the Click to play prompt refuses to clear.</li><li>Note the health, hunger and hotbar layout on arrival, since those systems frame the survival loop.</li><li>Treat mining, placing and crafting as unverified until you can move under your own control.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Skyblock 3D?</h3><p>The menus respond to clicks, with PLAY, Change, SHOP, PETS, SETTINGS and HOW options on the title screen, but the in-game Click to play prompt never cleared in testing because pointer lock failed. Keyboard keys swung the view unpredictably rather than giving controlled movement, and dragging to look around did nothing. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Skyblock 3D free?</h3><p>Yes. Skyblock 3D is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Skyblock 3D on mobile?</h3><p>No. Skyblock 3D needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Adventure games"><span>More Adventure games:</span><a href="/game/noob-vs-zombie">Play Noob vs Zombie online</a><a href="/game/huggy-wuggy-sewer-escape">Play Huggy Wuggy Sewer Escape online</a><a href="/game/deep-space-horror-outpost">Play Deep Space Horror: Outpost online</a><a href="/game/talking-tom-gold-run-online">Play Talking Tom Gold Run Online online</a><a href="/game/2156">Play Red boy and Blue Girl Forest Adventure online</a><a href="/game/3645">Play Real MTB Downhill 3D online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/adventure.html">More Adventure games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

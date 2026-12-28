@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Crush the Zombies opens on a road from above: a huge green zombie fills the middle of the frame, with cars on the grey asphalt above and below him." />
-    <link rel="canonical" href="https://gamehubstar.com/game/2361" />
+    <meta name="description" content="Crush the Zombies puts a brown car on a top-down road scattered with crates, cones and barrels, where green zombies wander into your path." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Crush the Zombies", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/2361", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Crush the Zombies opens on a road from above: a huge green zombie fills the middle of the frame, with cars on the grey asphalt above and below him."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Crush the Zombies?", "acceptedAnswer": {"@type": "Answer", "text": "Use the mouse or tap the screen, as the posted note puts it, pressing the big blue PLAY button to start. On a computer, click with the mouse; on a phone, press with a finger, keeping the handset upright since the road fills a tall frame. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Crush the Zombies free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Crush the Zombies is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Crush the Zombies on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Crush the Zombies works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/2361" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Crush the Zombies", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/2361", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Crush the Zombies puts a brown car on a top-down road scattered with crates, cones and barrels, where green zombies wander into your path."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Crush the Zombies?", "acceptedAnswer": {"@type": "Answer", "text": "Drag on the screen to steer the car between lanes, tilting as it changes direction along the road. Watch the Score, Time and Life readouts in the HUD, since collisions and explosions cost lives even when the score refuses to move. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Crush the Zombies free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Crush the Zombies is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Crush the Zombies on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Crush the Zombies works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Crush the Zombies Online</h1><p>Seen from above, the title screen shows a road with green grass on both sides, grey asphalt down the middle, white lane marks, and cars parked on the road, a red one near the top, a silver one above the title, and a black truck below the zombie. The zombie himself is enormous, a green-skinned figure in a torn green shirt and grey trousers, barefoot, with red wounds and a wide open mouth, filling the centre of the frame under CRUSH THE ZOMBIES in yellow letters. High Score 0 and Last Score 0 sit at the very top in blue, and a big blue PLAY button with white letters waits at the bottom, with a blue gamepad icon on one side and a blue speaker icon on the other. The posted description sets up a zombie uprising to destroy at all costs, with different types of zombies and difficulty levels, nice graphics and sounds, bombs and extra lives for the player, and a stored top score. No zombie is crushed in the opening frame, so the action is told only by the posted description. The road, the cars and the giant zombie are the visible facts.</p><h2>How to Play</h2><p>Use the mouse or tap the screen, as the posted note puts it, pressing the big blue PLAY button to start. On a computer, click with the mouse; on a phone, press with a finger, keeping the handset upright since the road fills a tall frame. The gamepad icon at the lower left opens the control choice, and the speaker icon at the lower right mutes the sound.</p><h2>Tips</h2><ul><li>Press PLAY only when ready, since the road opens the moment the button is tapped.</li><li>Watch the cars as well as the zombie, because the road carries traffic in both directions.</li><li>Save the bombs for a crowded stretch, since the listing lists them as the scarce help.</li><li>Check the score lines at the top after each run, because the game stores the best total.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Crush the Zombies?</h3><p>Use the mouse or tap the screen, as the posted note puts it, pressing the big blue PLAY button to start. On a computer, click with the mouse; on a phone, press with a finger, keeping the handset upright since the road fills a tall frame. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Crush the Zombies free?</h3><p>Yes. Crush the Zombies is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Crush the Zombies on mobile?</h3><p>Yes. Crush the Zombies works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/2427">Play Bubble Shooter Infinite online</a><a href="/game/2969">Play Blacksmith Clicker online</a><a href="/game/3213">Play Bubble Shooter Fruits Wheel online</a><a href="/game/3310">Play Candy Sweet online</a><a href="/game/3931">Play Bubble Shooter Candies online</a><a href="/game/4047">Play Bunny Punch online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/commute.html">Games to Play on Your Commute</a></nav></div>
+    <div id="root"><h1>Crush the Zombies Online</h1><p>A brown car, a grey road and green zombies shambling between crates, cones and barrels: Crush the Zombies wastes no time explaining itself. The menu shows High Score and Last Score, both at zero, above a PLAY button. In the run itself, the HUD tracks Score, Time, Life starting at five, and Level 1, while grass borders the road and obstacles crowd the lanes. Dragging steered the car with a visible tilt, blood splats marked zombie contact, and a barrel explosion lit up the road. By the time the clock reached 00:22, lives had fallen from five to one and the game returned to the menu.</p><p>Driving is simple drag steering, and the tilt gives the car a loose, arcade feel as it crosses lanes. That looseness cuts both ways: dodging a cone feels natural, but threading between crates and zombies at speed can turn into overcorrection. The bigger puzzle is feedback. Despite splats and an explosion, the Score stayed at zero for the entire tested run, and Last Score was still zero back at the menu. Whether scoring needs a different kind of hit, a longer run or something else entirely was not verified, and no level-up was seen either.</p><p>As a quick destructive drive, the ingredients work: readable top-down art, immediate steering and satisfying splats. As a score-chasing game, the tested session raises a fair complaint, because a player who crushes zombies and loses four lives should see some number change. Until the scoring rule reveals itself, motivation rests on survival alone. The portrait layout suits one-handed phone play, though the crowded road leaves little margin when obstacles cluster together.</p><p>Choose Crush the Zombies for a fast, messy minute of steering through undead traffic. Skip it if you need a clear scoring system or confirmed progression to stay interested.</p><h2>How to Play</h2><p>Drag on the screen to steer the car between lanes, tilting as it changes direction along the road. Watch the Score, Time and Life readouts in the HUD, since collisions and explosions cost lives even when the score refuses to move. Play in portrait on a phone, where the vertical road and oncoming obstacles stay easy to read.</p><h2>Tips</h2><ul><li>Steer for gaps between crates and cones early instead of swerving at the last moment</li><li>Treat barrels as hazards as well as weapons, since their explosion cost lives in testing</li><li>Watch the Life counter after every impact so a run does not end by surprise</li><li>Ignore the score readout at first and focus on surviving, since it stayed at zero while driving</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Crush the Zombies?</h3><p>Drag on the screen to steer the car between lanes, tilting as it changes direction along the road. Watch the Score, Time and Life readouts in the HUD, since collisions and explosions cost lives even when the score refuses to move. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Crush the Zombies free?</h3><p>Yes. Crush the Zombies is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Crush the Zombies on mobile?</h3><p>Yes. Crush the Zombies works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/2427">Play Bubble Shooter Infinite online</a><a href="/game/2969">Play Blacksmith Clicker online</a><a href="/game/3213">Play Bubble Shooter Fruits Wheel online</a><a href="/game/3310">Play Candy Sweet online</a><a href="/game/3931">Play Bubble Shooter Candies online</a><a href="/game/4047">Play Bunny Punch online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/commute.html">Games to Play on Your Commute</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Homescapes is a gate-opening puzzle game where you click iron gates to guide a cartoon butler through a hedge maze." />
-    <link rel="canonical" href="https://gamehubstar.com/game/homescapes" />
+    <meta name="description" content="Homescapes here is a drag and rescue puzzle, not a match three renovation game, as a cartoon butler needs a path cleared to his house." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Homescapes", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/homescapes", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Homescapes is a gate-opening puzzle game where you click iron gates to guide a cartoon butler through a hedge maze."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Homescapes?", "acceptedAnswer": {"@type": "Answer", "text": "Click, or tap on mobile, a gate to open it: that is the entire input the game asks for, per its own instructions. A big red Start button kicks off the level; the speaker icon toggles sound, and the circular arrow icon restarts the level. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Homescapes free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Homescapes is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Homescapes on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Homescapes needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/homescapes" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Homescapes", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/homescapes", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Homescapes here is a drag and rescue puzzle, not a match three renovation game, as a cartoon butler needs a path cleared to his house."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Homescapes?", "acceptedAnswer": {"@type": "Answer", "text": "Drag the object the scene highlights, such as a fence gate or a handle, and watch the butler react before touching anything else. A hand and green arrow teach the first move, and later scenes expect the same drag gesture. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Homescapes free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Homescapes is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Homescapes on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Homescapes works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Homescapes Online</h1><p>Tap an iron gate, watch it swing open, and a cartoon butler in suspenders shuffles into a hedge maze he clearly didn&#x27;t sign up for. That is Homescapes in practice, not the mansion-renovation match-3 the name suggests, but a short tap-to-open gate puzzle set in one very overgrown garden. The demo level teaches everything in seconds: click a gate to open it, guide the butler through, and don&#x27;t pick the wrong one. The visuals are bright and toy-like: chunky hedges, a spring-green lawn, a nervous-looking caretaker frozen mid-step, and a giant tutorial hand pointing at the first gate.</p><p>The charm is the butler: a nervous cartoon caretaker, bright toy-like hedges, and a rulebook you learn in seconds make this an easy two-minute distraction. No timers, no scores, no menus to get lost in, just open a gate, watch the butler flinch, repeat. The honest catch is scope: the playable build stalls at level one, so this is a taster rather than a saga. The name also misleads, since there is no mansion renovation here. Two taps and you will know if gate-by-gate puzzling is your thing.</p><p>Best for casual puzzle fans who want a quick, gentle brain-teaser between other tabs. Not for players after a long game, a match-3, or a mansion to renovate, since none of that is here.</p><h2>How to Play</h2><p>Click, or tap on mobile, a gate to open it: that is the entire input the game asks for, per its own instructions. A big red Start button kicks off the level; the speaker icon toggles sound, and the circular arrow icon restarts the level. Everything in the demo responds to simple point-and-click, and no keyboard controls were observed. Scan the whole garden before tapping a gate, since there are only a couple per screen, and open one gate at a time.</p><h2>Tips</h2><ul><li>Scan the whole garden before tapping a gate — there are only a couple of gates per screen, so the butler&#x27;s path is easy to plan.</li><li>Open one gate at a time and watch where the butler walks before opening the next.</li><li>If a tap seems to do nothing, hit the circular restart arrow in the top-right corner to reset the level and try a different order.</li><li>Follow the giant tutorial hand on your first screen — it points at the correct first gate.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Homescapes?</h3><p>Click, or tap on mobile, a gate to open it: that is the entire input the game asks for, per its own instructions. A big red Start button kicks off the level; the speaker icon toggles sound, and the circular arrow icon restarts the level. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Homescapes free?</h3><p>Yes. Homescapes is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Homescapes on mobile?</h3><p>No. Homescapes needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Adventure games"><span>More Adventure games:</span><a href="/game/skyblock-3d">Play Skyblock 3D online</a><a href="/game/noob-vs-zombie">Play Noob vs Zombie online</a><a href="/game/huggy-wuggy-sewer-escape">Play Huggy Wuggy Sewer Escape online</a><a href="/game/deep-space-horror-outpost">Play Deep Space Horror: Outpost online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/adventure.html">More Adventure games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Homescapes Online</h1><p>Forget swapping candies or renovating rooms, because this Homescapes is a small rescue puzzle about getting a cartoon butler home. Level 1 places him on a lawn before a house, blocked by a blue fence gate, while a hand and a green arrow show exactly where to drag. Pull the gate open and he walks through to the house, finishing the level with a purple crystal reward and a NEXT button. Level 2 raises the stakes, trapping him behind boards with fire nearby until a dragged handle releases water that douses the flames.</p><p>Every interaction so far is a drag rather than a tap or a match. The gate needs to be pulled open, and the handle needs to be pulled to start the water, which makes each scene a tiny cause and effect toy. There is no board of tiles, no move counter in view, and no renovation menu between levels, whatever the famous name leads you to expect. Reading the scene correctly matters more than speed, since the useful object is usually the one standing between the butler and safety.</p><p>The charm is genuine but slight. Bright cartoon art, a likeable butler, and rescues that resolve in seconds make this an easy game to understand and finish in short bursts. The flip side is depth: two gentle drags do not prove a long campaign, and failure states or trickier multi step puzzles were not verified. Anyone arriving for the match three and mansion rebuilding of the better known Homescapes will feel misled by the title alone.</p><p>It fits casual puzzle players, younger players, and anyone who enjoys gentle rescue scenes over timers and scores. Match three fans and renovation fans should treat the name as a warning and pick a different game.</p><h2>How to Play</h2><p>Drag the object the scene highlights, such as a fence gate or a handle, and watch the butler react before touching anything else. A hand and green arrow teach the first move, and later scenes expect the same drag gesture. It plays in portrait, so hold your phone upright for the tall garden scenes.</p><h2>Tips</h2><ul><li>Follow the hand and arrow closely on the first level to learn the drag gesture</li><li>Drag one object at a time and let the butler finish walking before the next move</li><li>Look for handles and gates near hazards such as fire or boards</li><li>If a drag does nothing, try a longer pull in the direction the object would swing</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Homescapes?</h3><p>Drag the object the scene highlights, such as a fence gate or a handle, and watch the butler react before touching anything else. A hand and green arrow teach the first move, and later scenes expect the same drag gesture. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Homescapes free?</h3><p>Yes. Homescapes is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Homescapes on mobile?</h3><p>Yes. Homescapes works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Adventure games"><span>More Adventure games:</span><a href="/game/skyblock-3d">Play Skyblock 3D online</a><a href="/game/noob-vs-zombie">Play Noob vs Zombie online</a><a href="/game/huggy-wuggy-sewer-escape">Play Huggy Wuggy Sewer Escape online</a><a href="/game/deep-space-horror-outpost">Play Deep Space Horror: Outpost online</a><a href="/game/talking-tom-gold-run-online">Play Talking Tom Gold Run Online online</a><a href="/game/2156">Play Red boy and Blue Girl Forest Adventure online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/adventure.html">More Adventure games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

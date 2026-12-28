@@ -12,7 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="BlockWorld Parkour is a blocky first-person parkour game in the voxel tradition: hop across floating platforms, dodge the lava." />
+    <meta name="description" content="BlockWorld Parkour puts you in first person inside a blocky course of grey walls, wooden platforms and orange lava, racing a countdown timer." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -63,15 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
 <link rel="canonical" href="https://gamehubstar.com/game/17799" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "BlockWorld Parkour", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/17799", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "BlockWorld Parkour is a blocky first-person parkour game in the voxel tradition: hop across floating platforms, dodge the lava."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play BlockWorld Parkour?", "acceptedAnswer": {"@type": "Answer", "text": "Desktop only: WASD moves, the mouse looks, and Space jumps; the P key pauses. There are no touch controls on a phone, so please play on a computer. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is BlockWorld Parkour free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. BlockWorld Parkour is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play BlockWorld Parkour on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. BlockWorld Parkour needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "BlockWorld Parkour", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/17799", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "BlockWorld Parkour puts you in first person inside a blocky course of grey walls, wooden platforms and orange lava, racing a countdown timer."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play BlockWorld Parkour?", "acceptedAnswer": {"@type": "Answer", "text": "Click to get started, then the on screen prompts suggest tapping, with W, Space and the arrow keys as the obvious keyboard inputs to try. The timer starts after clicking, and REPLAY resets the run when time runs out. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is BlockWorld Parkour free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. BlockWorld Parkour is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play BlockWorld Parkour on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. BlockWorld Parkour needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>BlockWorld Parkour Online</h1><p>Voxel parkour lives or dies on jump feel, and BlockWorld Parkour&#x27;s screenshot suggests the fundamentals are in place: a live run at 15 seconds, platforms with readable edges, and lava that is clearly marked as death. The die-and-restart rule is the right call for the genre; checkpoints would deflate the tension that makes a clean run satisfying. The track-following structure gives each map a readable line, so you are solving jumps rather than wandering. The aesthetic is unapologetically blocky, which keeps the collision readable, the thing that matters most when a jump is measured in pixels.</p><p>The jump feel carries it: readable platforms, clearly marked lava, and a track that turns each map into a puzzle of jumps rather than a wander. Falling means starting over, which keeps every jump honest and every clean run satisfying. The first-person view adds real vertigo to the drops. The limit is scope: precision platforming is the whole game, with no combat, no collectibles mentioned, and no variety beyond the next map. It will not convert anyone who dislikes precision platforming, but for the parkour faithful it is a solid, honest entry with real 3D movement.</p><p>Best for parkour fans and precision-platforming players who enjoy first-person jumping, lava hazards, and clean-run challenges. Less suited to combat seekers, collectible hunters, or anyone after a forgiving game with checkpoints.</p><h2>How to Play</h2><p>Desktop only: WASD moves, the mouse looks, and Space jumps; the P key pauses. There are no touch controls on a phone, so please play on a computer. Precision matters more than speed, so line up each jump before committing, since mid-air correction is minimal. Memorise the lava sections, they are the run-killers, not the jumps.</p><h2>Tips</h2><ul><li>Line up each jump before committing; mid-air correction is minimal.</li><li>Memorize the lava sections; they are the run-killers, not the jumps.</li><li>Use the pause to study a tricky sequence rather than throwing attempts at it.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play BlockWorld Parkour?</h3><p>Desktop only: WASD moves, the mouse looks, and Space jumps; the P key pauses. There are no touch controls on a phone, so please play on a computer. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is BlockWorld Parkour free?</h3><p>Yes. BlockWorld Parkour is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play BlockWorld Parkour on mobile?</h3><p>No. BlockWorld Parkour needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Adventure games"><span>More Adventure games:</span><a href="/game/18096">Play Giant Snowball Rush online</a><a href="/game/18198">Play Squid Game Assassin online</a><a href="/game/18429">Play Monster Wheels Apocalypse online</a><a href="/game/19220">Play Red and Blue Stickman Rope online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/adventure.html">More Adventure games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>BlockWorld Parkour Online</h1><p>BlockWorld Parkour opens on Level 1 from a first person view, a pixel hand at the edge of the screen and a crosshair centred on a blocky course. Grey walls frame wooden platforms, and orange lava fills the gaps below, making the intended route easy to read even before moving. A countdown timer near the top starts around the low twenties, turning a simple hop across platforms into a race. The voxel styling is chunky and plain, but that plainness helps: edges look like edges, and lava clearly means danger.</p><p>Here honesty matters more than enthusiasm, because movement was not verified during testing. Clicking started the timer and the prompt changed to a tap instruction, yet repeated taps plus W, Space and the arrow keys produced no confirmed advance across the first platform. When the countdown ran down, REPLAY reset the timer to twenty four, which at least proves the loop restarts cleanly. Whether the fault lay in pointer lock, focus, or the build itself could not be settled in the session.</p><p>That uncertainty hangs over everything the course promises. The layout itself looks like a fair parkour puzzle, with readable platforms and lava placed as the obvious punishment for a missed jump. A working version would live or die on jump feel, and none of that feel could be judged here. Until movement responds reliably, recommending this as a precision platformer would be guessing, however tidy the block world looks in a still frame.</p><p>It may suit patient parkour fans willing to tinker until the controls engage, and Minecraft style voxel lovers curious about a timed course. Players who want a game that simply works on the first click should choose a proven alternative.</p><h2>How to Play</h2><p>Click to get started, then the on screen prompts suggest tapping, with W, Space and the arrow keys as the obvious keyboard inputs to try. The timer starts after clicking, and REPLAY resets the run when time runs out. It is a landscape game, so keep your screen wide even though reliable movement was not verified in testing.</p><h2>Tips</h2><ul><li>Click once and watch the timer to confirm the run has actually started</li><li>Test movement on the first platform before committing to a lava crossing</li><li>Use REPLAY to reset the countdown instead of waiting for it to expire</li><li>If inputs feel unresponsive, reload the page before judging the course</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play BlockWorld Parkour?</h3><p>Click to get started, then the on screen prompts suggest tapping, with W, Space and the arrow keys as the obvious keyboard inputs to try. The timer starts after clicking, and REPLAY resets the run when time runs out. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is BlockWorld Parkour free?</h3><p>Yes. BlockWorld Parkour is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play BlockWorld Parkour on mobile?</h3><p>No. BlockWorld Parkour needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Adventure games"><span>More Adventure games:</span><a href="/game/18096">Play Giant Snowball Rush online</a><a href="/game/18198">Play Squid Game Assassin online</a><a href="/game/18429">Play Monster Wheels Apocalypse online</a><a href="/game/19220">Play Red and Blue Stickman Rope online</a><a href="/game/20027">Play Hagi Waga attack poppy Playtime Game online</a><a href="/game/22827">Play ParkourCraft online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/adventure.html">More Adventure games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Storm Dash is an endless runner built around momentum: twenty-five worlds, one storm, and a simple rule — don&#x27;t stop running." />
-    <link rel="canonical" href="https://gamehubstar.com/game/storm-dash" />
+    <meta name="description" content="Storm Dash is a side-scrolling runner where a hatted character sprints through Golden Meadows while a tornado chases from the left edge of the screen." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Storm Dash", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/storm-dash", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Storm Dash is an endless runner built around momentum: twenty-five worlds, one storm, and a simple rule — don't stop running."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Storm Dash?", "acceptedAnswer": {"@type": "Answer", "text": "Tap PLAY on the main menu to start an endless run, and CLAIM on the daily reward card to collect your streak coins. The menu asks players to rotate the phone sideways for the full view — in portrait, only the menus were reachable during the playtest. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Storm Dash free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Storm Dash is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Storm Dash on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Storm Dash needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/storm-dash" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Storm Dash", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/storm-dash", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Storm Dash is a side-scrolling runner where a hatted character sprints through Golden Meadows while a tornado chases from the left edge of the screen."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Storm Dash?", "acceptedAnswer": {"@type": "Answer", "text": "Use A and D, or the arrow keys, to move left and right, and press Space to jump, exactly as the signs in the level suggest. No touch buttons appeared during testing, so a keyboard is the reliable way to play. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Storm Dash free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Storm Dash is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Storm Dash on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Storm Dash needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Storm Dash Online</h1><p>The storm never appears on screen during the menus — but its economy does. Storm Dash introduces itself as an endless runner with a simple creed: &#x27;Twenty-five worlds. One storm. Don&#x27;t stop running.&#x27; Around that promise sits a surprisingly complete progression shell. A daily reward ladder pays 50 coins on Day 1 and climbs to 1000 by Day 7, with the card bluntly asking you to come back tomorrow to keep the streak. The upgrades tab offers Magnet (extending its pull from 6 to 8 seconds at level 1, priced at 150 coins) and Storm Breaker (an unstoppable rush growing from 3.0 to 3.8 seconds), each with five visible levels. Missions feed a 225-star track — the observed one asks players to bounce on 3 springs — and a rank multiplier ticks the coin earnings upward. That is a lot of structure for an arcade runner, and it is all verified in the playtest&#x27;s own interface text. The honest limitation is platform: the game asks for landscape orientation, and in portrait only the menus were reachable, so mobile players will need to rotate or switch to desktop. Within that frame, Storm Dash reads as a runner that wants to be a habit — the running may be endless, but the daily card is the real boss fight.</p><h2>How to Play</h2><p>Tap PLAY on the main menu to start an endless run, and CLAIM on the daily reward card to collect your streak coins. The menu asks players to rotate the phone sideways for the full view — in portrait, only the menus were reachable during the playtest. A gear icon opens settings, and tabs for UPGRADES, HEROES, and MISSIONS sit on the main screen between runs.</p><h2>Tips</h2><ul><li>- Claim the daily reward every day — Day 1 pays 50 coins and the streak climbs toward 1000 by Day 7.</li><li>- The first Magnet upgrade costs 150 coins and stretches its pull from 6 to 8 seconds — the cheapest real power spike.</li><li>- Chase missions like &#x27;bounce on 3 springs&#x27;; they feed the 225-star progression track.</li><li>- Rotate the phone sideways as the menu asks — portrait mode only reached the menus in testing.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Storm Dash?</h3><p>Tap PLAY on the main menu to start an endless run, and CLAIM on the daily reward card to collect your streak coins. The menu asks players to rotate the phone sideways for the full view — in portrait, only the menus were reachable during the playtest. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Storm Dash free?</h3><p>Yes. Storm Dash is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Storm Dash on mobile?</h3><p>No. Storm Dash needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Arcade games"><span>More Arcade games:</span><a href="/game/knock-balls">Play Knock Balls online</a><a href="/game/dash-amp-boat">Play Dash &amp; Boat online</a><a href="/game/garfield-rush">Play Garfield Rush online</a><a href="/game/super-ball-blast">Play Super Ball Blast online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/arcade.html">More Arcade games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Storm Dash Online</h1><p>Golden Meadows is a cheerful place to be chased through. Level 1 stretches across green grassland under puffy clouds, with trees, wooden signs and low brick walls marking the route, and the whole scene is labelled as a 200 metre run. Your character, wearing a hat, starts near the left while a tornado spins in behind, turning an ordinary side-scrolling jog into a race against weather. Coins sit along the path, and the heads-up display tracks distance in metres alongside a percentage for the level, which ticked upward as the run got moving.</p><p>Movement is deliberately old-school. Signs in the level spell out A and D for direction and Space for jumping, and those keys worked in testing: holding right carried the character forward while Space lifted him clear of the ground. No touch buttons appeared on screen, so this is a keyboard runner first, whatever device the page is opened on. The menu around it is fuller than the run itself, offering Shop, Missions, Stats, Settings and Daily Rewards beside the Play button.</p><p>That surrounding structure is both the appeal and the question mark. A mission to stomp five slimes, a star total shown out of 225 and a coin balance of fifty all suggest reasons to replay beyond beating your own distance. In a short test, though, coin collection, slime stomping and reaching the finish were not confirmed, and the coins stayed at zero while running. The chase itself reads clearly and looks bright, but how much variety later ground adds remains unproven.</p><p>Storm Dash fits keyboard players who like light platform running with missions attached. Touch-only players, and anyone wanting the storm to be more than a pursuer at the edge of the screen, may find it narrower than its menu promises.</p><h2>How to Play</h2><p>Use A and D, or the arrow keys, to move left and right, and press Space to jump, exactly as the signs in the level suggest. No touch buttons appeared during testing, so a keyboard is the reliable way to play. It plays in landscape, so use a wide screen or turn the phone sideways.</p><h2>Tips</h2><ul><li>Keep moving right, because the tornado stays behind you on the left and punishes hesitation.</li><li>Use Space early for brick walls and raised ground instead of running straight into them.</li><li>Check the MISSIONS screen between runs, since tasks such as stomping slimes give a run a target beyond distance.</li><li>Watch the distance and percentage readout at the top to see whether each attempt is actually getting further.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Storm Dash?</h3><p>Use A and D, or the arrow keys, to move left and right, and press Space to jump, exactly as the signs in the level suggest. No touch buttons appeared during testing, so a keyboard is the reliable way to play. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Storm Dash free?</h3><p>Yes. Storm Dash is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Storm Dash on mobile?</h3><p>No. Storm Dash needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Arcade games"><span>More Arcade games:</span><a href="/game/knock-balls">Play Knock Balls online</a><a href="/game/dash-amp-boat">Play Dash &amp; Boat online</a><a href="/game/garfield-rush">Play Garfield Rush online</a><a href="/game/super-ball-blast">Play Super Ball Blast online</a><a href="/game/run-of-life-3d-game">Play Run Of Life 3D Game online</a><a href="/game/kids-games-collection">Play Kids Games Collection online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/arcade.html">More Arcade games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

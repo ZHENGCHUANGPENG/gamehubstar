@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Stickman Race 3D is a colorful 3D racing game where stickman runners compete across winding tracks with red-and-white barriers." />
-    <link rel="canonical" href="https://gamehubstar.com/game/stickman-race-3d" />
+    <meta name="description" content="Stickman Race 3D lines stick figures up on red, green and yellow 3D lanes and sends them auto-running when you press PLAY." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Stickman Race 3D", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/stickman-race-3d", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Stickman Race 3D is a colorful 3D racing game where stickman runners compete across winding tracks with red-and-white barriers."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Stickman Race 3D?", "acceptedAnswer": {"@type": "Answer", "text": "The screenshots show a blue circular play button to start the race and a name entry field before each heat. On mobile, touch and drag to steer your stickman around the track. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Stickman Race 3D free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Stickman Race 3D is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Stickman Race 3D on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Stickman Race 3D needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/stickman-race-3d" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Stickman Race 3D", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/stickman-race-3d", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Stickman Race 3D lines stick figures up on red, green and yellow 3D lanes and sends them auto-running when you press PLAY."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Stickman Race 3D?", "acceptedAnswer": {"@type": "Answer", "text": "Press PLAY to start the race, after which the stickmen run on their own down their coloured lanes. Taps, arrow keys, Space and W were all tried without a confirmed effect, so the core control remains unverified and should not be assumed. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Stickman Race 3D free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Stickman Race 3D is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Stickman Race 3D on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Stickman Race 3D needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Stickman Race 3D Online</h1><p>There is something immediately cheerful about the way Stickman Race 3D presents itself. The pre-race screen asks for your name with three exclamation marks, the grandstand is packed with tiny spectators, and the whole circuit looks like it was built from toy blocks in primary colors. Then the blue play button drops you onto a winding 3D track where a pack of stickman runners jostles for position. The handling sits in that sweet spot between slippery and grippy: steering feels loose enough that corners demand attention, but never so loose that you feel cheated when you clip a barrier. What the screenshots make clear is that this is a position race, not a time trial. Rival runners crowd the track, the red-and-white barriers define harsh limits, and the wide main straight past the grandstand is where passes actually happen. The developer frames it as winning across rounds and eliminating opponents, which matches the heat-based structure on screen. Races are short, restarts are instant, and the whole loop respects your time. For anyone wanting to play Stickman Race 3D online free, this is the rare browser racer that understands its job: get on the track, fight for first, and be back at the name screen in two minutes. The cartoon visuals will not impress anyone, but the racing itself has an honest, scrappy charm.</p><h2>How to Play</h2><p>The screenshots show a blue circular play button to start the race and a name entry field before each heat. On mobile, touch and drag to steer your stickman around the track. The developer notes mouse or touch as the input method, so expect click-and-drag steering on desktop as well.</p><h2>Tips</h2><ul><li>- Type a short name at the entry screen so you can spot your runner in the pack once the heat starts.</li><li>- Hold the inside line through the banked corners visible in the screenshots, since the red-and-white barriers punish wide swings.</li><li>- Do not swerve for every rival; the track screenshots show a clean racing line matters more than bumping opponents.</li><li>- Watch the grandstand straight for the best overtaking stretch, as it is the widest section of the circuit shown.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Stickman Race 3D?</h3><p>The screenshots show a blue circular play button to start the race and a name entry field before each heat. On mobile, touch and drag to steer your stickman around the track. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Stickman Race 3D free?</h3><p>Yes. Stickman Race 3D is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Stickman Race 3D on mobile?</h3><p>No. Stickman Race 3D needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Sports games"><span>More Sports games:</span><a href="/game/891">Play Backflip Parkour online</a><a href="/game/957">Play Archery Training online</a><a href="/game/1042">Play Soccer Physics Online online</a><a href="/game/1245">Play Basketball Master online</a><a href="/game/1386">Play Basketball Run Shots online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/sports.html">More Sports games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Stickman Race 3D Online</h1><p>The starting line is the clearest thing Stickman Race 3D offers: three broad lanes in red, green and yellow, a stick figure standing in each, and a large PLAY button with a PLAYER option beside it. Pressing play sets everyone running automatically, the camera following the pack down the track. The player figure, in the yellow lane, was already lagging as the rivals pulled ahead, and within about twenty seconds they had disappeared from view entirely, leaving a replay icon and no sign of a rank, timer or finish position.</p><p>That missing feedback is the central problem, because the control scheme never revealed itself. Taps on the screen, arrow keys, Space and W were each tried, and none produced a confirmed change in speed or lane. Text at the bottom of the screen was cropped, the race label was partly cut off, and the PLAYER button went unexplored, so whatever input the game expects was not established. A racing game whose steering or sprinting cannot be found asks a lot of patience from anyone opening it cold.</p><p>What does work is the presentation at a glance: bold lane colours, simple figures and an instant start make the idea readable in seconds, and the auto-running pack gives a brief sense of competition. Against that, a race you may not be able to influence, with no visible standings and rivals who vanish ahead, struggles to feel like a contest. Whether later races, other modes or a working control method redeem it is genuinely unknown from this test.</p><p>Stickman Race 3D may suit curious players willing to experiment to find how, or whether, the runner responds. Anyone wanting a clear, controllable sprint with visible placings should treat this one with caution.</p><h2>How to Play</h2><p>Press PLAY to start the race, after which the stickmen run on their own down their coloured lanes. Taps, arrow keys, Space and W were all tried without a confirmed effect, so the core control remains unverified and should not be assumed. It plays in landscape, so use a wide screen or turn the phone sideways.</p><h2>Tips</h2><ul><li>Watch your own lane first, since the player figure started behind the rivals and the gap is the story of the race.</li><li>Try inputs one at a time and watch for any visible response, because no control was confirmed in testing.</li><li>Do not expect a rank or timer readout, as none appeared while the rivals pulled away.</li><li>Use the replay option after a race to retry quickly rather than hunting for a results screen that may not exist.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Stickman Race 3D?</h3><p>Press PLAY to start the race, after which the stickmen run on their own down their coloured lanes. Taps, arrow keys, Space and W were all tried without a confirmed effect, so the core control remains unverified and should not be assumed. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Stickman Race 3D free?</h3><p>Yes. Stickman Race 3D is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Stickman Race 3D on mobile?</h3><p>No. Stickman Race 3D needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Sports games"><span>More Sports games:</span><a href="/game/891">Play Backflip Parkour online</a><a href="/game/957">Play Archery Training online</a><a href="/game/1042">Play Soccer Physics Online online</a><a href="/game/1245">Play Basketball Master online</a><a href="/game/1386">Play Basketball Run Shots online</a><a href="/game/1741">Play Basketball Strike online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/sports.html">More Sports games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

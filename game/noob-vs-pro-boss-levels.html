@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Noob vs Pro - Boss Levels is a blocky zombie showdown built around fighting through undead levels to face off against zombie bosses." />
-    <link rel="canonical" href="https://gamehubstar.com/game/noob-vs-pro-boss-levels" />
+    <meta name="description" content="Noob vs Pro - Boss Levels is a blocky side-scrolling action game with a sword-carrying hero, hearts, coins and TNT buttons on screen." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Noob vs Pro - Boss Levels", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/noob-vs-pro-boss-levels", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Noob vs Pro - Boss Levels is a blocky zombie showdown built around fighting through undead levels to face off against zombie bosses."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Noob vs Pro - Boss Levels?", "acceptedAnswer": {"@type": "Answer", "text": "The developer's control list uses arrow keys for movement, Z to jump, X to fire, and Space for TNT, with V, B, N, and M set aside for weapon swaps — sword, AK-47, bazooka, and map. Our trial only captured the game's animated opening screen, so no touch buttons or on-screen key prompts ever appeared to confirm them. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Noob vs Pro - Boss Levels free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Noob vs Pro - Boss Levels is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Noob vs Pro - Boss Levels on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Noob vs Pro - Boss Levels needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/noob-vs-pro-boss-levels" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Noob vs Pro - Boss Levels", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/noob-vs-pro-boss-levels", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Noob vs Pro - Boss Levels is a blocky side-scrolling action game with a sword-carrying hero, hearts, coins and TNT buttons on screen."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Noob vs Pro - Boss Levels?", "acceptedAnswer": {"@type": "Answer", "text": "Hold the on-screen left and right buttons to move, tap jump to leap, and use the X, TNT and SUPER TNT buttons for attacks, all of which responded to touch in testing. A shop button and exit icon sit in the HUD beside five hearts and the coin counter. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Noob vs Pro - Boss Levels free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Noob vs Pro - Boss Levels is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Noob vs Pro - Boss Levels on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Noob vs Pro - Boss Levels works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Noob vs Pro - Boss Levels Online</h1><p>Two blocky zombies shuffle in from opposite edges of a sunlit field while a pixel explosion bursts overhead — that first screen tells you exactly what kind of minecraft boss fight game online this wants to be. Noob vs Pro - Boss Levels continues the long-running Noob vs Pro series with a simple pitch: push through zombie-infested levels and take on the zombie bosses at the end. Our trial only reached the animated opening screen, so the deeper promises — zombie mazes, coin pickups, weapon upgrades — stayed unverified on our end. What did show was promising: chunky Minecraft-style character models with glowing white eyes, a bright cartoon landscape dotted with round green trees, and a title card that jitters like it cannot wait to start. The developer&#x27;s control list points to arrow-key movement with dedicated keys for jumping, firing, TNT, and weapon swaps, which reads like a classic keyboard-driven browser shooter. If you want a minecraft boss fight game online to play free in a spare tab, this one wears its inspirations openly: blocky worlds, the undead, and big explosions. Just know the shooting itself never appeared in our session — only the build-up. For series fans, that build-up still carries real charm.</p><h2>How to Play</h2><p>The developer&#x27;s control list uses arrow keys for movement, Z to jump, X to fire, and Space for TNT, with V, B, N, and M set aside for weapon swaps — sword, AK-47, bazooka, and map. Our trial only captured the game&#x27;s animated opening screen, so no touch buttons or on-screen key prompts ever appeared to confirm them. On desktop the layout reads like a classic keyboard-driven browser shooter. Check the in-game prompts once a level loads before trusting these keys.</p><h2>Tips</h2><ul><li>- Both flanks stay active — the opening screen shows zombies shuffling in from each edge, so do not camp facing one direction.</li><li>- Save the big bang for crowds: that pixel explosion in the sky is the game&#x27;s signature telegraph, and area damage beats single shots when zombies cluster.</li><li>- Keep moving along the grass line — the open field has no cover, so a standing target gets boxed in from both sides.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Noob vs Pro - Boss Levels?</h3><p>The developer&#x27;s control list uses arrow keys for movement, Z to jump, X to fire, and Space for TNT, with V, B, N, and M set aside for weapon swaps — sword, AK-47, bazooka, and map. Our trial only captured the game&#x27;s animated opening screen, so no touch buttons or on-screen key prompts ever appeared to confirm them. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Noob vs Pro - Boss Levels free?</h3><p>Yes. Noob vs Pro - Boss Levels is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Noob vs Pro - Boss Levels on mobile?</h3><p>No. Noob vs Pro - Boss Levels needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Shooting games"><span>More Shooting games:</span><a href="/game/100">Play Rocket Clash 3D online</a><a href="/game/1214">Play Stickman Gun Shooter 3D online</a><a href="/game/1265">Play Winter Clash 3D online</a><a href="/game/1986">Play Slendrina Must Die: The Asylum online</a><a href="/game/2575">Play Combat Zombie Warfare online</a><a href="/game/2588">Play PGA3 Survival online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/shooting.html">More Shooting games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Noob vs Pro - Boss Levels Online</h1><p>Pressing the single PLAY button over a blocky lava background drops you straight into a side-scrolling level with no menu clutter. The HUD shows five hearts, a coin counter at zero, a SHOP button and an exit icon, while touch controls for left, right, jump, X, TNT and SUPER TNT line the screen edges. Holding right moved the sword-carrying character smoothly as the camera scrolled past trees, grass and a brick building, and the jump and X buttons responded when tapped. Near the top of that building stood a black-suited figure holding a blue-glowing weapon, an intriguing sight, though whether it is a boss was not confirmed during this session.</p><p>Touch control is the pleasant surprise: movement, jumping and the attack buttons are all reachable on a phone, so no keyboard is required. The blocky art style is bright and readable, and the level layout gives you open ground to learn the controls before reaching the building. However, actual fighting, how TNT behaves, what the shop sells, and how a level ends were not verified here, so the core combat loop remains unproven. The SUPER TNT counter sitting at zero also suggests some abilities may be locked or consumable.</p><p>For fans of blocky noob-versus-pro style games, the presentation alone will feel familiar and inviting, and the promise of boss encounters gives a reason to push right. Against that, anyone wanting confirmed, polished combat should note how much of that side went untested in this session. The hearts and coins in the HUD at least make progress and damage easy to track at a glance.</p><p>Try this if you enjoy light blocky platform action on a phone and like exploring toward a mysterious figure. Skip it if you need proven boss fights before committing your time.</p><h2>How to Play</h2><p>Hold the on-screen left and right buttons to move, tap jump to leap, and use the X, TNT and SUPER TNT buttons for attacks, all of which responded to touch in testing. A shop button and exit icon sit in the HUD beside five hearts and the coin counter. Play in landscape, since the side-scrolling level needs the wider view.</p><h2>Tips</h2><ul><li>Hold right to keep momentum while the camera scrolls, and release before hazards rather than tapping repeatedly.</li><li>Test the jump and X attack in open ground first so you know their reach before reaching the building.</li><li>Keep an eye on the five hearts and coin counter, since both sit in the HUD throughout.</li><li>Approach the brick building cautiously, because the figure on top was not confirmed as a boss in testing.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Noob vs Pro - Boss Levels?</h3><p>Hold the on-screen left and right buttons to move, tap jump to leap, and use the X, TNT and SUPER TNT buttons for attacks, all of which responded to touch in testing. A shop button and exit icon sit in the HUD beside five hearts and the coin counter. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Noob vs Pro - Boss Levels free?</h3><p>Yes. Noob vs Pro - Boss Levels is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Noob vs Pro - Boss Levels on mobile?</h3><p>Yes. Noob vs Pro - Boss Levels works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Shooting games"><span>More Shooting games:</span><a href="/game/100">Play Rocket Clash 3D online</a><a href="/game/1214">Play Stickman Gun Shooter 3D online</a><a href="/game/1265">Play Winter Clash 3D online</a><a href="/game/1986">Play Slendrina Must Die: The Asylum online</a><a href="/game/2575">Play Combat Zombie Warfare online</a><a href="/game/2588">Play PGA3 Survival online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/shooting.html">More Shooting games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

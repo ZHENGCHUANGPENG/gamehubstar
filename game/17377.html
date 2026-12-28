@@ -12,7 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Zombie Hell Shooter drops you into a savage, ruined city filled with mindless horrors, where escape is not an option and the fight has to go on." />
+    <meta name="description" content="Zombie Hell Shooter is a first-person zombie shooter that opens on a soldier, a helicopter and a radiation banner, with Gun Power." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -68,13 +158,13 @@
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
 <link rel="canonical" href="https://gamehubstar.com/game/17377" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Zombie Hell Shooter", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/17377", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Zombie Hell Shooter drops you into a savage, ruined city filled with mindless horrors, where escape is not an option and the fight has to go on."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Zombie Hell Shooter?", "acceptedAnswer": {"@type": "Answer", "text": "On PC, click to shoot at the horrors approaching through the ruined city, using the mouse to aim and fire. On mobile, the control is tap to shoot, as stated in the game's instructions, and the touch test confirmed the game responds to taps on screen. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Zombie Hell Shooter free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Zombie Hell Shooter is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Zombie Hell Shooter on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Zombie Hell Shooter works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Zombie Hell Shooter", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/17377", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Zombie Hell Shooter is a first-person zombie shooter that opens on a soldier, a helicopter and a radiation banner, with Gun Power."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Zombie Hell Shooter?", "acceptedAnswer": {"@type": "Answer", "text": "Press START from the menu to enter a corridor-style first-person view with a gun at the bottom of the screen and zombies closing in ahead. Aim and fire were not cleanly verified in testing because ads covered much of the live run, so treat any tap or click shooting as unconfirmed here. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Zombie Hell Shooter free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Zombie Hell Shooter is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Zombie Hell Shooter on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Zombie Hell Shooter needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 <link rel="stylesheet" href="/assets/player-v2.css?v=20261219h" />
 </head>
   <body>
-    <section class="ghs-pv2" data-ghs-pv2 data-game-id="17377" data-orientation="landscape" data-touch-ready="2" data-ad-exclusion-px="150" aria-label="Play Zombie Hell Shooter"><div class="ghs-pv2-stage"><img class="ghs-pv2-cover" src="/assets/covers-v2/17377.webp" width="512" height="384" fetchpriority="high" alt="Zombie Hell Shooter cover" onerror="this.onerror=function(){this.hidden=true;var c=this.parentNode.querySelector('.ghs-pv2-cover-fallback');if(c)c.hidden=false;};this.src='https://img.gamemonetize.com/h4mxfxewzirvu1xidb9gxssj25506736/512x384.jpg'" /><div class="ghs-pv2-cover-fallback" hidden role="img" aria-label="Zombie Hell Shooter cover"><span class="ghs-pv2-cover-fallback-title">Zombie Hell Shooter</span><span class="ghs-pv2-cover-fallback-sub">Cover unavailable — tap Play to start</span></div><button class="ghs-pv2-play" type="button" aria-label="Play Zombie Hell Shooter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play</button><div class="ghs-pv2-skeleton" hidden role="status"><div class="ghs-pv2-spinner" aria-hidden="true"></div><p>Loading game... a short sponsor ad may play first, usually 3–8s in total</p></div><div class="ghs-pv2-frame-slot"></div><button class="ghs-pv2-close" type="button" hidden aria-label="Close fullscreen">&times;</button></div><div class="ghs-pv2-toolbar" hidden><button class="ghs-pv2-reload" type="button">Reload</button><button class="ghs-pv2-report" type="button">Report Broken</button><button class="ghs-pv2-fs" type="button">Fullscreen</button></div><div class="ghs-pv2-timeout" hidden role="alert"><span>Still loading? A sponsor ad or slow connection can delay the start.</span><button class="ghs-pv2-reload" type="button">Reload</button><button class="ghs-pv2-report" type="button">Report Broken</button><a href="/category/shooting.html">Play Similar</a></div><p class="ghs-pv2-phoneonly" hidden>This is a portrait game made for phones. Open this page on your phone to play it upright.</p></section><script type="application/json" id="ghs-pv2-config">{"gameId": "17377", "title": "Zombie Hell Shooter", "srcB64": "aHR0cHM6Ly9odG1sNS5nYW1lbW9uZXRpemUuY28vaDRteGZ4ZXd6aXJ2dTF4aWRiOWd4c3NqMjU1MDY3MzYv", "source": "gamemonetize", "touchReady": 2, "touchSource": "derived:support-fields", "orientation": "landscape", "category": "shooting", "adExclusionPx": 150, "pcSupport": "supported", "strongKeyboard": false}</script>
-    <div id="root"><h1>Zombie Hell Shooter Online</h1><p>A ruined city overrun by mindless horrors is the whole stage here, and Zombie Hell Shooter wastes no time dressing it up. You are dropped into the aftermath of a long fight with one clear task: keep fighting, because there is no way out except through. The weapon in your hands is framed as your only hope of survival, and that framing sets the tone for every moment that follows. Shooting is the core interaction, kept deliberately simple with a tap-to-shoot control scheme that suits short sessions on a phone. The appeal lies in that simplicity rather than in layered systems: you aim, you fire, and you try to outlast whatever the city throws at you. The atmosphere does a lot of the work, with the savage, ruined setting giving each encounter a sense of desperation that a plain arena shooter would lack. Because the game does not ask you to learn complex mechanics first, it is easy to start and easy to return to for a quick round. Its strength is focus: one setting, one goal, and a fight that must go on. That single-minded focus also makes the game easy to dip into: there is no long setup to remember, only the ruined city, the approaching horrors, and the weapon in your hands.</p><h2>How to Play</h2><p>On PC, click to shoot at the horrors approaching through the ruined city, using the mouse to aim and fire. On mobile, the control is tap to shoot, as stated in the game&#x27;s instructions, and the touch test confirmed the game responds to taps on screen. The landscape layout suits this style of play, giving a wide view of the city while you shoot. There are no further control inputs described in the official instructions, so the whole game revolves around that single shooting action.</p><h2>Tips</h2><ul><li>Keep firing steadily rather than waiting for a perfect moment, since the horrors keep advancing.</li><li>Stay focused on what is closest to you first, as the ruined city leaves little room to retreat.</li><li>Play in short bursts to keep your reactions sharp during longer survival runs.</li><li>Use the landscape phone layout to keep a wide view of the action around you.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Zombie Hell Shooter?</h3><p>On PC, click to shoot at the horrors approaching through the ruined city, using the mouse to aim and fire. On mobile, the control is tap to shoot, as stated in the game&#x27;s instructions, and the touch test confirmed the game responds to taps on screen. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Zombie Hell Shooter free?</h3><p>Yes. Zombie Hell Shooter is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Zombie Hell Shooter on mobile?</h3><p>Yes. Zombie Hell Shooter works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Shooting games"><span>More Shooting games:</span><a href="/game/18388">Play Deep Space Horror: Outpost online</a><a href="/game/18522">Play Squid Gun Fest online</a><a href="/game/18821">Play Zombie Reform online</a><a href="/game/19346">Play MineWar Soldiers vs Zombies online</a><a href="/game/19787">Play Shooting Blocky Combat Swat GunGame Survival online</a><a href="/game/20191">Play Monsters Attack Impostor Squad online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/shooting.html">More Shooting games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <section class="ghs-pv2" data-ghs-pv2 data-game-id="17377" data-orientation="portrait" data-touch-ready="1" data-ad-exclusion-px="150" aria-label="Play Zombie Hell Shooter"><p class="ghs-pv2-touch-hint" hidden role="note">Best played on PC keyboard (WASD). Touch controls may not work well on this one &mdash; you can still try, or pick a touch-friendly game below.</p><div class="ghs-pv2-stage"><img class="ghs-pv2-cover" src="/assets/covers-v2/17377.webp" width="512" height="384" fetchpriority="high" alt="Zombie Hell Shooter cover" onerror="this.onerror=function(){this.hidden=true;var c=this.parentNode.querySelector('.ghs-pv2-cover-fallback');if(c)c.hidden=false;};this.src='https://img.gamemonetize.com/h4mxfxewzirvu1xidb9gxssj25506736/512x384.jpg'" /><div class="ghs-pv2-cover-fallback" hidden role="img" aria-label="Zombie Hell Shooter cover"><span class="ghs-pv2-cover-fallback-title">Zombie Hell Shooter</span><span class="ghs-pv2-cover-fallback-sub">Cover unavailable &mdash; tap Play to start</span></div><button class="ghs-pv2-play" type="button" aria-label="Play Zombie Hell Shooter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play</button><div class="ghs-pv2-skeleton" hidden role="status"><div class="ghs-pv2-spinner" aria-hidden="true"></div><p>Loading game... a short sponsor ad may play first, usually 3–8s in total</p></div><div class="ghs-pv2-frame-slot"></div><button class="ghs-pv2-close" type="button" hidden aria-label="Close fullscreen">&times;</button></div><div class="ghs-pv2-toolbar" hidden><button class="ghs-pv2-reload" type="button">Reload</button><button class="ghs-pv2-report" type="button">Report Broken</button><button class="ghs-pv2-fs" type="button">Fullscreen</button></div><div class="ghs-pv2-timeout" hidden role="alert"><span>Still loading? A sponsor ad or slow connection can delay the start.</span><button class="ghs-pv2-reload" type="button">Reload</button><button class="ghs-pv2-report" type="button">Report Broken</button><a href="/category/shooting.html">Play Similar</a></div><p class="ghs-pv2-phoneonly" hidden>This is a portrait game made for phones. Open this page on your phone to play it upright.</p><div class="ghs-pv2-desktop-alts" hidden><p class="ghs-pv2-touch-alts-title">Play these shooting games on desktop instead</p><div class="ghs-pv2-alt-grid"><a class="ghs-pv2-alt-card" href="/game/10056"><span>Among Shooter Online</span></a><a class="ghs-pv2-alt-card" href="/game/2575"><span>Combat Zombie Warfare</span></a><a class="ghs-pv2-alt-card" href="/game/9436"><span>Free Fire 2</span></a><a class="ghs-pv2-alt-card" href="/game/13215"><span>Minecraft Archer</span></a></div></div></section><script type="application/json" id="ghs-pv2-config">{"gameId": "17377", "title": "Zombie Hell Shooter", "srcB64": "aHR0cHM6Ly9odG1sNS5nYW1lbW9uZXRpemUuY28vaDRteGZ4ZXd6aXJ2dTF4aWRiOWd4c3NqMjU1MDY3MzYv", "source": "gamemonetize", "touchReady": 1, "touchSource": "top150-touch", "orientation": "portrait", "pcSupport": "phone_only", "strongKeyboard": false, "category": "shooting", "adExclusionPx": 150}</script>
+    <div id="root"><h1>Zombie Hell Shooter Online</h1><p>The menu does most of the scene-setting before any zombie appears: a soldier in front of a helicopter, a radiation warning banner across the top, and a row of figures reading Gun Power 86, Damage 115 and Money 128 beside a Level 1 marker. Pressing START drops into a first-person corridor where a horde of zombies shuffles toward the gun visible at the bottom of the frame. In testing that view lasted only briefly. One run was covered by an ad while it played out behind it, and both attempts ended the same way, on a FAILED screen for Level 1 showing ten kills and a money total that had crept upward.</p><p>That brevity shapes everything that can honestly be said about the controls. The portrait layout and the on-screen gun suggest tapping or clicking to shoot at what approaches, but aim and fire could not be isolated cleanly because the action kept disappearing under advertising. What is visible is the framing: a narrow corridor, enemies coming head-on, and a kill counter that gives each short attempt a simple score to beat.</p><p>As a package it is more promising than proven. The menu art and stat readouts hint at progression between runs, yet no weapon change, health system or level clear was verified, and rounds ending so fast leaves little room to learn enemy behaviour. The upside is immediacy, since there is no lengthy setup between the menu and the horde. The downside is that ad interruptions and abrupt failures can make a session feel decided before it really starts.</p><p>Zombie Hell Shooter suits players who want a quick, portrait zombie shooter and can tolerate rough edges and interruptions. Anyone expecting a measured campaign or clearly explained upgrades should approach it as a brief arcade blast instead.</p><h2>How to Play</h2><p>Press START from the menu to enter a corridor-style first-person view with a gun at the bottom of the screen and zombies closing in ahead. Aim and fire were not cleanly verified in testing because ads covered much of the live run, so treat any tap or click shooting as unconfirmed here. It plays in portrait, so hold the phone upright.</p><h2>Tips</h2><ul><li>Expect a short round rather than a long survival session, since tested runs ended quickly on the FAILED screen.</li><li>Watch the kill count and money total on the results screen to judge whether a run actually improved.</li><li>Do not assume the Gun Power and Damage figures on the menu explain themselves, because no upgrade step was verified.</li><li>Give the game a second start if an ad covers the opening, as the first tested run was largely hidden that way.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Zombie Hell Shooter?</h3><p>Press START from the menu to enter a corridor-style first-person view with a gun at the bottom of the screen and zombies closing in ahead. Aim and fire were not cleanly verified in testing because ads covered much of the live run, so treat any tap or click shooting as unconfirmed here. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Zombie Hell Shooter free?</h3><p>Yes. Zombie Hell Shooter is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Zombie Hell Shooter on mobile?</h3><p>No. Zombie Hell Shooter needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Shooting games"><span>More Shooting games:</span><a href="/game/18388">Play Deep Space Horror: Outpost online</a><a href="/game/18522">Play Squid Gun Fest online</a><a href="/game/18821">Play Zombie Reform online</a><a href="/game/19346">Play MineWar Soldiers vs Zombies online</a><a href="/game/19787">Play Shooting Blocky Combat Swat GunGame Survival online</a><a href="/game/20191">Play Monsters Attack Impostor Squad online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/shooting.html">More Shooting games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>

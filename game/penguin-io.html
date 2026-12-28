@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Penguin.io is a last-penguin-standing arena battler on drifting ice floes: outmaneuver rival penguins until you are the only one left dry." />
-    <link rel="canonical" href="https://gamehubstar.com/game/penguin-io" />
+    <meta name="description" content="Penguin.io is an ice-arena survival game whose menu shows a penguin beside a big blue play button, with matches ending on a YOU LOST card." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Penguin.io", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/penguin-io", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Penguin.io is a last-penguin-standing arena battler on drifting ice floes: outmaneuver rival penguins until you are the only one left dry."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Penguin.io?", "acceptedAnswer": {"@type": "Answer", "text": "Steer your penguin across the ice floes with touch on mobile or mouse on desktop. The bird follows your input as you move between floes and dodge rival penguins. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Penguin.io free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Penguin.io is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Penguin.io on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Penguin.io needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/penguin-io" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Penguin.io", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/penguin-io", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Penguin.io is an ice-arena survival game whose menu shows a penguin beside a big blue play button, with matches ending on a YOU LOST card."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Penguin.io?", "acceptedAnswer": {"@type": "Answer", "text": "Tap the blue play button on the menu to enter a match, and expect to guide your penguin around the ice once play begins, though steering could not be confirmed because ads covered the live action. Pressing space had no visible effect during the test. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Penguin.io free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Penguin.io is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Penguin.io on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Penguin.io needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Penguin.io Online</h1><p>Penguin.io is a last-penguin-standing arena battler played out on drifting ice floes. The top of the screen carries the only number that matters - PENGUIN LEFT - ticking down as rivals get bumped off the ice and into the water. Your penguin waddles between floes while others do the same, and the whole match is a slow squeeze: fewer floes, less room, more elbows. The test run ended on the defeat panel, and it tells you everything about the loop: a crowned YOU LOST! card, POSITION: 6, a leaderboard button to check where you landed, and a replay button sitting right next to it because the game knows you will tap it. Six out of the lobby is not winning, but it is proof the match actually plays - penguins moved, the counter dropped, somebody got crowned and it was not you. Controls are deliberately simple: steer with touch or mouse and let positioning do the talking. There are no power-ups to memorize, no complex combos, just ice, water, and the arithmetic of being the last bird dry. Matches resolve quickly, which makes the one-more-run pull hard to resist. If you like arena games where reading the crowd beats fast fingers, this frozen lobby delivers.</p><h2>How to Play</h2><p>Steer your penguin across the ice floes with touch on mobile or mouse on desktop. The bird follows your input as you move between floes and dodge rival penguins.</p><h2>Tips</h2><ul><li>Stay on the ice - the water around the floes is where runs end.</li><li>Keep moving; a stationary penguin is an easy target for rivals.</li><li>Watch the PENGUIN LEFT counter to feel how close the match is to ending.</li><li>Lost at position 6? Hit the replay button and jump straight back in.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Penguin.io?</h3><p>Steer your penguin across the ice floes with touch on mobile or mouse on desktop. The bird follows your input as you move between floes and dodge rival penguins. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Penguin.io free?</h3><p>Yes. Penguin.io is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Penguin.io on mobile?</h3><p>No. Penguin.io needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Io games"><span>More Io games:</span><a href="/game/trafficcontrol-io">Play TrafficControl.io online</a><a href="/game/78">Play Airplane IO online</a><a href="/game/89">Play Snaker.io online</a><a href="/game/278">Play Shark Attack online</a><a href="/game/286">Play Penguin.io online</a><a href="/game/470">Play Inky Snakes online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/io.html">More Io games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Penguin.io Online</h1><p>A round penguin, a blue play button and a sheet of ice are all Penguin.io shows you before the trouble starts. The idea is the familiar arena one: penguins share a frozen space, somebody ends up in the water, and the last birds standing take the best positions. What the test actually captured was the aftermath rather than the contest. Both attempts to play were covered by an ad while the match ran underneath, and when the screen cleared, the game was already presenting a YOU LOST card, first at Position 9 and then at Position 11, with 10 penguins left and a red bucket visible on the ice.</p><p>That makes the controls the hardest part to describe honestly. Tapping play clearly enters a match, but how the penguin steers once the round begins could not be verified because the action stayed hidden. Pressing space did nothing visible, and the settlement buttons sat cropped at the bottom of the screen, which did not help. Claims about sliding or scoring would be guesswork; joining works, and the rest needs a clean run to judge.</p><p>The presentation has an easy charm, with plump penguins on pale ice and a result card that tells you exactly where you placed. Position numbers give each short match a clear goal to beat next time. Against that, an ad swallowing two whole matches is a serious first-impression problem, and cropped buttons suggest the layout does not fit every screen neatly. A game this dependent on quick reactions cannot afford to hide its opening seconds, however cute the birds look while you wait.</p><p>Arena fans who enjoy last-one-standing rounds may still want to try a match and see if their session runs cleanly. Anyone who needs verified controls and a fair first round before committing should approach this one with patience.</p><h2>How to Play</h2><p>Tap the blue play button on the menu to enter a match, and expect to guide your penguin around the ice once play begins, though steering could not be confirmed because ads covered the live action. Pressing space had no visible effect during the test. It plays in landscape orientation, so turn your phone sideways.</p><h2>Tips</h2><ul><li>Wait for any opening ad to finish before judging a match, since it can cover the live arena entirely</li><li>Check the penguins-left count on the result card to see how crowded the ice still was when you fell</li><li>Do not rely on the space bar, which did nothing visible in the test session</li><li>Give the menu a moment to settle, as the bottom of the screen was cropped in testing</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Penguin.io?</h3><p>Tap the blue play button on the menu to enter a match, and expect to guide your penguin around the ice once play begins, though steering could not be confirmed because ads covered the live action. Pressing space had no visible effect during the test. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Penguin.io free?</h3><p>Yes. Penguin.io is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Penguin.io on mobile?</h3><p>No. Penguin.io needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Io games"><span>More Io games:</span><a href="/game/trafficcontrol-io">Play TrafficControl.io online</a><a href="/game/78">Play Airplane IO online</a><a href="/game/89">Play Snaker.io online</a><a href="/game/278">Play Shark Attack online</a><a href="/game/286">Play Penguin.io online</a><a href="/game/470">Play Inky Snakes online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/io.html">More Io games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

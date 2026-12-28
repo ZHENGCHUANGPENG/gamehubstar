@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Dash &amp; Boat is a tap-to-start water dash: a small wooden boat, a top-down turquoise sea." />
-    <link rel="canonical" href="https://gamehubstar.com/game/dash-amp-boat" />
+    <meta name="description" content="Dash &amp; Boat is a gentle top-down boating game where a small brown boat crosses bright blue mosaic water past rafts and floating logs." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Dash & Boat", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/dash-amp-boat", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Dash & Boat is a tap-to-start water dash: a small wooden boat, a top-down turquoise sea."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Dash & Boat?", "acceptedAnswer": {"@type": "Answer", "text": "Controls are touch-first. A big hand icon and the words 'touch to play' open Stage 1 — tap once to start the boat's run. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Dash & Boat free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Dash & Boat is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Dash & Boat on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Dash & Boat needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/dash-amp-boat" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Dash & Boat", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/dash-amp-boat", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Dash & Boat is a gentle top-down boating game where a small brown boat crosses bright blue mosaic water past rafts and floating logs."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Dash & Boat?", "acceptedAnswer": {"@type": "Answer", "text": "Tap once when TOUCH TO PLAY appears to get the boat moving, then hold and drag to steer it and swing the camera view. The stage progress markers sit at the top beside a settings gear. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Dash & Boat free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Dash & Boat is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Dash & Boat on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Dash & Boat works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Dash &amp; Boat Online</h1><p>One tap, and a small wooden boat sits on a sheet of bright turquoise water. Dash &amp; Boat opens Stage 1 with a big hand icon and a &#x27;touch to play&#x27; prompt, and the top-down view keeps everything readable: hand-textured waves, a clean stage bar running from 1 to 2, and a settings gear tucked into the corner. The loop is short on purpose — start the stage, watch the bar fill, cross the FINISH banner, and move on to the next.</p><p>That simplicity is the appeal of this boat racing game online free: there is no steering to learn up front and no menus to fight through, so a round fits easily into a spare minute. It works whenever you want a boat racing game online free without installing anything. The Unity WebGL build flashed a &#x27;not supported on mobile&#x27; warning while loading, though the session reached the start screen anyway; so desktop browsers feel like the safer bet.</p><p>One honest caveat: the developer&#x27;s notes promise box-smashing and rock-dodging, but this playthrough only showed the stage gates, the progress bar, and the finish banner. The presentation is crisp and the flow is frictionless — verify the action claims yourself before expecting a full obstacle course.</p><h2>How to Play</h2><p>Controls are touch-first. A big hand icon and the words &#x27;touch to play&#x27; open Stage 1 — tap once to start the boat&#x27;s run. The stage bar at the top fills as you advance toward the finish; no other buttons appeared during the playtest, so the whole loop stays one-tap simple. A settings gear sits in the corner of the start screen if you want to adjust anything first.</p><h2>Tips</h2><ul><li>- Wait for the &#x27;touch to play&#x27; hand icon before tapping — the boat only starts once Stage 1 is on screen, so tapping through the loading screens does nothing.</li><li>- Use the stage bar at the top as your progress meter: it fills as the boat advances, and the FINISH banner marks the end of the run.</li><li>- The gear icon on the start screen opens settings — worth a quick check before your first tap.</li><li>- Stages unlock in sequence (the bar runs 1 to 2), so use Stage 1 to get a feel for the pacing before pushing deeper.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Dash &amp; Boat?</h3><p>Controls are touch-first. A big hand icon and the words &#x27;touch to play&#x27; open Stage 1 — tap once to start the boat&#x27;s run. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Dash &amp; Boat free?</h3><p>Yes. Dash &amp; Boat is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Dash &amp; Boat on mobile?</h3><p>No. Dash &amp; Boat needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Arcade games"><span>More Arcade games:</span><a href="/game/garfield-rush">Play Garfield Rush online</a><a href="/game/super-ball-blast">Play Super Ball Blast online</a><a href="/game/run-of-life-3d-game">Play Run Of Life 3D Game online</a><a href="/game/kids-games-collection">Play Kids Games Collection online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/arcade.html">More Arcade games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Dash &amp; Boat Online</h1><p>There is no title screen to sit through here, just blue mosaic water, a little brown boat and the words TOUCH TO PLAY under a Stage 1 marker. Dash &amp; Boat keeps its whole idea visible at once: sail forward, steer around the rafts and logs scattered across the surface, and keep going as the numbered markers at the top tick from one stage to the next. The test run moved from Stage 1 into Stage 2 and then Stage 3 without any menu in between, which makes it feel more like one continuous river trip than a set of separate races.</p><p>A single tap launches the boat and leaves a foamy wake trailing behind it, while holding and dragging bends its course and moves the camera with it. That two-part input is easy to grasp within seconds,. Steering feels forgiving rather than twitchy, though the same drag handling both boat and view can take a moment to read. Small corrections work better than big swipes, especially when a raft or log sits close to your line through the water.</p><p>Visually, the tiled blue water and simple wooden boat have a clean storybook look, and the lack of clutter makes obstacles easy to spot. The downside is how little feedback the game gives back: no score appeared on screen during the test, and what happens when you fail was never shown. Without points, timers or a visible penalty for clipping a log, some players may wonder what they are improving besides reaching the next stage marker. It is relaxing, but it is also thin.</p><p>This suits anyone wanting a calm, one-finger boating break with no setup and no pressure. If you need scores to chase, rivals to beat or a clear fail state to push against, look for a busier racer instead.</p><h2>How to Play</h2><p>Tap once when TOUCH TO PLAY appears to get the boat moving, then hold and drag to steer it and swing the camera view. The stage progress markers sit at the top beside a settings gear. It plays in portrait orientation, so hold your phone upright.</p><h2>Tips</h2><ul><li>Use small drags rather than long swipes, since the boat and camera both respond to your held finger</li><li>Steer early around rafts and logs instead of waiting until the hull is already alongside them</li><li>Watch the numbered stage markers at the top to judge how far the current run has progressed</li><li>Keep your finger down through bends so the wake stays steady and the boat does not drift off line</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Dash &amp; Boat?</h3><p>Tap once when TOUCH TO PLAY appears to get the boat moving, then hold and drag to steer it and swing the camera view. The stage progress markers sit at the top beside a settings gear. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Dash &amp; Boat free?</h3><p>Yes. Dash &amp; Boat is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Dash &amp; Boat on mobile?</h3><p>Yes. Dash &amp; Boat works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Arcade games"><span>More Arcade games:</span><a href="/game/garfield-rush">Play Garfield Rush online</a><a href="/game/super-ball-blast">Play Super Ball Blast online</a><a href="/game/run-of-life-3d-game">Play Run Of Life 3D Game online</a><a href="/game/kids-games-collection">Play Kids Games Collection online</a><a href="/game/color-shot-throw-the-ball">Play Color Shot throw the ball online</a><a href="/game/roof-rails-color-stack-3d">Play Roof Rails - Color Stack 3D online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/arcade.html">More Arcade games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

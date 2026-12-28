@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="A Halloween anti-stress game where a jack-o-lantern monster waits in a foggy forest to be kicked. Tap the play button and let off steam." />
-    <link rel="canonical" href="https://gamehubstar.com/game/5877" />
+    <meta name="description" content="Pumpkin Monster is a Halloween clicker where a pumpkin headed creature waits in a graveyard pumpkin patch to be knocked about." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Pumpkin Monster", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/5877", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A Halloween anti-stress game where a jack-o-lantern monster waits in a foggy forest to be kicked. Tap the play button and let off steam."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Pumpkin Monster?", "acceptedAnswer": {"@type": "Answer", "text": "Click the round play button with the mouse, then click the monster to kick it. Phone players tap the play button, then tap the monster, in the words of the posted instructions: tap to play. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Pumpkin Monster free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pumpkin Monster is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Pumpkin Monster on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pumpkin Monster works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/5877" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Pumpkin Monster", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/5877", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Pumpkin Monster is a Halloween clicker where a pumpkin headed creature waits in a graveyard pumpkin patch to be knocked about."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Pumpkin Monster?", "acceptedAnswer": {"@type": "Answer", "text": "Tap or click the monster to hit it, and choose between the bomb, mace, axe, torch and wolf icons along the weapon bar before striking. The coin counter and health bar show how each hit is landing. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Pumpkin Monster free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pumpkin Monster is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Pumpkin Monster on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pumpkin Monster works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Pumpkin Monster Online</h1><p>Pumpkin Monster is a Halloween anti-stress game. A foggy forest with bare trees and a dark leafy floor fills the view, and in the middle stands the monster: a grinning jack-o-lantern head with sharp teeth on a green body with clawed hands. Across it, in big orange and yellow letters with a black outline, reads PUMPKIN MONSTER, and below the title sits a round blue play button with an orange triangle. The words JulGames.com sit at the bottom in orange and white. The listing describes an anti-stress game built on kicking a pumpkin and buying weapons to use against the monster.</p><p>The fun, and the limit: it is instantly readable, with one monster, one button and a spooky forest behind them, and the monster is big and easy to hit, so the first kick lands within seconds. There is no score chasing and no fail state, which is the whole point. The limit is repetition, because one monster and one action is the whole game, and the weapons the listing promises never appeared on the title screen, so the variety is claimed, not shown. After a few minutes the joke may wear thin.</p><p>Good for Halloween fans who want a silly, no-pressure toy to tap for a minute or two. Levels, goals and a game that fights back are not on the menu.</p><h2>How to Play</h2><p>Click the round play button with the mouse, then click the monster to kick it. Phone players tap the play button, then tap the monster, in the words of the posted instructions: tap to play. Hold the phone sideways, since the forest runs wide, and tap the pumpkin wherever it stands, because the monster is the whole target. The game is for letting off steam, so there is no rush, and look for new weapons to try against the monster once the kicking starts.</p><h2>Tips</h2><ul><li>Tap the round play button to start</li><li>Tap the pumpkin monster to kick it</li><li>The game is for letting off steam, so there is no rush</li><li>Look for new weapons to try against the monster</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Pumpkin Monster?</h3><p>Click the round play button with the mouse, then click the monster to kick it. Phone players tap the play button, then tap the monster, in the words of the posted instructions: tap to play. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Pumpkin Monster free?</h3><p>Yes. Pumpkin Monster is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Pumpkin Monster on mobile?</h3><p>Yes. Pumpkin Monster works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/6384">Play Tiny Cars online</a><a href="/game/6422">Play Idle Lumberjack 3D online</a><a href="/game/6911">Play Merge Car Idle Tycoon online</a><a href="/game/7492">Play Kick The General online</a><a href="/game/8512">Play Smash the Ant online</a><a href="/game/11852">Play Kick The Pirate online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Pumpkin Monster Online</h1><p>Level 1 drops a pumpkin headed monster into a graveyard pumpkin patch, all crooked stones and orange gourds under a Halloween sky. The creature is the whole target, standing large in the middle of the scene while a weapon bar waits below with a bomb, a mace, an axe, a torch and a wolf. A coin counter starts at zero and a health bar tracks the punishment, so the loop is readable before the first tap lands. Repeated taps knock the monster sideways across the patch, and coins begin to appear as the hits connect.</p><p>Tapping or clicking the monster is the main action, and each strike shoves it to the right rather than triggering a canned animation. Selecting the bomb before a tap produced a stronger result in testing, lifting the coin count again while the health bar dropped further. The other weapon icons sit ready in the same bar, although their individual effects were not all confirmed during the session. Because the monster stays big and central, aiming is never the challenge; timing the next hit as it settles is where the rhythm lives.</p><p>That simplicity is both the appeal and the ceiling. There is a satisfying slapstick quality to watching a grinning pumpkin head get bounced around its own patch, and the coin and health feedback gives every tap a visible result. Yet one stationary target in one graveyard scene cannot sustain long sessions, and whether a kill settlement or later stages change the formula was not verified. Players expecting levels with goals, enemies that fight back, or a story will find a toy instead of a campaign.</p><p>It suits Halloween fans and casual clicker players who want a silly minute of stress relief with no fail state. Anyone after depth, variety, or a genuine challenge should look elsewhere.</p><h2>How to Play</h2><p>Tap or click the monster to hit it, and choose between the bomb, mace, axe, torch and wolf icons along the weapon bar before striking. The coin counter and health bar show how each hit is landing. It plays in landscape, so turn your phone sideways for the full graveyard view.</p><h2>Tips</h2><ul><li>Start with plain taps to see how far each knock sends the monster</li><li>Try the bomb early, since a bomb hit moved the coin counter in testing</li><li>Watch the health bar rather than the coins to judge your progress</li><li>Swap weapons when tapping alone starts to feel repetitive</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Pumpkin Monster?</h3><p>Tap or click the monster to hit it, and choose between the bomb, mace, axe, torch and wolf icons along the weapon bar before striking. The coin counter and health bar show how each hit is landing. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Pumpkin Monster free?</h3><p>Yes. Pumpkin Monster is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Pumpkin Monster on mobile?</h3><p>Yes. Pumpkin Monster works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/6384">Play Tiny Cars online</a><a href="/game/6422">Play Idle Lumberjack 3D online</a><a href="/game/6911">Play Merge Car Idle Tycoon online</a><a href="/game/7492">Play Kick The General online</a><a href="/game/8512">Play Smash the Ant online</a><a href="/game/11852">Play Kick The Pirate online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>
