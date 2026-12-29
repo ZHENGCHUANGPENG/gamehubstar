@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="A hill-climb driving game with two little cars. The pixel-art menu shows EGG hill drive in blocky letters over a blue sky, with a big green play button." />
-    <link rel="canonical" href="https://gamehubstar.com/game/26870" />
+    <meta name="description" content="Egg Hill Drive, titled Egg Hill Climb on screen, starts on a Tutorial Map with a bank, cash piles, green boost arrows and a truck-like egg character." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Egg Hill Drive", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/26870", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A hill-climb driving game with two little cars. The pixel-art menu shows EGG hill drive in blocky letters over a blue sky, with a big green play button."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Egg Hill Drive?", "acceptedAnswer": {"@type": "Answer", "text": "With a desktop, drive with WASD for one car and the arrow keys for the other, balancing each one over the hills, as its instructions put it. With a phone, use the on-screen mobile controls the listing promises, which adjust each car and its balance. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Egg Hill Drive free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Egg Hill Drive is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Egg Hill Drive on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Egg Hill Drive works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/26870" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Egg Hill Drive", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/26870", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Egg Hill Drive, titled Egg Hill Climb on screen, starts on a Tutorial Map with a bank, cash piles, green boost arrows and a truck-like egg character."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Egg Hill Drive?", "acceptedAnswer": {"@type": "Answer", "text": "Tap to start, tap the green Play button, then experiment with D, the right arrow, space and W, or holding and dragging on the right side of the screen, since no clear on-screen pedals appeared. Pause and restart buttons and small TNT-style buttons sit in the HUD. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Egg Hill Drive free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Egg Hill Drive is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Egg Hill Drive on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Egg Hill Drive needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Egg Hill Drive Online</h1><p>A flat blue sky with blocky white clouds sits behind the menu, and EGG hill drive is spelled out in chunky pixel letters across the top. Below it sit two wide buttons, a green one with a white play triangle and a blue one with a shopping cart, with a tiny red car perched on the edge of each. A coin counter reads zero at the top right, a speaker button rests at the left edge below and an info button at the lower right. Tapping the green play button brought up a skippable pre-game ad, the usual interstitial before the run begins. The listing tells of two cars escaping together after a bank job, collecting coins on the way and reaching the finish as a team, and the two little cars on the menu match that idea. The menu is simple, the buttons are large, and the cars are the whole game.</p><h2>How to Play</h2><p>With a desktop, drive with WASD for one car and the arrow keys for the other, balancing each one over the hills, as its instructions put it. With a phone, use the on-screen mobile controls the listing promises, which adjust each car and its balance.</p><h2>Tips</h2><ul><li>The green play button is the big one in the middle of the menu</li><li>Keep both cars close together, the pair moves as a team</li><li>Coins along the way are worth picking up</li><li>The shop button opens the blue panel beside the play button</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Egg Hill Drive?</h3><p>With a desktop, drive with WASD for one car and the arrow keys for the other, balancing each one over the hills, as its instructions put it. With a phone, use the on-screen mobile controls the listing promises, which adjust each car and its balance. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Egg Hill Drive free?</h3><p>Yes. Egg Hill Drive is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Egg Hill Drive on mobile?</h3><p>Yes. Egg Hill Drive works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Racing games"><span>More Racing games:</span><a href="/game/31422">Play Taxi Driver Las Vegas online</a><a href="/game/34915">Play Super Zombie Driving online</a><a href="/game/35621">Play Mad Day Special online</a><a href="/game/35697">Play Mad Truck Challenge Special online</a><a href="/game/35698">Play Mad Day 2 Special online</a><a href="/game/35699">Play Monsters&#x27; Wheels Special online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/racing.html">More Racing games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/vs/monster-truck-extreme-racing-vs-egg-hill-climb.html">Monster Truck Extreme Racing vs Egg Hill Drive: Which is Better?</a></nav></div>
+    <div id="root"><h1>Egg Hill Drive Online</h1><p>The screen title reads EGG HiLL CLiMb and the page title Egg Hill Climb, neither matching the Egg Hill Drive listing exactly. After TAP TO START and a green Play button beside a cart icon and money at zero, the Tutorial Map opens with a BANK building, a truck and egg character, piles of cash, green boost arrows, pause and restart buttons and a row of small buttons including TNT along the bottom. During testing the money counter rose from 0 to 23, and an overturned vehicle and road sign appeared on the right side of the scene.</p><p>Something clearly worked, because money does not collect itself, but isolating the effective input proved difficult. D, right arrow, space, W, holding the right side and dragging the vehicle were all tried, and movement plus collection triggered without a clean before-and-after for any single control. No obvious on-screen accelerator or brake pedals appeared, so touch driving is unverified, and the finish line, shop and later maps were never reached. A tutorial that leaves the driving input ambiguous is failing at its one job.</p><p>The scene itself is cheerful, with cash to chase and boosts to hit, and hill-climb fans will recognise the loop instantly. But control clarity is everything in this genre, where throttle and brake balance decide every climb, and testing could not confirm that balance exists here. Approach the first minutes as an experiment, not a race.</p><p>Try it on a computer if you enjoy egg-and-truck hill climbs and patient control testing. Skip it if you need clear pedals or proven touch driving.</p><h2>How to Play</h2><p>Tap to start, tap the green Play button, then experiment with D, the right arrow, space and W, or holding and dragging on the right side of the screen, since no clear on-screen pedals appeared. Pause and restart buttons and small TNT-style buttons sit in the HUD. Landscape on a computer gives the most input options while you learn what works.</p><h2>Tips</h2><ul><li>Try each input one at a time, keyboard first, to learn which one actually drives</li><li>Aim for the cash piles and green boost arrows scattered on the Tutorial Map</li><li>Watch the money counter to confirm your inputs are collecting anything</li><li>Use pause and restart freely while experimenting with the controls</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Egg Hill Drive?</h3><p>Tap to start, tap the green Play button, then experiment with D, the right arrow, space and W, or holding and dragging on the right side of the screen, since no clear on-screen pedals appeared. Pause and restart buttons and small TNT-style buttons sit in the HUD. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Egg Hill Drive free?</h3><p>Yes. Egg Hill Drive is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Egg Hill Drive on mobile?</h3><p>No. Egg Hill Drive needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Racing games"><span>More Racing games:</span><a href="/game/31422">Play Taxi Driver Las Vegas online</a><a href="/game/34915">Play Super Zombie Driving online</a><a href="/game/35621">Play Mad Day Special online</a><a href="/game/35697">Play Mad Truck Challenge Special online</a><a href="/game/35698">Play Mad Day 2 Special online</a><a href="/game/35699">Play Monsters&#x27; Wheels Special online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/racing.html">More Racing games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/vs/monster-truck-extreme-racing-vs-egg-hill-climb.html">Monster Truck Extreme Racing vs Egg Hill Climb: Which is Better?</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

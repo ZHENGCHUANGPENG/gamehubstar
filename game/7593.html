@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="An extreme downhill mountain-bike racer through rough terrain." />
-    <link rel="canonical" href="https://gamehubstar.com/game/7593" />
+    <meta name="description" content="MX OffRoad Mountain Bike offers mountain rides and free rides across nine listed levels, with a timer, speedometer, hearts and minimap on the HUD." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "MX OffRoad Mountain Bike", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/7593", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "An extreme downhill mountain-bike racer through rough terrain."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play MX OffRoad Mountain Bike?", "acceptedAnswer": {"@type": "Answer", "text": "Two-player support per the instructions: Player 1 uses W A S D, Player 2 uses the arrow keys. If the bike gets stuck anywhere, there is a respawn button to get rolling again. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is MX OffRoad Mountain Bike free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. MX OffRoad Mountain Bike is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play MX OffRoad Mountain Bike on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. MX OffRoad Mountain Bike needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/7593" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "MX OffRoad Mountain Bike", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/7593", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "MX OffRoad Mountain Bike offers mountain rides and free rides across nine listed levels, with a timer, speedometer, hearts and minimap on the HUD."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play MX OffRoad Mountain Bike?", "acceptedAnswer": {"@type": "Answer", "text": "Choose MOUNTAIN RIDE or FREE RIDE, pick ONE PLAYER and a level, then hold W or the up arrow to accelerate; no on-screen throttle or steering buttons appeared. Watch the timer, KM/H speedometer, hearts and minimap in the HUD. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is MX OffRoad Mountain Bike free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. MX OffRoad Mountain Bike is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play MX OffRoad Mountain Bike on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. MX OffRoad Mountain Bike needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>MX OffRoad Mountain Bike Online</h1><p>The opening shot promises exactly what the title says: a mountain biker at a start banner, peaks in the distance, open trail ahead. This is downhill racing with an emphasis on terrain — rough ground, high ramps, cliff edges, fog — rather than closed circuits. The checkpoint structure gives each run a clear objective: reach the markers, survive the drops. Two-player support on one keyboard (WASD versus arrows) is a nice touch that suits the genre&#x27;s couch-competition roots. The respawn button acknowledges what every off-road game knows: you will get stuck, wedged, or launched somewhere unintended, and getting back on track fast keeps the fun intact. The 3D hills look appropriately rugged. It is an arcade take on downhill biking — momentum and nerve over simulation.</p><h2>How to Play</h2><p>Two-player support per the instructions: Player 1 uses W A S D, Player 2 uses the arrow keys. If the bike gets stuck anywhere, there is a respawn button to get rolling again. The goal is hitting checkpoints through rough terrain, ramps, and cliff edges.</p><h2>Tips</h2><ul><li>Feather the controls on descents; speed is free, control is earned.</li><li>Learn where the respawn button is before you need it on a cliff edge.</li><li>In 2-player, the leader sets the pace — don&#x27;t outrun your own skill.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play MX OffRoad Mountain Bike?</h3><p>Two-player support per the instructions: Player 1 uses W A S D, Player 2 uses the arrow keys. If the bike gets stuck anywhere, there is a respawn button to get rolling again. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is MX OffRoad Mountain Bike free?</h3><p>Yes. MX OffRoad Mountain Bike is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play MX OffRoad Mountain Bike on mobile?</h3><p>No. MX OffRoad Mountain Bike needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Driving games"><span>More Driving games:</span><a href="/game/7659">Play impossible car stunt mega ramp 3d online</a><a href="/game/14110">Play Real Car Pro Racing online</a><a href="/game/15849">Play Supercars Zombie Driving 2 online</a><a href="/game/16168">Play Sky Stunt Driver 2 online</a><a href="/game/16472">Play Truck Parking 2 - Truck Driver online</a><a href="/game/16971">Play Nitro Rally online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/driving.html">More Driving games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>MX OffRoad Mountain Bike Online</h1><p>The screen title adds a hyphen, MX OFF-ROAD MOUNTAIN BIKE, above menu options for STORE, MOUNTAIN RIDE, FREE RIDE and MORE RACING. Choosing one player leads to a SELECT LEVEL screen listing levels 1 to 9, of which only level 1 was confirmed enterable. The ride starts at a START line with a HUD showing a timer, 0 KM/H, three hearts and a minimap. Pressing W or the up arrow set the timer running and cost a heart, dropping the count from three to two, possibly through a crash or reset, before further throttle raised the speed from 0 to 16 KM/H with the bike moving forward.</p><p>Keyboard riding is proven, if not graceful. Speed builds, the timer runs and the minimap gives track context, which is the core of a mountain bike game. The lost heart early on suggests the track punishes quickly or the reset system is touchy, and either way new riders should expect to fall. Finishing a level, unlocking later tracks, two-player mode and the store all went unverified, and the absence of touch throttle buttons makes phone play doubtful despite tappable menus.</p><p>The structure is promising: two ride modes, nine levels and a proper HUD are more than many browser bike games offer. The execution questions are control feel and fairness, since losing a heart before reaching 16 KM/H is a rough welcome. Riders who enjoy learning a track through crashes will settle in; casual players may quit at the first reset.</p><p>Try it on a computer keyboard if you like off-road bike challenges with levels to unlock. Skip it on a phone, or if early crashes frustrate you.</p><h2>How to Play</h2><p>Choose MOUNTAIN RIDE or FREE RIDE, pick ONE PLAYER and a level, then hold W or the up arrow to accelerate; no on-screen throttle or steering buttons appeared. Watch the timer, KM/H speedometer, hearts and minimap in the HUD. A computer keyboard in landscape is the practical setup, while menus remain clickable or tappable.</p><h2>Tips</h2><ul><li>Hold W steadily to build speed instead of tapping the throttle</li><li>Watch the hearts counter, since it dropped from three to two during testing</li><li>Use the minimap to anticipate the track ahead on mountain levels</li><li>Start with level 1 of the nine listed before trying later tracks</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play MX OffRoad Mountain Bike?</h3><p>Choose MOUNTAIN RIDE or FREE RIDE, pick ONE PLAYER and a level, then hold W or the up arrow to accelerate; no on-screen throttle or steering buttons appeared. Watch the timer, KM/H speedometer, hearts and minimap in the HUD. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is MX OffRoad Mountain Bike free?</h3><p>Yes. MX OffRoad Mountain Bike is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play MX OffRoad Mountain Bike on mobile?</h3><p>No. MX OffRoad Mountain Bike needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Driving games"><span>More Driving games:</span><a href="/game/7659">Play impossible car stunt mega ramp 3d online</a><a href="/game/14110">Play Real Car Pro Racing online</a><a href="/game/15849">Play Supercars Zombie Driving 2 online</a><a href="/game/16168">Play Sky Stunt Driver 2 online</a><a href="/game/16472">Play Truck Parking 2 - Truck Driver online</a><a href="/game/16971">Play Nitro Rally online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/driving.html">More Driving games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

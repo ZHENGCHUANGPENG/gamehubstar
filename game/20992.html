@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Jump Impostor Hurry Up shows a real playfield on the portrait phone screen: a cyan sky, green ground, a small red impostor character." />
-    <link rel="canonical" href="https://gamehubstar.com/game/20992" />
+    <meta name="description" content="Jump Impostor Hurry Up is a portrait tap-to-jump climber starring a red impostor beside a tower, with coins." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Jump Impostor Hurry Up", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/20992", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Jump Impostor Hurry Up shows a real playfield on the portrait phone screen: a cyan sky, green ground, a small red impostor character."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Jump Impostor Hurry Up?", "acceptedAnswer": {"@type": "Answer", "text": "On desktop, jump with a left mouse click, as the posted instructions note. On a phone, touch the screen to jump instead, and time each tap to the walls ahead, since the note frames the game as jumping at the right moment. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Jump Impostor Hurry Up free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Jump Impostor Hurry Up is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Jump Impostor Hurry Up on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Jump Impostor Hurry Up works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/20992" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Jump Impostor Hurry Up", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/20992", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Jump Impostor Hurry Up is a portrait tap-to-jump climber starring a red impostor beside a tower, with coins."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Jump Impostor Hurry Up?", "acceptedAnswer": {"@type": "Answer", "text": "Tap to start, then tap the screen to jump, as the Tap to jump prompt says; repeated taps keep the impostor hopping upward. Coins, games played and best climb are shown before each run. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Jump Impostor Hurry Up free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Jump Impostor Hurry Up is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Jump Impostor Hurry Up on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Jump Impostor Hurry Up works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Jump Impostor Hurry Up Online</h1><p>Here the phone screen finally shows play in progress: a bright cyan sky over a green canyon floor, a small red impostor standing out against both, a yellow and blue title bar across the top, and round green and blue buttons at the sides. The colours are loud and cartoonish, and the character reads clearly even in a blurred capture, which matters for a timing game where the eye has to find the jumper fast. The developer note explains the situation, a little impostor stuck in a canyon who climbs by jumping over walls, with bonuses and coins scattered on the route and a score that grows with each attempt. An ad bar with a SKIP button sits at the bottom, but the playfield above it stays visible. The result is a cheerful, readable jumping game whose whole idea lands in one screenshot.</p><h2>How to Play</h2><p>On desktop, jump with a left mouse click, as the posted instructions note. On a phone, touch the screen to jump instead, and time each tap to the walls ahead, since the note frames the game as jumping at the right moment.</p><h2>Tips</h2><ul><li>Tap once per wall at first, since the note stresses jumping at the right time rather than tapping constantly.</li><li>Watch the red character against the green ground, because its position tells you when the next wall is coming.</li><li>Treat bonuses and coins as a bonus on the way up, not the reason to risk a jump.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Jump Impostor Hurry Up?</h3><p>On desktop, jump with a left mouse click, as the posted instructions note. On a phone, touch the screen to jump instead, and time each tap to the walls ahead, since the note frames the game as jumping at the right moment. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Jump Impostor Hurry Up free?</h3><p>Yes. Jump Impostor Hurry Up is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Jump Impostor Hurry Up on mobile?</h3><p>Yes. Jump Impostor Hurry Up works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/22036">Play Crush These Ants online</a><a href="/game/22111">Play Rocky Rampage Online online</a><a href="/game/22938">Play Food Gang Run online</a><a href="/game/23153">Play Kill The King online</a><a href="/game/23405">Play Plant Extract online</a><a href="/game/23980">Play Mr Noobs vs Stickman online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Jump Impostor Hurry Up Online</h1><p>The start screen reads JUMP IMPOSTOR HURRY UP with TAP TO START, coins at 5000, games played at 1 and a best climb of 0m, which is a lot of bookkeeping for a one-button game. Starting places a red impostor beside a tower and platforms with a Tap to jump prompt and a climb readout at 0m. About twelve taps later the character&#x27;s position and the background had changed, and the games-played counter had risen from 1 to 2, suggesting a run ended and restarted. Through all of it, climb and best climb both stayed at 0m.</p><p>Tapping clearly does something: the impostor moves, the scene shifts and runs cycle quickly, which suits portrait phone play in short bursts. What tapping does not clearly do is register height, at least in the tested session, and that undermines the one number a climber exists to raise. Whether coins change, skins or a shop exist, or higher areas look different all went unverified. A generous reading is that the counter needs real altitude before it moves; a stricter reading is that feedback is broken.</p><p>The appeal is instant, mindless hopping with a familiar impostor face, and the generous 5000 starting coins hint at unlocks somewhere. The risk is pointlessness: if climbs do not record and bests do not update, each run evaporates without trace. Players who enjoy tap timing for its own sake will get a few minutes; record-chasers need proof the records work.</p><p>Try it on your phone for a quick one-thumb jumping diversion. Skip it if you need reliable score tracking or confirmed unlocks to stay motivated.</p><h2>How to Play</h2><p>Tap to start, then tap the screen to jump, as the Tap to jump prompt says; repeated taps keep the impostor hopping upward. Coins, games played and best climb are shown before each run. Play in portrait on a phone, where one-thumb tapping matches the tall tower layout.</p><h2>Tips</h2><ul><li>Tap in a steady rhythm instead of mashing, so jumps stay predictable</li><li>Watch the games-played counter to see how quickly runs restart</li><li>Check the best-climb record between attempts to judge your progress</li><li>Do not trust the climb counter alone, since it stayed at zero metres in testing</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Jump Impostor Hurry Up?</h3><p>Tap to start, then tap the screen to jump, as the Tap to jump prompt says; repeated taps keep the impostor hopping upward. Coins, games played and best climb are shown before each run. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Jump Impostor Hurry Up free?</h3><p>Yes. Jump Impostor Hurry Up is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Jump Impostor Hurry Up on mobile?</h3><p>Yes. Jump Impostor Hurry Up works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/22036">Play Crush These Ants online</a><a href="/game/22111">Play Rocky Rampage Online online</a><a href="/game/22938">Play Food Gang Run online</a><a href="/game/23153">Play Kill The King online</a><a href="/game/23405">Play Plant Extract online</a><a href="/game/23980">Play Mr Noobs vs Stickman online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="A blocky platformer where a blue Huggy has to cross a pixel world, dodge the slimes, grab the key, and reach the door." />
-    <link rel="canonical" href="https://gamehubstar.com/game/18194" />
+    <meta name="description" content="Noob Escape Run drops a blue blocky character into a side-view level with coins, a key hanging in a tree and a tap to start prompt." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -55,7 +144,7 @@
         }
       }
     </script>
-    <title>Noob Escape Run Online - Play Free huggy Game | GameHubStar</title>
+    <title>Noob Escape Run Online - Play Free escape run Game | GameHubStar</title>
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PD7HJKNP7P"></script>
 <script>
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Noob Escape Run", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/18194", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A blocky platformer where a blue Huggy has to cross a pixel world, dodge the slimes, grab the key, and reach the door."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Noob Escape Run?", "acceptedAnswer": {"@type": "Answer", "text": "On a desktop, move with WASD or the arrow keys and jump to dodge the slimes. On a phone, use the on-screen left and right arrows at the bottom left and the jump arrow at the bottom right, as the screen shows, and the posted instructions add that double jump is active. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Noob Escape Run free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Noob Escape Run is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Noob Escape Run on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Noob Escape Run works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/18194" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Noob Escape Run", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/18194", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Noob Escape Run drops a blue blocky character into a side-view level with coins, a key hanging in a tree and a tap to start prompt."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Noob Escape Run?", "acceptedAnswer": {"@type": "Answer", "text": "Tap or click to clear the tap to start prompt, then use the WASD or arrow keys shown on screen to move and jump; there are no on-screen direction buttons. Movement responded to the right arrow in one test session but not reliably in another, so hold keys down rather than tapping them. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Noob Escape Run free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Noob Escape Run is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Noob Escape Run on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Noob Escape Run needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Noob Escape Run Online</h1><p>Noob Escape Run is a blocky platformer where a blue Huggy has to cross a pixel world, dodge the slimes, grab the key and reach the door. The level is a bright pixel scene under a light blue sky: a green pixel tree on brown dirt, a strip of green grass, and a blue blocky Huggy with a red mouth and yellow feet on the left. LEVEL 1 and a zero score sit at the top, beside a speaker icon and a pause button. To the right of Huggy sit a small green slime, a gold key and a row of gold coins, with brown arrow buttons at the bottom for moving and jumping.</p><p>What is good here, and what is not: the goal is clear from the first screen, with the slime, the key, the coins and the door all visible at once, and the touch buttons are large enough for thumbs. The pixel look is bright and reads at a glance. The downsides are scope, because the slime is the only enemy seen and only LEVEL 1 was open, so later levels are unproven, and the jump needs timing, since a slime ends the attempt. A fan of blocky platformers will feel at home at once.</p><p>Made for platformer fans, Huggy fans and spare-minute players after a short level to clear in a single sitting. Many enemies, long levels and deep movesets all live somewhere else.</p><h2>How to Play</h2><p>On a desktop, move with WASD or the arrow keys and jump to dodge the slimes. On a phone, use the on-screen left and right arrows at the bottom left and the jump arrow at the bottom right, as the screen shows, and the posted instructions add that double jump is active. Grab the gold key before heading for the door, and jump over the green slime instead of walking into it. Collect the gold coins along the grass, and use the pause button at the upper right to stop the level.</p><h2>Tips</h2><ul><li>Grab the gold key before heading for the door</li><li>Jump over the green slime instead of walking into it</li><li>Collect the gold coins along the grass</li><li>The pause button at the upper right stops the level</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Noob Escape Run?</h3><p>On a desktop, move with WASD or the arrow keys and jump to dodge the slimes. On a phone, use the on-screen left and right arrows at the bottom left and the jump arrow at the bottom right, as the screen shows, and the posted instructions add that double jump is active. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Noob Escape Run free?</h3><p>Yes. Noob Escape Run is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Noob Escape Run on mobile?</h3><p>Yes. Noob Escape Run works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Arcade games"><span>More Arcade games:</span><a href="/game/18288">Play ZigZag Snow Ski online</a><a href="/game/18592">Play Fruits Pop online</a><a href="/game/19040">Play Circle Run 3D online</a><a href="/game/19306">Play Chef Righty Mix online</a><a href="/game/19397">Play Pixel Running Game online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/arcade.html">More Arcade games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Noob Escape Run Online</h1><p>The listing name and the game disagree slightly: the screen calls it Noob Huggy, opening on a white play button with skin and sound icons beside it. Level 1 is a bright side-view scene with a blue blocky character, trees, scattered coins, a key hanging in one tree and a HUD showing LEVEL 1 and a coin count of zero. A tap to start prompt sits over the scene alongside WASD and arrow key hints, which tells you immediately that this is a keyboard platformer wearing a mobile-friendly costume.</p><p>Movement is where honesty matters. In one test session, holding the right arrow moved the character and space plus right advanced it further, while the coin counter stayed at zero. In a later session, short presses of the arrow keys, D, W and space, plus swipes and long presses, produced no clear movement at all after the start prompt cleared. That inconsistency may come down to input focus or timing, but a player meeting the stubborn version will reasonably conclude the game is broken. No touch direction buttons appeared in either session.</p><p>What is visible looks like a standard collect-and-escape platformer, and the key in the tree hints at a locked exit somewhere ahead. But hints are all they are: picking up the key, collecting a coin, meeting an enemy or finishing the level all went unverified, and the coin counter never left zero. A game this simple lives or dies on responsive movement, and that is exactly the part testing could not consistently confirm.</p><p>Try it on a computer keyboard if you enjoy Noob-style platformers and have patience for finicky input. Skip it on a phone, and skip it entirely if unresponsive controls frustrate you quickly.</p><h2>How to Play</h2><p>Tap or click to clear the tap to start prompt, then use the WASD or arrow keys shown on screen to move and jump; there are no on-screen direction buttons. Movement responded to the right arrow in one test session but not reliably in another, so hold keys down rather than tapping them. A desktop or laptop keyboard in landscape is the practical way to play.</p><h2>Tips</h2><ul><li>Hold the movement key down for a few seconds instead of tapping it repeatedly</li><li>Look for the key in the tree early, since the level layout puts it in plain sight</li><li>Do not expect touch buttons, because none appeared during testing</li><li>If the character will not budge, click the game area first so keyboard input registers</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Noob Escape Run?</h3><p>Tap or click to clear the tap to start prompt, then use the WASD or arrow keys shown on screen to move and jump; there are no on-screen direction buttons. Movement responded to the right arrow in one test session but not reliably in another, so hold keys down rather than tapping them. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Noob Escape Run free?</h3><p>Yes. Noob Escape Run is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Noob Escape Run on mobile?</h3><p>No. Noob Escape Run needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Arcade games"><span>More Arcade games:</span><a href="/game/18288">Play ZigZag Snow Ski online</a><a href="/game/18592">Play Fruits Pop online</a><a href="/game/19040">Play Circle Run 3D online</a><a href="/game/19306">Play Chef Righty Mix online</a><a href="/game/19397">Play Pixel Running Game online</a><a href="/game/19786">Play Impostor Farm Killer.io online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/arcade.html">More Arcade games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

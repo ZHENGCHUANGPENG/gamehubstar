@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="A turn-based stickman archery duel across a canyon: drag back, release, and arc arrows into Pointy Pete while guarding your own health bar." />
-    <link rel="canonical" href="https://gamehubstar.com/game/stickman-bow-clash" />
+    <meta name="description" content="Stickman Bow Clash is a turn-based archery duel: two stickman archers stand on opposite cliffs, and you drag to aim, release to loose the arrow." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Stickman Bow Clash", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/stickman-bow-clash", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A turn-based stickman archery duel across a canyon: drag back, release, and arc arrows into Pointy Pete while guarding your own health bar."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Stickman Bow Clash?", "acceptedAnswer": {"@type": "Answer", "text": "Duels are turn-based, so wait for the YOUR TURN banner, then drag back from your archer and release to shoot. Longer drags mean longer shots, so judge the distance before you commit, and calibrate with a medium shot first. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Stickman Bow Clash free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Stickman Bow Clash is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Stickman Bow Clash on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Stickman Bow Clash works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/stickman-bow-clash" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Stickman Bow Clash", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/stickman-bow-clash", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Stickman Bow Clash is a turn-based archery duel: two stickman archers stand on opposite cliffs, and you drag to aim, release to loose the arrow."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Stickman Bow Clash?", "acceptedAnswer": {"@type": "Answer", "text": "Drag on the screen to set your aim and power, then release to shoot; the turn then passes to the enemy archer automatically. Watch the wind indicator before each shot, since it changes between turns. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Stickman Bow Clash free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Stickman Bow Clash is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Stickman Bow Clash on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Stickman Bow Clash works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Stickman Bow Clash Online</h1><p>The canyon goes quiet, the YOUR TURN banner drops, and suddenly a stick figure with a bow is the most important thing in your day. Stickman Bow Clash is a turn-based archery duel: you on one cliff tower, Pointy Pete on the other, health bars overhead, 100 green versus 58 red in the bout that loaded, and nothing but drag-back-and-release physics between you. The battlefield tutorialises itself, with DRAG BACK AND RELEASE TO SHOOT and the kicker, aim for the head for double damage. Arrows fly real arcs, draw length sets range, and the mountain-and-cloud backdrop gives your ranging shots something to read against.</p><p>The duel works because the rules are so spare: the turn structure strips out twitch and leaves judgment, so every shot is a deliberate call about distance, height, and risk. The HUD tells you everything, two health bars, a FLOOR 1 badge marking your climb, and a pause button for tense duels. The headshot gamble is the whole game in one rule. The weak spot is variety: one duel format, no power-ups, and the same canyon every time. Waiting for the enemy turn also slows the pace for players who want constant action.</p><p>For players who like slow, deliberate duels, archery physics, and one-more-floor climbs against a fresh rival each time. Not for twitch-action fans or anyone after power-ups, varied arenas, or non-stop action.</p><h2>How to Play</h2><p>Duels are turn-based, so wait for the YOUR TURN banner, then drag back from your archer and release to shoot. Longer drags mean longer shots, so judge the distance before you commit, and calibrate with a medium shot first. The on-screen hint is the whole meta: headshots deal double damage, so raise your aim once the range is dialled in. Watch both health bars, play safe when ahead, and take the risky long shot only when behind. A pause button sits bottom-right if you need a breather mid-duel.</p><h2>Tips</h2><ul><li>Longer drags fly farther — calibrate with a medium shot first, then adjust in small steps.</li><li>The on-screen hint is the whole meta: headshots deal double damage, so raise your aim once range is dialed in.</li><li>Watch both health bars; play safe when ahead and take the risky long shot only when behind.</li><li>Each FLOOR badge marks a fresh duel — expect the setup to change as you climb.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Stickman Bow Clash?</h3><p>Duels are turn-based, so wait for the YOUR TURN banner, then drag back from your archer and release to shoot. Longer drags mean longer shots, so judge the distance before you commit, and calibrate with a medium shot first. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Stickman Bow Clash free?</h3><p>Yes. Stickman Bow Clash is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Stickman Bow Clash on mobile?</h3><p>Yes. Stickman Bow Clash works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Action games"><span>More Action games:</span><a href="/game/noob-vs-zombies-forest-biome">Play Noob vs Zombies - Forest biome online</a><a href="/game/1427">Play Super Stickman Hook online</a><a href="/game/1704">Play StickMan Team Force online</a><a href="/game/2493">Play Stickman Street Fighting online</a><a href="/game/4425">Play Stickman Neon Warriors: Sword Fighting online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/action.html">More Action games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Stickman Bow Clash Online</h1><p>The menu is busier than the duel itself: coins at 150, gems at 0, a TOWER BEST score of 0, and buttons for PLAY TOWER, APPLE SHOT, HORDE, SHOP, HEROES, DAILY and MORE GAMES. Tower mode strips all that away to two stickman archers on facing cliffs, a YOUR TURN banner and a wind indicator. Dragging sets the shot, releasing looses the arrow, and in testing the first arrow flew, registered a MISS, and handed the turn to the enemy, whose return shot then handed it back. A red and yellow balloon drifted into the scene and the wind reading dropped to zero between turns.</p><p>Turn-based aiming is a good fit for touch. There is no timer pressuring the drag, so judging arc and power is the whole skill, and the enemy reply creates a natural rhythm of shoot, watch, adjust. The honest gap is feedback on success: no arrow hit during the test session, so damage numbers, health bars and how a tower climb actually advances all went unverified. The other modes and the shop and heroes screens were likewise left unexplored, so their value is unknown.</p><p>The appeal is clarity. Anyone who has played a trajectory game understands this in one shot, the stickman art keeps the focus on the arrow&#x27;s flight, and wind changes stop memorised shots from working forever. The risk is repetition and monetisation clutter: a menu full of shops, heroes and daily buttons around a very simple duel suggests progression may lean on currencies, and the 150 starting coins hint at spending to come.</p><p>Choose it for relaxed, one-finger archery duels you can play in short bursts. Skip it if you want fast action or dislike currency-heavy menus around simple games.</p><h2>How to Play</h2><p>Drag on the screen to set your aim and power, then release to shoot; the turn then passes to the enemy archer automatically. Watch the wind indicator before each shot, since it changes between turns. Menu buttons for PLAY TOWER, APPLE SHOT, HORDE, SHOP and HEROES are all tappable, and landscape suits both phone and computer play.</p><h2>Tips</h2><ul><li>Check the wind indicator before every shot, because it changed to zero mid-duel in testing</li><li>Drag further for power on long cliff-to-cliff shots instead of aiming higher alone</li><li>Expect misses early while you learn the arc, since the first tested arrows missed</li><li>Try APPLE SHOT or HORDE from the menu once tower duels feel familiar</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Stickman Bow Clash?</h3><p>Drag on the screen to set your aim and power, then release to shoot; the turn then passes to the enemy archer automatically. Watch the wind indicator before each shot, since it changes between turns. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Stickman Bow Clash free?</h3><p>Yes. Stickman Bow Clash is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Stickman Bow Clash on mobile?</h3><p>Yes. Stickman Bow Clash works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Action games"><span>More Action games:</span><a href="/game/noob-vs-zombies-forest-biome">Play Noob vs Zombies - Forest biome online</a><a href="/game/1427">Play Super Stickman Hook online</a><a href="/game/1704">Play StickMan Team Force online</a><a href="/game/2493">Play Stickman Street Fighting online</a><a href="/game/4425">Play Stickman Neon Warriors: Sword Fighting online</a><a href="/game/6239">Play Stickman Fights online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/action.html">More Action games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

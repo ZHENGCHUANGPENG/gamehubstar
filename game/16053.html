@@ -12,7 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Dalgona Candy Challenge recreates the infamous candy-carving trial: pick a shape pressed into a dalgona cookie and trace it out with a needle..." />
+    <meta name="description" content="Dalgona Candy Challenge recreates the sugar-honeycomb game: pick a circle, star, triangle or umbrella candy." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -54,7 +144,7 @@
         }
       }
     </script>
-    <title>Dalgona Candy Challenge Online - Play Free dalgona-candy Game | GameHubStar</title>
+    <title>Dalgona Candy Challenge Online - Play Free dalgona candy Game | GameHubStar</title>
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PD7HJKNP7P"></script>
 <script>
@@ -63,15 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
 <link rel="canonical" href="https://gamehubstar.com/game/16053" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Dalgona Candy Challenge", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/16053", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Dalgona Candy Challenge recreates the infamous candy-carving trial: pick a shape pressed into a dalgona cookie and trace it out with a needle..."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Dalgona Candy Challenge?", "acceptedAnswer": {"@type": "Answer", "text": "Mouse clicks or screen taps drive the needle; the description says you press periodically rather than holding, letting the crack meter settle between touches. Choosing the shape happens up front, and simpler outlines are the sane pick while learning. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Dalgona Candy Challenge free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Dalgona Candy Challenge is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Dalgona Candy Challenge on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Dalgona Candy Challenge works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Dalgona Candy Challenge", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/16053", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Dalgona Candy Challenge recreates the sugar-honeycomb game: pick a circle, star, triangle or umbrella candy."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Dalgona Candy Challenge?", "acceptedAnswer": {"@type": "Answer", "text": "Tap Play, choose a candy shape on the SELECT SUGAR screen, then tap the screen or press space repeatedly to move the hand and needle along the shape, exactly as the TAP or SPACE prompt says. Watch the CRACK METER and the countdown timer while you work. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Dalgona Candy Challenge free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Dalgona Candy Challenge is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Dalgona Candy Challenge on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Dalgona Candy Challenge works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Dalgona Candy Challenge Online</h1><p>The dalgona challenge works as a game because the show made the stakes legible in about ten seconds, and this version preserves that clarity. The screenshot shows the candy select screen with its warm honeycomb tones, blurred but unmistakable, and the shape choice is the first real decision. Mechanically it is a patience test: each tap shaves the outline while the crack meter climbs, so the tension is entirely about knowing when to stop pressing. That is a thinner loop than it sounds, and long sessions will feel repetitive, but as a three-minute nerves check it lands. The presentation leans hard on the show&#x27;s iconography, which fans will enjoy and everyone else will still understand instantly. One honest caveat: the test captured the menu rather than a mid-carve moment, so the needle feel is taken from the description&#x27;s account of the crack meter, not from a live trace.</p><h2>How to Play</h2><p>Mouse clicks or screen taps drive the needle; the description says you press periodically rather than holding, letting the crack meter settle between touches. Choosing the shape happens up front, and simpler outlines are the sane pick while learning. There is no movement and no camera to manage. Patience is the entire control scheme.</p><h2>Tips</h2><ul><li>Tap in a steady rhythm instead of rushing; the crack meter punishes bursts.</li><li>Trace the inside of the outline first, then work outward to the edges.</li><li>Pick the simplest shape available until the timing feels natural.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Dalgona Candy Challenge?</h3><p>Mouse clicks or screen taps drive the needle; the description says you press periodically rather than holding, letting the crack meter settle between touches. Choosing the shape happens up front, and simpler outlines are the sane pick while learning. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Dalgona Candy Challenge free?</h3><p>Yes. Dalgona Candy Challenge is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Dalgona Candy Challenge on mobile?</h3><p>Yes. Dalgona Candy Challenge works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/16432">Play Alchemist Lab - Jewel Crush online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/under-5-minutes.html">Quick Games Under 5 Minutes</a></nav></div>
+    <div id="root"><h1>Dalgona Candy Challenge Online</h1><p>The screen title reads SQUID GAME DALGONA CHALLENGE, with a purple Play button, a sound toggle and a masked character setting the scene. SELECT SUGAR offers four candies, circle, star, triangle and umbrella, and choosing one triggers an advertisement before the game begins. The round candy then fills the screen with a hand holding a needle, a CRACK METER, a TAP or SPACE prompt and a timer starting at 67. Repeated space presses moved the hand and needle, crack lines spread across the candy surface, and the timer fell through 44 to 25 while the crack meter flashed an exclamation warning.</p><p>The tension loop works. Every tap advances the needle but also grows the cracks, and the meter plus countdown turn a simple tapping action into a nerve test, which is exactly the dalgona fantasy. Touch is explicitly supported by the on-screen prompt, so phone play needs no keyboard. What testing did not reach is the verdict: neither a clean extraction nor a cracked failure settlement was seen, and the other three shapes went untried, so difficulty differences between circle and umbrella are unknown.</p><p>The presentation is faithful and readable, and four shapes give at least a small ladder of challenges. The caveats are the ad before the first candy and the unproven endgame; a challenge game lives on its success and failure moments, and those went unverified here. Fans of the show will recognise everything instantly, which is both the appeal and the limit.</p><p>Pick it for a tense, tap-driven dalgona attempt on phone or computer. Skip it if pre-game ads or unproven win and fail screens bother you.</p><h2>How to Play</h2><p>Tap Play, choose a candy shape on the SELECT SUGAR screen, then tap the screen or press space repeatedly to move the hand and needle along the shape, exactly as the TAP or SPACE prompt says. Watch the CRACK METER and the countdown timer while you work. Landscape suits both phone tapping and computer spacebar play.</p><h2>Tips</h2><ul><li>Tap in a steady rhythm and watch the crack lines spread across the candy</li><li>Keep one eye on the CRACK METER, since it flashes a warning as cracks grow</li><li>Remember the timer counts down from the sixties, so do not dawdle between taps</li><li>Try the circle first before attempting the umbrella shape</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Dalgona Candy Challenge?</h3><p>Tap Play, choose a candy shape on the SELECT SUGAR screen, then tap the screen or press space repeatedly to move the hand and needle along the shape, exactly as the TAP or SPACE prompt says. Watch the CRACK METER and the countdown timer while you work. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Dalgona Candy Challenge free?</h3><p>Yes. Dalgona Candy Challenge is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Dalgona Candy Challenge on mobile?</h3><p>Yes. Dalgona Candy Challenge works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/16432">Play Alchemist Lab - Jewel Crush online</a><a href="/game/16503">Play Gravity football online</a><a href="/game/16518">Play Halloween is Coming Episode 10 online</a><a href="/game/16519">Play Halloween Mania online</a><a href="/game/16521">Play Bentley Supersports Convertible Puzzle online</a><a href="/game/16724">Play Woody Block Puzzles online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/under-5-minutes.html">Quick Games Under 5 Minutes</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

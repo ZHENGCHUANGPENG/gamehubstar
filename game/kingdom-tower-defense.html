@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Kingdom Tower Defense&#x27;s entire captured existence is a polite instruction to rotate the phone to landscape." />
-    <link rel="canonical" href="https://gamehubstar.com/game/kingdom-tower-defense" />
+    <meta name="description" content="Kingdom Tower Defense, titled Kingdom Defense Online on screen, stations a king with a crossbow on a tower while skeleton swordsmen march in from the left." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Kingdom Tower Defense", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/kingdom-tower-defense", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Kingdom Tower Defense's entire captured existence is a polite instruction to rotate the phone to landscape."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Kingdom Tower Defense?", "acceptedAnswer": {"@type": "Answer", "text": "Rotate to landscape — the game's own screen demands it. No other controls were visible. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Kingdom Tower Defense free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Kingdom Tower Defense is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Kingdom Tower Defense on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Kingdom Tower Defense works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/kingdom-tower-defense" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Kingdom Tower Defense", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/kingdom-tower-defense", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Kingdom Tower Defense, titled Kingdom Defense Online on screen, stations a king with a crossbow on a tower while skeleton swordsmen march in from the left."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Kingdom Tower Defense?", "acceptedAnswer": {"@type": "Answer", "text": "Tap level 1 on the level select screen, then tap the fire skill button along the bottom when skeletons bunch up; four further skill slots stay locked at first. The king shoots from the tower while you watch the HP counter. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Kingdom Tower Defense free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Kingdom Tower Defense is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Kingdom Tower Defense on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Kingdom Tower Defense works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Kingdom Tower Defense Online</h1><p>The entire test was a polite instruction to turn the phone sideways. Kingdom Tower Defense never showed its kingdom: ten screenshots, one rotate prompt, zero towers. The old copy&#x27;s fantasy castles, magic king, and upgradeable towers are entirely unverified — not contradicted, just never seen. The category stays strategy on the title&#x27;s promise. What can be said honestly is procedural: this is a landscape-only game that the mobile test couldn&#x27;t satisfy, which is a real UX finding for the site&#x27;s mobile audience. Desktop players will likely get the actual game. Until a landscape or desktop test captures a wave, this entry is a placeholder with a warning label. The genre is beloved and the title is clear about its ambitions; the game behind the rotate screen might be perfectly good. But the only verified fact right now is the demand to turn your phone.</p><h2>How to Play</h2><p>Rotate to landscape — the game&#x27;s own screen demands it. No other controls were visible.</p><h2>Tips</h2><ul><li>- Rotate to landscape — the game refuses portrait.</li><li>- The test never got past the rotate prompt; try desktop.</li><li>- Nothing else was visible — treat old descriptions with suspicion.</li><li>- Tower defense implies placing defenses, but that wasn&#x27;t verified here.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Kingdom Tower Defense?</h3><p>Rotate to landscape — the game&#x27;s own screen demands it. No other controls were visible. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Kingdom Tower Defense free?</h3><p>Yes. Kingdom Tower Defense is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Kingdom Tower Defense on mobile?</h3><p>Yes. Kingdom Tower Defense works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Strategy games"><span>More Strategy games:</span><a href="/game/16546">Play Kingdom Tower Defense online</a><a href="/game/18517">Play Save The Kingdom online</a><a href="/game/37481">Play Stickboy War online</a><a href="/game/imposter-clash">Play Imposter Clash online</a><a href="/game/17445">Play Frosty Ice Cream! Icy dessert online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/strategy.html">More Strategy games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Kingdom Tower Defense Online</h1><p>The screen title reads KINGDOM DEFENSE ONLINE, with a version mark and TAPTAPKING branding, rather than the listing&#x27;s Kingdom Tower Defense. Level select shows UPGRADE, level 1 open and seven locked level slots. In the level, a king with a crossbow stands on a tower at the right while skeleton swordsmen advance from the left, HP starts at 100/100, and one fire skill sits beside four locked slots along the bottom. Clicking enemies produced no visible kills, health fell through 55 to 4, and the run ended on YOU LOSE with score 0 and kill 0.</p><p>Restarting led through an advertisement to an UPGRADE page showing zero coins and upgrade lines such as HEALTH 80, RATE 40 and POWER 60, which at least explains the intended loop: lose, upgrade, retry. A second attempt confirmed the fire skill triggers, its cooldown counting from 12 down to 9, with health later at 91/100. Still unverified are successful kills, scoring, clearing the level, later levels, locked skills and whether upgrades actually change outcomes, since zero coins bought nothing.</p><p>The presentation is tidy and the lose-upgrade-retry loop is a proven structure, but balance is the open question. A first level that ends with zero kills while the player clicks enemies directly feels less like a challenge and more like a toll gate, especially with an ad on the restart path. Patient players may enjoy building the king up; others will read the zero-kill loss as the game withholding fun until payment in time or ads.</p><p>Try it if you like tower defence with an upgrade grind and can accept early losses. Skip it if you want to win, or even score a kill, in your first defence.</p><h2>How to Play</h2><p>Tap level 1 on the level select screen, then tap the fire skill button along the bottom when skeletons bunch up; four further skill slots stay locked at first. The king shoots from the tower while you watch the HP counter. Play in landscape on a phone or computer so the full approach lane stays visible.</p><h2>Tips</h2><ul><li>Fire the flame skill early instead of saving it, since health drains quickly</li><li>Watch the HP counter to judge whether the defence is holding at all</li><li>Check the UPGRADE page prices for health, rate and power between attempts</li><li>Expect to lose the first defence while learning how fast skeletons arrive</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Kingdom Tower Defense?</h3><p>Tap level 1 on the level select screen, then tap the fire skill button along the bottom when skeletons bunch up; four further skill slots stay locked at first. The king shoots from the tower while you watch the HP counter. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Kingdom Tower Defense free?</h3><p>Yes. Kingdom Tower Defense is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Kingdom Tower Defense on mobile?</h3><p>Yes. Kingdom Tower Defense works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Strategy games"><span>More Strategy games:</span><a href="/game/1446">Play Army Block Squad online</a><a href="/game/16546">Play Kingdom Tower Defense online</a><a href="/game/18517">Play Save The Kingdom online</a><a href="/game/27396">Play Merge Defense: Pixel Blocks online</a><a href="/game/29193">Play Idle Archer Tower Defense RPG online</a><a href="/game/30142">Play Stickman Merge Battle: Arena online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/strategy.html">More Strategy games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Noob vs Zombie 2 is a blocky labyrinth adventure: navigate biome mazes, battle a thousand zombies, and use new items and bombs to survive." />
-    <link rel="canonical" href="https://gamehubstar.com/game/14517" />
+    <meta name="description" content="Noob vs Zombie 2 puts a green blocky character on grass beside trees, with five hearts, a shop, TNT counters and touch arrows in the corners." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Noob vs Zombie 2", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/14517", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Noob vs Zombie 2 is a blocky labyrinth adventure: navigate biome mazes, battle a thousand zombies, and use new items and bombs to survive."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Noob vs Zombie 2?", "acceptedAnswer": {"@type": "Answer", "text": "Arrow keys move, Z fires upward, X fires, and Space triggers TNT, with a super bomb for emergencies. The labyrinths have automatic staircases, so vertical movement is built in. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Noob vs Zombie 2 free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Noob vs Zombie 2 is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Noob vs Zombie 2 on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Noob vs Zombie 2 needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/14517" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Noob vs Zombie 2", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/14517", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Noob vs Zombie 2 puts a green blocky character on grass beside trees, with five hearts, a shop, TNT counters and touch arrows in the corners."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Noob vs Zombie 2?", "acceptedAnswer": {"@type": "Answer", "text": "Hold the right arrow to run, tap the up arrow to jump and tap X to attack, using the touch buttons in the bottom corners. Hearts, coins, SHOP and TNT counters are shown in the HUD. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Noob vs Zombie 2 free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Noob vs Zombie 2 is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Noob vs Zombie 2 on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Noob vs Zombie 2 works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Noob vs Zombie 2 Online</h1><p>Noob vs Zombie 2 is a blocky labyrinth adventure: navigate biome mazes, battle a thousand zombies, and use new items and bombs to survive. The title frame shows the NOOB title over a blocky character with a sword, a ladder, and a lava backdrop. It is Minecraft-adjacent action with a real sense of place. The labyrinth structure is the right call for this kind of game; mazes turn combat into positioning puzzles, and the automatic staircases add a vertical dimension that flat arenas lack. The control scheme is retro-simple, arrows plus three action keys, which keeps the focus on navigation.</p><p>The maze is the game: crowded corridors turn every room into a positioning decision, and the automatic staircases let you break line of sight and reposition vertically. The sequel framing promises more of everything, new items, new bombs, and a thousand zombies. The thousand-zombie count is marketing, but the density matters: when the maze is crowded, every corridor becomes a decision. The reservation is the evidence, since only the title screen was captured, so the mazes, the items, and the super bomb are described from the listing rather than seen in play. The retro controls are simple by design, which keeps the game readable but thin on depth.</p><p>For players who like their action with exploration, blocky mazes, and a thousand-zombie promise. Less appealing if you need proof of the mazes first, or if arrows and three action keys feel too thin.</p><h2>How to Play</h2><p>Arrow keys move, Z fires upward, X fires, and Space triggers TNT, with a super bomb for emergencies. The labyrinths have automatic staircases, so vertical movement is built in. Combat is directional and simple. The maze is the challenge, not the controls: clear rooms methodically, since rushing through mazes gets you surrounded, and save the super bomb for when zombies swarm, not for single targets. Use staircases to break line of sight and reposition.</p><h2>Tips</h2><ul><li>Clear rooms methodically; rushing through mazes gets you surrounded.</li><li>Save the super bomb for when zombies swarm, not for single targets.</li><li>Use staircases to break line of sight and reposition.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Noob vs Zombie 2?</h3><p>Arrow keys move, Z fires upward, X fires, and Space triggers TNT, with a super bomb for emergencies. The labyrinths have automatic staircases, so vertical movement is built in. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Noob vs Zombie 2 free?</h3><p>Yes. Noob vs Zombie 2 is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Noob vs Zombie 2 on mobile?</h3><p>No. Noob vs Zombie 2 needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Adventure games"><span>More Adventure games:</span><a href="/game/14590">Play Watermelon Run online</a><a href="/game/15401">Play Bike Race Rush online</a><a href="/game/15604">Play Teen Titans Go! Swamp Attack online</a><a href="/game/15883">Play Monster Trucks Kids Racing online</a><a href="/game/15922">Play Stickman Ghost Online online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/adventure.html">More Adventure games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Noob vs Zombie 2 Online</h1><p>The menu reads NOOB VS ZOMBIE 2 with PLAY and CONTINUE, and the level opens on a green blocky character standing on grass near trees. The HUD shows five hearts, coins at zero, a SHOP label, and TNT and super TNT counters, with movement arrows and an X button in the bottom corners. Holding the right arrow for about three and a half seconds moved the character clearly rightward to beneath a tree, and jump and X taps registered without incident. Coins and hearts stayed unchanged throughout the run.</p><p>Touch control is the proven strength here. The buttons are where thumbs expect them, holding to run works smoothly, and the scene scrolls without fuss. The title&#x27;s promise is the unproven part: no zombie appeared in the tested stretch, so fighting, taking damage, earning coins, spending in the shop or reaching a later level are all unverified. A sequel number in the title also raises expectations of more content, none of which the opening minutes confirmed or denied.</p><p>As a gentle blocky runner it is pleasant and phone-friendly, and younger Noob fans will navigate it easily. As a zombie game it asks for patience, since the undead keep their distance at first. Players who enjoy exploring first and fighting later will not mind; players who clicked for immediate zombie action may feel the opening is empty.</p><p>Try it on your phone for relaxed Noob running with proper touch buttons. Skip it if you want zombie combat confirmed from the first screen.</p><h2>How to Play</h2><p>Hold the right arrow to run, tap the up arrow to jump and tap X to attack, using the touch buttons in the bottom corners. Hearts, coins, SHOP and TNT counters are shown in the HUD. Play in landscape on a phone or computer, where the corner buttons stay clear of the action in the middle of the screen.</p><h2>Tips</h2><ul><li>Hold the right arrow down for several seconds to cover ground quickly</li><li>Tap jump and X early to learn their timing before meeting any zombie</li><li>Keep an eye on the five hearts and coin counter as you advance</li><li>Check the SHOP when you find it, since its contents were not verified in testing</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Noob vs Zombie 2?</h3><p>Hold the right arrow to run, tap the up arrow to jump and tap X to attack, using the touch buttons in the bottom corners. Hearts, coins, SHOP and TNT counters are shown in the HUD. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Noob vs Zombie 2 free?</h3><p>Yes. Noob vs Zombie 2 is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Noob vs Zombie 2 on mobile?</h3><p>Yes. Noob vs Zombie 2 works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Adventure games"><span>More Adventure games:</span><a href="/game/14590">Play Watermelon Run online</a><a href="/game/15401">Play Bike Race Rush online</a><a href="/game/15604">Play Teen Titans Go! Swamp Attack online</a><a href="/game/15883">Play Monster Trucks Kids Racing online</a><a href="/game/15922">Play Stickman Ghost Online online</a><a href="/game/16431">Play Gloom:Gargoyle online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/adventure.html">More Adventure games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>
