@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Pop Us 3D! is a stress-relief toy box: rows of colorful pop-it fidgets in shapes like hearts, stars, ducks and pineapples." />
-    <link rel="canonical" href="https://gamehubstar.com/game/14224" />
+    <meta name="description" content="Pop Us 3D! is a pop-it fidget board: a pink heart of bubbles on Level 2, a progress counter overhead and tool icons down the side." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Pop Us 3D!", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/14224", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Pop Us 3D! is a stress-relief toy box: rows of colorful pop-it fidgets in shapes like hearts, stars, ducks and pineapples."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Pop Us 3D!?", "acceptedAnswer": {"@type": "Answer", "text": "Everything runs on clicks or taps: press any raised bubble and it inverts with a small pop animation. Clearing a whole toy swaps in a fresh shape, so the loop never stalls. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Pop Us 3D! free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pop Us 3D! is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Pop Us 3D! on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pop Us 3D! works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/14224" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Pop Us 3D!", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/14224", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Pop Us 3D! is a pop-it fidget board: a pink heart of bubbles on Level 2, a progress counter overhead and tool icons down the side."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Pop Us 3D!?", "acceptedAnswer": {"@type": "Answer", "text": "Click or tap bubbles on the heart-shaped board to pop them in; the counter at the top tracks progress out of 34. Tool icons on the right suggest a hammer, a hand and a flip option, though switching tools was not tested. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Pop Us 3D! free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pop Us 3D! is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Pop Us 3D! on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pop Us 3D! works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Pop Us 3D! Online</h1><p>Some games want your reflexes. Pop Us 3D! only wants your attention for a minute, and it pays that back in calm. The screenshot caught the Level 1 select screen with its star progress bar, which is honest about what this is: a toy, not a test. Each fidget renders in bright, chunky 3D, and pressing bubbles in sequence scratches the same itch as bubble wrap without the waste. The shape variety matters more than it sounds; a lobster pops differently in your head than a heart does, and rotating through them keeps a fundamentally repetitive act feeling fresh. There is no fail state, which will bore thrill-seekers, but that is the point. As a palate cleanser between harder games, or a two-minute breather on a stressful day, it does exactly one job and does it well. The Unity build loaded fast and the bubbles responded instantly in testing.</p><h2>How to Play</h2><p>Everything runs on clicks or taps: press any raised bubble and it inverts with a small pop animation. Clearing a whole toy swaps in a fresh shape, so the loop never stalls. There are no menus to learn and no settings to tweak. On desktop the mouse does it all; on touch screens a fingertip is the whole controller.</p><h2>Tips</h2><ul><li>Work a toy row by row instead of stabbing at random bubbles; the rhythm feels better.</li><li>Switch shapes often, since a new silhouette resets the novelty.</li><li>Play with sound on if the page offers it, the pop feedback is half the fun.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Pop Us 3D!?</h3><p>Everything runs on clicks or taps: press any raised bubble and it inverts with a small pop animation. Clearing a whole toy swaps in a fresh shape, so the loop never stalls. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Pop Us 3D! free?</h3><p>Yes. Pop Us 3D! is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Pop Us 3D! on mobile?</h3><p>Yes. Pop Us 3D! works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/14544">Play Puppet Master online</a><a href="/game/15209">Play DungeonCraft online</a><a href="/game/15635">Play Merge Plane online</a><a href="/game/17544">Play Fieldrunners TD online</a><a href="/game/18016">Play Kids Games Collection online</a><a href="/game/18251">Play Hit Masters Rush online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Pop Us 3D! Online</h1><p>There is no title on the board itself, and the browser tab calls it Pop it 3D rather than Pop Us 3D!, but the idea needs no label. You land directly on Level 2: a pink heart-shaped pop-it board filling the screen, a progress counter along the top, and a column of tool icons on the right including what look like a hammer, a hand and a flip arrow. No menu, no account, no instructions, just bubbles waiting to be dented.</p><p>The core verb works exactly as hoped. After an advertisement break, clicking two bubbles pushed the counter to 2/34 and left both bubbles visibly pressed in. That tiny cause and effect, tap and dent and count, is the entire game, and it is oddly satisfying in the way physical fidget toys are. Landscape layout gives the heart room to breathe, and finger or mouse tapping suits the pace equally well.</p><p>What remains unproven is everything around that loop: whether the hammer and hand tools change anything, what flipping the board does, what finishing all 34 bubbles triggers, and how later levels differ. An ad before the first pop also breaks the zen a little. None of that ruins the basic pleasure, but anyone expecting levels, timers or scores beyond the counter should know they are unverified.</p><p>Try it for a minute of mindless popping on phone or computer. Skip it if you need goals, challenge, levels with real variety or anything at all beyond the quiet satisfaction of denting bubbles one by one.</p><h2>How to Play</h2><p>Click or tap bubbles on the heart-shaped board to pop them in; the counter at the top tracks progress out of 34. Tool icons on the right suggest a hammer, a hand and a flip option, though switching tools was not tested. Play in landscape with finger or mouse.</p><h2>Tips</h2><ul><li>Tap bubbles in rows so you do not lose track of the 34 total</li><li>Watch the top counter to see progress climb with each pop</li><li>Try the hammer and hand tool icons on the right to see what changes</li><li>Use the flip icon once the heart is fully dented</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Pop Us 3D!?</h3><p>Click or tap bubbles on the heart-shaped board to pop them in; the counter at the top tracks progress out of 34. Tool icons on the right suggest a hammer, a hand and a flip option, though switching tools was not tested. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Pop Us 3D! free?</h3><p>Yes. Pop Us 3D! is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Pop Us 3D! on mobile?</h3><p>Yes. Pop Us 3D! works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/14544">Play Puppet Master online</a><a href="/game/15209">Play DungeonCraft online</a><a href="/game/15635">Play Merge Plane online</a><a href="/game/17544">Play Fieldrunners TD online</a><a href="/game/18016">Play Kids Games Collection online</a><a href="/game/18251">Play Hit Masters Rush online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="NoobCraft is a blocky parkour speedrunner with a sea twist: jump through blocks, don&#x27;t fall in the water." />
-    <link rel="canonical" href="https://gamehubstar.com/game/23256" />
+    <meta name="description" content="NoobCraft is a blocky 3D parkour course: press LETS&#x27;GO, run the island platforms toward a chest across a wooden bridge." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "NoobCraft", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/23256", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "NoobCraft is a blocky parkour speedrunner with a sea twist: jump through blocks, don't fall in the water."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play NoobCraft?", "acceptedAnswer": {"@type": "Answer", "text": "Mouse or right joystick looks, WASD or left joystick moves, space jumps, and ESC pauses. The sea is the hazard, replacing lava. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is NoobCraft free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. NoobCraft is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play NoobCraft on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. NoobCraft needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/23256" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "NoobCraft", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/23256", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "NoobCraft is a blocky 3D parkour course: press LETS'GO, run the island platforms toward a chest across a wooden bridge."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play NoobCraft?", "acceptedAnswer": {"@type": "Answer", "text": "Click LETS'GO to start, then hold W to run forward across the platforms. Space was pressed during testing but its jump effect could not be isolated, and no virtual joystick appeared, so a computer keyboard in landscape is the practical setup. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is NoobCraft free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. NoobCraft is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play NoobCraft on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. NoobCraft needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>NoobCraft Online</h1><p>NoobCraft shares DNA with ParkourCraft, same ten-map structure, same emerald chests, same speedrun sharing, but the sea setting changes the feel. The screenshot&#x27;s bright water and blocky platforms look inviting, and the hazard is visually distinct from lava. The control scheme is complete, including proper touch joysticks. The speedrun framing gives the maps replay value beyond a single clear. For players who liked the lava version, the sea version is a fresh coat on a proven structure. For newcomers, the bright, readable visuals make it an accessible parkour entry.</p><h2>How to Play</h2><p>Mouse or right joystick looks, WASD or left joystick moves, space jumps, and ESC pauses. The sea is the hazard, replacing lava. Ten maps escalate in difficulty. Speedrun timers reward clean runs.</p><h2>Tips</h2><ul><li>Treat the sea like lava; falling in ends the run.</li><li>Chest routes and speed routes differ; pick one per attempt.</li><li>The water theme means bright visuals; use them to read jumps.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play NoobCraft?</h3><p>Mouse or right joystick looks, WASD or left joystick moves, space jumps, and ESC pauses. The sea is the hazard, replacing lava. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is NoobCraft free?</h3><p>Yes. NoobCraft is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play NoobCraft on mobile?</h3><p>No. NoobCraft needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Racing games"><span>More Racing games:</span><a href="/game/24098">Play Asphalt Legend online</a><a href="/game/26225">Play Pocket Drift online</a><a href="/game/26302">Play Darkside Stunt Car Driving 3D online</a><a href="/game/26870">Play Egg Hill Drive online</a><a href="/game/31422">Play Taxi Driver Las Vegas online</a><a href="/game/34915">Play Super Zombie Driving online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/racing.html">More Racing games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>NoobCraft Online</h1><p>The screen spells it NOOB CRAFT, with a single LETS&#x27;GO button and a small icon in the top-right corner. Starting drops a blocky little character onto a floating island course built from chunky cubes, with a treasure chest and a wooden bridge visible ahead as the obvious goal. A timer runs across the top of the screen, counting from 00:00.00 upward, which frames every attempt as a race against the clock rather than a relaxed stroll through the scenery.</p><p>Holding W moved the character forward from the spawn platform to the edge of the first gap, and the timer kept climbing through an advertisement break, reaching 00:38.23 by the time play resumed. That ad timing matters: if the clock runs during interruptions, leaderboard-style attempts are partly luck. Space was tried without a clearly confirmed jump, and strafing, backing up and mouse-look all went unverified, so the full movement kit is still an open question.</p><p>What is here looks like a friendly Minecraft-flavoured obstacle course, and the chest gives the run a readable destination. What is missing is proof of the payoff: crossing the bridge, opening the chest, falling and respawning, and any course beyond the first island all went untested. A parkour game lives on jump feel, and that is precisely the part testing could not isolate.</p><p>Try it on a computer if you enjoy blocky parkour and short timed runs over floating islands. Skip it on a phone, and skip it if an unconfirmed jump button sounds like a deal-breaker.</p><h2>How to Play</h2><p>Click LETS&#x27;GO to start, then hold W to run forward across the platforms. Space was pressed during testing but its jump effect could not be isolated, and no virtual joystick appeared, so a computer keyboard in landscape is the practical setup. Watch the timer at the top while you line up each gap.</p><h2>Tips</h2><ul><li>Hold W to build momentum before reaching a gap edge</li><li>Watch the top timer, since it kept running through an ad break</li><li>Aim for the wooden bridge and chest visible from spawn</li><li>Test the space bar jump on a safe platform before trusting it over a drop</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play NoobCraft?</h3><p>Click LETS&#x27;GO to start, then hold W to run forward across the platforms. Space was pressed during testing but its jump effect could not be isolated, and no virtual joystick appeared, so a computer keyboard in landscape is the practical setup. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is NoobCraft free?</h3><p>Yes. NoobCraft is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play NoobCraft on mobile?</h3><p>No. NoobCraft needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Racing games"><span>More Racing games:</span><a href="/game/24098">Play Asphalt Legend online</a><a href="/game/26225">Play Pocket Drift online</a><a href="/game/26302">Play Darkside Stunt Car Driving 3D online</a><a href="/game/26870">Play Egg Hill Drive online</a><a href="/game/31422">Play Taxi Driver Las Vegas online</a><a href="/game/34915">Play Super Zombie Driving online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/racing.html">More Racing games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

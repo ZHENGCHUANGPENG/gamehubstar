@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Red boy and Blue Girl Forest Adventure is a Fireboy and Watergirl-style co-op puzzle platformer: guide the pair through the forest." />
-    <link rel="canonical" href="https://gamehubstar.com/game/2156" />
+    <meta name="description" content="Red Boy and Blue Girl Forest Adventure is a two-character platformer: guide the red and blue heroes through forest levels." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Red boy and Blue Girl Forest Adventure", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/2156", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Red boy and Blue Girl Forest Adventure is a Fireboy and Watergirl-style co-op puzzle platformer: guide the pair through the forest."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Red boy and Blue Girl Forest Adventure?", "acceptedAnswer": {"@type": "Answer", "text": "WASD moves one player, arrow keys move the other, so two players can share a keyboard. Solo players can switch between characters. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Red boy and Blue Girl Forest Adventure free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Red boy and Blue Girl Forest Adventure is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Red boy and Blue Girl Forest Adventure on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Red boy and Blue Girl Forest Adventure needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/2156" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Red boy and Blue Girl Forest Adventure", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/2156", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Red Boy and Blue Girl Forest Adventure is a two-character platformer: guide the red and blue heroes through forest levels."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Red boy and Blue Girl Forest Adventure?", "acceptedAnswer": {"@type": "Answer", "text": "Click PLAY, pick a difficulty on the Select Map screen, then level 01. One player uses WASD and the other the arrow keys; both schemes moved their characters in testing. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Red boy and Blue Girl Forest Adventure free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Red boy and Blue Girl Forest Adventure is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Red boy and Blue Girl Forest Adventure on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Red boy and Blue Girl Forest Adventure needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Red boy and Blue Girl Forest Adventure Online</h1><p>The Fireboy and Watergirl formula is one of the great co-op designs, and this version honors it: the screenshot&#x27;s Select Map with EASY and NORMAL shows a game that respects the difficulty curve. The two-character puzzle structure creates a unique social dynamic; it is a game about talking, planning, and occasionally blaming each other. The forest theme is a fresh coat on a proven structure, and the cool graphics note in the description is borne out by the clean menu presentation. Solo play works, but the game is at its best with two people on one keyboard. For families, friends, or puzzle fans, it is one of the most reliably fun co-op formats in the browser.</p><p>The co-op is the game: two characters, one shared keyboard, and puzzles that only work when both players plan together. The EASY and NORMAL map options respect the difficulty curve, so newcomers can learn the mechanics before the real puzzles start. The forest theme is a fresh coat on a proven structure. The drawback is dependence: solo players can switch between characters, but the game is clearly at its best with two people, and the puzzle logic matters more than reflexes, so action fans will find it slow.</p><p>Made for families, friends, and puzzle fans who want a co-op platformer built on talking and planning together. Less suited to solo players who dislike switching characters, or to action fans, since puzzle logic matters more than reflexes.</p><h2>How to Play</h2><p>WASD moves one player, arrow keys move the other, so two players can share a keyboard. Solo players can switch between characters. The forest levels require cooperation: one character&#x27;s path unlocks the other&#x27;s. Puzzle logic matters more than reflexes. Plan both characters&#x27; routes before moving either, use the easy maps to learn the co-op mechanics before normal, and remember that communication is the real control scheme in two-player mode.</p><h2>Tips</h2><ul><li>Plan both characters&#x27; routes before moving either.</li><li>Use the easy maps to learn the co-op mechanics before normal.</li><li>Communication is the real control scheme in two-player mode.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Red boy and Blue Girl Forest Adventure?</h3><p>WASD moves one player, arrow keys move the other, so two players can share a keyboard. Solo players can switch between characters. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Red boy and Blue Girl Forest Adventure free?</h3><p>Yes. Red boy and Blue Girl Forest Adventure is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Red boy and Blue Girl Forest Adventure on mobile?</h3><p>No. Red boy and Blue Girl Forest Adventure needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Adventure games"><span>More Adventure games:</span><a href="/game/3645">Play Real MTB Downhill 3D online</a><a href="/game/3667">Play Alien Catcher online</a><a href="/game/4728">Play Homescapes online</a><a href="/game/5661">Play Winter Craft online</a><a href="/game/5811">Play Siren Head SCP-6789: The Hunt Continues online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/adventure.html">More Adventure games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Red boy and Blue Girl Forest Adventure Online</h1><p>The title screen reads RED BOY AND BLUE GIRL with Forest Adventure underneath, and PLAY leads to a Select Map screen offering EASY, MEDIUM and HARD, then a level grid from 01 to 15 with the first stage unlocked. The forest level itself is bright and readable: a red character and a blue character, red and blue gems scattered around, matching exit doors for each hero, and a pause button. The HUD already showed two red gems and one blue gem, suggesting collection is tracked per character.</p><p>Cooperation is the whole design, and the basics work. WASD inputs and arrow-key inputs each moved a character, ending with the pair on opposite sides of the screen from where they started. That dual control scheme is made for two players sharing one keyboard, though one determined player can juggle both. Jump effects in isolation and gem pickup went unconfirmed, since the counters did not change during the test, so the finer platforming feel remains an open question.</p><p>Fifteen levels across three difficulties promise a fair amount of content, but only the first stage was entered, and switches, hazards, cooperative mechanisms and level completion are all unverified. The colour-coded gems and doors imply puzzles where each hero can only handle their own colour, a classic formula that needs later levels to prove itself. What is proven is a clean, working two-hero platformer shell.</p><p>Try it on a computer with a friend sharing the keyboard. Skip it on a phone, and skip it solo if juggling two characters sounds like work.</p><h2>How to Play</h2><p>Click PLAY, pick a difficulty on the Select Map screen, then level 01. One player uses WASD and the other the arrow keys; both schemes moved their characters in testing. A shared computer keyboard in landscape is the intended setup, since no touch controls appeared.</p><h2>Tips</h2><ul><li>Assign WASD to one player and the arrow keys to the other before starting</li><li>Keep each hero collecting gems of their own colour</li><li>Head for the matching exit door once the level looks clear</li><li>Begin on EASY level 01 to learn how the pair moves together</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Red boy and Blue Girl Forest Adventure?</h3><p>Click PLAY, pick a difficulty on the Select Map screen, then level 01. One player uses WASD and the other the arrow keys; both schemes moved their characters in testing. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Red boy and Blue Girl Forest Adventure free?</h3><p>Yes. Red boy and Blue Girl Forest Adventure is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Red boy and Blue Girl Forest Adventure on mobile?</h3><p>No. Red boy and Blue Girl Forest Adventure needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Adventure games"><span>More Adventure games:</span><a href="/game/3645">Play Real MTB Downhill 3D online</a><a href="/game/3667">Play Alien Catcher online</a><a href="/game/4728">Play Homescapes online</a><a href="/game/5661">Play Winter Craft online</a><a href="/game/5811">Play Siren Head SCP-6789: The Hunt Continues online</a><a href="/game/6379">Play MineWorld Horror The Mansion online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/adventure.html">More Adventure games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/two-player-games-with-friend.html">Two Player Games to Play with a Friend</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

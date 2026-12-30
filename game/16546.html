@@ -12,7 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Kingdom Tower Defense is a fantasy defence game: take control of the magic king, use skills to defend the castle from incoming enemy units." />
+    <meta name="description" content="Kingdom Tower Defense appears on screen as TAP TAP KING: a king on his castle tower fends off skeletons marching in from the left, with fire." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -63,15 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
 <link rel="canonical" href="https://gamehubstar.com/game/16546" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Kingdom Tower Defense", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/16546", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Kingdom Tower Defense is a fantasy defence game: take control of the magic king, use skills to defend the castle from incoming enemy units."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Kingdom Tower Defense?", "acceptedAnswer": {"@type": "Answer", "text": "On desktop, point and shoot with the mouse, according to the instructions for desktop play. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Kingdom Tower Defense free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Kingdom Tower Defense is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Kingdom Tower Defense on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Kingdom Tower Defense needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Kingdom Tower Defense", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/16546", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Kingdom Tower Defense appears on screen as TAP TAP KING: a king on his castle tower fends off skeletons marching in from the left, with fire."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Kingdom Tower Defense?", "acceptedAnswer": {"@type": "Answer", "text": "Tap the round play button, choose level 1 on the 1-to-20 level panel, then tap skill icons in the bottom-right bar as skeletons approach; fire went on a 15-second cooldown after use. Pure tapping suits phone or mouse in landscape, with tower HP shown at the top. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Kingdom Tower Defense free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Kingdom Tower Defense is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Kingdom Tower Defense on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Kingdom Tower Defense works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Kingdom Tower Defense Online</h1><p>Kingdom Tower Defense starts with a king, not a battlefield. The loading screen shows a dark-haired, crowned character against a bright blue background, with a loading note below, which sets a cartoon fantasy tone before any fighting appears. The developer description fills in the rest: take control of the magic king, use skills to defend the castle from incoming enemy units, fight an epic battle with heroes and magic, collect money to upgrade weapons and buy power-ups, and stop the hordes from reaching the castle. That is a defence game built on placement and timing: enemies come toward the castle, and you answer with skills, heroes and magic rather than with a single soldier. The instructions describe pointing and shooting with the mouse on desktop, which fits a defence game where you pick targets and trigger skills. It is a longer, more thoughtful session than a quick clicker, made for players who like holding a position.</p><h2>How to Play</h2><p>On desktop, point and shoot with the mouse, according to the instructions for desktop play.</p><h2>Tips</h2><ul><li>Focus your defence on the castle itself, since protecting it is the stated goal.</li><li>Use the magic king skills when enemies gather, rather than spending them on single targets.</li><li>Keep heroes and magic working together, because the description frames defence as a combined effort.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Kingdom Tower Defense?</h3><p>On desktop, point and shoot with the mouse, according to the instructions for desktop play. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Kingdom Tower Defense free?</h3><p>Yes. Kingdom Tower Defense is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Kingdom Tower Defense on mobile?</h3><p>No. Kingdom Tower Defense needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Strategy games"><span>More Strategy games:</span><a href="/game/18517">Play Save The Kingdom online</a><a href="/game/29193">Play Idle Archer Tower Defense RPG online</a><a href="/game/36155">Play Zombies 4 Weapon Merge online</a><a href="/game/36265">Play Merge Tower Defense online</a><a href="/game/37481">Play Stickboy War online</a><a href="/game/imposter-clash">Play Imposter Clash online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/strategy.html">More Strategy games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/vs/kingdom-tower-defense-vs-merge-tower-defense.html">Kingdom Tower Defense vs Merge Tower Defense: Which is Better?</a></nav></div>
+    <div id="root"><h1>Kingdom Tower Defense Online</h1><p>Do not trust the listing name here: the menu calls itself TAP TAP KING, the browser tab misspells it as Kindom Defense Online, and only the king-and-castle artwork matches the tower-defense promise. A round play button opens a level panel numbered 1 to 20, with only level 1 selectable in purple. Inside, the castle tower stands on the right with the king on top, skeletons advance from the left, and a skill bar of fire, ice and arrow icons waits in the bottom-right corner.</p><p>The defence is active rather than automatic. Tower HP slid from 100/100 through 88 and 49 down to 31 as skeletons reached the walls, so standing idle loses ground quickly. Tapping the fire skill greyed its icon, started a 15-second cooldown and cleared the skeletons bunched before the tower, which is a satisfying panic button. Ordinary attacks from tapping enemies or the ground could not be isolated, though the king&#x27;s posture changed, so the basic damage loop is still partly guesswork.</p><p>Twenty levels suggest a decent campaign, but nineteen of them are locked promises, and upgrades, coins, victory and defeat screens all went unverified. The steep HP drop in level 1 also raises a balance question: if the first stage nearly falls while you learn the buttons, later stages may demand upgrades the test never reached. As a tap-driven defence with a working fire skill, though, the opening is genuinely playable.</p><p>Try it on your phone for short tower-defence sessions with big tappable skills. Skip it if you want deep strategy, placement choices or a proven upgrade path.</p><h2>How to Play</h2><p>Tap the round play button, choose level 1 on the 1-to-20 level panel, then tap skill icons in the bottom-right bar as skeletons approach; fire went on a 15-second cooldown after use. Pure tapping suits phone or mouse in landscape, with tower HP shown at the top.</p><h2>Tips</h2><ul><li>Save the fire skill for when skeletons bunch at the tower base</li><li>Watch tower HP closely, since it fell from 100 to 31 in level 1</li><li>Tap skill icons as soon as cooldowns end to keep pressure on</li><li>Start with level 1, the only stage open on the 20-level panel</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Kingdom Tower Defense?</h3><p>Tap the round play button, choose level 1 on the 1-to-20 level panel, then tap skill icons in the bottom-right bar as skeletons approach; fire went on a 15-second cooldown after use. Pure tapping suits phone or mouse in landscape, with tower HP shown at the top. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Kingdom Tower Defense free?</h3><p>Yes. Kingdom Tower Defense is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Kingdom Tower Defense on mobile?</h3><p>Yes. Kingdom Tower Defense works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Strategy games"><span>More Strategy games:</span><a href="/game/18517">Play Save The Kingdom online</a><a href="/game/27396">Play Merge Defense: Pixel Blocks online</a><a href="/game/29193">Play Idle Archer Tower Defense RPG online</a><a href="/game/30142">Play Stickman Merge Battle: Arena online</a><a href="/game/36155">Play Zombies 4 Weapon Merge online</a><a href="/game/36265">Play Merge Tower Defense online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/strategy.html">More Strategy games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/vs/kingdom-tower-defense-vs-merge-tower-defense.html">Kingdom Tower Defense vs Merge Tower Defense: Which is Better?</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>
