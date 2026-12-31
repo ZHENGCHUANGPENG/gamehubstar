@@ -12,7 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="LadyBug Jigsaw Puzzle Collection turns a torn photo album into a puzzle quest: Hawkman has cut the heroine&#x27;s photographs with Super-Cat into pieces." />
+    <meta name="description" content="LadyBug Jigsaw Puzzle Collection is a gentle cartoon jigsaw: pick one of the unlocked pictures, choose Easy, Medium or Hard." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -68,13 +158,13 @@
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
 <link rel="canonical" href="https://gamehubstar.com/game/4996" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "LadyBug Jigsaw Puzzle Collection", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/4996", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "LadyBug Jigsaw Puzzle Collection turns a torn photo album into a puzzle quest: Hawkman has cut the heroine's photographs with Super-Cat into pieces."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play LadyBug Jigsaw Puzzle Collection?", "acceptedAnswer": {"@type": "Answer", "text": "On PC, the game is controlled with the mouse, as stated in its official instructions: click and drag puzzle pieces into place to rebuild each photograph. On mobile, the same actions are done by touch, tapping and dragging pieces on screen, and the game responded to touch in testing, confirming it works on phones. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is LadyBug Jigsaw Puzzle Collection free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. LadyBug Jigsaw Puzzle Collection is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play LadyBug Jigsaw Puzzle Collection on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. LadyBug Jigsaw Puzzle Collection works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "LadyBug Jigsaw Puzzle Collection", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/4996", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "LadyBug Jigsaw Puzzle Collection is a gentle cartoon jigsaw: pick one of the unlocked pictures, choose Easy, Medium or Hard."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play LadyBug Jigsaw Puzzle Collection?", "acceptedAnswer": {"@type": "Answer", "text": "Click CONTINUE, then the orange play button, choose a picture thumbnail and a difficulty. In the puzzle, drag pieces with the mouse or a finger to move them around the board. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is LadyBug Jigsaw Puzzle Collection free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. LadyBug Jigsaw Puzzle Collection is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play LadyBug Jigsaw Puzzle Collection on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. LadyBug Jigsaw Puzzle Collection works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
 <link rel="stylesheet" href="/assets/player-v2.css?v=20261219h" />
 </head>
   <body>
-    <section class="ghs-pv2" data-ghs-pv2 data-game-id="4996" data-orientation="landscape" data-touch-ready="2" data-ad-exclusion-px="150" aria-label="Play LadyBug Jigsaw Puzzle Collection"><div class="ghs-pv2-stage"><img class="ghs-pv2-cover" src="/assets/covers-v2/4996.webp" width="512" height="384" fetchpriority="high" alt="LadyBug Jigsaw Puzzle Collection cover" onerror="this.onerror=function(){this.hidden=true;var c=this.parentNode.querySelector('.ghs-pv2-cover-fallback');if(c)c.hidden=false;};this.src='https://img.gamemonetize.com/07cyslhfnl55xgtrteakwxg366q2rg5s/512x384.jpg'" /><div class="ghs-pv2-cover-fallback" hidden role="img" aria-label="LadyBug Jigsaw Puzzle Collection cover"><span class="ghs-pv2-cover-fallback-title">LadyBug Jigsaw Puzzle Collection</span><span class="ghs-pv2-cover-fallback-sub">Cover unavailable — tap Play to start</span></div><button class="ghs-pv2-play" type="button" aria-label="Play LadyBug Jigsaw Puzzle Collection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play</button><div class="ghs-pv2-skeleton" hidden role="status"><div class="ghs-pv2-spinner" aria-hidden="true"></div><p>Loading game... a short sponsor ad may play first, usually 3–8s in total</p></div><div class="ghs-pv2-frame-slot"></div><button class="ghs-pv2-close" type="button" hidden aria-label="Close fullscreen">&times;</button></div><div class="ghs-pv2-toolbar" hidden><button class="ghs-pv2-reload" type="button">Reload</button><button class="ghs-pv2-report" type="button">Report Broken</button><button class="ghs-pv2-fs" type="button">Fullscreen</button></div><div class="ghs-pv2-timeout" hidden role="alert"><span>Still loading? A sponsor ad or slow connection can delay the start.</span><button class="ghs-pv2-reload" type="button">Reload</button><button class="ghs-pv2-report" type="button">Report Broken</button><a href="/category/puzzle.html">Play Similar</a></div><p class="ghs-pv2-phoneonly" hidden>This is a portrait game made for phones. Open this page on your phone to play it upright.</p></section><script type="application/json" id="ghs-pv2-config">{"gameId": "4996", "title": "LadyBug Jigsaw Puzzle Collection", "srcB64": "aHR0cHM6Ly9odG1sNS5nYW1lbW9uZXRpemUuY28vMDdjeXNsaGZubDU1eGd0cnRlYWt3eGczNjZxMnJnNXMv", "source": "gamemonetize", "touchReady": 2, "touchSource": "derived:support-fields", "orientation": "landscape", "category": "puzzle", "adExclusionPx": 150, "pcSupport": "supported", "strongKeyboard": false}</script>
-    <div id="root"><h1>LadyBug Jigsaw Puzzle Collection Online</h1><p>There is a small story tucked inside LadyBug Jigsaw Puzzle Collection, and it gives the puzzles more purpose than a random set of pictures would. The heroine kept a photo album of her exploits with Super-Cat, until Hawkman broke in and cut every photograph into pieces. Your task is to put those pictures back together, and the game frames each completed puzzle as a small act of repair. The collection holds 12 puzzles in total, all depicting the famous pair, and they are completed one by one to unlock the rest. That structure suits players who like a clear sense of progress: finish one picture, open the next, and watch the album slowly come back together. Jigsaw play itself is calm and observational, built on recognising shapes, colours, and parts of a familiar scene rather than on speed or reflexes. For cartoon fans, the appeal is doubled, since each finished image is a scene worth looking at once the pieces fall into place. Because the pictures are completed in order, there is always a next image to work toward, which keeps the collection feeling like a project rather than a pile of separate puzzles.</p><h2>How to Play</h2><p>On PC, the game is controlled with the mouse, as stated in its official instructions: click and drag puzzle pieces into place to rebuild each photograph. On mobile, the same actions are done by touch, tapping and dragging pieces on screen, and the game responded to touch in testing, confirming it works on phones. The landscape layout gives a wide view of each puzzle picture while you work. No other control inputs are described in the official instructions.</p><h2>Tips</h2><ul><li>Start with the most recognisable parts of each picture, such as faces and bold colours, to anchor the rest of the puzzle.</li><li>Work through the puzzles in order, since completing one unlocks the next in the collection.</li><li>Sort pieces by colour and edge shape before placing them, which makes the picture come together faster.</li><li>Take your time: jigsaw progress rewards careful looking rather than rushing.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play LadyBug Jigsaw Puzzle Collection?</h3><p>On PC, the game is controlled with the mouse, as stated in its official instructions: click and drag puzzle pieces into place to rebuild each photograph. On mobile, the same actions are done by touch, tapping and dragging pieces on screen, and the game responded to touch in testing, confirming it works on phones. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is LadyBug Jigsaw Puzzle Collection free?</h3><p>Yes. LadyBug Jigsaw Puzzle Collection is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play LadyBug Jigsaw Puzzle Collection on mobile?</h3><p>Yes. LadyBug Jigsaw Puzzle Collection works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/5308">Play Pull Him Out Online online</a><a href="/game/5619">Play Pop-Pop Jingle online</a><a href="/game/5639">Play Fairway Solitaire - Classic Cards Game online</a><a href="/game/6061">Play Zumba Mania online</a><a href="/game/6161">Play Among Space Escape online</a><a href="/game/6198">Play Christmas Block Collapse online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/school-chromebook.html">Games for School Chromebook</a></nav></div>
+    <section class="ghs-pv2" data-ghs-pv2 data-game-id="4996" data-orientation="landscape" data-touch-ready="2" data-ad-exclusion-px="150" aria-label="Play LadyBug Jigsaw Puzzle Collection"><div class="ghs-pv2-stage"><img class="ghs-pv2-cover" src="/assets/covers-v2/4996.webp" width="512" height="384" fetchpriority="high" alt="LadyBug Jigsaw Puzzle Collection cover" onerror="this.onerror=function(){this.hidden=true;var c=this.parentNode.querySelector('.ghs-pv2-cover-fallback');if(c)c.hidden=false;};this.src='https://img.gamemonetize.com/07cyslhfnl55xgtrteakwxg366q2rg5s/512x384.jpg'" /><div class="ghs-pv2-cover-fallback" hidden role="img" aria-label="LadyBug Jigsaw Puzzle Collection cover"><span class="ghs-pv2-cover-fallback-title">LadyBug Jigsaw Puzzle Collection</span><span class="ghs-pv2-cover-fallback-sub">Cover unavailable &mdash; tap Play to start</span></div><button class="ghs-pv2-play" type="button" aria-label="Play LadyBug Jigsaw Puzzle Collection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play</button><div class="ghs-pv2-skeleton" hidden role="status"><div class="ghs-pv2-spinner" aria-hidden="true"></div><p>Loading game... a short sponsor ad may play first, usually 3–8s in total</p></div><div class="ghs-pv2-frame-slot"></div><button class="ghs-pv2-close" type="button" hidden aria-label="Close fullscreen">&times;</button></div><div class="ghs-pv2-toolbar" hidden><button class="ghs-pv2-reload" type="button">Reload</button><button class="ghs-pv2-report" type="button">Report Broken</button><button class="ghs-pv2-fs" type="button">Fullscreen</button></div><div class="ghs-pv2-timeout" hidden role="alert"><span>Still loading? A sponsor ad or slow connection can delay the start.</span><button class="ghs-pv2-reload" type="button">Reload</button><button class="ghs-pv2-report" type="button">Report Broken</button><a href="/category/puzzle.html">Play Similar</a></div><p class="ghs-pv2-phoneonly" hidden>This is a portrait game made for phones. Open this page on your phone to play it upright.</p></section><script type="application/json" id="ghs-pv2-config">{"gameId": "4996", "title": "LadyBug Jigsaw Puzzle Collection", "srcB64": "aHR0cHM6Ly9odG1sNS5nYW1lbW9uZXRpemUuY28vMDdjeXNsaGZubDU1eGd0cnRlYWt3eGczNjZxMnJnNXMv", "source": "gamemonetize", "touchReady": 2, "touchSource": "top150-touch", "orientation": "landscape", "pcSupport": "supported", "strongKeyboard": false, "category": "puzzle", "adExclusionPx": 150}</script>
+    <div id="root"><h1>LadyBug Jigsaw Puzzle Collection Online</h1><p>LadyBug Jigsaw Puzzle Collection announces itself with Ladybug in her red and black-spotted suit, Cat Noir in black with cat ears and a bell, two small kwami-like creatures, and the Eiffel Tower over a blue puzzle-pattern background. A yellow CONTINUE button leads to an orange play button, then a grid of six picture thumbnails. The top three are open, the bottom three carry padlocks, and picking a picture asks for Easy, Medium or Hard before the pieces appear.</p><p>In the puzzle itself there is no timer, score or health bar, just scattered pieces and home, back and puzzle-piece icons for navigation. Dragging works exactly as a jigsaw should: an isolated green trees piece moved from the top centre of the board to the upper left without fuss, and the large menu buttons make the whole flow easy to follow with a mouse or a finger. Piece snapping and completing a full picture were not verified in the test session, nor were the Medium and Hard piece counts.</p><p>What works is the clarity. The unlock grid gives a reason to finish one picture and start another, the three difficulties let younger players stay on Easy while others push further, and the Paris artwork is bright enough that colours sort themselves. The downsides are an ad before the first puzzle loads and the locked half of the collection, which may frustrate anyone who only wanted a specific picture.</p><p>This suits cartoon fans, kids, and anyone who wants a quiet five-minute puzzle with no clock ticking. Serious jigsaw players will likely find Easy too gentle, but the harder settings and locked pictures give the collection more staying power than a single-image puzzle.</p><h2>How to Play</h2><p>Click CONTINUE, then the orange play button, choose a picture thumbnail and a difficulty. In the puzzle, drag pieces with the mouse or a finger to move them around the board. Home, back and puzzle-piece icons sit on the puzzle screen for navigation.</p><h2>Tips</h2><ul><li>Start on Easy to learn the piece size before trying Medium or Hard</li><li>Drag pieces to the edges first so the middle stays readable</li><li>Use the bright reds of Ladybug&#x27;s suit as an anchor colour when sorting</li><li>The bottom row of thumbnails is padlocked, so finish an open picture first</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play LadyBug Jigsaw Puzzle Collection?</h3><p>Click CONTINUE, then the orange play button, choose a picture thumbnail and a difficulty. In the puzzle, drag pieces with the mouse or a finger to move them around the board. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is LadyBug Jigsaw Puzzle Collection free?</h3><p>Yes. LadyBug Jigsaw Puzzle Collection is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play LadyBug Jigsaw Puzzle Collection on mobile?</h3><p>Yes. LadyBug Jigsaw Puzzle Collection works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Puzzle games"><span>More Puzzle games:</span><a href="/game/5308">Play Pull Him Out Online online</a><a href="/game/5619">Play Pop-Pop Jingle online</a><a href="/game/5639">Play Fairway Solitaire - Classic Cards Game online</a><a href="/game/6061">Play Zumba Mania online</a><a href="/game/6161">Play Among Space Escape online</a><a href="/game/6198">Play Christmas Block Collapse online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/puzzle.html">More Puzzle games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a><a href="/special/school-chromebook.html">Games for School Chromebook</a><a href="/special/brain-games-for-seniors.html">Brain Games for Seniors</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>

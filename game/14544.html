@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Puppet Master is a weapon-sandbox clicker: a ragdoll hangs in a 3D room and your job is to pummel it with an escalating arsenal." />
-    <link rel="canonical" href="https://gamehubstar.com/game/14544" />
+    <meta name="description" content="Puppet Master is a one-stage clicker built around a stitched burlap puppet in a sideways cap: click and drag it to earn coins." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Puppet Master", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/14544", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Puppet Master is a weapon-sandbox clicker: a ragdoll hangs in a 3D room and your job is to pummel it with an escalating arsenal."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Puppet Master?", "acceptedAnswer": {"@type": "Answer", "text": "The mouse is the entire arsenal: click to attack with the equipped weapon and watch the ragdoll absorb it. Damage numbers tick upward, and crossing thresholds unlocks heavier hardware automatically. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Puppet Master free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Puppet Master is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Puppet Master on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Puppet Master works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/14544" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Puppet Master", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/14544", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Puppet Master is a one-stage clicker built around a stitched burlap puppet in a sideways cap: click and drag it to earn coins."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Puppet Master?", "acceptedAnswer": {"@type": "Answer", "text": "Tap the yellow BEGIN button to enter the stage, then click or drag on the puppet to lift, tilt and turn it while coins accumulate. Weapon buttons run down the sides of the screen with the knife selected first. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Puppet Master free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Puppet Master is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Puppet Master on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Puppet Master works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Puppet Master Online</h1><p>Puppet Master knows exactly what it is, and the loading screen says it plainly: pick a weapon, hurt the dummy, unlock a bigger weapon. The capture shows the Unity loader at 0% of 21MB, so the visuals here are the thumbnail strip, not the live ragdoll, but the formula is a known quantity from the genre. What separates the decent entries from the dull ones is physics character, and the description promises full ragdoll flailing rather than a static target sliding around. The weapon fantasy does the heavy lifting: a knife thunks, a machine gun rattles, a rocket sends the poor puppet pinwheeling. There is no skill ceiling and no strategy layer, so the audience is anyone who wants five minutes of consequence-free destruction. It will not hold you for an hour. As a pressure valve between thinking games, though, the loop is honest and the unlock pacing gives the clicking somewhere to go.</p><h2>How to Play</h2><p>The mouse is the entire arsenal: click to attack with the equipped weapon and watch the ragdoll absorb it. Damage numbers tick upward, and crossing thresholds unlocks heavier hardware automatically. There is no movement to manage and no enemies fighting back. The loop is click, watch the physics flail, unlock, repeat.</p><h2>Tips</h2><ul><li>Stick with one weapon long enough to see its full ragdoll physics before switching.</li><li>Heavier weapons unlock from total damage, so sustained clicking beats sporadic bursts.</li><li>The fun is in the flail; aim for limbs to get the wildest tumbles.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Puppet Master?</h3><p>The mouse is the entire arsenal: click to attack with the equipped weapon and watch the ragdoll absorb it. Damage numbers tick upward, and crossing thresholds unlocks heavier hardware automatically. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Puppet Master free?</h3><p>Yes. Puppet Master is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Puppet Master on mobile?</h3><p>Yes. Puppet Master works on phones and tablets as well as on desktop. It is a portrait game, so it plays best held upright, using the touch controls.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/15209">Play DungeonCraft online</a><a href="/game/15635">Play Merge Plane online</a><a href="/game/17544">Play Fieldrunners TD online</a><a href="/game/18016">Play Kids Games Collection online</a><a href="/game/18251">Play Hit Masters Rush online</a><a href="/game/18426">Play PixelArt online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Puppet Master Online</h1><p>Puppet Master presents a stitched burlap puppet with button eyes and a maroon and white cap worn sideways, standing on a wooden stage between dark blue side bars. A yellow BEGIN button, side arrows, a Buy offer and a small gamepad icon fill out the menu. Despite the name, no strings, stage play or puppet-show framing appeared; this is a doll on a stage waiting to be poked, and the title is the most theatrical thing about it.</p><p>Pressing BEGIN, after an ad, drops you into the same stage with 500 coins showing. Clicking the puppet lifted and tilted it and raised the counter to 504, and dragging across it turned the doll and brought the total to 508. The knife starts selected among the side weapon buttons, with locked options priced at 1200, 3600, 18000 and 60000 coins and one more price partly hidden behind the gamepad icon. The cap costs 4000. W did nothing obvious, and the game needs no keyboard at all.</p><p>The strengths are immediacy and readability: every poke pays out visibly, the doll reacts differently to a click than to a drag, and the next unlock is always priced in plain sight. The weaknesses are repetition and sameness. There is one stage and one doll, progress is a coin counter, and players who have tried similar buddy clickers will recognise the whole loop within seconds. Locked weapons and the cap purchase were not verified in testing.</p><p>It fits short, undemanding sessions: open it, poke the puppet, watch the coins climb toward the 1200-coin weapon, and close it when the joke wears thin. If you want a game with goals beyond a price ladder, this will not hold you, but as a two-minute ragdoll toy it does its job.</p><h2>How to Play</h2><p>Tap the yellow BEGIN button to enter the stage, then click or drag on the puppet to lift, tilt and turn it while coins accumulate. Weapon buttons run down the sides of the screen with the knife selected first. It plays in landscape with mouse or touch; no keyboard is required.</p><h2>Tips</h2><ul><li>A drag turns the puppet as well as paying out, so vary clicks and drags</li><li>Coins went up by 4 per interaction in testing, plan unlocks around that rate</li><li>The 1200-coin weapon is the first realistic target from the 500 start</li><li>Treat the 4000-coin cap as decoration money, weapons change the play more</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Puppet Master?</h3><p>Tap the yellow BEGIN button to enter the stage, then click or drag on the puppet to lift, tilt and turn it while coins accumulate. Weapon buttons run down the sides of the screen with the knife selected first. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Puppet Master free?</h3><p>Yes. Puppet Master is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Puppet Master on mobile?</h3><p>Yes. Puppet Master works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Clicker games"><span>More Clicker games:</span><a href="/game/15209">Play DungeonCraft online</a><a href="/game/15635">Play Merge Plane online</a><a href="/game/17544">Play Fieldrunners TD online</a><a href="/game/18016">Play Kids Games Collection online</a><a href="/game/18251">Play Hit Masters Rush online</a><a href="/game/18426">Play PixelArt online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/clicker.html">More Clicker games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>

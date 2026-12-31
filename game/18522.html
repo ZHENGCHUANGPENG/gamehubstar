@@ -12,8 +12,97 @@
       // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
       document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
     </script>
-    <meta name="description" content="Squid Gun Fest takes the weapon-merging shooter formula and dresses it in Squid Game colors: solve quick math gates to duplicate your guns." />
-    <link rel="canonical" href="https://gamehubstar.com/game/18522" />
+    <meta name="description" content="Squid Gun Fest is a gate-runner shooter: drag to steer a growing cluster of purple guns down a runway, pick the better math gate." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
     <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
     <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
@@ -64,14 +153,16 @@
   gtag('js', new Date());
   gtag('config', 'G-PD7HJKNP7P');
 </script>
-  <script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
   <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Squid Gun Fest", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/18522", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Squid Gun Fest takes the weapon-merging shooter formula and dresses it in Squid Game colors: solve quick math gates to duplicate your guns."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Squid Gun Fest?", "acceptedAnswer": {"@type": "Answer", "text": "Aim and shoot with the mouse or touch; the weapon-duplication happens automatically as you pass through math gates. Positioning matters less than firepower stacking. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Squid Gun Fest free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Squid Gun Fest is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Squid Gun Fest on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Squid Gun Fest needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet."}}]}</script>
+<link rel="canonical" href="https://gamehubstar.com/game/18522" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Squid Gun Fest", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/18522", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Squid Gun Fest is a gate-runner shooter: drag to steer a growing cluster of purple guns down a runway, pick the better math gate."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Squid Gun Fest?", "acceptedAnswer": {"@type": "Answer", "text": "Click or tap the yellow play triangle to start Level 1, then drag left and right to steer the gun cluster across the track. Firing is automatic while you run, so your only job is choosing gates and lining up shots. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Squid Gun Fest free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Squid Gun Fest is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Squid Gun Fest on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Squid Gun Fest works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
 </head>
   <body>
-    <div id="root"><h1>Squid Gun Fest Online</h1><p>The gun-fest formula, run forward, pass through multiplier gates, watch the enemy count melt, is proven arcade candy, and the Squid Game skin gives it a recognizable flavor. The screenshot shows a mid-run scene, blurred but clearly in motion, which is the right evidence: this is a game about forward momentum. The math gates add a thin strategic layer, pick the x2 over the +10 and so on, that keeps the brain lightly engaged while the fingers do the work. The doll boss is a good escalation, a damage check that validates your gate choices. It will not challenge anyone, but as a five-minute power fantasy with a theme people recognize, it is effective. The description&#x27;s mention of six variants suggests the formula gets remixed rather than repeated.</p><h2>How to Play</h2><p>Aim and shoot with the mouse or touch; the weapon-duplication happens automatically as you pass through math gates. Positioning matters less than firepower stacking. The final truck escape is the set piece to save ammo for. It is a one-thumb-friendly shooter.</p><h2>Tips</h2><ul><li>Always take the better math gate; firepower compounds fast.</li><li>Save your strongest burst for the doll boss appearance.</li><li>Keep moving forward; stalling lets enemies pile up.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Squid Gun Fest?</h3><p>Aim and shoot with the mouse or touch; the weapon-duplication happens automatically as you pass through math gates. Positioning matters less than firepower stacking. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Squid Gun Fest free?</h3><p>Yes. Squid Gun Fest is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Squid Gun Fest on mobile?</h3><p>No. Squid Gun Fest needs a desktop or laptop computer with a keyboard and mouse, so it cannot be played on a phone or tablet.</p></div></section><nav class="explore-links related-games" aria-label="More Shooting games"><span>More Shooting games:</span><a href="/game/18821">Play Zombie Reform online</a><a href="/game/19346">Play MineWar Soldiers vs Zombies online</a><a href="/game/19787">Play Shooting Blocky Combat Swat GunGame Survival online</a><a href="/game/20191">Play Monsters Attack Impostor Squad online</a><a href="/game/20192">Play MineWarFire Land Defense online</a><a href="/game/20264">Play Urban Sniper Multiplayer 2 online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/shooting.html">More Shooting games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <div id="root"><h1>Squid Gun Fest Online</h1><p>Squid Gun Fest opens on a bold title screen with a yellow play triangle and a Masked Games credit, and Level 1 drops you onto a purple runway lined with pine trees on pale ground. Your weapon is not one gun but a cluster of purple guns firing orange tracers as it auto-runs forward. Gates marked +6, x4, x4 and ? stand across the track, a red brick wall labelled 13 blocks the way, and red-hooded guards with circle masks wait further on.</p><p>Control is a single drag. Pulling left steered the whole cluster to that side of the track and through the chosen gate, and the firing never stops while you move, so positioning is the entire skill. The numbers show the snowball clearly: money in the top right rose from 0 to 5 and then 15, while the purple counter at the bottom climbed from 1 to 28 and then 84. A later drag to the right preceded a LEVEL FAILED screen with a restart button, so a bad gate or a missed wall really does end the run.</p><p>The appeal is how legible the power growth is. You can see the cluster thicken and the counter jump, and the brick wall gives that growth a concrete test instead of abstract damage numbers. The weaknesses are equally plain: an ad sits between pressing play and running, the Squid Game dressing is mostly the guards and a Dalgona Challenge tile on the fail screen, and level completion and later levels went unverified in testing.</p><p>Pick this up if you enjoy gate-runner shooters where one good multiplier changes everything, and you want a level that plays out in well under a minute. Players looking for aiming skill or story will find neither here; the fun is purely in choosing gates and watching the volley grow.</p><h2>How to Play</h2><p>Click or tap the yellow play triangle to start Level 1, then drag left and right to steer the gun cluster across the track. Firing is automatic while you run, so your only job is choosing gates and lining up shots. Keyboard control was not verified in testing.</p><h2>Tips</h2><ul><li>Compare both gates before committing: a multiplier beats a small addition once your counter is already high</li><li>Line the cluster up with the brick wall early so every gun is firing at it</li><li>Watch the purple counter at the bottom, not just the money at the top right</li><li>Expect an ad before the run starts and use the skip control when it appears</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Squid Gun Fest?</h3><p>Click or tap the yellow play triangle to start Level 1, then drag left and right to steer the gun cluster across the track. Firing is automatic while you run, so your only job is choosing gates and lining up shots. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Squid Gun Fest free?</h3><p>Yes. Squid Gun Fest is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Squid Gun Fest on mobile?</h3><p>Yes. Squid Gun Fest works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Shooting games"><span>More Shooting games:</span><a href="/game/18821">Play Zombie Reform online</a><a href="/game/19346">Play MineWar Soldiers vs Zombies online</a><a href="/game/19787">Play Shooting Blocky Combat Swat GunGame Survival online</a><a href="/game/20191">Play Monsters Attack Impostor Squad online</a><a href="/game/20192">Play MineWarFire Land Defense online</a><a href="/game/20264">Play Urban Sniper Multiplayer 2 online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/shooting.html">More Shooting games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
     <footer style="display:none" aria-hidden="true">
       <nav aria-label="Browse games">
         <a href="/games.html">All Games</a>
@@ -104,6 +195,5 @@
         <a href="/terms">Terms of Service</a>
       </nav>
     </footer>
-  <script defer src="/assets/site-settings.js?v=20261219c"></script>
-</body>
+  </body>
 </html>
