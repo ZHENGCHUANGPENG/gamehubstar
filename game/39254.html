@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#57b4f9" />
+    <script>
+      // Apply the saved palette before the app and stylesheet paint.
+      try { document.documentElement.dataset.theme = localStorage.getItem('gamehubstar-theme') === 'dark' ? 'dark' : 'light'; }
+      catch { document.documentElement.dataset.theme = 'light'; }
+      document.documentElement.style.colorScheme = document.documentElement.dataset.theme;
+      // Tint the browser's own top strip sky-blue so it blends with the page backdrop (day/night).
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#182131' : '#57b4f9');
+    </script>
+    <meta name="description" content="Penalty Kick 3D Game gives you ten penalty kicks against one goalkeeper in a floodlit stadium." />
+    <script>
+      /* ghs-query-seo-guard (2026-12-19 Neon): legacy SPA query routes
+         (/?collection=... and /?page=...). Routes the SPA still uses --
+         collection=all/recent/favorites and page=copyright (no static
+         page) -- are left completely alone: no noindex, canonical
+         untouched (bundle Seo sets self), normal SPA rendering. Only
+         superseded values (category/special collections, info pages
+         with a static equivalent, unknown values) get noindex,follow +
+         canonical to the static equivalent while present on the
+         homepage shell. No-op on every other path (category/special/
+         game pages copy this shell as template). Cloudflare 301s, once
+         live, take precedence; this guard is the fallback until then.
+         Do not remove: asserted by generate_collection_pages.py. */
+      (function () {
+        if (location.pathname !== '/') return;
+        var CATS = {action:1,adventure:1,arcade:1,board:1,card:1,clicker:1,driving:1,io:1,multiplayer:1,puzzle:1,racing:1,shooting:1,simulation:1,sports:1,strategy:1,trivia:1,word:1};
+        var SPECIALS = {commute:1,hot:1,leaderboard:1,new:1,'no-wifi':1,originals:1,'school-chromebook':1,'slow-internet':1,'under-5-minutes':1,updated:1};
+        var PAGES = {about:1,contact:1,privacy:1,terms:1,faq:1};
+        function target() {
+          var q = new URLSearchParams(location.search);
+          var page = q.get('page'), col = q.get('collection');
+          var val = q.get('value') || q.get('amp;value') || '';
+          /* Still-used SPA routes: never noindex / re-canonicalise.
+             page takes precedence over collection, as before. */
+          if (page) {
+            if (page === 'copyright') return null;
+            return PAGES[page] ? '/' + page : '/';
+          }
+          if (!col) return null;
+          if (col === 'all' || col === 'recent' || col === 'favorites') return null;
+          if (col === 'category' && CATS[val]) return '/category/' + val + '.html';
+          if (col === 'special' && SPECIALS[val]) return '/special/' + val + '.html';
+          if (CATS[col]) return '/category/' + col + '.html';
+          if (SPECIALS[col]) return '/special/' + col + '.html';
+          return '/';
+        }
+        function apply() {
+          var t = target();
+          var robots = document.querySelector('meta[name="robots"]');
+          if (!t) {
+            if (robots && robots.dataset.ghsQueryGuard) {
+              if (robots.dataset.ghsOrig) robots.content = robots.dataset.ghsOrig;
+              else robots.remove();
+              delete robots.dataset.ghsQueryGuard;
+            }
+            /* Undo a canonical this guard set (SPA navigation from a
+               legacy query to a still-used route); leave bundle-set
+               canonicals alone. */
+            var can0 = document.querySelector('link[rel="canonical"]');
+            if (can0 && can0.dataset.ghsQueryGuard &&
+                can0.href === can0.dataset.ghsGuardHref) {
+              if (can0.dataset.ghsOrig) can0.href = can0.dataset.ghsOrig;
+              else can0.remove();
+              delete can0.dataset.ghsQueryGuard;
+            }
+            return;
+          }
+          if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+          }
+          if (!robots.dataset.ghsQueryGuard) {
+            robots.dataset.ghsQueryGuard = '1';
+            if (robots.content && robots.content !== 'noindex,follow') robots.dataset.ghsOrig = robots.content;
+          }
+          if (robots.content !== 'noindex,follow') robots.content = 'noindex,follow';
+          var can = document.querySelector('link[rel="canonical"]');
+          if (!can) {
+            can = document.createElement('link');
+            can.rel = 'canonical';
+            document.head.appendChild(can);
+          }
+          var href = location.origin + t;
+          if (!can.dataset.ghsQueryGuard) {
+            can.dataset.ghsQueryGuard = '1';
+            if (can.href && can.href !== href) can.dataset.ghsOrig = can.href;
+          }
+          can.dataset.ghsGuardHref = href;
+          if (can.href !== href) can.href = href;
+        }
+        apply();
+        /* The bundle Seo effect rewrites canonical; re-assert ours only
+           while a superseded query route is active (target() non-null).
+           Still-used routes return null above and are never touched. */
+        new MutationObserver(apply).observe(document.head,
+          {childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'content']});
+        addEventListener('popstate', apply);
+      })();
+    </script>
+    <link rel="icon" type="image/png" href="/gamehubstar-icon.png" />
+    <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin />
+    <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin />
+    <link rel="preconnect" href="https://api.gamehubstar.com" crossorigin />
+    <link rel="dns-prefetch" href="https://api.gamehubstar.com" />
+    <link rel="dns-prefetch" href="https://html5.gamemonetize.co" />
+    <script>
+      // Fire the homepage data request before the JS bundle even downloads, so the
+      // API round trip overlaps bundle download+parse. gameData.js picks up
+      // window.__bootstrapPromise instead of firing its own request.
+      // Skipped on deep-linked game pages (they don't need homepage data).
+      try {
+        if (!/^\/game\//.test(location.pathname) && !new URLSearchParams(location.search).get('game')) {
+          window.__bootstrapPromise = fetch('https://api.gamehubstar.com/api/bootstrap').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+        }
+      } catch (e) { window.__bootstrapPromise = null; }
+    </script>
+    <script>
+      // Prioritize the initial homepage illustration, without delaying deep-linked games.
+      if (location.pathname === '/' && !location.search) {
+        for (const href of ['/home-cat-character.webp', '/home-star-character.webp', matchMedia('(max-width:720px)').matches ? '/home-mobile-tall-sky.webp' : '/home-interactive-landscape.webp']) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = href; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <script>
+      // Start only the current banner character before React renders the page.
+      {
+        const query = new URLSearchParams(location.search);
+        const collections = {"recent":"/collection-recent-koala.webp","favorites":"/mascots/mascot-01.webp","action":"/mascots/mascot-02.webp","adventure":"/mascots/mascot-03.webp","arcade":"/mascots/mascot-04.webp","board":"/mascots/mascot-05.webp","card":"/mascots/mascot-06.webp","clicker":"/mascots/mascot-07.webp","driving":"/mascots/mascot-08.webp","io":"/mascots/mascot-09.webp","puzzle":"/mascots/mascot-10.webp","shooting":"/mascots/mascot-11.webp","simulation":"/mascots/mascot-12.webp","sports":"/mascots/mascot-13.webp","strategy":"/mascots/mascot-14.webp","trivia":"/mascots/mascot-15.webp","word":"/mascots/mascot-16.webp","multiplayer":"/mascots/mascot-17.webp","new":"/mascots/mascot-18.webp","hot":"/mascots/mascot-19.webp","updated":"/mascots/mascot-20.webp","originals":"/mascots/mascot-21.webp","leaderboard":"/mascots/mascot-22.webp","all":"/mascots/mascot-23.webp"};
+        const information = {"about":"/mascots/mascot-23.webp","privacy":"/mascots/mascot-14.webp","terms":"/mascots/mascot-10.webp","copyright":"/mascots/mascot-21.webp","contact":"/mascots/mascot-17.webp"};
+        const src = information[query.get('page')] || (query.get('collection') ? collections[query.get('value') || query.get('collection')] : null);
+        if (src) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.href = src; link.fetchPriority = 'high'; document.head.appendChild(link);
+        }
+      }
+    </script>
+    <title>Penalty Kick 3D Game Online - Play Free Penalty Kick Game | GameHubStar</title>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PD7HJKNP7P"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PD7HJKNP7P');
+</script>
+  <script defer src="/assets/site-settings.js?v=20261219c"></script>
+<script type="module" crossorigin src="/assets/index-device-945c274150.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-fGvT-Lwo.css">
+  <link rel="stylesheet" href="/assets/device-support-7d4d2065b2.css">
+<link rel="canonical" href="https://gamehubstar.com/game/39254" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Penalty Kick 3D Game", "applicationCategory": "Game", "operatingSystem": "All", "url": "https://gamehubstar.com/game/39254", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Penalty Kick 3D Game gives you ten penalty kicks against one goalkeeper in a floodlit stadium."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How to play Penalty Kick 3D Game?", "acceptedAnswer": {"@type": "Answer", "text": "On mobile, tap START MATCH, drag on the pitch to move the yellow aim target, then tap the round SHOOT button at the bottom right. On desktop, click START MATCH and drag with the mouse to aim, or use the arrow keys shown on screen and press Space to shoot. Open the game page and press Play to start."}}, {"@type": "Question", "name": "Is Penalty Kick 3D Game free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Penalty Kick 3D Game is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play."}}, {"@type": "Question", "name": "Can I play Penalty Kick 3D Game on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Penalty Kick 3D Game works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play."}}]}</script>
+</head>
+  <body>
+    <div id="root"><h1>Penalty Kick 3D Game Online</h1><p>Penalty Kick 3D Game is a ten kick penalty shootout with a clear target printed on its start screen: ten kicks, one keeper, score six or more to lift the trophy. The menu sits over a night stadium with a colourful blocky crowd, advertising boards reading PENALTY KICK 3D, and three numbered instruction cards. Those cards explain the whole loop before you start, which is welcome in a genre that often drops you in front of goal with no guidance at all.</p><p>The first card says to drag or use arrows to aim the target, the second says to stop the power bar in the white zone, and the third warns that top corners beat the keeper but risk the post. During a kick the screen keeps that information visible: STREAK x0 sits at the top left, GOALS and KICK 1 / 10 sit at the top centre with ten small circles underneath, and a POWER bar stretches across the bottom above the hint text. The ball rests on a white spot in the foreground, the keeper in orange waits on his line, and a yellow ring marks where you are aiming.</p><p>In our mobile test the keeper dived across goal on the first kick and the counter moved on to KICK 2 / 10 with the aim ring sitting left of the keeper, so the round structure works exactly as the menu describes. Dragging to aim feels direct, the big orange SHOOT button is easy to hit with a thumb, and the on-screen arrow pad gives a second way to nudge the target. On desktop the same scene renders cleanly and the hint confirms arrow keys plus Space also work. The crowd is made of simple coloured blocks and the keeper model is plain, but the pitch, goal and ball are all easy to read at speed.</p><p>This suits football fans who want a short, tense shootout rather than a full match, and anyone who enjoys picking a corner under pressure. If you want team play, passing or a career mode, look elsewhere; if ten kicks against a keeper who learns sounds like a fair fight, this delivers it in a tidy package.</p><h2>How to Play</h2><p>On mobile, tap START MATCH, drag on the pitch to move the yellow aim target, then tap the round SHOOT button at the bottom right. On desktop, click START MATCH and drag with the mouse to aim, or use the arrow keys shown on screen and press Space to shoot. The speaker icon at the top right toggles sound.</p><h2>Tips</h2><ul><li>Aim for the top corners, as the game itself warns that top corners beat the keeper but risk the post.</li><li>Watch the POWER bar under the ball and try to stop it in the white zone rather than at full red.</li><li>Check the GOALS counter and KICK 1 / 10 tracker at the top so you know how many of the ten kicks remain.</li><li>Vary your corners from kick to kick, because the keeper gets smarter every round.</li></ul><section class="game-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How to play Penalty Kick 3D Game?</h3><p>On mobile, tap START MATCH, drag on the pitch to move the yellow aim target, then tap the round SHOOT button at the bottom right. On desktop, click START MATCH and drag with the mouse to aim, or use the arrow keys shown on screen and press Space to shoot. Open the game page and press Play to start.</p></div><div class="faq-item"><h3>Is Penalty Kick 3D Game free?</h3><p>Yes. Penalty Kick 3D Game is completely free to play on GameHubStar. You can play it in your browser with no download, no sign-up and no payment — just open the page and press Play.</p></div><div class="faq-item"><h3>Can I play Penalty Kick 3D Game on mobile?</h3><p>Yes. Penalty Kick 3D Game works on phones and tablets as well as on desktop. Rotate your phone sideways for the full view, and use the touch controls to play.</p></div></section><nav class="explore-links related-games" aria-label="More Sports games"><span>More Sports games:</span><a href="/game/39377">Play Penalty Blitz: Soccer Cup online</a><a href="/game/39384">Play Rooftop Hoops: Basketball Shootout online</a><a href="/game/basket-champ">Play Basket Champ online</a><a href="/game/home-run-master">Play Home Run Master online</a><a href="/game/stickman-race-3d">Play Stickman Race 3D online</a><a href="/game/891">Play Backflip Parkour online</a></nav><nav class="explore-links" aria-label="Explore more"><span>Explore more:</span><a href="/category/sports.html">More Sports games</a><a href="/special/new.html">New Games</a><a href="/special/hot.html">Trending Games</a><a href="/special/updated.html">Recently Updated</a><a href="/special/originals.html">Editor Picks</a><a href="/special/leaderboard.html">Top Rated</a></nav></div>
+    <footer style="display:none" aria-hidden="true">
+      <nav aria-label="Browse games">
+        <a href="/games.html">All Games</a>
+        <a href="/category/action.html">Action</a>
+        <a href="/category/adventure.html">Adventure</a>
+        <a href="/category/arcade.html">Arcade</a>
+        <a href="/category/board.html">Board</a>
+        <a href="/category/card.html">Card</a>
+        <a href="/category/clicker.html">Clicker</a>
+        <a href="/category/driving.html">Driving</a>
+        <a href="/category/io.html">IO</a>
+        <a href="/category/multiplayer.html">Multiplayer</a>
+        <a href="/category/puzzle.html">Puzzle</a>
+        <a href="/category/shooting.html">Shooting</a>
+        <a href="/category/simulation.html">Simulation</a>
+        <a href="/category/sports.html">Sports</a>
+        <a href="/category/strategy.html">Strategy</a>
+        <a href="/category/trivia.html">Trivia</a>
+        <a href="/category/word.html">Word</a>
+        <a href="/special/new.html">New</a>
+        <a href="/special/hot.html">Hot</a>
+        <a href="/special/updated.html">Updated</a>
+        <a href="/special/originals.html">Originals</a>
+        <a href="/special/leaderboard.html">Leaderboard</a>
+      </nav>
+      <nav aria-label="Site information">
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+      </nav>
+    </footer>
+  </body>
+</html>
